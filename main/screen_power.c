@@ -104,7 +104,8 @@ static void power_timer_cb(lv_timer_t *t)
     if (!on) {
         return;
     }
-    if (away && inactive > TOUCH_HOLD_MS) {
+    /* An untouched glance goes at once; after a touch, wait a little. */
+    if (away && (s_glance || inactive > TOUCH_HOLD_MS)) {
         ESP_LOGI(TAG, "wrist turned away");
         set_on(false);
         return;

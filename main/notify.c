@@ -38,6 +38,7 @@ static bool s_has_pending;
 
 static lv_obj_t *s_card, *s_lbl_app, *s_lbl_sender, *s_lbl_text;
 static int s_count;
+static bool s_seen_on;   /* the screen has been lit since the card opened */
 
 /* Copy at most len bytes of src into dst (size n), cut at a UTF-8
  * character boundary and NUL-terminated. */
@@ -137,14 +138,20 @@ static void timer_cb(lv_timer_t *t)
     taskEXIT_CRITICAL(&s_mux);
 
     if (!has) {
-        /* The card is for the moment; it goes when the screen does. */
-        if (s_card && !screen_power_is_on()) {
-            close_card();
+        /* The card is for the moment; it goes when the screen does. The
+         * wake is asynchronous, so wait until the screen has been on. */
+        if (s_card) {
+            if (screen_power_is_on()) {
+                s_seen_on = true;
+            } else if (s_seen_on) {
+                close_card();
+            }
         }
         return;
     }
     if (!s_card) {
         open_card();
+        s_seen_on = false;
     }
     s_count++;
     if (s_count > 1) {
