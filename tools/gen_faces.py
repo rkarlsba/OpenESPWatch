@@ -71,38 +71,42 @@ def texture_guilloche():
 
 
 def texture_sunburst():
-    """Chevron rings whose kinks line up into rays from the center,
-    faceted wedges, brushed radial grain, and bright and dark sectors
-    where the sunburst catches the light."""
+    """Fine engine-turned rings that zigzag gently around the dial. The
+    zigzags line up radially, so soft, uneven rays appear in the pattern
+    itself, as on a real sunburst guilloché; broad sectors of light and
+    shade sit underneath."""
     x, y, dx, dy, r, th = grid()
-    # Triangle wave around the dial: rings bend sharply at RAYS angles,
-    # and the bends line up radially into straight rays.
-    rays = 36
-    phase = (th * rays / (2 * np.pi)) % 1.0
-    tri = np.abs(phase - 0.5) * 2.0
-    ring = np.sin(r * 1.25 + 5.0 * tri)
-    # A slower crossing wave beats against it so the rays shimmer.
-    ring += 0.35 * np.sin(r * 0.6 - 3.5 * tri + 1.1)
-    lum = 0.04 * ring / 1.35
-    # Each wedge is two facets tilted towards and away from the light, so
-    # the rays read as edges between lighter and darker metal.
-    facet = np.tanh((phase - 0.5) * 14.0) * np.cos(th + 0.25 * np.pi)
-    lum += 0.035 * facet * np.clip(r / 50, 0, 1)
-    # Brushed grain: noise that depends on the angle only, i.e. fine
-    # straight lines from the center.
-    rng = np.random.default_rng(7)
-    grain = np.zeros_like(th)
-    for k in rng.integers(150, 700, 24):
-        grain += np.sin(th * k + rng.uniform(0, 2 * np.pi))
-    lum += 0.012 * grain / np.sqrt(24) * np.clip(r / 40, 0, 1)
-    # Sunburst reflection: two bright and two dark sectors plus a softer
-    # four-fold component, so the tones change distinctly around the dial.
-    lum += 0.11 * np.cos(2 * (th + 0.80 * np.pi)) * np.clip(r / 120, 0, 1)
-    lum += 0.04 * np.cos(4 * th + 0.6) * np.clip(r / 120, 0, 1)
+    rng = np.random.default_rng(11)
+
+    # Uneven ray spacing: the angle is warped by slow noise, so some rays
+    # crowd together and others drift apart.
+    warp = np.zeros_like(th)
+    for k in (3, 5, 7, 11):
+        warp += rng.uniform(0.02, 0.05) * np.sin(k * th + rng.uniform(0, 2 * np.pi))
+    rays = 72
+    u = rays * (th + warp) / (2 * np.pi) + 0.0015 * r
+    # Softened zigzag: rounded kinks instead of sharp chevrons.
+    zig = np.arcsin(0.97 * np.sin(2 * np.pi * u)) / np.arcsin(0.97)
+    # Its depth varies from ray to ray and grows towards the rim.
+    depth = 5.0 + 1.8 * np.sin(5 * th + 1.3) * np.sin(3 * th + 0.4)
+    depth *= np.clip(r / 70, 0.15, 1)
+
+    # Fine rings (period ~3.5 px) bent by the zigzag, plus a slower second
+    # set that beats against them for the shimmer.
+    ring = np.sin(r * 1.8 + depth * zig)
+    ring += 0.5 * np.sin(r * 0.9 + 0.6 * depth * zig + 0.8)
+    lum = 0.032 * ring / 1.5
+    # The two flanks of each zigzag face the light differently, a soft
+    # tone step along every ray.
+    lum += 0.010 * np.cos(2 * np.pi * u) * np.cos(th + 0.25 * np.pi) * np.clip(r / 60, 0, 1)
+
+    # Broad sunburst reflection, smooth and slightly irregular.
+    sheen = np.cos(2 * (th + 0.80 * np.pi)) + 0.35 * np.cos(4 * th + 0.6 + 0.4 * np.sin(3 * th))
+    lum += 0.085 * sheen * np.clip(r / 120, 0, 1)
     # Light from the upper left, warm glow in the middle, darker rim.
     lum += 0.06 * ((-dx - dy) / (W + H)) * 2.0
     lum += 0.05 * np.exp(-(r / 90) ** 2)
-    lum -= 0.26 * np.clip((r - 150) / 110, 0, 1) ** 1.6
+    lum -= 0.24 * np.clip((r - 150) / 110, 0, 1) ** 1.6
     lum = subdial_texture(x, y, lum, 0.02)
     return DIAL_T + lum * 1.7
 
@@ -170,6 +174,10 @@ def style(pal):
         "rt_cap": c(metal, 0.86),
         "rt_cap_border": c(metal, 0.3),
         "rt_pin": c(metal, 0.08),
+        # The classic face is drawn entirely at runtime in these colours.
+        "cl_bg": tuple(int(v * 0.3) for v in c(dial, 0.0)) if dark else c(dial, 0.15),
+        "cl_tick": c(metal, 0.7),
+        "cl_hand": c(metal, 1.0),
     }
 
 
@@ -342,11 +350,13 @@ def write_header():
            f"#define FACE_MIN_W {mw}", f"#define FACE_MIN_H {mh}",
            f"#define FACE_MIN_PIVOT_X {mpx}", f"#define FACE_MIN_PIVOT_Y {mpy}", "",
            f"#define FACE_PALETTE_COUNT {len(PALETTES)}",
-           "/* { id, name, date, small seconds, cap, cap border, pin } */",
+           "/* { id, name, date, small seconds, cap, cap border, pin,",
+           " *   classic background, classic ticks, classic hands } */",
            "#define FACE_PALETTES \\"]
     for pid, pal in PALETTES.items():
         st = style(pal)
-        cols = ", ".join(hex6(st[k]) for k in ("rt_date", "rt_sec", "rt_cap", "rt_cap_border", "rt_pin"))
+        cols = ", ".join(hex6(st[k]) for k in ("rt_date", "rt_sec", "rt_cap", "rt_cap_border", "rt_pin",
+                                                "cl_bg", "cl_tick", "cl_hand"))
         hdr.append(f'    {{ "{pid}", S_PAL_{pid.upper()}, {cols} }}, \\')
     hdr[-1] = hdr[-1][:-3]
     with open(os.path.join(OUT, "faces_assets.h"), "w") as f:

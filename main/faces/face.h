@@ -30,3 +30,5 @@ int face_palette_count(void);
 const char *face_palette_id(int idx);
 const char *face_palette_name(int idx);   /* translated */
 int face_palette_find(const char *id);    /* -1 if unknown */
+/* Colours of the classic face in the current palette. */
+void face_palette_classic(uint32_t *bg, uint32_t *tick, uint32_t *hand);

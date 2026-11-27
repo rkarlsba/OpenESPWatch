@@ -1,7 +1,8 @@
 /* SPDX-License-Identifier: AGPL-3.0-or-later */
 /*
- * "classic": minimal black face. lv_scale draws the ticks, three lv_line
- * objects are the hands. No bitmaps, very cheap to draw.
+ * "classic": minimal dark face in the colours of the chosen palette.
+ * lv_scale draws the ticks, three lv_line objects are the hands. No
+ * bitmaps, very cheap to draw.
  */
 
 #include <math.h>
@@ -37,7 +38,9 @@ static lv_obj_t *make_hand(lv_obj_t *parent, int width, uint32_t color)
 
 static void create(lv_obj_t *root)
 {
-    lv_obj_set_style_bg_color(root, lv_color_black(), 0);
+    uint32_t bg, tick, hand;
+    face_palette_classic(&bg, &tick, &hand);
+    lv_obj_set_style_bg_color(root, lv_color_hex(bg), 0);
 
     /* Scale and hands share a centered container so the hands pivot on
      * the dial's center. */
@@ -58,9 +61,11 @@ static void create(lv_obj_t *root)
     lv_scale_set_range(scale, 0, 59);
     lv_scale_set_angle_range(scale, 360);
     lv_scale_set_rotation(scale, 270);
+    lv_obj_set_style_line_color(scale, lv_color_hex(tick), LV_PART_ITEMS);
+    lv_obj_set_style_line_color(scale, lv_color_hex(hand), LV_PART_INDICATOR);
 
-    s_hand_hour = make_hand(face, 10, 0xFFFFFF);
-    s_hand_min  = make_hand(face, 6,  0xFFFFFF);
+    s_hand_hour = make_hand(face, 10, hand);
+    s_hand_min  = make_hand(face, 6,  hand);
     s_hand_sec  = make_hand(face, 2,  0xFF3030);
 }
 

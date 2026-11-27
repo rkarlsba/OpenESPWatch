@@ -5,8 +5,8 @@ Open firmware for the
 smartwatch, written in plain ESP-IDF with LVGL 9, plus a small Android
 companion app and a Web Bluetooth page.
 
-- Analog watch faces: *Guilloché* (wavy rings) and *Sunburst* (rays from
-  the centre) in six dial colours, and *Classic*. Date; tap it for a
+- Analog watch faces: *Guilloché* (wavy rings), *Sunburst* (fine rays
+  from the centre) and *Classic*, all in six dial colours. Date; tap it for a
   calendar.
 - Phone notifications on the watch: Signal by default, other apps can be
   chosen in the Android app.

@@ -31,6 +31,7 @@ typedef struct {
     const char *id;
     i18n_str_t name;
     uint32_t date, sec, cap, cap_border, pin;   /* runtime colours */
+    uint32_t cl_bg, cl_tick, cl_hand;           /* classic face */
 } palette_t;
 
 static const palette_t s_palettes[FACE_PALETTE_COUNT] = { FACE_PALETTES };
@@ -61,6 +62,14 @@ static const palette_t *cur_palette(void)
 {
     int i = face_palette_find(settings_palette());
     return &s_palettes[i < 0 ? 0 : i];
+}
+
+void face_palette_classic(uint32_t *bg, uint32_t *tick, uint32_t *hand)
+{
+    const palette_t *p = cur_palette();
+    *bg = p->cl_bg;
+    *tick = p->cl_tick;
+    *hand = p->cl_hand;
 }
 
 static const uint8_t *asset(const char *fmt, const char *a, const char *b)

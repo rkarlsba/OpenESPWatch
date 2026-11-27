@@ -10,10 +10,11 @@ number is bumped automatically by every firmware build (see `README.md`).
 
 ### Added
 
-- *Sunburst* watch face (id `sunburst`): chevron rings whose kinks line
-  up into rays from the centre, faceted wedges and bright and dark sectors.
-- Dial colours for the textured faces (*Guilloché*, *Sunburst*): silver,
-  rose gold, champagne, blue, green and anthracite. Chosen on the watch
+- *Sunburst* watch face (id `sunburst`): fine zigzag rings whose kinks
+  line up into soft, uneven rays from the centre, over broad sectors of
+  light and shade.
+- Dial colours for every face: silver, rose gold, champagne, blue, green
+  and anthracite (*Classic* takes a dark tint and matching hands). Chosen on the watch
   (Settings → Dial colour), in the app or on the web page; BLE settings
   key `palette`. All combinations are pre-rendered by `tools/gen_faces.py`.
 - Phone notifications on the watch. The Android app forwards notifications
