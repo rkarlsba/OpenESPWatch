@@ -1,2 +1,223 @@
 # rorawatch
-RoRaWatch, custom firmware for the ESP32-C6 watch from WaveShare
+
+Open firmware for the
+[Waveshare ESP32-C6-Touch-AMOLED-2.06](https://www.waveshare.com/esp32-c6-touch-amoled-2.06.htm)
+smartwatch, written in plain ESP-IDF with LVGL 9, plus a small Android
+companion app and a Web Bluetooth page.
+
+- Analog watch faces (*guilloche* and *classic*), date, tap the date for a
+  calendar.
+- Time sync over Bluetooth LE (Current Time Service), kept in the
+  PCF85063 RTC. No network needed.
+- Optional Wi-Fi: off, always on, or a short periodic sync (NTP time and
+  weather) every few hours. The choice is remembered across reboots.
+- Weather from MET Norway (the data behind yr.no), pushed from the phone or
+  fetched by the watch itself over Wi-Fi.
+- Apps: Weather, Snake, Debug (live sensor and system readings) and
+  Settings.
+- Wrist-raise wake (QMI8658), screen timeout, buttons (BOOT = home,
+  PWR = screen on/off).
+- 11 languages: English (UK, default), English (US), Norwegian Bokmål,
+  Norwegian Nynorsk, Icelandic, German, Swedish, Danish, Polish, Dutch and
+  Finnish. Units follow the language or can be set explicitly.
+
+Licence: **AGPL-3.0-or-later** (see `LICENSE`).
+
+---
+
+## Hardware
+
+| Function | Part |
+|---|---|
+| MCU | ESP32-C6 (RISC-V, 160 MHz, 512 KB SRAM, **no PSRAM**) |
+| Radio | Wi-Fi 6, Bluetooth 5 LE, 802.15.4 |
+| Flash | 16 MB |
+| Display | 2.06" 410 × 502 QSPI AMOLED (CO5300 / SH8601 driver) |
+| Touch | FT3168 / FT6146, I²C |
+| PMU | AXP2101 (charging, battery, PWR key) |
+| IMU | QMI8658 |
+| RTC | PCF85063 |
+
+A full 16-bit frame is ~411 KB, so LVGL draws through a small partial
+buffer. Memory is tight: Wi-Fi, TLS (dynamic buffers) and NimBLE all have
+to fit in the ~330 KB heap; see `sdkconfig.defaults`.
+
+---
+
+## Using the watch
+
+**Navigation**
+
+- Swipe **right** on the watch face: the app list slides in from the left.
+- Tap an app to open it. Swipe **left** to go back (app → list → face).
+- **BOOT** returns to the watch face from anywhere; **PWR** turns the
+  screen off/on (a long press is still the PMU's power switch).
+- Tap the date on the watch face for a month calendar (swipe to change
+  month).
+- A touch that moves more than a few pixels is a swipe, never a tap.
+
+**Settings app** (in the app list)
+
+- *Wi-Fi*: tap to choose the mode (off / always on / sync every few hours);
+  press and hold to choose a network and type the password on the watch.
+- *Watch face*, *Language*, *Screen off* (always / on battery only / never)
+  and *Units* (automatic / metric / UK / US) open a chooser.
+
+**Wi-Fi modes**
+
+| Mode | Behaviour |
+|---|---|
+| Off (default) | Radio off. Time comes from the phone over BLE. |
+| Always on | Stays connected; SNTP refreshes the time hourly and the weather along with it. |
+| Periodic | Shortly after boot and every `WATCH_AUTO_SYNC_HOURS` (6 h): connect, sync time and weather, disconnect. |
+
+Saving a new network switches the mode to *Always on*.
+
+**Weather**
+
+The phone app fetches the MET Norway forecast for the phone's coarse
+location (or a fixed place found with the yr.no search) and sends it to the
+watch when the app is open and when the watch comes into range (at most
+every 30 minutes). The location is sent along, so a watch on Wi-Fi can
+fetch the forecast itself; without one it falls back to IP geolocation
+(ip-api.com).
+
+---
+
+## Building the firmware
+
+Requirements: ESP-IDF 5.5 and the managed components listed in
+`main/idf_component.yml` (fetched on first configure). Python with Pillow,
+numpy and `lv_font_conv` (npm) is only needed to regenerate fonts and
+images.
+
+```shell
+. $IDF_PATH/export.sh
+idf.py set-target esp32c6     # first time only
+idf.py build
+idf.py -p /dev/cu.usbmodem13201 flash
+```
+
+If `idf.py` is unavailable, CMake and Ninja work directly:
+
+```shell
+cmake -G Ninja -B build -DIDF_TARGET=esp32c6
+ninja -C build
+cd build && python -m esptool --chip esp32c6 -p /dev/cu.usbmodem13201 -b 921600 write_flash @flash_args
+```
+
+`flash_args` includes `assets.bin` (watch-face bitmaps and icons) for the
+`storage` partition at `0x410000`. Without it the watch falls back to the
+*classic* face.
+
+### Configuration
+
+`idf.py menuconfig` → **rorawatch**: time zone (POSIX TZ, default
+Europe/Oslo), NTP server, periodic sync interval, screen timeout and
+wrist-raise wake. If the watch wakes when the screen faces *down*, enable
+"Invert IMU Z axis".
+
+### Versioning
+
+`version.json` is shared by firmware and app. Every firmware build bumps
+the patch number (0.1.1, 0.1.2, …) and records the build time and git
+revision (`tools/build_info.cmake`), shown in the boot log, the Debug app
+and the phone app. To move to a new minor version, set e.g.
+`"version": "0.2.0"` by hand; the next build becomes 0.2.1. The Android app
+uses whatever version is in the file when it is built.
+
+### Tools
+
+| Script | Purpose |
+|---|---|
+| `tools/gen_fonts.py` | Builds `main/fonts/` with exactly the characters the languages need (`lv_font_conv --no-compress`). Rerun after adding strings. |
+| `tools/gen_faces.py` | Renders the *guilloche* watch-face bitmaps. |
+| `tools/gen_ui_icons.py` | Flags, app icons and weather icons for the watch. |
+| `tools/gen_icon.py` | The Android launcher icon. |
+| `tools/pack_assets.py` | Packs bitmaps into `build/assets.bin` (run by CMake). |
+| `tools/build_info.cmake` | Version bump and `build_info.h` (run by CMake). |
+| `tools/gen_android_strings.py` | Generates the Android `values*/strings.xml` for all languages. |
+| `tools/ble_sync.py` | Sets the watch time from a computer over BLE. |
+
+### Adding things
+
+- **Watch face:** add `main/faces/face_<name>.c` with a `face_def_t` (see
+  `main/faces/face.h`) and list it in `s_faces` in `main/watch_face.c`.
+  Pre-render bitmaps like `tools/gen_faces.py` does; they are loaded from
+  the `storage` partition.
+- **App:** add `main/apps/app_<name>.c` exporting a `watch_app_t` (see
+  `main/ui_apps.h`), list it in `s_apps` in `main/ui_apps.c`, and draw an
+  icon in `tools/gen_ui_icons.py`.
+- **Language:** add a column in `main/i18n.c`, the alphabet in
+  `LANG_LETTERS` in `tools/gen_fonts.py`, a flag in
+  `tools/gen_ui_icons.py`, a column in `tools/gen_android_strings.py` and
+  a block in `web/index.html`; then rerun the generators.
+
+---
+
+## Android app (`android/`)
+
+Kotlin + Jetpack Compose, Android 12+, package `no.roraro.watch`.
+
+- Pairs through Android's companion-device chooser (no location permission
+  needed for that).
+- Syncs the time in the background whenever the watch comes into range,
+  even with the app closed; it reads the watch's time first and only writes
+  if it is off by more than 2 s.
+- Sets watch face, language and units; shows live diagnostics.
+- Wi-Fi: scan from the watch, pick a network, password, mode, forget.
+- Weather: phone location or a fixed place (yr.no search).
+
+```shell
+cd android
+./gradlew assembleDebug
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+```
+
+## Web page (`web/index.html`)
+
+The same time sync, settings and Wi-Fi setup from Chrome (Android or
+desktop) over Web Bluetooth. It must be served over HTTPS or from
+`localhost`.
+
+---
+
+## BLE protocol
+
+Time: standard Current Time Service (`0x1805`, characteristic `0x2A2B`,
+read and write). A read returns the watch's local time, or year 0 if it has
+no valid time.
+
+Custom service `7a3f0001-5c1e-4b6e-9d2a-726f7261726f`. Wi-Fi
+characteristics require an authenticated (paired, numeric comparison)
+link.
+
+| UUID prefix | Access | Content |
+|---|---|---|
+| `7a3f0002` | write | credentials: `ssid \0 password` (UTF-8) |
+| `7a3f0003` | write / read | write starts a scan; read = 1 status byte (0 idle, 1 busy, 2 done, 3 failed) + lines `rssi\topen\tssid` |
+| `7a3f0004` | write | 1 byte: 0 Wi-Fi off, 1 always on, 2 forget network, 3 periodic sync |
+| `7a3f0005` | read | `state\tntp\tssid\tip\tmode` (mode: 0 off, 1 on, 2 periodic) |
+| `7a3f0006` | read / write | settings `key=value` lines: `face`, `lang`, `units` (no pairing) |
+| `7a3f0007` | read | diagnostics, `key=value` lines (see `main/diag.c`) |
+| `7a3f0008` | write | weather forecast from the phone (see `main/weather.c`) |
+
+---
+
+## Repository layout
+
+```
+main/            firmware (ESP-IDF component "main")
+  apps/          launcher apps: weather, snake, debug, settings
+  faces/         watch faces and their bitmaps
+  fonts/         generated LVGL fonts
+  ui_icons/      generated icons and flags
+android/         companion app
+web/             Web Bluetooth page
+tools/           generators and helper scripts
+version.json     shared version number
+partitions.csv   factory app 4 MB + storage partition for images
+```
+
+See `NOTES.md` for hardware notes and design decisions, and `CHANGELOG.md`
+for the history.

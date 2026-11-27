@@ -1,0 +1,203 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+package no.roraro.watch
+
+import android.annotation.SuppressLint
+import android.bluetooth.BluetoothDevice
+import android.bluetooth.BluetoothGatt
+import android.bluetooth.BluetoothGattCallback
+import android.bluetooth.BluetoothGattCharacteristic
+import android.bluetooth.BluetoothProfile
+import android.bluetooth.BluetoothStatusCodes
+import android.content.Context
+import android.os.Build
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withTimeout
+import java.io.Closeable
+import java.time.Duration
+import java.time.LocalDateTime
+import java.util.UUID
+import kotlin.math.abs
+
+/**
+ * Minimal coroutine wrapper around BluetoothGatt. Android allows only one
+ * outstanding GATT operation, so every operation runs under a mutex.
+ *
+ * The Wi-Fi characteristics need an authenticated link; on first use
+ * Android pairs automatically and the user confirms the code on both the
+ * phone and the watch, hence the long operation timeout.
+ */
+@SuppressLint("MissingPermission")
+class WatchGatt private constructor() : BluetoothGattCallback(), Closeable {
+
+    private lateinit var gatt: BluetoothGatt
+    private val ready = CompletableDeferred<Unit>()
+    private val mutex = Mutex()
+    @Volatile private var pending: CompletableDeferred<ByteArray>? = null
+
+    companion object {
+        private const val CONNECT_TIMEOUT_MS = 20_000L
+        private const val OP_TIMEOUT_MS = 60_000L
+
+        suspend fun connect(context: Context, device: BluetoothDevice): WatchGatt {
+            val w = WatchGatt()
+            w.gatt = device.connectGatt(context, false, w, BluetoothDevice.TRANSPORT_LE)
+            try {
+                withTimeout(CONNECT_TIMEOUT_MS) { w.ready.await() }
+            } catch (e: Exception) {
+                w.close()
+                throw e
+            }
+            return w
+        }
+    }
+
+    override fun onConnectionStateChange(g: BluetoothGatt, status: Int, newState: Int) {
+        if (newState == BluetoothProfile.STATE_CONNECTED && status == BluetoothGatt.GATT_SUCCESS) {
+            // A larger MTU makes the long diagnostics/weather values fast;
+            // discovery continues in onMtuChanged.
+            if (!g.requestMtu(247)) startDiscovery(g)
+        } else if (newState == BluetoothProfile.STATE_DISCONNECTED) {
+            val err = WatchException(R.string.error_disconnected, status)
+            ready.completeExceptionally(err)
+            pending?.completeExceptionally(err)
+            g.close()
+        }
+    }
+
+    override fun onMtuChanged(g: BluetoothGatt, mtu: Int, status: Int) = startDiscovery(g)
+
+    private fun startDiscovery(g: BluetoothGatt) {
+        // Android caches a bonded device's services; after a firmware
+        // update the cache lacks new characteristics, so drop it first.
+        refreshCache(g)
+        g.discoverServices()
+    }
+
+    private fun refreshCache(g: BluetoothGatt) {
+        // Hidden but long-standing API (greylisted, allowed for apps).
+        runCatching { g.javaClass.getMethod("refresh").invoke(g) }
+    }
+
+    override fun onServicesDiscovered(g: BluetoothGatt, status: Int) {
+        if (status == BluetoothGatt.GATT_SUCCESS) ready.complete(Unit)
+        else ready.completeExceptionally(WatchException(R.string.error_discovery, status))
+    }
+
+    override fun onCharacteristicRead(
+        g: BluetoothGatt, c: BluetoothGattCharacteristic, value: ByteArray, status: Int,
+    ) = finish(status, value)
+
+    @Deprecated("Used on API 31-32")
+    @Suppress("DEPRECATION")
+    override fun onCharacteristicRead(g: BluetoothGatt, c: BluetoothGattCharacteristic, status: Int) =
+        finish(status, c.value ?: ByteArray(0))
+
+    override fun onCharacteristicWrite(g: BluetoothGatt, c: BluetoothGattCharacteristic, status: Int) =
+        finish(status, ByteArray(0))
+
+    private fun finish(status: Int, value: ByteArray) {
+        val p = pending ?: return
+        if (status == BluetoothGatt.GATT_SUCCESS) p.complete(value)
+        else p.completeExceptionally(GattStatusException(status))
+    }
+
+    private fun characteristic(service: UUID, chr: UUID): BluetoothGattCharacteristic =
+        gatt.getService(service)?.getCharacteristic(chr)
+            ?: throw WatchException(R.string.error_missing_characteristic, chr.toString())
+
+    private suspend fun op(start: () -> Boolean): ByteArray = mutex.withLock {
+        val d = CompletableDeferred<ByteArray>()
+        pending = d
+        try {
+            if (!start()) throw WatchException(R.string.error_gatt_start)
+            withTimeout(OP_TIMEOUT_MS) { d.await() }
+        } finally {
+            pending = null
+        }
+    }
+
+    suspend fun read(service: UUID, chr: UUID): ByteArray {
+        val c = characteristic(service, chr)
+        return op { gatt.readCharacteristic(c) }
+    }
+
+    @Suppress("DEPRECATION")
+    suspend fun write(service: UUID, chr: UUID, value: ByteArray) {
+        val c = characteristic(service, chr)
+        val type = BluetoothGattCharacteristic.WRITE_TYPE_DEFAULT
+        op {
+            if (Build.VERSION.SDK_INT >= 33) {
+                gatt.writeCharacteristic(c, value, type) == BluetoothStatusCodes.SUCCESS
+            } else {
+                c.writeType = type
+                c.value = value
+                gatt.writeCharacteristic(c)
+            }
+        }
+    }
+
+    override fun close() {
+        runCatching { gatt.disconnect() }
+        runCatching { gatt.close() }
+    }
+
+    // --- Watch operations ---
+
+    /** Reads the watch clock and corrects it if it is off. Returns the offset before sync. */
+    suspend fun syncTime(force: Boolean = false, toleranceS: Long = 2): Duration? {
+        val now = LocalDateTime.now()
+        val watch = WatchProtocol.parseCts(read(WatchProtocol.CTS_SERVICE, WatchProtocol.CTS_TIME))
+        val offset = watch?.let { Duration.between(now, it) }
+        if (force || offset == null || abs(offset.seconds) > toleranceS) {
+            write(WatchProtocol.CTS_SERVICE, WatchProtocol.CTS_TIME,
+                WatchProtocol.ctsPayload(LocalDateTime.now()))
+        }
+        return offset
+    }
+
+    suspend fun wifiStatus(): WatchProtocol.WifiStatus =
+        WatchProtocol.parseStatus(read(WatchProtocol.WIFI_SERVICE, WatchProtocol.WIFI_STATUS))
+
+    suspend fun scanWifi(): List<WatchProtocol.Network> {
+        write(WatchProtocol.WIFI_SERVICE, WatchProtocol.WIFI_SCAN, byteArrayOf(1))
+        repeat(30) {
+            delay(500)
+            val (state, nets) = WatchProtocol.parseScan(
+                read(WatchProtocol.WIFI_SERVICE, WatchProtocol.WIFI_SCAN))
+            when (state) {
+                WatchProtocol.ScanState.DONE -> return nets
+                WatchProtocol.ScanState.FAILED -> throw WatchException(R.string.error_scan_failed)
+                else -> Unit
+            }
+        }
+        throw WatchException(R.string.error_scan_timeout)
+    }
+
+    suspend fun setWifi(ssid: String, password: String) =
+        write(WatchProtocol.WIFI_SERVICE, WatchProtocol.WIFI_CREDS,
+            WatchProtocol.credentialsPayload(ssid, password))
+
+    suspend fun wifiControl(c: WatchProtocol.Control) =
+        write(WatchProtocol.WIFI_SERVICE, WatchProtocol.WIFI_CTRL, byteArrayOf(c.value))
+
+    suspend fun readDiag(): Map<String, String> =
+        WatchProtocol.parseDiag(read(WatchProtocol.WIFI_SERVICE, WatchProtocol.DIAG))
+
+    suspend fun writeWeather(payload: ByteArray) =
+        write(WatchProtocol.WIFI_SERVICE, WatchProtocol.WEATHER, payload)
+
+    suspend fun readSettings(): WatchProtocol.WatchSettings =
+        WatchProtocol.parseSettings(read(WatchProtocol.WIFI_SERVICE, WatchProtocol.SETTINGS))
+
+    /** Writes one setting, e.g. ("face", "classic"); the watch rejects unknown values. */
+    suspend fun writeSetting(key: String, value: String) {
+        try {
+            write(WatchProtocol.WIFI_SERVICE, WatchProtocol.SETTINGS, WatchProtocol.settingPayload(key, value))
+        } catch (e: GattStatusException) {
+            throw WatchException(R.string.error_setting_rejected, value)
+        }
+    }
+}

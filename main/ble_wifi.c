@@ -1,0 +1,292 @@
+/*
+ * BLE GATT service for Wi-Fi setup from the phone (Web Bluetooth page).
+ *
+ * Service 7a3f0001-5c1e-4b6e-9d2a-726f7261726f. The Wi-Fi characteristics
+ * require an authenticated (paired, numeric comparison) link:
+ *
+ *   ...0002 credentials  write   ssid \0 password (UTF-8)
+ *   ...0003 scan         write   any value starts a scan
+ *                        read    1 byte state (0 idle, 1 busy, 2 done,
+ *                                3 failed) + lines "rssi\topen\tssid\n"
+ *   ...0004 control      write   1 byte: 0 Wi-Fi off, 1 on, 2 forget network,
+ *                                3 periodic (persisted, restored at boot)
+ *   ...0005 status       read    "state\tntp\tssid\tip\tmode", state as in
+ *                                wifi_mgr_state_t, ntp 0/1, mode as in
+ *                                wifi_mgr_mode_t
+ *   ...0006 settings     read    "face=<id>\nlang=<code>\nfaces=..\nlangs=.."
+ *                        write   "face=<id>" or "lang=<code>" (no pairing)
+ *   ...0007 diagnostics  read    "key=value" lines, see diag.c
+ *   ...0008 weather      write   forecast from the phone, see weather.c
+ *
+ * Wi-Fi start/stop can block for a while, so writes are handed to a worker
+ * task instead of running on the NimBLE host task.
+ */
+
+#include "ble_wifi.h"
+
+#include <stdio.h>
+#include <string.h>
+
+#include "freertos/FreeRTOS.h"
+#include "freertos/queue.h"
+#include "freertos/task.h"
+#include "esp_log.h"
+#include "esp_timer.h"
+#include "host/ble_hs.h"
+
+#include "build_info.h"
+#include "diag.h"
+#include "i18n.h"
+#include "weather.h"
+#include "settings.h"
+#include "units.h"
+#include "watch_face.h"
+#include "wifi_mgr.h"
+
+static const char *TAG = "ble_wifi";
+
+#define WATCH_UUID(x) BLE_UUID128_INIT(0x6f, 0x72, 0x61, 0x72, 0x6f, 0x72, 0x2a, 0x9d, \
+                                       0x6e, 0x4b, 0x1e, 0x5c, (x), 0x00, 0x3f, 0x7a)
+
+static const ble_uuid128_t s_svc_uuid   = WATCH_UUID(0x01);
+static const ble_uuid128_t s_creds_uuid = WATCH_UUID(0x02);
+static const ble_uuid128_t s_scan_uuid  = WATCH_UUID(0x03);
+static const ble_uuid128_t s_ctrl_uuid  = WATCH_UUID(0x04);
+static const ble_uuid128_t s_stat_uuid  = WATCH_UUID(0x05);
+static const ble_uuid128_t s_set_uuid   = WATCH_UUID(0x06);
+static const ble_uuid128_t s_diag_uuid  = WATCH_UUID(0x07);
+static const ble_uuid128_t s_wx_uuid    = WATCH_UUID(0x08);
+
+typedef enum {
+    CMD_CREDS,
+    CMD_SCAN,
+    CMD_OFF,
+    CMD_ON,
+    CMD_FORGET,
+    CMD_PERIODIC,
+} cmd_type_t;
+
+typedef struct {
+    cmd_type_t type;
+    char ssid[33];
+    char pass[65];
+} cmd_t;
+
+static QueueHandle_t s_queue;
+
+static void worker(void *arg)
+{
+    (void)arg;
+    cmd_t cmd;
+    while (xQueueReceive(s_queue, &cmd, portMAX_DELAY)) {
+        switch (cmd.type) {
+        case CMD_CREDS:  wifi_mgr_set_credentials(cmd.ssid, cmd.pass); break;
+        case CMD_SCAN:   wifi_mgr_scan_start(); break;
+        case CMD_OFF:    wifi_mgr_set_enabled(false); break;
+        case CMD_ON:     wifi_mgr_set_enabled(true); break;
+        case CMD_FORGET: wifi_mgr_forget(); break;
+        case CMD_PERIODIC: wifi_mgr_set_mode(WIFI_MGR_MODE_PERIODIC); break;
+        }
+        memset(&cmd, 0, sizeof(cmd));
+    }
+}
+
+static int post(const cmd_t *cmd)
+{
+    return xQueueSend(s_queue, cmd, 0) == pdTRUE ? 0 : BLE_ATT_ERR_INSUFFICIENT_RES;
+}
+
+static int write_creds(struct os_mbuf *om)
+{
+    uint8_t buf[33 + 1 + 64];
+    uint16_t len = 0;
+    if (OS_MBUF_PKTLEN(om) > sizeof(buf) ||
+        ble_hs_mbuf_to_flat(om, buf, sizeof(buf), &len) != 0) {
+        return BLE_ATT_ERR_INVALID_ATTR_VALUE_LEN;
+    }
+    uint8_t *sep = memchr(buf, 0, len);
+    if (!sep) {
+        return BLE_ATT_ERR_VALUE_NOT_ALLOWED;
+    }
+    size_t ssid_len = sep - buf;
+    size_t pass_len = len - ssid_len - 1;
+    cmd_t cmd = { .type = CMD_CREDS };
+    if (ssid_len == 0 || ssid_len >= sizeof(cmd.ssid) || pass_len >= sizeof(cmd.pass)) {
+        return BLE_ATT_ERR_VALUE_NOT_ALLOWED;
+    }
+    memcpy(cmd.ssid, buf, ssid_len);
+    memcpy(cmd.pass, sep + 1, pass_len);
+    memset(buf, 0, sizeof(buf));
+    ESP_LOGI(TAG, "new network \"%s\" from phone", cmd.ssid);
+    int rc = post(&cmd);
+    memset(&cmd, 0, sizeof(cmd));
+    return rc;
+}
+
+/* Settings: read "face=..\nlang=..\nfaces=a,b\nlangs=x,y"; write one
+ * "key=value". Harmless values, so no pairing is required. */
+static int settings_access(struct ble_gatt_access_ctxt *ctxt)
+{
+    if (ctxt->op == BLE_GATT_ACCESS_OP_READ_CHR) {
+        char out[320];
+        int n = snprintf(out, sizeof(out), "face=%s\nlang=%s\nfaces=", settings_face(), settings_lang());
+        for (int i = 0; i < watch_face_count() && n < (int)sizeof(out); i++) {
+            n += snprintf(out + n, sizeof(out) - n, "%s%s", i ? "," : "", watch_face_id(i));
+        }
+        if (n < (int)sizeof(out)) {
+            n += snprintf(out + n, sizeof(out) - n, "\nlangs=");
+        }
+        for (int i = 0; i < i18n_lang_count() && n < (int)sizeof(out); i++) {
+            n += snprintf(out + n, sizeof(out) - n, "%s%s", i ? "," : "", i18n_lang_code(i));
+        }
+        if (n < (int)sizeof(out)) {
+            n += snprintf(out + n, sizeof(out) - n, "\nunits=%s\nunits_list=auto,metric,uk,us\nfw=%s",
+                          units_id(units_setting()), WATCH_VERSION_FULL);
+        }
+        if (n >= (int)sizeof(out)) {
+            return BLE_ATT_ERR_INSUFFICIENT_RES;
+        }
+        return os_mbuf_append(ctxt->om, out, n) == 0 ? 0 : BLE_ATT_ERR_INSUFFICIENT_RES;
+    }
+
+    char buf[40];
+    uint16_t len = 0;
+    if (OS_MBUF_PKTLEN(ctxt->om) >= sizeof(buf) ||
+        ble_hs_mbuf_to_flat(ctxt->om, buf, sizeof(buf) - 1, &len) != 0) {
+        return BLE_ATT_ERR_INVALID_ATTR_VALUE_LEN;
+    }
+    buf[len] = '\0';
+    char *eq = strchr(buf, '=');
+    if (!eq) {
+        return BLE_ATT_ERR_VALUE_NOT_ALLOWED;
+    }
+    *eq = '\0';
+    const char *val = eq + 1;
+    bool ok = false;
+    if (strcmp(buf, "face") == 0) {
+        ok = settings_set_face(val);
+    } else if (strcmp(buf, "lang") == 0) {
+        ok = settings_set_lang(val);
+    } else if (strcmp(buf, "units") == 0) {
+        int u = units_find(val);
+        if (u >= 0) {
+            units_set((units_t)u);
+            ok = true;
+        }
+    }
+    return ok ? 0 : BLE_ATT_ERR_VALUE_NOT_ALLOWED;
+}
+
+static int access_cb(uint16_t conn_handle, uint16_t attr_handle,
+                     struct ble_gatt_access_ctxt *ctxt, void *arg)
+{
+    (void)conn_handle; (void)attr_handle; (void)arg;
+    const ble_uuid_t *uuid = ctxt->chr->uuid;
+
+    if (ble_uuid_cmp(uuid, &s_creds_uuid.u) == 0) {
+        return write_creds(ctxt->om);
+    }
+
+    if (ble_uuid_cmp(uuid, &s_scan_uuid.u) == 0) {
+        if (ctxt->op == BLE_GATT_ACCESS_OP_WRITE_CHR) {
+            cmd_t cmd = { .type = CMD_SCAN };
+            return post(&cmd);
+        }
+        static char text[WIFI_MGR_SCAN_TEXT_MAX];
+        uint8_t st = (uint8_t)wifi_mgr_scan_result(text, sizeof(text));
+        if (os_mbuf_append(ctxt->om, &st, 1) != 0 ||
+            os_mbuf_append(ctxt->om, text, strlen(text)) != 0) {
+            return BLE_ATT_ERR_INSUFFICIENT_RES;
+        }
+        return 0;
+    }
+
+    if (ble_uuid_cmp(uuid, &s_ctrl_uuid.u) == 0) {
+        uint8_t v = 0;
+        uint16_t len = 0;
+        if (ble_hs_mbuf_to_flat(ctxt->om, &v, 1, &len) != 0 || len != 1) {
+            return BLE_ATT_ERR_INVALID_ATTR_VALUE_LEN;
+        }
+        cmd_t cmd = { 0 };
+        switch (v) {
+        case 0: cmd.type = CMD_OFF; break;
+        case 1: cmd.type = CMD_ON; break;
+        case 2: cmd.type = CMD_FORGET; break;
+        case 3: cmd.type = CMD_PERIODIC; break;
+        default: return BLE_ATT_ERR_VALUE_NOT_ALLOWED;
+        }
+        return post(&cmd);
+    }
+
+    if (ble_uuid_cmp(uuid, &s_stat_uuid.u) == 0) {
+        char ssid[33], ip[16], out[72];
+        wifi_mgr_status(ssid, sizeof(ssid), ip, sizeof(ip));
+        int n = snprintf(out, sizeof(out), "%d\t%d\t%s\t%s\t%d", (int)wifi_mgr_state(),
+                         wifi_mgr_ntp_synced() ? 1 : 0, ssid, ip, (int)wifi_mgr_mode());
+        if (n < 0) {
+            return BLE_ATT_ERR_UNLIKELY;
+        }
+        return os_mbuf_append(ctxt->om, out, strnlen(out, sizeof(out))) == 0 ?
+               0 : BLE_ATT_ERR_INSUFFICIENT_RES;
+    }
+
+    if (ble_uuid_cmp(uuid, &s_set_uuid.u) == 0) {
+        return settings_access(ctxt);
+    }
+
+    if (ble_uuid_cmp(uuid, &s_diag_uuid.u) == 0) {
+        /* Long values are read in chunks (read blob); reuse the text for a
+         * second so all chunks of one read come from the same snapshot. */
+        static diag_t d;
+        static char out[480];
+        static size_t n = 0;
+        static int64_t made_us = 0;
+        int64_t now_us = esp_timer_get_time();
+        if (n == 0 || now_us - made_us > 1000000) {
+            diag_collect(&d);
+            n = diag_format(&d, out, sizeof(out));
+            made_us = now_us;
+        }
+        return os_mbuf_append(ctxt->om, out, n) == 0 ? 0 : BLE_ATT_ERR_INSUFFICIENT_RES;
+    }
+
+    if (ble_uuid_cmp(uuid, &s_wx_uuid.u) == 0) {
+        static char buf[512];
+        uint16_t len = 0;
+        if (OS_MBUF_PKTLEN(ctxt->om) > sizeof(buf) ||
+            ble_hs_mbuf_to_flat(ctxt->om, buf, sizeof(buf), &len) != 0) {
+            return BLE_ATT_ERR_INVALID_ATTR_VALUE_LEN;
+        }
+        return weather_set(buf, len) ? 0 : BLE_ATT_ERR_VALUE_NOT_ALLOWED;
+    }
+
+    return BLE_ATT_ERR_UNLIKELY;
+}
+
+#define F_W (BLE_GATT_CHR_F_WRITE | BLE_GATT_CHR_F_WRITE_ENC | BLE_GATT_CHR_F_WRITE_AUTHEN)
+#define F_R (BLE_GATT_CHR_F_READ | BLE_GATT_CHR_F_READ_ENC | BLE_GATT_CHR_F_READ_AUTHEN)
+
+const struct ble_gatt_svc_def ble_wifi_gatt_svcs[] = {
+    {
+        .type = BLE_GATT_SVC_TYPE_PRIMARY,
+        .uuid = &s_svc_uuid.u,
+        .characteristics = (struct ble_gatt_chr_def[]) {
+            { .uuid = &s_creds_uuid.u, .access_cb = access_cb, .flags = F_W },
+            { .uuid = &s_scan_uuid.u,  .access_cb = access_cb, .flags = F_W | F_R },
+            { .uuid = &s_ctrl_uuid.u,  .access_cb = access_cb, .flags = F_W },
+            { .uuid = &s_stat_uuid.u,  .access_cb = access_cb, .flags = F_R },
+            { .uuid = &s_set_uuid.u,   .access_cb = access_cb,
+              .flags = BLE_GATT_CHR_F_READ | BLE_GATT_CHR_F_WRITE },
+            { .uuid = &s_diag_uuid.u,  .access_cb = access_cb, .flags = F_R },
+            { .uuid = &s_wx_uuid.u,    .access_cb = access_cb, .flags = F_W },
+            { 0 }
+        },
+    },
+    { 0 }
+};
+
+void ble_wifi_init(void)
+{
+    s_queue = xQueueCreate(4, sizeof(cmd_t));
+    xTaskCreate(worker, "ble_wifi", 4096, NULL, 4, NULL);
+}

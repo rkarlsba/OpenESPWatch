@@ -1,0 +1,68 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later */
+#pragma once
+
+#include <stdbool.h>
+#include <stddef.h>
+#include <stdint.h>
+#include <time.h>
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+/* Weather icon categories, derived from MET Norway symbol codes. */
+typedef enum {
+    WX_CLEAR_DAY, WX_CLEAR_NIGHT, WX_PARTLY_DAY, WX_PARTLY_NIGHT, WX_CLOUDY,
+    WX_FOG, WX_RAIN, WX_SLEET, WX_SNOW, WX_THUNDER, WX_ICON_COUNT
+} wx_icon_t;
+
+#define WX_MAX_HOURS 8
+#define WX_MAX_DAYS  5
+
+typedef struct {
+    time_t t;
+    int temp10;      /* °C x 10 */
+    int precip10;    /* mm x 10 */
+    wx_icon_t icon;
+} wx_hour_t;
+
+typedef struct {
+    time_t t;        /* local midnight */
+    int min10, max10, precip10;
+    wx_icon_t icon;
+} wx_day_t;
+
+typedef struct {
+    bool valid;
+    char place[40];
+    bool has_loc;
+    float lat, lon;
+    time_t updated;
+    int temp10, wind10, precip10;
+    wx_icon_t icon;
+    int nhours, ndays;
+    wx_hour_t hours[WX_MAX_HOURS];
+    wx_day_t days[WX_MAX_DAYS];
+} weather_t;
+
+/* Load the last forecast saved in NVS. */
+void weather_init(void);
+
+/* Parse and store a forecast written by the phone app (see weather.c for
+ * the format). Returns false if it can't be parsed. Any task. */
+bool weather_set(const char *payload, size_t len);
+
+/* Copy of the current forecast. */
+void weather_get(weather_t *out);
+
+/* Position of the last forecast (from the phone or IP lookup). */
+bool weather_location(float *lat, float *lon, char *place, size_t len);
+
+/* Increments when a new forecast arrives. */
+uint32_t weather_generation(void);
+
+wx_icon_t weather_icon_for_symbol(const char *symbol_code);
+
+#ifdef __cplusplus
+}
+#endif

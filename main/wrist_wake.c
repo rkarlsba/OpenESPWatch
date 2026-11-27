@@ -1,0 +1,209 @@
+/*
+ * Wrist-raise wake using the QMI8658 accelerometer.
+ *
+ * The accelerometer runs in low-power mode at ~21 Hz and is polled every
+ * 50 ms. A raise is recognised as the screen turning to face up (gravity
+ * along +Z) shortly after it was not facing up (arm hanging or turned).
+ * The detector is edge-triggered: it re-arms only once the watch has been
+ * turned away again, so resting the arm on a table doesn't keep waking it.
+ */
+
+#include "wrist_wake.h"
+
+#include <math.h>
+#include <stdlib.h>
+
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
+#include "esp_log.h"
+#include "esp_timer.h"
+#include "driver/i2c_master.h"
+#include "bsp/esp-bsp.h"
+
+#include "screen_power.h"
+
+static const char *TAG = "wrist";
+
+#define QMI8658_ADDR        0x6B
+#define QMI8658_WHO_AM_I    0x00
+#define QMI8658_CTRL1       0x02
+#define QMI8658_CTRL2       0x03
+#define QMI8658_CTRL7       0x08
+#define QMI8658_AX_L        0x35
+#define QMI8658_RESET       0x60
+#define QMI8658_ID          0x05
+
+/* ±4 g full scale, low-power ODR 21 Hz (accel only). */
+#define ACC_CTRL2           ((1 << 4) | 0x0D)
+#define ACC_LSB_PER_G       8192.0f
+
+#define POLL_MS             50
+#define FACE_UP_G           0.75f   /* z above this: screen faces user */
+#define AWAY_G              0.40f   /* z below this: screen turned away */
+#define SIDE_MAX_G          0.65f   /* x/y must be small when facing up */
+#define STABLE_SAMPLES      3       /* ~150 ms facing up before waking */
+#define RAISE_WINDOW_MS     1500    /* turned away no longer ago than this */
+
+#ifdef CONFIG_WATCH_IMU_Z_INVERT
+#define Z_SIGN (-1.0f)
+#else
+#define Z_SIGN (1.0f)
+#endif
+
+static i2c_master_dev_handle_t s_imu = NULL;
+
+/* Latest sample and counters, for the debug app. */
+static portMUX_TYPE s_mux = portMUX_INITIALIZER_UNLOCKED;
+static float s_ax, s_ay, s_az;
+static uint32_t s_samples, s_raises;
+static bool s_running;
+static bool s_armed, s_facing;
+
+static esp_err_t reg_write(uint8_t reg, uint8_t val)
+{
+    uint8_t buf[2] = { reg, val };
+    return i2c_master_transmit(s_imu, buf, sizeof(buf), 100);
+}
+
+static esp_err_t reg_read(uint8_t reg, uint8_t *data, size_t len)
+{
+    return i2c_master_transmit_receive(s_imu, &reg, 1, data, len, 100);
+}
+
+static bool imu_read_g(float *x, float *y, float *z)
+{
+    uint8_t r[6];
+    if (reg_read(QMI8658_AX_L, r, sizeof(r)) != ESP_OK) {
+        return false;
+    }
+    *x = (int16_t)(r[0] | (r[1] << 8)) / ACC_LSB_PER_G;
+    *y = (int16_t)(r[2] | (r[3] << 8)) / ACC_LSB_PER_G;
+    *z = (int16_t)(r[4] | (r[5] << 8)) / ACC_LSB_PER_G * Z_SIGN;
+    return true;
+}
+
+static bool imu_init(void)
+{
+    i2c_master_bus_handle_t bus = bsp_i2c_get_handle();
+    if (!bus || i2c_master_probe(bus, QMI8658_ADDR, 100) != ESP_OK) {
+        ESP_LOGW(TAG, "QMI8658 not found at 0x%02x", QMI8658_ADDR);
+        return false;
+    }
+    const i2c_device_config_t cfg = {
+        .dev_addr_length = I2C_ADDR_BIT_LEN_7,
+        .device_address = QMI8658_ADDR,
+        .scl_speed_hz = 400000,
+    };
+    if (i2c_master_bus_add_device(bus, &cfg, &s_imu) != ESP_OK) {
+        return false;
+    }
+
+    reg_write(QMI8658_RESET, 0xB0);
+    vTaskDelay(pdMS_TO_TICKS(20));
+
+    uint8_t id = 0;
+    if (reg_read(QMI8658_WHO_AM_I, &id, 1) != ESP_OK || id != QMI8658_ID) {
+        ESP_LOGW(TAG, "unexpected WHO_AM_I 0x%02x", id);
+        return false;
+    }
+    /* Register auto-increment, little endian. */
+    if (reg_write(QMI8658_CTRL1, 0x40) != ESP_OK ||
+        reg_write(QMI8658_CTRL2, ACC_CTRL2) != ESP_OK ||
+        reg_write(QMI8658_CTRL7, 0x01) != ESP_OK) {
+        ESP_LOGW(TAG, "QMI8658 config failed");
+        return false;
+    }
+    vTaskDelay(pdMS_TO_TICKS(50));
+    return true;
+}
+
+static void wrist_task(void *arg)
+{
+    (void)arg;
+    bool armed = false;
+    int64_t away_ms = 0;
+    int stable = 0;
+    int log_div = 0;
+
+    while (1) {
+        vTaskDelay(pdMS_TO_TICKS(POLL_MS));
+
+        float x, y, z;
+        if (!imu_read_g(&x, &y, &z)) {
+            continue;
+        }
+        int64_t now_ms = esp_timer_get_time() / 1000;
+        taskENTER_CRITICAL(&s_mux);
+        s_ax = x; s_ay = y; s_az = z;
+        s_samples++;
+        taskEXIT_CRITICAL(&s_mux);
+
+        /* Periodic orientation log; useful to check the Z sign. */
+        if (++log_div >= 200) {
+            log_div = 0;
+            ESP_LOGD(TAG, "accel x=%.2f y=%.2f z=%.2f g", x, y, z);
+        }
+
+        if (z < AWAY_G) {
+            s_armed = true;
+            s_facing = false;
+            armed = true;
+            away_ms = now_ms;
+            stable = 0;
+            continue;
+        }
+
+        bool facing = z > FACE_UP_G && fabsf(x) < SIDE_MAX_G && fabsf(y) < SIDE_MAX_G;
+        s_facing = facing;
+        if (!facing) {
+            stable = 0;
+            continue;
+        }
+        if (++stable < STABLE_SAMPLES || !armed) {
+            continue;
+        }
+        armed = false;
+        s_armed = false;
+        if (now_ms - away_ms <= RAISE_WINDOW_MS) {
+            /* Count every detected raise (the debug app shows it), but
+             * only wake when the screen is actually off. */
+            taskENTER_CRITICAL(&s_mux);
+            s_raises++;
+            taskEXIT_CRITICAL(&s_mux);
+            if (!screen_power_is_on()) {
+                ESP_LOGI(TAG, "wrist raise -> wake");
+                screen_power_wake();
+            }
+        }
+    }
+}
+
+void wrist_wake_start(void)
+{
+#ifdef CONFIG_WATCH_WRIST_WAKE
+    if (!imu_init()) {
+        return;
+    }
+    float x, y, z;
+    if (imu_read_g(&x, &y, &z)) {
+        ESP_LOGI(TAG, "QMI8658 ok, accel x=%.2f y=%.2f z=%.2f g "
+                 "(flat, screen up: z should be ~+1)", x, y, z);
+    }
+    s_running = true;
+    xTaskCreate(wrist_task, "wrist", 3072, NULL, 3, NULL);
+#endif
+}
+
+bool wrist_wake_get(wrist_sample_t *out)
+{
+    taskENTER_CRITICAL(&s_mux);
+    out->x = s_ax;
+    out->y = s_ay;
+    out->z = s_az;
+    out->samples = s_samples;
+    out->raises = s_raises;
+    out->armed = s_armed;
+    out->facing = s_facing;
+    taskEXIT_CRITICAL(&s_mux);
+    return s_running;
+}

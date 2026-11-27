@@ -1,0 +1,44 @@
+menu "rorawatch"
+
+    config WATCH_TIMEZONE
+        string "POSIX timezone"
+        default "CET-1CEST,M3.5.0,M10.5.0/3"
+        help
+            POSIX TZ string. Phone/BLE time is local time, NTP and the RTC
+            use UTC; this converts between them.
+
+    config WATCH_NTP_SERVER
+        string "NTP server"
+        default "pool.ntp.org"
+        help
+            Used once Wi-Fi is connected. The network itself is set from
+            the phone over BLE (web/index.html).
+
+    config WATCH_AUTO_SYNC_HOURS
+        int "Automatic NTP sync interval (hours, 0 = off)"
+        default 6
+        range 0 168
+        help
+            In the "periodic" Wi-Fi mode, shortly after boot and then at
+            this interval, the watch joins the
+            saved Wi-Fi network, syncs time over NTP and turns Wi-Fi off
+            again. A failed attempt is retried after 15 minutes.
+
+    config WATCH_SCREEN_TIMEOUT_S
+        int "Screen timeout (seconds)"
+        default 20
+        range 3 600
+
+    config WATCH_WRIST_WAKE
+        bool "Wake screen on wrist raise (QMI8658)"
+        default y
+
+    config WATCH_IMU_Z_INVERT
+        bool "Invert IMU Z axis"
+        depends on WATCH_WRIST_WAKE
+        default n
+        help
+            Enable if the watch wakes when the screen faces down instead of
+            up. Check the "wrist" log lines with the watch lying flat.
+
+endmenu

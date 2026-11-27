@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rorawatch</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { max-width: 100%; overflow-x: hidden; }
+  body { font-family: -apple-system, system-ui, sans-serif; margin:0;
+         background:#0b0b0b; color:#eee; font-size: 18px; }
+  main { width: 100%; max-width: 360px; margin: 0 auto; padding: 18px; }
+  h1 { font-size: 1.5rem; margin: 0 0 4px; }
+  p.sub { color:#aaa; margin: 0 0 20px; font-size: 1rem; }
+  button { display:block; width:100%; max-width:100%; padding: 18px;
+           margin: 10px 0; font-size: 1.15rem; font-weight: 600;
+           border: 0; border-radius: 14px; background:#2b6cff; color:#fff;
+           overflow-wrap: anywhere; }
+  button:disabled { background:#333; color:#888; }
+  button.secondary { background:#333; }
+  #status { margin-top: 18px; padding: 14px; border-radius: 12px;
+            background:#161616; font-size: 1rem; line-height: 1.45;
+            overflow-wrap: anywhere; word-break: break-word;
+            white-space: pre-wrap; }
+  h2 { font-size: 1.15rem; margin: 26px 0 6px; }
+  #wifi { display: none; }
+  select, input { display:block; width:100%; padding: 14px; margin: 10px 0;
+                  font-size: 1.05rem; border-radius: 12px; border: 1px solid #333;
+                  background:#161616; color:#eee; }
+  .row { display:flex; gap: 10px; }
+  .row button { flex: 1; }
+  #wifistatus { color:#aaa; font-size: 0.95rem; white-space: pre-wrap; }
+  .top { display:flex; align-items:center; justify-content:space-between; gap: 10px; }
+  #uilang { display:inline-block; width:auto; max-width:50%; margin:0; padding: 8px 10px;
+            font-size: 0.95rem; }
+  #watch, #otherbox { display: none; }
+  label { display:block; color:#aaa; font-size: 0.95rem; margin: 14px 0 -4px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <h1>rorawatch</h1>
+    <select id="uilang" data-i18n-aria="lang_label"></select>
+  </div>
+  <p class="sub" data-i18n="subtitle"></p>
+
+  <button id="connect" data-i18n="connect"></button>
+  <button id="settime" class="secondary" data-i18n="settime" disabled></button>
+  <button id="disconnect" class="secondary" data-i18n="disconnect" disabled></button>
+
+  <div id="status"></div>
+
+  <section id="watch">
+    <h2 data-i18n="watch_h"></h2>
+    <label for="face" data-i18n="face_label"></label>
+    <select id="face"></select>
+    <label for="wlang" data-i18n="wlang_label"></label>
+    <select id="wlang"></select>
+  </section>
+
+  <section id="wifi">
+    <h2 data-i18n="wifi_h"></h2>
+    <p id="wifistatus"></p>
+    <button id="scan" class="secondary" data-i18n="scan"></button>
+    <select id="ssidlist"></select>
+    <div id="otherbox">
+      <label for="ssid" data-i18n="ssid_label"></label>
+      <input id="ssid" data-i18n-ph="ssid_ph" autocomplete="off" autocapitalize="off">
+    </div>
+    <input id="pass" type="password" autocomplete="off">
+    <button id="savewifi" data-i18n="savewifi"></button>
+    <div class="row">
+      <button id="wifion" class="secondary" data-i18n="wifion"></button>
+      <button id="wifioff" class="secondary" data-i18n="wifioff"></button>
+    </div>
+    <div class="row">
+      <button id="wifiperiodic" class="secondary" data-i18n="wifiperiodic"></button>
+      <button id="forget" class="secondary" data-i18n="forget"></button>
+    </div>
+  </section>
+</main>
+
+<script>
+const CTS_SERVICE = 0x1805;
+const CTS_TIME = 0x2a2b;
+const WIFI_SVC = "7a3f0001-5c1e-4b6e-9d2a-726f7261726f";
+const WIFI_CREDS = "7a3f0002-5c1e-4b6e-9d2a-726f7261726f";
+const WIFI_SCAN = "7a3f0003-5c1e-4b6e-9d2a-726f7261726f";
+const WIFI_CTRL = "7a3f0004-5c1e-4b6e-9d2a-726f7261726f";
+const WIFI_STAT = "7a3f0005-5c1e-4b6e-9d2a-726f7261726f";
+const WATCH_SET = "7a3f0006-5c1e-4b6e-9d2a-726f7261726f";
+
+const LANG_NAMES = {
+  en: "English (UK)", "en-US": "English (US)", nb: "Norsk bokmål", nn: "Norsk nynorsk", is: "Íslenska", de: "Deutsch",
+  sv: "Svenska", da: "Dansk", pl: "Polski", nl: "Nederlands", fi: "Suomi",
+};
+// Unicode flags shown next to each language name.
+const LANG_FLAGS = {
+  en: "🇬🇧", "en-US": "🇺🇸", nb: "🇳🇴", nn: "🇳🇴", is: "🇮🇸", de: "🇩🇪", sv: "🇸🇪",
+  da: "🇩🇰", pl: "🇵🇱", nl: "🇳🇱", fi: "🇫🇮",
+};
+const LANGS = Object.keys(LANG_NAMES);
+
+const T = {
+  en: {
+    lang_label: "Language",
+    subtitle: "Set the watch and read its status over Bluetooth.",
+    connect: "Connect to watch",
+    settime: "Set time now",
+    disconnect: "Disconnect",
+    st_idle: "Not connected.",
+    st_nobt: "This browser doesn't support Web Bluetooth. Use Chrome on Android.",
+    st_searching: "Looking for the watch …",
+    st_connecting: "Connecting to {name} …",
+    st_connected: "Connected: {name}\nTime synced automatically.",
+    err_connect: "Connection failed: {err}",
+    st_timesent: "Time sent: {time}\nThe watch should now show the correct time.",
+    err_time: "Time sync failed: {err}",
+    st_disconnected: "Disconnected.",
+    watch_h: "Watch",
+    face_label: "Watch face",
+    wlang_label: "Watch language",
+    face_classic: "Classic (minimal black)",
+    face_guilloche: "Guilloché (light textured dial, small seconds, date)",
+    st_faceset: "Watch face changed to {face}.",
+    st_wlangset: "Watch language changed to {lang}.",
+    err_settings: "Couldn't change the setting: {err}",
+    err_readsettings: "Couldn't read the watch settings: {err}",
+    wifi_h: "Wi-Fi",
+    wifi_note: "Wi-Fi setup requires pairing: the first time you press a button here, the phone and the watch will ask you to confirm the same code.",
+    wifi_label: "Wi-Fi: {state}",
+    wifi_network: "Network: {ssid}",
+    wifi_ip: "IP address: {ip}",
+    wifi_ntp: "Time synced via NTP",
+    err_wifistat: "Couldn't read status: {err}",
+    wifi_state_0: "off",
+    wifi_state_1: "connecting …",
+    wifi_state_2: "connected",
+    wifi_state_3: "not set up",
+    wifi_state_4: "failed (wrong password?)",
+    scan: "Scan for networks",
+    sel_scanfirst: "(scan first)",
+    sel_choose: "Choose a network …",
+    sel_none: "(no networks found)",
+    sel_other: "Other/hidden network …",
+    ssid_label: "Other or hidden network",
+    ssid_ph: "Network name (SSID)",
+    pass_ph: "Password",
+    pass_ph_open: "No password needed (open network)",
+    net_open: "open",
+    st_scanning: "Scanning for networks …\nFirst time: confirm the pairing code on both the phone and the watch.",
+    err_scanfailed: "scan failed",
+    err_timeout: "timed out",
+    st_found: { one: "Found {n} network", other: "Found {n} networks" },
+    err_scan: "Scan failed: {err}",
+    err_nossid: "Choose a network first, or enter a network name.",
+    err_ssidlen: "The network name must be 1–32 bytes.",
+    err_passlen: "The password can be at most 64 bytes.",
+    err_needpass: "This network requires a password.",
+    st_saved: "Saved. The watch is connecting to {ssid} …",
+    err_save: "Saving failed: {err}",
+    err_generic: "Error: {err}",
+    savewifi: "Save and connect",
+    wifion: "Wi-Fi on",
+    wifioff: "Wi-Fi off",
+    forget: "Forget network",
+    wifiperiodic: "Periodic sync",
+    st_wifiperiodic: "Wi-Fi will connect every few hours for time and weather.",
+    st_wifion: "Turning Wi-Fi on.",
+    st_wifioff: "Wi-Fi turned off.",
+    st_forgot: "The network has been forgotten.",
+  },
+  nb: {
+    lang_label: "Språk",
+    subtitle: "Still klokka og les status over Bluetooth.",
+    connect: "Koble til klokka",
+    settime: "Still klokka nå",
+    disconnect: "Koble fra",
+    st_idle: "Ikke tilkoblet.",
+    st_nobt: "Denne nettleseren støtter ikke Web Bluetooth. Bruk Chrome på Android.",
+    st_searching: "Ser etter klokka …",
+    st_connecting: "Kobler til {name} …",
+    st_connected: "Tilkoblet: {name}\nTiden ble synkronisert automatisk.",
+    err_connect: "Feil ved tilkobling: {err}",
+    st_timesent: "Tid sendt: {time}\nKlokka skal nå vise riktig tid.",
+    err_time: "Feil ved tidssynkronisering: {err}",
+    st_disconnected: "Frakoblet.",
+    watch_h: "Klokke",
+    face_label: "Urskive",
+    wlang_label: "Språk på klokka",
+    face_classic: "Klassisk (minimalistisk svart)",
+    face_guilloche: "Guilloché (lys, mønstret urskive med liten sekundviser og dato)",
+    st_faceset: "Urskiven er endret til {face}.",
+    st_wlangset: "Språket på klokka er endret til {lang}.",
+    err_settings: "Kunne ikke endre innstillingen: {err}",
+    err_readsettings: "Kunne ikke lese innstillingene fra klokka: {err}",
+    wifi_h: "Wi-Fi",
+    wifi_note: "Wi-Fi-oppsett krever paring: Første gang du trykker på en knapp her, ber telefonen og klokka deg bekrefte den samme koden.",
+    wifi_label: "Wi-Fi: {state}",
+    wifi_network: "Nettverk: {ssid}",
+    wifi_ip: "IP-adresse: {ip}",
+    wifi_ntp: "Tiden er synkronisert via NTP",
+    err_wifistat: "Kunne ikke lese status: {err}",
+    wifi_state_0: "av",
+    wifi_state_1: "kobler til …",
+    wifi_state_2: "tilkoblet",
+    wifi_state_3: "ikke satt opp",
+    wifi_state_4: "feilet (feil passord?)",
+    scan: "Søk etter nettverk",
+    sel_scanfirst: "(søk først)",
+    sel_choose: "Velg nettverk …",
+    sel_none: "(fant ingen nettverk)",
+    sel_other: "Annet/skjult nettverk …",
+    ssid_label: "Annet eller skjult nettverk",
+    ssid_ph: "Nettverksnavn (SSID)",
+    pass_ph: "Passord",
+    pass_ph_open: "Trenger ikke passord (åpent nettverk)",
+    net_open: "åpent",
+    st_scanning: "Søker etter nettverk …\nFørste gang: Bekreft paringskoden både på telefonen og klokka.",
+    err_scanfailed: "søket feilet",
+    err_timeout: "tidsavbrudd",
+    st_found: { one: "Fant {n} nettverk", other: "Fant {n} nettverk" },
+    err_scan: "Feil ved søk: {err}",
+    err_nossid: "Velg et nettverk først, eller skriv inn et nettverksnavn.",
+    err_ssidlen: "Nettverksnavnet må være 1–32 byte.",
+    err_passlen: "Passordet kan være maks 64 byte.",
+    err_needpass: "Dette nettverket krever passord.",
+    st_saved: "Lagret. Klokka kobler til {ssid} …",
+    err_save: "Feil ved lagring: {err}",
+    err_generic: "Feil: {err}",
+    savewifi: "Lagre og koble til",
+    wifion: "Wi-Fi på",
+    wifioff: "Wi-Fi av",
+    forget: "Glem nettverk",
+    wifiperiodic: "Periodisk synk",
+    st_wifiperiodic: "Wi-Fi kobler til med noen timers mellomrom for tid og vær.",
+    st_wifion: "Slår på Wi-Fi.",
+    st_wifioff: "Wi-Fi er slått av.",
+    st_forgot: "Nettverket er glemt.",
+  },
+  nn: {
+    lang_label: "Språk",
+    subtitle: "Still klokka og les status over Bluetooth.",
+    connect: "Kople til klokka",
+    settime: "Still klokka no",
+    disconnect: "Kople frå",
+    st_idle: "Ikkje tilkopla.",
+    st_nobt: "Denne nettlesaren støttar ikkje Web Bluetooth. Bruk Chrome på Android.",
+    st_searching: "Ser etter klokka …",
+    st_connecting: "Koplar til {name} …",
+    st_connected: "Tilkopla: {name}\nTida vart synkronisert automatisk.",
+    err_connect: "Feil ved tilkopling: {err}",
+    st_timesent: "Tid sendt: {time}\nKlokka skal no vise rett tid.",
+    err_time: "Feil ved tidssynkronisering: {err}",
+    st_disconnected: "Fråkopla.",
+    watch_h: "Klokke",
+    face_label: "Urskive",
+    wlang_label: "Språk på klokka",
+    face_classic: "Klassisk (minimalistisk svart)",
+    face_guilloche: "Guilloché (lys, mønstra urskive med liten sekundvisar og dato)",
+    st_faceset: "Urskiva er endra til {face}.",
+    st_wlangset: "Språket på klokka er endra til {lang}.",
+    err_settings: "Kunne ikkje endre innstillinga: {err}",
+    err_readsettings: "Kunne ikkje lese innstillingane frå klokka: {err}",
+    wifi_h: "Wi-Fi",
+    wifi_note: "Wi-Fi-oppsett krev paring: Første gongen du trykkjer på ein knapp her, ber telefonen og klokka deg stadfeste den same koden.",
+    wifi_label: "Wi-Fi: {state}",
+    wifi_network: "Nettverk: {ssid}",
+    wifi_ip: "IP-adresse: {ip}",
+    wifi_ntp: "Tida er synkronisert via NTP",
+    err_wifistat: "Kunne ikkje lese status: {err}",
+    wifi_state_0: "av",
+    wifi_state_1: "koplar til …",
+    wifi_state_2: "tilkopla",
+    wifi_state_3: "ikkje sett opp",
+    wifi_state_4: "feila (feil passord?)",
+    scan: "Søk etter nettverk",
+    sel_scanfirst: "(søk først)",
+    sel_choose: "Vel nettverk …",
+    sel_none: "(fann ingen nettverk)",
+    sel_other: "Anna/skjult nettverk …",
+    ssid_label: "Anna eller skjult nettverk",
+    ssid_ph: "Nettverksnamn (SSID)",
+    pass_ph: "Passord",
+    pass_ph_open: "Treng ikkje passord (ope nettverk)",
+    net_open: "ope",
+    st_scanning: "Søkjer etter nettverk …\nFørste gongen: Stadfest paringskoden både på telefonen og klokka.",
+    err_scanfailed: "søket feila",
+    err_timeout: "tidsavbrot",
+    st_found: { one: "Fann {n} nettverk", other: "Fann {n} nettverk" },
+    err_scan: "Feil ved søk: {err}",
+    err_nossid: "Vel eit nettverk først, eller skriv inn eit nettverksnamn.",
+    err_ssidlen: "Nettverksnamnet må vere 1–32 byte.",
+    err_passlen: "Passordet kan vere maks 64 byte.",
+    err_needpass: "Dette nettverket krev passord.",
+    st_saved: "Lagra. Klokka koplar til {ssid} …",
+    err_save: "Feil ved lagring: {err}",
+    err_generic: "Feil: {err}",
+    savewifi: "Lagre og kople til",
+    wifion: "Wi-Fi på",
+    wifioff: "Wi-Fi av",
+    forget: "Gløym nettverk",
+    wifiperiodic: "Periodisk synk",
+    st_wifiperiodic: "Wi-Fi koplar til med nokre timars mellomrom for tid og vêr.",
+    st_wifion: "Slår på Wi-Fi.",
+    st_wifioff: "Wi-Fi er slått av.",
+    st_forgot: "Nettverket er gløymt.",
+  },
+  sv: {
+    lang_label: "Språk",
+    subtitle: "Ställ klockan och läs av status via Bluetooth.",
+    connect: "Anslut till klockan",
+    settime: "Ställ tiden nu",
+    disconnect: "Koppla från",
+    st_idle: "Inte ansluten.",
+    st_nobt: "Den här webbläsaren stöder inte Web Bluetooth. Använd Chrome på Android.",
+    st_searching: "Letar efter klockan …",
+    st_connecting: "Ansluter till {name} …",
+    st_connected: "Ansluten: {name}\nTiden synkroniserades automatiskt.",
+    err_connect: "Anslutningen misslyckades: {err}",
+    st_timesent: "Tid skickad: {time}\nKlockan bör nu visa rätt tid.",
+    err_time: "Tidssynkroniseringen misslyckades: {err}",
+    st_disconnected: "Frånkopplad.",
+    watch_h: "Klocka",
+    face_label: "Urtavla",
+    wlang_label: "Klockans språk",
+    face_classic: "Klassisk (minimalistisk svart)",
+    face_guilloche: "Guilloché (ljus, mönstrad urtavla med liten sekundvisare och datum)",
+    st_faceset: "Urtavlan har ändrats till {face}.",
+    st_wlangset: "Klockans språk har ändrats till {lang}.",
+    err_settings: "Kunde inte ändra inställningen: {err}",
+    err_readsettings: "Kunde inte läsa klockans inställningar: {err}",
+    wifi_h: "Wi-Fi",
+    wifi_note: "Wi-Fi-inställningen kräver parkoppling: Första gången du trycker på en knapp här ber telefonen och klockan dig att bekräfta samma kod.",
+    wifi_label: "Wi-Fi: {state}",
+    wifi_network: "Nätverk: {ssid}",
+    wifi_ip: "IP-adress: {ip}",
+    wifi_ntp: "Tiden synkroniserad via NTP",
+    err_wifistat: "Kunde inte läsa status: {err}",
+    wifi_state_0: "av",
+    wifi_state_1: "ansluter …",
+    wifi_state_2: "ansluten",
+    wifi_state_3: "inte konfigurerat",
+    wifi_state_4: "misslyckades (fel lösenord?)",
+    scan: "Sök efter nätverk",
+    sel_scanfirst: "(sök först)",
+    sel_choose: "Välj nätverk …",
+    sel_none: "(inga nätverk hittades)",
+    sel_other: "Annat/dolt nätverk …",
+    ssid_label: "Annat eller dolt nätverk",
+    ssid_ph: "Nätverksnamn (SSID)",
+    pass_ph: "Lösenord",
+    pass_ph_open: "Inget lösenord behövs (öppet nätverk)",
+    net_open: "öppet",
+    st_scanning: "Söker efter nätverk …\nFörsta gången: Bekräfta parkopplingskoden både på telefonen och på klockan.",
+    err_scanfailed: "sökningen misslyckades",
+    err_timeout: "tidsgränsen överskreds",
+    st_found: { one: "Hittade {n} nätverk", other: "Hittade {n} nätverk" },
+    err_scan: "Sökningen misslyckades: {err}",
+    err_nossid: "Välj ett nätverk först eller ange ett nätverksnamn.",
+    err_ssidlen: "Nätverksnamnet måste vara 1–32 byte.",
+    err_passlen: "Lösenordet får vara högst 64 byte.",
+    err_needpass: "Det här nätverket kräver ett lösenord.",
+    st_saved: "Sparat. Klockan ansluter till {ssid} …",
+    err_save: "Det gick inte att spara: {err}",
+    err_generic: "Fel: {err}",
+    savewifi: "Spara och anslut",
+    wifion: "Wi-Fi på",
+    wifioff: "Wi-Fi av",
+    forget: "Glöm nätverk",
+    wifiperiodic: "Periodisk synk",
+    st_wifiperiodic: "Wi-Fi ansluter med några timmars mellanrum för tid och väder.",
+    st_wifion: "Slår på Wi-Fi.",
+    st_wifioff: "Wi-Fi har stängts av.",
+    st_forgot: "Nätverket har glömts.",
+  },
+  da: {
+    lang_label: "Sprog",
+    subtitle: "Stil uret, og læs status via Bluetooth.",
+    connect: "Opret forbindelse til uret",
+    settime: "Indstil tiden nu",
+    disconnect: "Afbryd forbindelsen",
+    st_idle: "Ikke forbundet.",
+    st_nobt: "Denne browser understøtter ikke Web Bluetooth. Brug Chrome på Android.",
+    st_searching: "Leder efter uret …",
+    st_connecting: "Opretter forbindelse til {name} …",
+    st_connected: "Forbundet: {name}\nTiden blev synkroniseret automatisk.",
+    err_connect: "Forbindelsen mislykkedes: {err}",
+    st_timesent: "Tid sendt: {time}\nUret burde nu vise den rigtige tid.",
+    err_time: "Tidssynkroniseringen mislykkedes: {err}",
+    st_disconnected: "Forbindelsen er afbrudt.",
+    watch_h: "Ur",
+    face_label: "Urskive",
+    wlang_label: "Urets sprog",
+    face_classic: "Klassisk (minimalistisk sort)",
+    face_guilloche: "Guilloché (lys, mønstret urskive med lille sekundviser og dato)",
+    st_faceset: "Urskiven er skiftet til {face}.",
+    st_wlangset: "Urets sprog er skiftet til {lang}.",
+    err_settings: "Kunne ikke ændre indstillingen: {err}",
+    err_readsettings: "Kunne ikke læse urets indstillinger: {err}",
+    wifi_h: "Wi-Fi",
+    wifi_note: "Wi-Fi-opsætning kræver parring: Første gang du trykker på en knap her, beder telefonen og uret dig om at bekræfte den samme kode.",
+    wifi_label: "Wi-Fi: {state}",
+    wifi_network: "Netværk: {ssid}",
+    wifi_ip: "IP-adresse: {ip}",
+    wifi_ntp: "Tiden er synkroniseret via NTP",
+    err_wifistat: "Kunne ikke læse status: {err}",
+    wifi_state_0: "slukket",
+    wifi_state_1: "opretter forbindelse …",
+    wifi_state_2: "forbundet",
+    wifi_state_3: "ikke konfigureret",
+    wifi_state_4: "mislykkedes (forkert adgangskode?)",
+    scan: "Søg efter netværk",
+    sel_scanfirst: "(søg først)",
+    sel_choose: "Vælg netværk …",
+    sel_none: "(ingen netværk fundet)",
+    sel_other: "Andet/skjult netværk …",
+    ssid_label: "Andet eller skjult netværk",
+    ssid_ph: "Netværksnavn (SSID)",
+    pass_ph: "Adgangskode",
+    pass_ph_open: "Ingen adgangskode nødvendig (åbent netværk)",
+    net_open: "åbent",
+    st_scanning: "Søger efter netværk …\nFørste gang: Bekræft parringskoden på både telefonen og uret.",
+    err_scanfailed: "søgningen mislykkedes",
+    err_timeout: "tidsgrænsen blev overskredet",
+    st_found: { one: "Fandt {n} netværk", other: "Fandt {n} netværk" },
+    err_scan: "Søgningen mislykkedes: {err}",
+    err_nossid: "Vælg et netværk først, eller indtast et netværksnavn.",
+    err_ssidlen: "Netværksnavnet skal være på 1–32 byte.",
+    err_passlen: "Adgangskoden må højst være på 64 byte.",
+    err_needpass: "Dette netværk kræver en adgangskode.",
+    st_saved: "Gemt. Uret opretter forbindelse til {ssid} …",
+    err_save: "Kunne ikke gemme: {err}",
+    err_generic: "Fejl: {err}",
+    savewifi: "Gem og opret forbindelse",
+    wifion: "Wi-Fi til",
+    wifioff: "Wi-Fi fra",
+    forget: "Glem netværk",
+    wifiperiodic: "Periodisk synk",
+    st_wifiperiodic: "Wi-Fi forbinder med få timers mellemrum for tid og vejr.",
+    st_wifion: "Slår Wi-Fi til.",
+    st_wifioff: "Wi-Fi er slået fra.",
+    st_forgot: "Netværket er glemt.",
+  },
+  pl: {
+    lang_label: "Język",
+    subtitle: "Ustaw zegarek i odczytaj jego stan przez Bluetooth.",
+    connect: "Połącz z zegarkiem",
+    settime: "Ustaw czas teraz",
+    disconnect: "Rozłącz",
+    st_idle: "Nie połączono.",
+    st_nobt: "Ta przeglądarka nie obsługuje Web Bluetooth. Użyj Chrome na Androidzie.",
+    st_searching: "Szukanie zegarka …",
+    st_connecting: "Łączenie z {name} …",
+    st_connected: "Połączono: {name}\nCzas został zsynchronizowany automatycznie.",
+    err_connect: "Nie udało się połączyć: {err}",
+    st_timesent: "Wysłano czas: {time}\nZegarek powinien teraz pokazywać prawidłowy czas.",
+    err_time: "Synchronizacja czasu nie powiodła się: {err}",
+    st_disconnected: "Rozłączono.",
+    watch_h: "Zegarek",
+    face_label: "Tarcza",
+    wlang_label: "Język zegarka",
+    face_classic: "Klasyczna (minimalistyczna czarna)",
+    face_guilloche: "Guilloché (jasna, zdobiona tarcza z małym sekundnikiem i datą)",
+    st_faceset: "Zmieniono tarczę na: {face}.",
+    st_wlangset: "Zmieniono język zegarka na: {lang}.",
+    err_settings: "Nie udało się zmienić ustawienia: {err}",
+    err_readsettings: "Nie udało się odczytać ustawień zegarka: {err}",
+    wifi_h: "Wi-Fi",
+    wifi_note: "Konfiguracja Wi-Fi wymaga sparowania: przy pierwszym naciśnięciu przycisku w tej sekcji telefon i zegarek poproszą o potwierdzenie tego samego kodu.",
+    wifi_label: "Wi-Fi: {state}",
+    wifi_network: "Sieć: {ssid}",
+    wifi_ip: "Adres IP: {ip}",
+    wifi_ntp: "Czas zsynchronizowany przez NTP",
+    err_wifistat: "Nie udało się odczytać stanu: {err}",
+    wifi_state_0: "wyłączone",
+    wifi_state_1: "łączenie …",
+    wifi_state_2: "połączono",
+    wifi_state_3: "nieskonfigurowane",
+    wifi_state_4: "błąd (nieprawidłowe hasło?)",
+    scan: "Wyszukaj sieci",
+    sel_scanfirst: "(najpierw wyszukaj)",
+    sel_choose: "Wybierz sieć …",
+    sel_none: "(nie znaleziono sieci)",
+    sel_other: "Inna/ukryta sieć …",
+    ssid_label: "Inna lub ukryta sieć",
+    ssid_ph: "Nazwa sieci (SSID)",
+    pass_ph: "Hasło",
+    pass_ph_open: "Hasło nie jest potrzebne (sieć otwarta)",
+    net_open: "otwarta",
+    st_scanning: "Wyszukiwanie sieci …\nZa pierwszym razem: potwierdź kod parowania na telefonie i na zegarku.",
+    err_scanfailed: "wyszukiwanie nie powiodło się",
+    err_timeout: "przekroczono limit czasu",
+    st_found: { one: "Znaleziono {n} sieć", few: "Znaleziono {n} sieci", many: "Znaleziono {n} sieci", other: "Znaleziono {n} sieci" },
+    err_scan: "Wyszukiwanie nie powiodło się: {err}",
+    err_nossid: "Najpierw wybierz sieć lub wpisz nazwę sieci.",
+    err_ssidlen: "Nazwa sieci musi mieć od 1 do 32 bajtów.",
+    err_passlen: "Hasło może mieć maksymalnie 64 bajty.",
+    err_needpass: "Ta sieć wymaga hasła.",
+    st_saved: "Zapisano. Zegarek łączy się z siecią {ssid} …",
+    err_save: "Nie udało się zapisać: {err}",
+    err_generic: "Błąd: {err}",
+    savewifi: "Zapisz i połącz",
+    wifion: "Włącz Wi-Fi",
+    wifioff: "Wyłącz Wi-Fi",
+    forget: "Zapomnij sieć",
+    wifiperiodic: "Okresowa synchronizacja",
+    st_wifiperiodic: "Wi-Fi łączy się co kilka godzin po czas i pogodę.",
+    st_wifion: "Włączanie Wi-Fi.",
+    st_wifioff: "Wi-Fi zostało wyłączone.",
+    st_forgot: "Sieć została zapomniana.",
+  },
+  de: {
+    lang_label: "Sprache",
+    subtitle: "Uhr stellen und Status über Bluetooth abrufen.",
+    connect: "Mit der Uhr verbinden",
+    settime: "Uhrzeit jetzt stellen",
+    disconnect: "Trennen",
+    st_idle: "Nicht verbunden.",
+    st_nobt: "Dieser Browser unterstützt Web Bluetooth nicht. Bitte Chrome auf Android verwenden.",
+    st_searching: "Suche nach der Uhr …",
+    st_connecting: "Verbinde mit {name} …",
+    st_connected: "Verbunden: {name}\nUhrzeit wurde automatisch synchronisiert.",
+    err_connect: "Verbindung fehlgeschlagen: {err}",
+    st_timesent: "Uhrzeit gesendet: {time}\nDie Uhr sollte jetzt die richtige Zeit anzeigen.",
+    err_time: "Zeitsynchronisierung fehlgeschlagen: {err}",
+    st_disconnected: "Getrennt.",
+    watch_h: "Uhr",
+    face_label: "Zifferblatt",
+    wlang_label: "Sprache der Uhr",
+    face_classic: "Klassisch (minimalistisch schwarz)",
+    face_guilloche: "Guilloché (helles, strukturiertes Zifferblatt mit kleiner Sekunde und Datum)",
+    st_faceset: "Zifferblatt auf {face} umgestellt.",
+    st_wlangset: "Sprache der Uhr auf {lang} umgestellt.",
+    err_settings: "Einstellung konnte nicht geändert werden: {err}",
+    err_readsettings: "Einstellungen der Uhr konnten nicht gelesen werden: {err}",
+    wifi_h: "WLAN",
+    wifi_note: "Die WLAN-Einrichtung erfordert eine Kopplung: Beim ersten Tippen auf eine Schaltfläche hier muss auf Telefon und Uhr derselbe Code bestätigt werden.",
+    wifi_label: "WLAN: {state}",
+    wifi_network: "Netzwerk: {ssid}",
+    wifi_ip: "IP-Adresse: {ip}",
+    wifi_ntp: "Uhrzeit über NTP synchronisiert",
+    err_wifistat: "Status konnte nicht gelesen werden: {err}",
+    wifi_state_0: "aus",
+    wifi_state_1: "verbinde …",
+    wifi_state_2: "verbunden",
+    wifi_state_3: "nicht eingerichtet",
+    wifi_state_4: "fehlgeschlagen (falsches Passwort?)",
+    scan: "Nach Netzwerken suchen",
+    sel_scanfirst: "(zuerst suchen)",
+    sel_choose: "Netzwerk auswählen …",
+    sel_none: "(keine Netzwerke gefunden)",
+    sel_other: "Anderes/verborgenes Netzwerk …",
+    ssid_label: "Anderes oder verborgenes Netzwerk",
+    ssid_ph: "Netzwerkname (SSID)",
+    pass_ph: "Passwort",
+    pass_ph_open: "Kein Passwort nötig (offenes Netzwerk)",
+    net_open: "offen",
+    st_scanning: "Suche nach Netzwerken …\nBeim ersten Mal: Kopplungscode auf Telefon und Uhr bestätigen.",
+    err_scanfailed: "Suche fehlgeschlagen",
+    err_timeout: "Zeitüberschreitung",
+    st_found: { one: "{n} Netzwerk gefunden", other: "{n} Netzwerke gefunden" },
+    err_scan: "Suche fehlgeschlagen: {err}",
+    err_nossid: "Bitte zuerst ein Netzwerk auswählen oder einen Netzwerknamen eingeben.",
+    err_ssidlen: "Der Netzwerkname muss 1–32 Byte lang sein.",
+    err_passlen: "Das Passwort darf höchstens 64 Byte lang sein.",
+    err_needpass: "Dieses Netzwerk erfordert ein Passwort.",
+    st_saved: "Gespeichert. Die Uhr verbindet sich mit {ssid} …",
+    err_save: "Speichern fehlgeschlagen: {err}",
+    err_generic: "Fehler: {err}",
+    savewifi: "Speichern und verbinden",
+    wifion: "WLAN an",
+    wifioff: "WLAN aus",
+    forget: "Netzwerk vergessen",
+    wifiperiodic: "Periodisch synchronisieren",
+    st_wifiperiodic: "WLAN verbindet sich alle paar Stunden für Uhrzeit und Wetter.",
+    st_wifion: "WLAN wird eingeschaltet.",
+    st_wifioff: "WLAN ausgeschaltet.",
+    st_forgot: "Das Netzwerk wurde vergessen.",
+  },
+  nl: {
+    lang_label: "Taal",
+    subtitle: "Stel het horloge in en lees de status uit via Bluetooth.",
+    connect: "Verbinden met horloge",
+    settime: "Tijd nu instellen",
+    disconnect: "Verbinding verbreken",
+    st_idle: "Niet verbonden.",
+    st_nobt: "Deze browser ondersteunt Web Bluetooth niet. Gebruik Chrome op Android.",
+    st_searching: "Zoeken naar het horloge …",
+    st_connecting: "Verbinden met {name} …",
+    st_connected: "Verbonden: {name}\nTijd automatisch gesynchroniseerd.",
+    err_connect: "Verbinden mislukt: {err}",
+    st_timesent: "Tijd verzonden: {time}\nHet horloge zou nu de juiste tijd moeten tonen.",
+    err_time: "Tijdsynchronisatie mislukt: {err}",
+    st_disconnected: "Verbinding verbroken.",
+    watch_h: "Horloge",
+    face_label: "Wijzerplaat",
+    wlang_label: "Taal van het horloge",
+    face_classic: "Klassiek (minimalistisch zwart)",
+    face_guilloche: "Guilloché (lichte, bewerkte wijzerplaat met kleine secondewijzer en datum)",
+    st_faceset: "Wijzerplaat gewijzigd in {face}.",
+    st_wlangset: "Taal van het horloge gewijzigd in {lang}.",
+    err_settings: "Kan de instelling niet wijzigen: {err}",
+    err_readsettings: "Kan de instellingen van het horloge niet lezen: {err}",
+    wifi_h: "Wifi",
+    wifi_note: "Voor het instellen van wifi moet je koppelen: de eerste keer dat je hier op een knop drukt, vragen de telefoon en het horloge je om dezelfde code te bevestigen.",
+    wifi_label: "Wifi: {state}",
+    wifi_network: "Netwerk: {ssid}",
+    wifi_ip: "IP-adres: {ip}",
+    wifi_ntp: "Tijd gesynchroniseerd via NTP",
+    err_wifistat: "Kan de status niet lezen: {err}",
+    wifi_state_0: "uit",
+    wifi_state_1: "verbinden …",
+    wifi_state_2: "verbonden",
+    wifi_state_3: "niet ingesteld",
+    wifi_state_4: "mislukt (verkeerd wachtwoord?)",
+    scan: "Zoeken naar netwerken",
+    sel_scanfirst: "(eerst zoeken)",
+    sel_choose: "Kies een netwerk …",
+    sel_none: "(geen netwerken gevonden)",
+    sel_other: "Ander/verborgen netwerk …",
+    ssid_label: "Ander of verborgen netwerk",
+    ssid_ph: "Netwerknaam (SSID)",
+    pass_ph: "Wachtwoord",
+    pass_ph_open: "Geen wachtwoord nodig (open netwerk)",
+    net_open: "open",
+    st_scanning: "Zoeken naar netwerken …\nDe eerste keer: bevestig de koppelcode op zowel de telefoon als het horloge.",
+    err_scanfailed: "zoeken mislukt",
+    err_timeout: "time-out",
+    st_found: { one: "{n} netwerk gevonden", other: "{n} netwerken gevonden" },
+    err_scan: "Zoeken mislukt: {err}",
+    err_nossid: "Kies eerst een netwerk of voer een netwerknaam in.",
+    err_ssidlen: "De netwerknaam moet 1–32 bytes lang zijn.",
+    err_passlen: "Het wachtwoord mag maximaal 64 bytes lang zijn.",
+    err_needpass: "Dit netwerk vereist een wachtwoord.",
+    st_saved: "Opgeslagen. Het horloge maakt verbinding met {ssid} …",
+    err_save: "Opslaan mislukt: {err}",
+    err_generic: "Fout: {err}",
+    savewifi: "Opslaan en verbinden",
+    wifion: "Wifi aan",
+    wifioff: "Wifi uit",
+    forget: "Netwerk vergeten",
+    wifiperiodic: "Periodiek synchroniseren",
+    st_wifiperiodic: "Wifi maakt om de paar uur verbinding voor tijd en weer.",
+    st_wifion: "Wifi wordt ingeschakeld.",
+    st_wifioff: "Wifi is uitgeschakeld.",
+    st_forgot: "Het netwerk is vergeten.",
+  },
+  is: {
+    lang_label: "Tungumál",
+    subtitle: "Stilltu úrið og lestu stöðu þess í gegnum Bluetooth.",
+    connect: "Tengjast úrinu",
+    settime: "Stilla tímann núna",
+    disconnect: "Aftengja",
+    st_idle: "Ekki tengt.",
+    st_nobt: "Þessi vafri styður ekki Web Bluetooth. Notaðu Chrome í Android.",
+    st_searching: "Leitar að úrinu …",
+    st_connecting: "Tengist {name} …",
+    st_connected: "Tengt: {name}\nTíminn var samstilltur sjálfkrafa.",
+    err_connect: "Tenging mistókst: {err}",
+    st_timesent: "Tími sendur: {time}\nÚrið ætti nú að sýna réttan tíma.",
+    err_time: "Samstilling tíma mistókst: {err}",
+    st_disconnected: "Aftengt.",
+    watch_h: "Úr",
+    face_label: "Úrskífa",
+    wlang_label: "Tungumál úrsins",
+    face_classic: "Klassísk (einföld, svört)",
+    face_guilloche: "Guilloché (ljós, mynstruð skífa með litlum sekúnduvísi og dagsetningu)",
+    st_faceset: "Úrskífu breytt í {face}.",
+    st_wlangset: "Tungumáli úrsins breytt í {lang}.",
+    err_settings: "Ekki tókst að breyta stillingunni: {err}",
+    err_readsettings: "Ekki tókst að lesa stillingar úrsins: {err}",
+    wifi_h: "Wi-Fi",
+    wifi_note: "Wi-Fi-uppsetning krefst pörunar: Í fyrsta sinn sem þú ýtir á hnapp hér biðja síminn og úrið þig um að staðfesta sama kóðann.",
+    wifi_label: "Wi-Fi: {state}",
+    wifi_network: "Net: {ssid}",
+    wifi_ip: "IP-tala: {ip}",
+    wifi_ntp: "Tími samstilltur með NTP",
+    err_wifistat: "Ekki tókst að lesa stöðuna: {err}",
+    wifi_state_0: "slökkt",
+    wifi_state_1: "tengist …",
+    wifi_state_2: "tengt",
+    wifi_state_3: "ekki uppsett",
+    wifi_state_4: "mistókst (rangt lykilorð?)",
+    scan: "Leita að netum",
+    sel_scanfirst: "(leitaðu fyrst)",
+    sel_choose: "Veldu net …",
+    sel_none: "(engin net fundust)",
+    sel_other: "Annað/falið net …",
+    ssid_label: "Annað eða falið net",
+    ssid_ph: "Heiti nets (SSID)",
+    pass_ph: "Lykilorð",
+    pass_ph_open: "Ekkert lykilorð þarf (opið net)",
+    net_open: "opið",
+    st_scanning: "Leitar að netum …\nÍ fyrsta sinn: Staðfestu pörunarkóðann bæði í símanum og á úrinu.",
+    err_scanfailed: "leit mistókst",
+    err_timeout: "tíminn rann út",
+    st_found: { one: "{n} net fannst", other: "{n} net fundust" },
+    err_scan: "Leit mistókst: {err}",
+    err_nossid: "Veldu net fyrst eða sláðu inn heiti nets.",
+    err_ssidlen: "Heiti netsins verður að vera 1–32 bæti.",
+    err_passlen: "Lykilorðið má mest vera 64 bæti.",
+    err_needpass: "Þetta net krefst lykilorðs.",
+    st_saved: "Vistað. Úrið tengist {ssid} …",
+    err_save: "Vistun mistókst: {err}",
+    err_generic: "Villa: {err}",
+    savewifi: "Vista og tengjast",
+    wifion: "Kveikja á Wi-Fi",
+    wifioff: "Slökkva á Wi-Fi",
+    forget: "Gleyma neti",
+    wifiperiodic: "Samstilla reglulega",
+    st_wifiperiodic: "Wi-Fi tengist á nokkurra klukkustunda fresti fyrir tíma og veður.",
+    st_wifion: "Kveikir á Wi-Fi.",
+    st_wifioff: "Slökkt á Wi-Fi.",
+    st_forgot: "Netinu hefur verið gleymt.",
+  },
+  fi: {
+    lang_label: "Kieli",
+    subtitle: "Aseta kellon aika ja lue sen tila Bluetoothin kautta.",
+    connect: "Yhdistä kelloon",
+    settime: "Aseta aika nyt",
+    disconnect: "Katkaise yhteys",
+    st_idle: "Ei yhteyttä.",
+    st_nobt: "Tämä selain ei tue Web Bluetoothia. Käytä Chromea Androidilla.",
+    st_searching: "Etsitään kelloa …",
+    st_connecting: "Yhdistetään laitteeseen {name} …",
+    st_connected: "Yhdistetty: {name}\nAika synkronoitiin automaattisesti.",
+    err_connect: "Yhdistäminen epäonnistui: {err}",
+    st_timesent: "Aika lähetetty: {time}\nKellon pitäisi nyt näyttää oikeaa aikaa.",
+    err_time: "Ajan synkronointi epäonnistui: {err}",
+    st_disconnected: "Yhteys katkaistu.",
+    watch_h: "Kello",
+    face_label: "Kellotaulu",
+    wlang_label: "Kellon kieli",
+    face_classic: "Klassinen (minimalistinen musta)",
+    face_guilloche: "Guilloché (vaalea kuvioitu kellotaulu, pieni sekuntiosoitin ja päivämäärä)",
+    st_faceset: "Kellotaulu vaihdettu: {face}.",
+    st_wlangset: "Kellon kieli vaihdettu: {lang}.",
+    err_settings: "Asetuksen muuttaminen epäonnistui: {err}",
+    err_readsettings: "Kellon asetusten lukeminen epäonnistui: {err}",
+    wifi_h: "Wi-Fi",
+    wifi_note: "Wi-Fi-asetukset vaativat pariliitoksen: Kun painat tässä painiketta ensimmäisen kerran, puhelin ja kello pyytävät sinua vahvistamaan saman koodin.",
+    wifi_label: "Wi-Fi: {state}",
+    wifi_network: "Verkko: {ssid}",
+    wifi_ip: "IP-osoite: {ip}",
+    wifi_ntp: "Aika synkronoitu NTP:n kautta",
+    err_wifistat: "Tilan lukeminen epäonnistui: {err}",
+    wifi_state_0: "pois päältä",
+    wifi_state_1: "yhdistetään …",
+    wifi_state_2: "yhdistetty",
+    wifi_state_3: "ei määritetty",
+    wifi_state_4: "epäonnistui (väärä salasana?)",
+    scan: "Etsi verkkoja",
+    sel_scanfirst: "(etsi ensin)",
+    sel_choose: "Valitse verkko …",
+    sel_none: "(verkkoja ei löytynyt)",
+    sel_other: "Muu/piilotettu verkko …",
+    ssid_label: "Muu tai piilotettu verkko",
+    ssid_ph: "Verkon nimi (SSID)",
+    pass_ph: "Salasana",
+    pass_ph_open: "Salasanaa ei tarvita (avoin verkko)",
+    net_open: "avoin",
+    st_scanning: "Etsitään verkkoja …\nEnsimmäisellä kerralla: Vahvista pariliitoskoodi sekä puhelimessa että kellossa.",
+    err_scanfailed: "haku epäonnistui",
+    err_timeout: "aikakatkaisu",
+    st_found: { one: "Löytyi {n} verkko", other: "Löytyi {n} verkkoa" },
+    err_scan: "Haku epäonnistui: {err}",
+    err_nossid: "Valitse ensin verkko tai kirjoita verkon nimi.",
+    err_ssidlen: "Verkon nimen on oltava 1–32 tavua.",
+    err_passlen: "Salasana voi olla enintään 64 tavua.",
+    err_needpass: "Tämä verkko vaatii salasanan.",
+    st_saved: "Tallennettu. Kello yhdistää verkkoon {ssid} …",
+    err_save: "Tallennus epäonnistui: {err}",
+    err_generic: "Virhe: {err}",
+    savewifi: "Tallenna ja yhdistä",
+    wifion: "Wi-Fi päälle",
+    wifioff: "Wi-Fi pois",
+    forget: "Unohda verkko",
+    wifiperiodic: "Ajoittainen synkronointi",
+    st_wifiperiodic: "Wi-Fi yhdistää muutaman tunnin välein ajan ja sään takia.",
+    st_wifion: "Wi-Fi kytketään päälle.",
+    st_wifioff: "Wi-Fi on kytketty pois päältä.",
+    st_forgot: "Verkko on unohdettu.",
+  },
+};
+
+let device = null, server = null, timeChr = null, wifi = null, settingsChr = null;
+let nets = null;           // scan result, null until scanned
+let settings = null;       // { face, lang, faces: [], langs: [] }
+let statusLines = [["st_idle"]];
+let wifiInfo = null;       // null = show pairing note
+
+const $ = (id) => document.getElementById(id);
+
+function storedLang() {
+  try { return localStorage.getItem("lang"); } catch (e) { return null; }
+}
+T["en-US"] = Object.assign({}, T.en, {
+  connect: "Connect to the watch – let's roll!",
+  st_connected: "Connected: {name}\nTime synced automatically. Awesome!",
+  scan: "Scout for networks",
+  sel_none: "(zip, nada, zilch)",
+  wifi_state_4: "epic fail (wrong password?)",
+  st_forgot: "That network is history.",
+  savewifi: "Save and connect – boom!",
+  face_classic: "Classic (old school black)",
+});
+
+function pickLang() {
+  const saved = storedLang();
+  if (saved && T[saved]) return saved;
+  for (const l of navigator.languages || [navigator.language || ""]) {
+    const p = String(l).toLowerCase().split("-")[0];
+    if (p === "no" || p === "nb") return "nb";
+    if (String(l).toLowerCase() === "en-us") return "en-US";
+    if (T[p]) return p;
+  }
+  return "en";
+}
+let lang = pickLang();
+
+function fmtErr(e) {
+  if (e && e.i18n) return t(e.i18n);
+  return String(e);
+}
+function t(key, params) {
+  let s = (T[lang] && T[lang][key]) ?? T.en[key] ?? key;
+  if (typeof s === "object") {
+    const n = (params && typeof params.n === "number") ? params.n : 0;
+    s = s[new Intl.PluralRules(lang).select(n)] ?? s.other;
+  }
+  if (params) s = s.replace(/\{(\w+)\}/g, (m, k) => {
+    const v = params[k];
+    if (v === undefined) return m;
+    if (typeof v === "function") return v();
+    if (typeof v === "number") return v.toLocaleString(lang);
+    if (v instanceof Error || (v && v.i18n)) return fmtErr(v);
+    return String(v);
+  });
+  return s;
+}
+function i18nError(key) { const e = new Error(T.en[key]); e.i18n = key; return e; }
+
+function renderStatus() {
+  $("status").textContent = statusLines.map(([k, p]) => t(k, p)).join("\n");
+}
+function setStatus(key, params) { statusLines = [[key, params]]; renderStatus(); }
+function addStatus(key, params) { statusLines.push([key, params]); renderStatus(); }
+
+const faceName = (id) => (T[lang]["face_" + id] || T.en["face_" + id] || id);
+const langName = (code) =>
+  (LANG_FLAGS[code] ? LANG_FLAGS[code] + "  " : "") + (LANG_NAMES[code] || code);
+
+function applyLang() {
+  document.documentElement.lang = lang;
+  for (const el of document.querySelectorAll("[data-i18n]")) el.textContent = t(el.dataset.i18n);
+  for (const el of document.querySelectorAll("[data-i18n-ph]")) el.placeholder = t(el.dataset.i18nPh);
+  for (const el of document.querySelectorAll("[data-i18n-aria]")) el.setAttribute("aria-label", t(el.dataset.i18nAria));
+  renderStatus();
+  renderWifiStatus();
+  renderNetList();
+  renderWatch();
+}
+
+const uiSel = $("uilang");
+for (const code of LANGS) uiSel.add(new Option(langName(code), code));
+uiSel.value = lang;
+uiSel.onchange = () => {
+  lang = uiSel.value;
+  try { localStorage.setItem("lang", lang); } catch (e) {}
+  applyLang();
+};
+
+$("connect").onclick = async () => {
+  try {
+    setStatus("st_searching");
+    device = await navigator.bluetooth.requestDevice({
+      filters: [{ namePrefix: "rorawatch" }],
+      optionalServices: [CTS_SERVICE, WIFI_SVC],
+    });
+    device.addEventListener("gattserverdisconnected", onDisconnected);
+    const name = device.name;
+    setStatus("st_connecting", { name });
+    server = await device.gatt.connect();
+    const svc = await server.getPrimaryService(CTS_SERVICE);
+    timeChr = await svc.getCharacteristic(CTS_TIME);
+    const ws = await server.getPrimaryService(WIFI_SVC);
+    wifi = {
+      creds: await ws.getCharacteristic(WIFI_CREDS),
+      scan: await ws.getCharacteristic(WIFI_SCAN),
+      ctrl: await ws.getCharacteristic(WIFI_CTRL),
+      stat: await ws.getCharacteristic(WIFI_STAT),
+    };
+    $("wifi").style.display = "block";
+    $("settime").disabled = false;
+    $("disconnect").disabled = false;
+    $("connect").disabled = true;
+    await timeChr.writeValueWithResponse(ctsPayload(new Date()));
+    setStatus("st_connected", { name });
+    await loadSettings(ws);
+  } catch (e) {
+    setStatus("err_connect", { err: e });
+  }
+};
+
+function ctsPayload(d) {
+  let wd = d.getDay(); wd = (wd === 0) ? 7 : wd;
+  const b = new Uint8Array(10);
+  const y = d.getFullYear();
+  b[0] = y & 0xff; b[1] = (y >> 8) & 0xff;
+  b[2] = d.getMonth() + 1;
+  b[3] = d.getDate();
+  b[4] = d.getHours();
+  b[5] = d.getMinutes();
+  b[6] = d.getSeconds();
+  b[7] = wd; b[8] = 0; b[9] = 1;
+  return b;
+}
+
+$("settime").onclick = async () => {
+  try {
+    const now = new Date();
+    await timeChr.writeValueWithResponse(ctsPayload(now));
+    setStatus("st_timesent", { time: () => now.toLocaleString(lang) });
+  } catch (e) {
+    setStatus("err_time", { err: e });
+  }
+};
+
+$("disconnect").onclick = async () => {
+  if (device && device.gatt.connected) device.gatt.disconnect();
+};
+
+const enc = new TextEncoder(), dec = new TextDecoder();
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// Watch settings: no pairing needed. Older firmware lacks the
+// characteristic, in which case the section stays hidden.
+async function loadSettings(ws) {
+  try {
+    settingsChr = await ws.getCharacteristic(WATCH_SET);
+  } catch (e) {
+    settingsChr = null;
+    return;
+  }
+  try {
+    const s = { face: "", lang: "", faces: [], langs: [] };
+    for (const line of dec.decode(await settingsChr.readValue()).split("\n")) {
+      const i = line.indexOf("=");
+      if (i < 0) continue;
+      const k = line.slice(0, i).trim(), v = line.slice(i + 1).trim();
+      if (k === "face" || k === "lang") s[k] = v;
+      else if (k === "faces" || k === "langs") s[k] = v.split(",").map((x) => x.trim()).filter(Boolean);
+    }
+    if (s.face && !s.faces.includes(s.face)) s.faces.unshift(s.face);
+    if (s.lang && !s.langs.includes(s.lang)) s.langs.unshift(s.lang);
+    settings = s;
+    renderWatch();
+  } catch (e) {
+    settings = null;
+    renderWatch();
+    addStatus("err_readsettings", { err: e });
+  }
+}
+
+function fillSelect(sel, ids, current, nameFn) {
+  sel.innerHTML = "";
+  for (const id of ids) sel.add(new Option(nameFn(id), id));
+  sel.value = current;
+}
+
+function renderWatch() {
+  const show = !!(settingsChr && settings && (settings.faces.length || settings.langs.length));
+  $("watch").style.display = show ? "block" : "none";
+  if (!show) return;
+  fillSelect($("face"), settings.faces, settings.face, faceName);
+  fillSelect($("wlang"), settings.langs, settings.lang, langName);
+  for (const id of ["face", "wlang"]) {
+    const hidden = !$(id).options.length;
+    $(id).style.display = hidden ? "none" : "";
+    $(id).previousElementSibling.style.display = hidden ? "none" : "";
+  }
+}
+
+async function writeSetting(key, sel) {
+  const v = sel.value;
+  sel.disabled = true;
+  try {
+    await settingsChr.writeValueWithResponse(enc.encode(key + "=" + v));
+    settings[key] = v;
+    if (key === "face") setStatus("st_faceset", { face: () => faceName(v) });
+    else setStatus("st_wlangset", { lang: () => langName(v) });
+  } catch (e) {
+    sel.value = settings[key];
+    setStatus("err_settings", { err: e });
+  } finally {
+    sel.disabled = false;
+  }
+}
+$("face").onchange = () => writeSetting("face", $("face"));
+$("wlang").onchange = () => writeSetting("lang", $("wlang"));
+
+// The Wi-Fi characteristics need a paired link. The first access makes
+// Android show a pairing dialog; confirm the same code on the watch.
+function renderWifiStatus() {
+  const w = wifiInfo;
+  let s;
+  if (!w) s = t("wifi_note");
+  else if (w.err) s = t("err_wifistat", { err: w.err });
+  else {
+    const lines = [t("wifi_label", { state: T.en["wifi_state_" + w.st] ? t("wifi_state_" + w.st) : w.st })];
+    if (w.ssid) lines.push(t("wifi_network", { ssid: w.ssid }));
+    if (w.ip) lines.push(t("wifi_ip", { ip: w.ip }));
+    if (w.ntp === "1") lines.push(t("wifi_ntp"));
+    s = lines.join("\n");
+  }
+  $("wifistatus").textContent = s;
+}
+
+async function refreshWifiStatus() {
+  if (!wifi) return;
+  try {
+    const [st, ntp, ssid, ip] = dec.decode(await wifi.stat.readValue()).split("\t");
+    wifiInfo = { st, ntp, ssid, ip };
+  } catch (e) {
+    wifiInfo = { err: e };
+  }
+  renderWifiStatus();
+}
+
+function signalBars(rssi) {
+  const n = rssi >= -55 ? 4 : rssi >= -67 ? 3 : rssi >= -75 ? 2 : 1;
+  return "●".repeat(n) + "○".repeat(4 - n);
+}
+
+function renderNetList() {
+  const sel = $("ssidlist");
+  const prev = sel.value;
+  sel.innerHTML = "";
+  sel.add(new Option(!nets ? t("sel_scanfirst") : nets.length ? t("sel_choose") : t("sel_none"), ""));
+  (nets || []).forEach((n, i) => {
+    const lock = n.open ? "🔓 " + t("net_open") : "🔒";
+    sel.add(new Option(`${n.ssid}  ${signalBars(n.rssi)} ${n.rssi} dBm  ${lock}`, "n" + i));
+  });
+  sel.add(new Option(t("sel_other"), "other"));
+  sel.value = [...sel.options].some((o) => o.value === prev) ? prev : "";
+  updateNetChoice();
+}
+
+function selectedNet() {
+  const v = $("ssidlist").value;
+  return (nets && v.startsWith("n")) ? nets[+v.slice(1)] : null;
+}
+
+function updateNetChoice() {
+  const net = selectedNet();
+  const other = $("ssidlist").value === "other";
+  $("otherbox").style.display = other ? "block" : "none";
+  if (net) $("ssid").value = net.ssid;
+  const open = !!(net && net.open);
+  $("pass").disabled = open;
+  if (open) $("pass").value = "";
+  $("pass").placeholder = t(open ? "pass_ph_open" : "pass_ph");
+}
+
+$("ssidlist").onchange = () => {
+  updateNetChoice();
+  if ($("ssidlist").value === "other") $("ssid").focus();
+  else if (selectedNet()) $("pass").focus();
+};
+
+$("scan").onclick = async () => {
+  try {
+    setStatus("st_scanning");
+    await wifi.scan.writeValueWithResponse(new Uint8Array([1]));
+    for (let i = 0; i < 30; i++) {
+      await sleep(500);
+      const v = new Uint8Array((await wifi.scan.readValue()).buffer);
+      if (v[0] === 1) continue;
+      if (v[0] !== 2) throw i18nError("err_scanfailed");
+      nets = dec.decode(v.slice(1)).split("\n").filter(Boolean)
+        .map((l) => { const [rssi, open, ...n] = l.split("\t"); return { rssi: +rssi, open: open === "1", ssid: n.join("\t") }; })
+        .sort((a, b) => b.rssi - a.rssi);
+      $("ssidlist").value = "";
+      renderNetList();
+      setStatus("st_found", { n: nets.length });
+      return;
+    }
+    throw i18nError("err_timeout");
+  } catch (e) {
+    setStatus("err_scan", { err: e });
+  }
+};
+
+$("savewifi").onclick = async () => {
+  const net = selectedNet();
+  let name;
+  if (net) name = net.ssid;
+  else if ($("ssidlist").value === "other") name = $("ssid").value;
+  else return setStatus("err_nossid");
+  const ssid = enc.encode(name), pass = enc.encode($("pass").value);
+  if (!ssid.length || ssid.length > 32) return setStatus("err_ssidlen");
+  if (pass.length > 64) return setStatus("err_passlen");
+  if (net && !net.open && !pass.length) return setStatus("err_needpass");
+  const b = new Uint8Array(ssid.length + 1 + pass.length);
+  b.set(ssid, 0); b.set(pass, ssid.length + 1);
+  try {
+    await wifi.creds.writeValueWithResponse(b);
+    $("pass").value = "";
+    setStatus("st_saved", { ssid: name });
+    for (let i = 0; i < 10; i++) { await sleep(1500); await refreshWifiStatus(); }
+  } catch (e) {
+    setStatus("err_save", { err: e });
+  }
+};
+
+async function wifiCtrl(v, msgKey) {
+  try {
+    await wifi.ctrl.writeValueWithResponse(new Uint8Array([v]));
+    setStatus(msgKey);
+    await sleep(1000);
+    await refreshWifiStatus();
+  } catch (e) {
+    setStatus("err_generic", { err: e });
+  }
+}
+$("wifion").onclick = () => wifiCtrl(1, "st_wifion");
+$("wifioff").onclick = () => wifiCtrl(0, "st_wifioff");
+$("forget").onclick = () => wifiCtrl(2, "st_forgot");
+$("wifiperiodic").onclick = () => wifiCtrl(3, "st_wifiperiodic");
+
+function onDisconnected() {
+  timeChr = null;
+  wifi = null;
+  settingsChr = null;
+  settings = null;
+  wifiInfo = null;
+  renderWifiStatus();
+  $("wifi").style.display = "none";
+  $("watch").style.display = "none";
+  $("settime").disabled = true;
+  $("disconnect").disabled = true;
+  $("connect").disabled = false;
+  setStatus("st_disconnected");
+}
+
+applyLang();
+if (!navigator.bluetooth) {
+  setStatus("st_nobt");
+  $("connect").disabled = true;
+}
+</script>
+</body>
+</html>

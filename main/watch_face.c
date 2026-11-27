@@ -1,0 +1,109 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later */
+/*
+ * Watch face manager: owns a full-screen container at the bottom of the
+ * screen's z-order, builds the face chosen in settings into it, and feeds
+ * it the local time once per second. Switching faces (from the menu or
+ * over BLE) is picked up from settings_generation() in the LVGL task.
+ */
+
+#include "watch_face.h"
+
+#include <string.h>
+#include <time.h>
+
+#include "esp_log.h"
+
+#include "faces/face.h"
+#include "settings.h"
+
+static const char *TAG = "watch_face";
+
+static const face_def_t *const s_faces[] = {
+    &face_guilloche,
+    &face_classic,
+};
+#define NFACES (int)(sizeof(s_faces) / sizeof(s_faces[0]))
+
+static lv_obj_t *s_root = NULL;
+static const face_def_t *s_cur = NULL;
+static int s_last_second = -1;
+static uint32_t s_gen = 0;
+
+int watch_face_count(void) { return NFACES; }
+
+const char *watch_face_id(int idx)
+{
+    return (idx >= 0 && idx < NFACES) ? s_faces[idx]->id : s_faces[0]->id;
+}
+
+const char *watch_face_name(int idx)
+{
+    return tr((idx >= 0 && idx < NFACES) ? s_faces[idx]->name : s_faces[0]->name);
+}
+
+int watch_face_find(const char *id)
+{
+    for (int i = 0; id && i < NFACES; i++) {
+        if (strcmp(id, s_faces[i]->id) == 0) {
+            return i;
+        }
+    }
+    return -1;
+}
+
+static void show(const char *id)
+{
+    int idx = watch_face_find(id);
+    const face_def_t *f = s_faces[idx < 0 ? 0 : idx];
+    if (f->available && !f->available()) {
+        ESP_LOGW(TAG, "face %s lacks assets, using %s", f->id, face_classic.id);
+        f = &face_classic;
+    }
+    if (f == s_cur) {
+        return;
+    }
+    if (s_cur) {
+        s_cur->destroy();
+    }
+    lv_obj_clean(s_root);
+    lv_obj_set_style_bg_color(s_root, lv_color_black(), 0);
+    s_cur = f;
+    f->create(s_root);
+    s_last_second = -1;
+    ESP_LOGI(TAG, "face: %s", f->id);
+}
+
+static void tick_cb(lv_timer_t *timer)
+{
+    LV_UNUSED(timer);
+    uint32_t gen = settings_generation();
+    if (gen != s_gen) {
+        s_gen = gen;
+        show(settings_face());
+    }
+    time_t now = time(NULL);
+    struct tm t;
+    localtime_r(&now, &t);
+    if (t.tm_sec != s_last_second) {
+        s_last_second = t.tm_sec;
+        s_cur->update(&t);
+    }
+}
+
+void watch_face_create(void)
+{
+    if (s_root) {
+        return;
+    }
+    s_root = lv_obj_create(lv_screen_active());
+    lv_obj_remove_style_all(s_root);
+    lv_obj_set_size(s_root, LV_PCT(100), LV_PCT(100));
+    lv_obj_set_style_bg_opa(s_root, LV_OPA_COVER, 0);
+    lv_obj_remove_flag(s_root, LV_OBJ_FLAG_CLICKABLE | LV_OBJ_FLAG_SCROLLABLE);
+    lv_obj_move_background(s_root);
+
+    s_gen = settings_generation();
+    show(settings_face());
+    tick_cb(NULL);
+    lv_timer_create(tick_cb, 250, NULL);
+}

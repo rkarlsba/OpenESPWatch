@@ -1,0 +1,25 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later */
+#pragma once
+
+#include <stdbool.h>
+#include <time.h>
+
+#include "lvgl.h"
+#include "i18n.h"
+
+/*
+ * A watch face draws into a full-screen container (`root`) owned by the
+ * face manager (watch_face.c). Switching faces cleans the container and
+ * calls destroy() so the face can drop its static object pointers.
+ */
+typedef struct {
+    const char *id;            /* stable id used in NVS and over BLE */
+    i18n_str_t name;           /* translated display name */
+    bool (*available)(void);   /* optional: false if assets are missing */
+    void (*create)(lv_obj_t *root);
+    void (*update)(const struct tm *now);  /* called when the second changes */
+    void (*destroy)(void);
+} face_def_t;
+
+extern const face_def_t face_classic;
+extern const face_def_t face_guilloche;

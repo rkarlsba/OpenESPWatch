@@ -1,0 +1,154 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later */
+/*
+ * App launcher: a full-screen list of watch apps, opened by swiping right
+ * on the watch face (it slides in from the left). Each app gets its own
+ * full-screen container on top of the list; swiping left goes back
+ * (app -> list -> watch face).
+ */
+
+#include "ui_apps.h"
+
+#include "esp_log.h"
+
+#include "settings.h"
+#include "ui_anim.h"
+#include "watch_fonts.h"
+
+static const char *TAG = "ui_apps";
+
+extern const watch_app_t app_debug;
+extern const watch_app_t app_weather;
+extern const watch_app_t app_snake;
+extern const watch_app_t app_settings;
+
+static const watch_app_t *const s_apps[] = {
+    &app_weather,
+    &app_snake,
+    &app_debug,
+    &app_settings,
+};
+#define NAPPS (int)(sizeof(s_apps) / sizeof(s_apps[0]))
+
+static lv_obj_t *s_list_root = NULL;
+static lv_obj_t *s_title = NULL;
+static lv_obj_t *s_list = NULL;
+static lv_obj_t *s_app_root = NULL;
+static const watch_app_t *s_running = NULL;
+static uint32_t s_lang_gen = (uint32_t)-1;
+
+static void close_app(void)
+{
+    if (!s_running) {
+        return;
+    }
+    s_running->close();
+    lv_obj_delete_async(s_app_root);
+    s_app_root = NULL;
+    s_running = NULL;
+}
+
+static void app_click_cb(lv_event_t *e)
+{
+    const watch_app_t *app = lv_event_get_user_data(e);
+    close_app();
+    s_app_root = lv_obj_create(lv_screen_active());
+    lv_obj_remove_style_all(s_app_root);
+    lv_obj_set_size(s_app_root, LV_PCT(100), LV_PCT(100));
+    lv_obj_set_style_bg_color(s_app_root, lv_color_black(), 0);
+    lv_obj_set_style_bg_opa(s_app_root, LV_OPA_COVER, 0);
+    lv_obj_set_style_text_color(s_app_root, lv_color_white(), 0);
+    lv_obj_set_style_text_font(s_app_root, &watch_font_24, 0);
+    lv_obj_remove_flag(s_app_root, LV_OBJ_FLAG_SCROLLABLE);
+    s_running = app;
+    app->open(s_app_root);
+    ui_slide_in(s_app_root, -LV_HOR_RES);
+    ESP_LOGI(TAG, "opened %s", tr(app->name));
+}
+
+/* Rebuild the list texts (they are translated). */
+static void fill_list(void)
+{
+    lv_label_set_text(s_title, tr(S_APPS));
+    lv_obj_clean(s_list);
+    for (int i = 0; i < NAPPS; i++) {
+        lv_obj_t *btn = lv_list_add_button(s_list, s_apps[i]->icon(), tr(s_apps[i]->name));
+        lv_obj_set_height(btn, 84);
+        lv_obj_set_style_pad_column(btn, 16, 0);
+        lv_obj_set_style_bg_color(btn, lv_color_hex(0x1C1C22), 0);
+        lv_obj_set_style_text_color(btn, lv_color_white(), 0);
+        lv_obj_add_event_cb(btn, app_click_cb, LV_EVENT_CLICKED, (void *)s_apps[i]);
+    }
+}
+
+void ui_apps_create(void)
+{
+    if (s_list_root) {
+        return;
+    }
+    s_list_root = lv_obj_create(lv_screen_active());
+    lv_obj_remove_style_all(s_list_root);
+    lv_obj_set_size(s_list_root, LV_PCT(100), LV_PCT(100));
+    lv_obj_set_style_bg_color(s_list_root, lv_color_black(), 0);
+    lv_obj_set_style_bg_opa(s_list_root, LV_OPA_COVER, 0);
+    lv_obj_set_style_pad_all(s_list_root, 20, 0);
+    lv_obj_set_style_pad_row(s_list_root, 12, 0);
+    lv_obj_set_style_text_font(s_list_root, &watch_font_24, 0);
+    lv_obj_set_style_text_color(s_list_root, lv_color_white(), 0);
+    lv_obj_set_flex_flow(s_list_root, LV_FLEX_FLOW_COLUMN);
+    lv_obj_remove_flag(s_list_root, LV_OBJ_FLAG_SCROLLABLE);
+    lv_obj_add_flag(s_list_root, LV_OBJ_FLAG_HIDDEN);
+
+    s_title = lv_label_create(s_list_root);
+    lv_obj_set_style_text_font(s_title, &watch_font_32, 0);
+
+    s_list = lv_list_create(s_list_root);
+    lv_obj_set_width(s_list, LV_PCT(100));
+    lv_obj_set_flex_grow(s_list, 1);
+    lv_obj_set_style_bg_opa(s_list, LV_OPA_TRANSP, 0);
+    lv_obj_set_style_border_width(s_list, 0, 0);
+    lv_obj_set_style_pad_row(s_list, 8, 0);
+}
+
+void ui_apps_show(void)
+{
+    /* Texts follow the language setting; rebuild when it changed. */
+    uint32_t gen = settings_generation();
+    if (gen != s_lang_gen) {
+        s_lang_gen = gen;
+        fill_list();
+    }
+    lv_obj_remove_flag(s_list_root, LV_OBJ_FLAG_HIDDEN);
+    lv_obj_move_foreground(s_list_root);
+    ui_slide_in(s_list_root, -LV_HOR_RES);   /* in from the left */
+}
+
+bool ui_apps_is_open(void)
+{
+    return s_running || (s_list_root && !lv_obj_has_flag(s_list_root, LV_OBJ_FLAG_HIDDEN));
+}
+
+void ui_apps_close_all(void)
+{
+    close_app();
+    if (s_list_root) {
+        lv_obj_add_flag(s_list_root, LV_OBJ_FLAG_HIDDEN);
+    }
+}
+
+bool ui_apps_gesture(lv_dir_t dir)
+{
+    return s_running && s_running->gesture && s_running->gesture(dir);
+}
+
+void ui_apps_back(void)
+{
+    if (s_running) {
+        /* Stop the app now, let its last frame slide away. */
+        s_running->close();
+        s_running = NULL;
+        ui_slide_out(s_app_root, -LV_HOR_RES, ui_slide_done_delete);
+        s_app_root = NULL;
+    } else if (s_list_root) {
+        ui_slide_out(s_list_root, -LV_HOR_RES, ui_slide_done_hide);
+    }
+}

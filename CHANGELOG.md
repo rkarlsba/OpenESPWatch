@@ -1,0 +1,93 @@
+# Changelog
+
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
+and versions follow [Semantic Versioning](https://semver.org/). The patch
+number is bumped automatically by every firmware build (see `README.md`).
+
+---
+
+## [Unreleased]
+
+### Changed
+
+- Navigation: the app list now lives to the left of the watch face. Swipe
+  right on the face to open it, swipe left to go back. Settings moved from
+  a separate panel into a **Settings** app in the list (with its own icon).
+- Wi-Fi has three persisted modes: off (default), always on and periodic
+  sync. Wi-Fi no longer turns itself on after a reboot unless the user
+  chose "always on" or "periodic". BLE control value 3 selects periodic
+  mode; the status characteristic reports the mode as a fifth field.
+- Temperatures show their unit (`-3°C`, `27°F`) on the watch and in the
+  app.
+- The project moved to its own repository (`rkarlsba/rorawatch`); code,
+  comments and documentation are in English.
+
+### Fixed
+
+- A fast swipe that started on a button also clicked it. Touches that move
+  more than 24 px, or that LVGL recognised as a gesture, no longer produce
+  CLICKED / SHORT_CLICKED / LONG_PRESSED anywhere.
+- Time sync over BLE froze the watch at the received time; CTS now sets the
+  system time and the PCF85063, and LVGL is no longer called from the
+  NimBLE task.
+- NimBLE had no key store, so bonding failed. Bonds are stored in NVS and
+  repeated pairing is handled.
+- A touch overlay covered the menu button and swallowed every tap.
+- The hands rotated around the wrong point on the 410 × 502 display, so the
+  face looked too high.
+- Wi-Fi could crash on the second start and had no SSID.
+- The pairing dialog deleted itself inside its own event.
+- Wi-Fi could never start: only ~21 KB of RAM was free. Now ~200 KB.
+- The weather never arrived: wrong MET URL (`/weatherdata/` instead of
+  `/weatherapi/`).
+- Snake: fast swipes and swipes up/down were taken as pause; pause is now
+  press and hold, and steering uses the longest finger movement.
+- Wrist raises were only counted when they woke the screen.
+- Menu text and the date were invisible: fonts were compressed but LVGL is
+  built without compressed-font support.
+
+### Added
+
+- Wrist-raise wake via the QMI8658.
+- Wi-Fi setup from the phone over BLE (scan, credentials in NVS, on/off,
+  forget; requires pairing) and on the watch (network list and on-screen
+  keyboard). NTP sync while connected.
+- Android companion app (AGPL-3.0-or-later): background time sync when the
+  watch is in range, Wi-Fi setup, watch settings, diagnostics, weather.
+- Reading CTS returns the watch's current time (year 0 = unknown).
+- `menuconfig` → *rorawatch*: time zone, NTP server, sync interval, screen
+  timeout, wrist-raise wake.
+- Interchangeable watch faces: *guilloche* (light patterned dial with
+  baton indices, dauphine hands, small seconds, date and "RoRaRo") and
+  *classic*.
+- 11 languages on the watch, in the app and on the web page: English (UK,
+  default), English (US, lightly caricatured), Norwegian Bokmål, Norwegian
+  Nynorsk, Icelandic, German, Swedish, Danish, Polish, Dutch and Finnish.
+- Fonts generated with exactly the characters the languages need.
+- BLE settings characteristic (`7a3f0006`): watch face, language, units.
+- App launcher with Weather, Snake, Debug and Settings.
+- Debug app: accelerometer, wrist raises, battery/USB/temperature
+  (AXP2101), RTC and system time, uptime, memory (incl. PSRAM, which the
+  ESP32-C6 does not have), Wi-Fi, Bluetooth, touch and firmware version in
+  scrollable sections; long press for "keep screen on". The same data is
+  readable over BLE (`7a3f0007`) and shown live in the app.
+- Weather app: MET Norway forecast pushed from the phone (`7a3f0008`) or
+  fetched by the watch over Wi-Fi (phone location, else IP geolocation);
+  now, next hours and next days with icons.
+- Units setting: automatic (follows the language), metric, UK (°C, mph,
+  mm) or US (°F, mph, in).
+- App: fixed weather place via yr.no search, or the phone's location.
+- Slide animations for the app list, apps and calendar.
+- Chooser popups for every setting with more than two options.
+- `version.json` shared by firmware and app, starting at 0.1.0, with build
+  time and git revision in every build.
+- Images (watch faces, icons) in the `storage` partition, read directly
+  from flash; the app image shrank from 2.8 to about 2 MB.
+- Buttons: BOOT returns to the watch face, PWR turns the screen off/on.
+- Screen-off setting: always / on battery only / never.
+- Calendar: tap the date on the watch face.
+- Snake with a saved high score.
+- Icons for apps, weather and language flags on the watch; the app and web
+  page use Unicode flags.
+- The watch is called **rorawatch** (BLE name `rorawatch-XXXX`); app icon
+  made from the guilloche dial.

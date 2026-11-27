@@ -1,0 +1,227 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later */
+/*
+ * Settings app: Bluetooth status, Wi-Fi, watch face, language, screen-off
+ * mode and units. Every row with more than two options opens a chooser.
+ * Wi-Fi: tap picks the mode (off / always on / periodic sync), long press
+ * opens the network list. Swipe left to go back, as in every app.
+ */
+
+#include <stdarg.h>
+#include <stdio.h>
+#include <string.h>
+
+#include "ble_time.h"
+#include "i18n.h"
+#include "screen_power.h"
+#include "settings.h"
+#include "ui_apps.h"
+#include "ui_chooser.h"
+#include "ui_icons.h"
+#include "units.h"
+#include "watch_face.h"
+#include "watch_fonts.h"
+#include "wifi_mgr.h"
+#include "wifi_setup_ui.h"
+
+static lv_obj_t *s_root = NULL;
+static lv_obj_t *s_title, *s_lbl_ble, *s_lbl_wifi, *s_lbl_wifi_hint;
+static lv_obj_t *s_lbl_face, *s_lbl_lang, *s_lbl_scr, *s_lbl_units;
+static lv_timer_t *s_timer = NULL;
+
+static const i18n_str_t s_scr_modes[SCREEN_OFF_MODE_COUNT] = { S_SCR_ALWAYS, S_SCR_BATTERY, S_SCR_NEVER };
+static const i18n_str_t s_wifi_modes[WIFI_MGR_MODE_COUNT] = { S_WIFI_MODE_OFF, S_WIFI_MODE_ON, S_WIFI_MODE_PERIODIC };
+static const i18n_str_t s_unit_names[UNITS_COUNT] = { S_UNITS_AUTO, S_UNITS_METRIC, S_UNITS_UK, S_UNITS_US };
+
+/* Only touch labels whose text changed, so scrolling long texts keep going. */
+static void set_text(lv_obj_t *l, const char *fmt, ...)
+{
+    char buf[128];
+    va_list ap;
+    va_start(ap, fmt);
+    vsnprintf(buf, sizeof(buf), fmt, ap);
+    va_end(ap);
+    if (strcmp(lv_label_get_text(l), buf) != 0) {
+        lv_label_set_text(l, buf);
+    }
+}
+
+static void refresh(void)
+{
+    if (!s_root) {
+        return;
+    }
+    i18n_str_t w;
+    switch (wifi_mgr_state()) {
+    case WIFI_MGR_CONNECTING: w = S_WIFI_CONNECTING; break;
+    case WIFI_MGR_CONNECTED:  w = wifi_mgr_ntp_synced() ? S_WIFI_SYNCED : S_WIFI_CONNECTED; break;
+    case WIFI_MGR_NO_CONFIG:  w = S_WIFI_NO_CONFIG; break;
+    case WIFI_MGR_FAILED:     w = S_WIFI_FAILED; break;
+    default:                  w = S_WIFI_OFF; break;
+    }
+    set_text(s_title, "%s", tr(S_SETTINGS));
+    set_text(s_lbl_wifi, "%s", tr(w));
+    char mode[64];
+    snprintf(mode, sizeof(mode), tr(S_WIFI_MODE_FMT), tr(s_wifi_modes[wifi_mgr_mode()]));
+    set_text(s_lbl_wifi_hint, "%s\n%s", mode, tr(S_HOLD_FOR_NETWORKS));
+    set_text(s_lbl_ble, "%s", tr(ble_time_connected() ? S_BLE_CONNECTED : S_BLE_WAITING));
+    set_text(s_lbl_face, tr(S_FACE_FMT), watch_face_name(watch_face_find(settings_face())));
+    set_text(s_lbl_scr, tr(S_SCREEN_OFF_FMT), tr(s_scr_modes[screen_power_mode()]));
+    set_text(s_lbl_units, tr(S_UNITS_FMT), units_summary());
+    int li = i18n_lang_find(settings_lang());
+    if (li == 0) {
+        set_text(s_lbl_lang, "%s: %s", tr(S_LANGUAGE), i18n_lang_native_name(li));
+    } else {
+        /* Keep "Language" visible so a wrong choice can be undone. */
+        set_text(s_lbl_lang, "%s / Language: %s", tr(S_LANGUAGE), i18n_lang_native_name(li));
+    }
+}
+
+static void timer_cb(lv_timer_t *t)
+{
+    (void)t;
+    refresh();
+}
+
+/* Language */
+static const void *lang_icon(int i) { return ui_icon_flag(i18n_lang_code(i)); }
+static void lang_pick(int i) { settings_set_lang(i18n_lang_code(i)); refresh(); }
+
+static void lang_click_cb(lv_event_t *e)
+{
+    (void)e;
+    ui_chooser_show(tr(S_LANGUAGE), i18n_lang_count(), i18n_lang_native_name, lang_icon,
+                    i18n_lang_find(settings_lang()), lang_pick);
+}
+
+/* Watch face */
+static void face_pick(int i) { settings_set_face(watch_face_id(i)); refresh(); }
+
+static void face_click_cb(lv_event_t *e)
+{
+    (void)e;
+    ui_chooser_show(tr(S_WATCH_FACE), watch_face_count(), watch_face_name, NULL,
+                    watch_face_find(settings_face()), face_pick);
+}
+
+/* Units */
+static const char *units_label(int i) { return tr(s_unit_names[i]); }
+static void units_pick(int i) { units_set((units_t)i); refresh(); }
+
+static void units_click_cb(lv_event_t *e)
+{
+    (void)e;
+    ui_chooser_show(tr(S_UNITS), UNITS_COUNT, units_label, NULL, units_setting(), units_pick);
+}
+
+/* Screen off: always / on battery only / never */
+static const char *scr_label(int i) { return tr(s_scr_modes[i]); }
+
+static void scr_pick(int i)
+{
+    uint8_t m = (uint8_t)i;
+    screen_power_set_mode(m);
+    settings_set_blob("scr_off", &m, 1);
+    refresh();
+}
+
+static void scr_click_cb(lv_event_t *e)
+{
+    (void)e;
+    ui_chooser_show(tr(S_SCREEN_OFF), SCREEN_OFF_MODE_COUNT, scr_label, NULL, screen_power_mode(), scr_pick);
+}
+
+/* Wi-Fi */
+static void open_setup(void)
+{
+    wifi_setup_ui_open(refresh);
+}
+
+static const char *wifi_label(int i) { return tr(s_wifi_modes[i]); }
+
+static void wifi_pick(int i)
+{
+    char ssid[33];
+    wifi_mgr_status(ssid, sizeof(ssid), NULL, 0);
+    if (i != WIFI_MGR_MODE_OFF && !ssid[0]) {
+        open_setup();   /* nothing to connect to yet; saving a network turns it on */
+        return;
+    }
+    wifi_mgr_set_mode((wifi_mgr_mode_t)i);
+    refresh();
+}
+
+static void wifi_event_cb(lv_event_t *e)
+{
+    if (lv_event_get_code(e) == LV_EVENT_LONG_PRESSED) {
+        open_setup();
+        return;
+    }
+    ui_chooser_show(tr(S_WIFI_MODE), WIFI_MGR_MODE_COUNT, wifi_label, NULL, wifi_mgr_mode(), wifi_pick);
+}
+
+static lv_obj_t *make_button(lv_obj_t *parent, lv_event_cb_t cb)
+{
+    lv_obj_t *btn = lv_button_create(parent);
+    lv_obj_set_size(btn, LV_PCT(100), 64);
+    lv_obj_set_style_bg_color(btn, lv_color_hex(0x2A2A2A), 0);
+    lv_obj_add_event_cb(btn, cb, LV_EVENT_SHORT_CLICKED, NULL);
+    lv_obj_t *lbl = lv_label_create(btn);
+    lv_obj_set_width(lbl, LV_PCT(100));
+    lv_label_set_long_mode(lbl, LV_LABEL_LONG_SCROLL_CIRCULAR);
+    lv_obj_set_style_text_align(lbl, LV_TEXT_ALIGN_CENTER, 0);
+    lv_obj_set_style_text_color(lbl, lv_color_white(), 0);
+    lv_obj_center(lbl);
+    return lbl;
+}
+
+static void settings_open(lv_obj_t *root)
+{
+    s_root = lv_obj_create(root);
+    lv_obj_remove_style_all(s_root);
+    lv_obj_set_size(s_root, LV_PCT(100), LV_PCT(100));
+    lv_obj_set_style_pad_hor(s_root, 24, 0);
+    lv_obj_set_style_pad_ver(s_root, 20, 0);
+    lv_obj_set_style_pad_row(s_root, 12, 0);
+    lv_obj_set_flex_flow(s_root, LV_FLEX_FLOW_COLUMN);
+    lv_obj_set_flex_align(s_root, LV_FLEX_ALIGN_START, LV_FLEX_ALIGN_CENTER, LV_FLEX_ALIGN_CENTER);
+    lv_obj_set_scroll_dir(s_root, LV_DIR_VER);
+    lv_obj_set_scrollbar_mode(s_root, LV_SCROLLBAR_MODE_ACTIVE);
+
+    s_title = lv_label_create(s_root);
+    lv_obj_set_style_text_font(s_title, &watch_font_32, 0);
+    s_lbl_ble = lv_label_create(s_root);
+    lv_obj_set_style_text_color(s_lbl_ble, lv_color_hex(0xB0B0C0), 0);
+
+    s_lbl_wifi = make_button(s_root, wifi_event_cb);
+    lv_obj_add_event_cb(lv_obj_get_parent(s_lbl_wifi), wifi_event_cb, LV_EVENT_LONG_PRESSED, NULL);
+    s_lbl_wifi_hint = lv_label_create(s_root);
+    lv_obj_set_style_text_font(s_lbl_wifi_hint, &watch_font_20, 0);
+    lv_obj_set_style_text_align(s_lbl_wifi_hint, LV_TEXT_ALIGN_CENTER, 0);
+    lv_obj_set_style_text_color(s_lbl_wifi_hint, lv_color_hex(0x9090A0), 0);
+
+    s_lbl_face = make_button(s_root, face_click_cb);
+    s_lbl_lang = make_button(s_root, lang_click_cb);
+    s_lbl_scr = make_button(s_root, scr_click_cb);
+    s_lbl_units = make_button(s_root, units_click_cb);
+
+    refresh();
+    s_timer = lv_timer_create(timer_cb, 500, NULL);
+}
+
+static void settings_close(void)
+{
+    ui_chooser_close();
+    if (s_timer) {
+        lv_timer_delete(s_timer);
+        s_timer = NULL;
+    }
+    s_root = NULL;   /* deleted with the app container */
+    wifi_setup_ui_close();
+}
+
+const watch_app_t app_settings = {
+    .name = S_SETTINGS,
+    .icon = ui_icon_app_settings,
+    .open = settings_open,
+    .close = settings_close,
+};

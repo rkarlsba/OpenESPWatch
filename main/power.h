@@ -1,0 +1,40 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later */
+#pragma once
+
+#include <stdbool.h>
+#include <stdint.h>
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+typedef enum {
+    POWER_CHG_IDLE,
+    POWER_CHG_CHARGING,
+    POWER_CHG_DISCHARGING,
+} power_charge_t;
+
+typedef struct {
+    bool ok;                 /* PMU answered */
+    bool battery_present;
+    bool vbus_present;       /* USB power */
+    power_charge_t charge;
+    int battery_percent;     /* fuel gauge, 0-100 */
+    int battery_mv;
+    int vbus_mv;
+    int system_mv;
+    float die_temp_c;
+} power_status_t;
+
+/* Attach to the AXP2101 on the BSP I2C bus and enable its ADCs. */
+void power_init(void);
+
+/* Read the current power status. Safe from any task (I2C is locked). */
+void power_read(power_status_t *out);
+
+/* True once per short press of the PWR key since the last call. */
+bool power_key_pressed(void);
+
+#ifdef __cplusplus
+}
+#endif

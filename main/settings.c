@@ -1,0 +1,139 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later */
+/* Persistent user settings (watch face, language) in NVS. */
+
+#include "settings.h"
+
+#include <stdatomic.h>
+#include <string.h>
+
+#include "esp_log.h"
+#include "nvs.h"
+
+#include "i18n.h"
+#include "watch_face.h"
+
+static const char *TAG = "settings";
+
+#define NVS_NS "watch"
+
+static char s_face[16];
+static char s_lang[8] = "en";
+static atomic_uint s_gen = 0;
+
+static void load(const char *key, char *buf, size_t len)
+{
+    nvs_handle_t h;
+    if (nvs_open(NVS_NS, NVS_READONLY, &h) != ESP_OK) {
+        return;
+    }
+    size_t n = len;
+    char tmp[16];
+    if (n <= sizeof(tmp) && nvs_get_str(h, key, tmp, &n) == ESP_OK) {
+        strlcpy(buf, tmp, len);
+    }
+    nvs_close(h);
+}
+
+static void store(const char *key, const char *val)
+{
+    nvs_handle_t h;
+    if (nvs_open(NVS_NS, NVS_READWRITE, &h) != ESP_OK) {
+        return;
+    }
+    if (nvs_set_str(h, key, val) == ESP_OK) {
+        nvs_commit(h);
+    }
+    nvs_close(h);
+}
+
+void settings_init(void)
+{
+    strlcpy(s_face, watch_face_id(0), sizeof(s_face));
+    load("face", s_face, sizeof(s_face));
+    load("lang", s_lang, sizeof(s_lang));
+    if (watch_face_find(s_face) < 0) {
+        strlcpy(s_face, watch_face_id(0), sizeof(s_face));
+    }
+    if (i18n_lang_find(s_lang) < 0) {
+        strlcpy(s_lang, "en", sizeof(s_lang));
+    }
+    i18n_set_lang(s_lang);
+    ESP_LOGI(TAG, "face=%s lang=%s", s_face, s_lang);
+}
+
+const char *settings_face(void) { return s_face; }
+const char *settings_lang(void) { return s_lang; }
+
+bool settings_set_face(const char *id)
+{
+    if (watch_face_find(id) < 0) {
+        return false;
+    }
+    strlcpy(s_face, id, sizeof(s_face));
+    store("face", s_face);
+    atomic_fetch_add(&s_gen, 1);
+    ESP_LOGI(TAG, "face -> %s", s_face);
+    return true;
+}
+
+bool settings_set_lang(const char *code)
+{
+    if (i18n_lang_find(code) < 0) {
+        return false;
+    }
+    strlcpy(s_lang, code, sizeof(s_lang));
+    i18n_set_lang(s_lang);
+    store("lang", s_lang);
+    atomic_fetch_add(&s_gen, 1);
+    ESP_LOGI(TAG, "lang -> %s", s_lang);
+    return true;
+}
+
+uint32_t settings_generation(void)
+{
+    return atomic_load(&s_gen);
+}
+
+bool settings_get_bool(const char *key, bool def)
+{
+    nvs_handle_t h;
+    uint8_t v = def;
+    if (nvs_open(NVS_NS, NVS_READONLY, &h) == ESP_OK) {
+        nvs_get_u8(h, key, &v);
+        nvs_close(h);
+    }
+    return v != 0;
+}
+
+void settings_set_bool(const char *key, bool val)
+{
+    nvs_handle_t h;
+    if (nvs_open(NVS_NS, NVS_READWRITE, &h) == ESP_OK) {
+        if (nvs_set_u8(h, key, val) == ESP_OK) {
+            nvs_commit(h);
+        }
+        nvs_close(h);
+    }
+}
+
+bool settings_get_blob(const char *key, void *buf, size_t *len)
+{
+    nvs_handle_t h;
+    bool ok = false;
+    if (nvs_open(NVS_NS, NVS_READONLY, &h) == ESP_OK) {
+        ok = nvs_get_blob(h, key, buf, len) == ESP_OK;
+        nvs_close(h);
+    }
+    return ok;
+}
+
+void settings_set_blob(const char *key, const void *buf, size_t len)
+{
+    nvs_handle_t h;
+    if (nvs_open(NVS_NS, NVS_READWRITE, &h) == ESP_OK) {
+        if (nvs_set_blob(h, key, buf, len) == ESP_OK) {
+            nvs_commit(h);
+        }
+        nvs_close(h);
+    }
+}

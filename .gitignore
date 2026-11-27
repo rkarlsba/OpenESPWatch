@@ -1,0 +1,17 @@
+# ESP-IDF
+build/
+managed_components/
+sdkconfig.old
+
+# Android
+android/.gradle/
+android/.kotlin/
+android/build/
+android/app/build/
+android/local.properties
+android/.idea/
+*.iml
+
+# Editors / OS
+.DS_Store
+__pycache__/
