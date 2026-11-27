@@ -23,3 +23,4 @@ typedef struct {
 
 extern const face_def_t face_classic;
 extern const face_def_t face_guilloche;
+extern const face_def_t face_rose;

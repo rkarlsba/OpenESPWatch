@@ -7,4 +7,4 @@
 #define UI_APP_ICON_SIZE 64
 
 /* Languages with a flag, as "code" list for CMake and C. */
-#define UI_FLAG_LANGS "en" "en-US" "nb" "nn" "is" "de" "sv" "da" "pl" "nl" "fi"
+#define UI_FLAG_LANGS "en" "en-US" "nb" "nn" "is" "de" "sv" "da" "pl" "nl" "fi" "es" "pt" "it" "la" "eu" "hu" "et" "lv" "lt" "cs" "sk" "sl" "hr" "sr" "bs" "mk" "ru" "uk" "be" "bg"

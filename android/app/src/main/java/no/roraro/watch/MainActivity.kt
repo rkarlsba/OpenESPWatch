@@ -272,7 +272,7 @@ private fun WatchScreen(activity: ComponentActivity) {
                 current = s.lang,
                 options = s.langs,
                 name = { code ->
-                    val n = WatchProtocol.languageName(code)?.let { stringResource(it) } ?: code
+                    val n = WatchProtocol.languageName(code) ?: code
                     val flag = WatchProtocol.languageFlag(code)
                     if (flag.isEmpty()) n else "$flag  $n"
                 },

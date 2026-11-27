@@ -1,16 +1,19 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """
-Renders the bitmaps for the "guilloche" watch face into main/faces/:
+Renders the bitmaps for the guilloché-style watch faces into main/faces/.
+All styles (STYLES below) share one layout and differ in palette and
+texture; for a style with prefix P:
 
-  guilloche_dial.bin   410x502 RGB565 (little endian), the static dial
-  guilloche_hour.bin   ARGB8888 (B,G,R,A bytes) hour hand, pointing up
-  guilloche_min.bin    ARGB8888 minute hand, pointing up
-  guilloche_assets.h   sizes, pivots and dial geometry for face_guilloche.c
+  P_dial.bin           410x502 RGB565 (little endian), the static dial
+  P_hour.bin           ARGB8888 (B,G,R,A bytes) hour hand, pointing up
+  P_min.bin            ARGB8888 minute hand, pointing up
 
-Everything static (texture, indices, sub-dial, date window) is baked into
-the dial so the watch only draws the hands at runtime. The output is
-committed; rerun only when changing the design. Needs Pillow and numpy.
+plus guilloche_assets.h with the shared sizes, pivots and dial geometry
+for face_guilloche.c. Everything static (texture, indices, sub-dial, date
+window) is baked into the dial so the watch only draws the hands at
+runtime. The output is committed; rerun only when changing the design.
+Needs Pillow and numpy.
 """
 
 import math
@@ -35,7 +38,7 @@ DATE_CX, DATE_CY, DATE_R = CX + 148, CY, 25
 BASE = np.array([226, 224, 234], dtype=np.float32)  # pale silver-lavender
 
 
-def texture():
+def texture_silver():
     """Guilloché base: fine wavy rings, soft light falloff, darker rim."""
     y, x = np.mgrid[0:H, 0:W].astype(np.float32)
     dx, dy = x - CX, y - CY
@@ -59,6 +62,79 @@ def texture():
 
     img = BASE[None, None, :] * (1.0 + shade[..., None])
     return np.clip(img, 0, 255)
+
+
+# Rose gold, from deep brown shadow to pale peach highlight.
+ROSE_RAMP = [(0.00, (70, 40, 30)), (0.30, (138, 86, 64)), (0.55, (196, 140, 112)),
+             (0.75, (226, 176, 148)), (1.00, (250, 222, 204))]
+
+
+def ramp(t, stops):
+    t = np.clip(t, 0, 1)
+    out = np.zeros(t.shape + (3,), dtype=np.float32)
+    for (t0, c0), (t1, c1) in zip(stops, stops[1:]):
+        f = ((t - t0) / (t1 - t0))[..., None]
+        m = ((t >= t0) & (t <= t1))[..., None]
+        out = np.where(m, np.array(c0) * (1 - f) + np.array(c1) * f, out)
+    return out
+
+
+def texture_rose():
+    """Warm rose gold: zigzag rings, a sunburst sheen, darker brown rim."""
+    y, x = np.mgrid[0:H, 0:W].astype(np.float32)
+    dx, dy = x - CX, y - CY
+    r = np.hypot(dx, dy)
+    th = np.arctan2(dy, dx)
+
+    # Rings that zigzag around the dial, crossed by a slower wave so the
+    # pattern beats into soft rays like engine-turned metal.
+    waves = np.sin(r * 1.45 + 1.8 * np.sin(th * 36.0))
+    waves += 0.45 * np.sin(r * 0.7 - 2.4 * np.sin(th * 9.0 + 0.7))
+    lum = 0.04 * waves / 1.45
+
+    # Light from the upper left, a sheen along that diagonal, a warm glow in
+    # the middle and a brown fall-off towards the rim.
+    lum += 0.10 * ((-dx - dy) / (W + H)) * 2.0
+    lum += 0.07 * np.cos(2 * (th + 0.75 * np.pi)) * np.clip(r / 180, 0, 1)
+    lum += 0.06 * np.exp(-(r / 110) ** 2)
+    lum -= 0.26 * np.clip((r - 140) / 120, 0, 1) ** 1.6
+
+    sr = np.hypot(x - SUB_CX, y - SUB_CY)
+    sub = 0.035 * np.sin(sr * 2.4) + 0.02 + 0.05 * ((-(x - SUB_CX) - (y - SUB_CY)) / (2 * SUB_R))
+    lum = np.where(sr < SUB_R - 3, sub, lum)
+
+    return ramp(0.74 + lum * 1.6, ROSE_RAMP)
+
+
+SILVER = {
+    "prefix": "guilloche",
+    "texture": texture_silver,
+    "shadow": (40, 40, 60),
+    "index": [(120, 122, 136), (206, 208, 220), (255, 255, 255)],
+    "track": (150, 150, 166),
+    "bevel": [(255, 255, 255, 200), (110, 110, 130, 200)],
+    "sub_ink": (70, 70, 86),
+    "sub_num": (60, 60, 76),
+    "date": [(244, 243, 248), (150, 150, 168), (255, 255, 255)],
+    "brand": (58, 58, 74),
+    "hand": [(236, 237, 244), (150, 152, 166), (80, 80, 96), (30, 30, 50, 120)],
+}
+
+ROSE = {
+    "prefix": "rose",
+    "texture": texture_rose,
+    "shadow": (60, 30, 18),
+    "index": [(130, 78, 56), (236, 190, 164), (255, 238, 226)],
+    "track": (150, 96, 72),
+    "bevel": [(255, 228, 210, 200), (120, 70, 50, 200)],
+    "sub_ink": (98, 58, 42),
+    "sub_num": (92, 54, 40),
+    "date": [(246, 222, 206), (160, 104, 80), (255, 240, 230)],
+    "brand": (100, 58, 42),
+    "hand": [(252, 222, 202), (190, 124, 94), (106, 60, 42), (60, 30, 18, 120)],
+}
+
+STYLES = [SILVER, ROSE]
 
 
 def draw_layer(fn, blur=0):
@@ -92,68 +168,76 @@ def index_span(h):
     return (166, 192) if h == 6 else (150, 192)
 
 
-def shadows(d, s):
+def rgba(c, a=255):
+    return tuple(c) if len(c) == 4 else tuple(c) + (a,)
+
+
+def shadows(d, s, st):
     for h in INDEX_HOURS:
         r0, r1 = index_span(h)
-        baton(d, s, h * 30, r0, r1, 11, (40, 40, 60, 110))
+        baton(d, s, h * 30, r0, r1, 11, rgba(st["shadow"], 110))
     d.ellipse([(SUB_CX - SUB_R) * s, (SUB_CY - SUB_R) * s,
-               (SUB_CX + SUB_R) * s, (SUB_CY + SUB_R) * s], outline=(40, 40, 60, 90), width=3 * s)
+               (SUB_CX + SUB_R) * s, (SUB_CY + SUB_R) * s], outline=rgba(st["shadow"], 90), width=3 * s)
 
 
-def indices(d, s):
+def indices(d, s, st):
+    dark, mid, hi = st["index"]
     for h in INDEX_HOURS:
         r0, r1 = index_span(h)
-        baton(d, s, h * 30, r0, r1, 10, (120, 122, 136, 255))
-        baton(d, s, h * 30, r0 + 1, r1 - 1, 7, (206, 208, 220, 255))
-        baton(d, s, h * 30, r0 + 2, r1 - 2, 2.5, (255, 255, 255, 255))
+        baton(d, s, h * 30, r0, r1, 10, rgba(dark))
+        baton(d, s, h * 30, r0 + 1, r1 - 1, 7, rgba(mid))
+        baton(d, s, h * 30, r0 + 2, r1 - 2, 2.5, rgba(hi))
     # Minute track at the rim.
     for m in range(60):
         if m % 5 == 0:
             continue
         a, b = polar(CX, CY, 196, m * 6), polar(CX, CY, 201, m * 6)
-        d.line([(a[0] * s, a[1] * s), (b[0] * s, b[1] * s)], fill=(150, 150, 166, 255), width=s)
+        d.line([(a[0] * s, a[1] * s), (b[0] * s, b[1] * s)], fill=rgba(st["track"]), width=s)
 
 
-def subdial(d, s):
+def subdial(d, s, st):
     # Recessed ring: dark upper-left inner edge, light lower-right.
     box = [(SUB_CX - SUB_R) * s, (SUB_CY - SUB_R) * s, (SUB_CX + SUB_R) * s, (SUB_CY + SUB_R) * s]
-    d.arc(box, 135, 315, fill=(255, 255, 255, 200), width=3 * s)
-    d.arc(box, 315, 135, fill=(110, 110, 130, 200), width=3 * s)
+    d.arc(box, 135, 315, fill=st["bevel"][0], width=3 * s)
+    d.arc(box, 315, 135, fill=st["bevel"][1], width=3 * s)
     for m in range(60):
         long = m % 5 == 0
         r0 = SUB_R - (10 if long else 7)
         a, b = polar(SUB_CX, SUB_CY, r0, m * 6), polar(SUB_CX, SUB_CY, SUB_R - 4, m * 6)
         if m % 10 == 0:
             continue  # numerals instead
-        d.line([(a[0] * s, a[1] * s), (b[0] * s, b[1] * s)], fill=(70, 70, 86, 255),
+        d.line([(a[0] * s, a[1] * s), (b[0] * s, b[1] * s)], fill=rgba(st["sub_ink"]),
                width=int(1.5 * s) if long else s)
     font = ImageFont.truetype(FONT, 13 * s)
     for n in range(10, 70, 10):
         x, y = polar(SUB_CX, SUB_CY, SUB_R - 17, (n % 60) * 6)
-        d.text((x * s, y * s), str(n), font=font, fill=(60, 60, 76, 255), anchor="mm")
+        d.text((x * s, y * s), str(n), font=font, fill=rgba(st["sub_num"]), anchor="mm")
 
 
-def date_window(d, s):
+def date_window(d, s, st):
+    fill, lo, hi = st["date"]
     box = [(DATE_CX - DATE_R) * s, (DATE_CY - DATE_R) * s, (DATE_CX + DATE_R) * s, (DATE_CY + DATE_R) * s]
-    d.ellipse(box, fill=(244, 243, 248, 255))
-    d.arc(box, 135, 315, fill=(150, 150, 168, 255), width=2 * s)
-    d.arc(box, 315, 135, fill=(255, 255, 255, 255), width=2 * s)
+    d.ellipse(box, fill=rgba(fill))
+    d.arc(box, 135, 315, fill=rgba(lo), width=2 * s)
+    d.arc(box, 315, 135, fill=rgba(hi), width=2 * s)
 
 
-def brand(d, s):
+def brand(d, s, st):
     """Printed name between 12 o'clock and the center."""
     font = ImageFont.truetype(FONT, 30 * s)
-    d.text((CX * s, (CY - 88) * s), "RoRaRo", font=font, fill=(58, 58, 74, 255), anchor="mm")
+    d.text((CX * s, (CY - 88) * s), "RoRaRo", font=font, fill=rgba(st["brand"]), anchor="mm")
 
 
-def compose_dial():
-    base = Image.fromarray(texture().astype(np.uint8)).convert("RGBA")
-    base.alpha_composite(draw_layer(shadows, blur=2.5).transform(
+def compose_dial(st=SILVER):
+    def layer(fn, blur=0):
+        return draw_layer(lambda d, s: fn(d, s, st), blur)
+    base = Image.fromarray(st["texture"]().astype(np.uint8)).convert("RGBA")
+    base.alpha_composite(layer(shadows, blur=2.5).transform(
         (W, H), Image.AFFINE, (1, 0, -2.5, 0, 1, -2.5)))
-    base.alpha_composite(draw_layer(date_window))
-    base.alpha_composite(draw_layer(subdial))
-    base.alpha_composite(draw_layer(indices))
-    base.alpha_composite(draw_layer(brand))
+    base.alpha_composite(layer(date_window))
+    base.alpha_composite(layer(subdial))
+    base.alpha_composite(layer(indices))
+    base.alpha_composite(layer(brand))
     return base.convert("RGB")
 
 
@@ -169,7 +253,7 @@ def to_rgb565(img):
     return ((r << 11) | (g << 5) | b).astype("<u2").tobytes()
 
 
-def hand(length, width, tail):
+def hand(length, width, tail, st=SILVER):
     """Dauphine hand pointing up; pivot at the center of rotation."""
     pad = 4
     w = int(width + 2 * pad) | 1
@@ -185,22 +269,32 @@ def hand(length, width, tail):
     sc = lambda pts: [(x * s, y * s) for x, y in pts]
     # Soft symmetric halo so the hand reads on the light dial at any angle.
     halo = Image.new("RGBA", img.size, (0, 0, 0, 0))
-    ImageDraw.Draw(halo).polygon(sc([tip, right, tr, tl, left]), fill=(30, 30, 50, 120))
+    light, dark, line, glow = st["hand"]
+    ImageDraw.Draw(halo).polygon(sc([tip, right, tr, tl, left]), fill=rgba(glow))
     img.alpha_composite(halo.filter(ImageFilter.GaussianBlur(1.6 * s)))
     # Two facets with a ridge down the middle.
-    d.polygon(sc([tip, left, tl, (px, py + tail)]), fill=(236, 237, 244, 255))
-    d.polygon(sc([tip, right, tr, (px, py + tail)]), fill=(150, 152, 166, 255))
-    d.polygon(sc([tip, right, tr, tl, left]), outline=(80, 80, 96, 255), width=s)
+    d.polygon(sc([tip, left, tl, (px, py + tail)]), fill=rgba(light))
+    d.polygon(sc([tip, right, tr, (px, py + tail)]), fill=rgba(dark))
+    d.polygon(sc([tip, right, tr, tl, left]), outline=rgba(line), width=s)
     img = img.resize((w, h), Image.LANCZOS)
     a = np.asarray(img, dtype=np.uint8)
     bgra = a[..., [2, 1, 0, 3]].tobytes()
     return bgra, w, h, round(px), round(py)
 
 
+HANDS = {"hour": (112, 17, 16), "min": (178, 14, 20)}
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
-    with open(os.path.join(OUT, "guilloche_dial.bin"), "wb") as f:
-        f.write(to_rgb565(compose_dial()))
+    for st in STYLES:
+        dial = compose_dial(st)
+        with open(os.path.join(OUT, f"{st['prefix']}_dial.bin"), "wb") as f:
+            f.write(to_rgb565(dial))
+        for name, dims in HANDS.items():
+            with open(os.path.join(OUT, f"{st['prefix']}_{name}.bin"), "wb") as f:
+                f.write(hand(*dims, st)[0])
+        dial.save(f"/tmp/{st['prefix']}_preview.png")
 
     hdr = ["/* SPDX-License-Identifier: AGPL-3.0-or-later */",
            "/* Generated by tools/gen_faces.py, do not edit. */",
@@ -209,17 +303,14 @@ def main():
            f"#define GUILLOCHE_SUB_CX {SUB_CX:.0f}", f"#define GUILLOCHE_SUB_CY {SUB_CY:.0f}",
            f"#define GUILLOCHE_SUB_R {SUB_R}",
            f"#define GUILLOCHE_DATE_CX {DATE_CX:.0f}", f"#define GUILLOCHE_DATE_CY {DATE_CY:.0f}"]
-    for name, (length, width, tail) in {"hour": (112, 17, 16), "min": (178, 14, 20)}.items():
-        data, w, h, px, py = hand(length, width, tail)
-        with open(os.path.join(OUT, f"guilloche_{name}.bin"), "wb") as f:
-            f.write(data)
+    for name, dims in HANDS.items():
+        _, w, h, px, py = hand(*dims)
         up = name.upper()
         hdr += [f"#define GUILLOCHE_{up}_W {w}", f"#define GUILLOCHE_{up}_H {h}",
                 f"#define GUILLOCHE_{up}_PIVOT_X {px}", f"#define GUILLOCHE_{up}_PIVOT_Y {py}"]
     with open(os.path.join(OUT, "guilloche_assets.h"), "w") as f:
         f.write("\n".join(hdr) + "\n")
-    compose_dial().save("/tmp/guilloche_preview.png")
-    print("written to", OUT, "(preview: /tmp/guilloche_preview.png)")
+    print("written to", OUT, "(previews: /tmp/<style>_preview.png)")
 
 
 if __name__ == "__main__":

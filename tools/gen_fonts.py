@@ -7,39 +7,24 @@ Text is UTF-8 everywhere; a bitmap font can only hold a chosen set of
 Unicode code points, so the set is derived from what the watch must show:
 
   * printable ASCII (digits, SSIDs, passwords),
-  * the full alphabet of every supported language (LANG_LETTERS),
-  * every character that occurs in the translation table (main/i18n.c),
+  * the full alphabet of every supported language ("letters" in
+    i18n/<lang>.json),
+  * every character in the watch strings of i18n/<lang>.json,
   * common typography (dashes, quotes, ellipsis, euro, degree, arrows),
   * LVGL's LV_SYMBOL_* icons from FontAwesome.
 
-To add a language: add its letters below and its column in i18n.c, then
-rerun this script (needs node/npx). Characters outside the set render
-as blanks.
+Rerun after adding a language or characters (needs node/npx). Characters
+outside the set render as blanks.
 """
 
+import json
 import os
-import re
 import subprocess
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 SRC = os.path.join(ROOT, "managed_components", "lvgl__lvgl", "scripts", "built_in_font")
 OUT = os.path.join(ROOT, "main", "fonts")
 SIZES = (20, 24, 32)
-
-# Letters beyond ASCII, upper and lower case, per supported language.
-LANG_LETTERS = {
-    "en": "",
-    "en-US": "",
-    "nb": "ÆØÅæøåÉéÈèÊêÓóÒòÔôÜü",
-    "nn": "ÆØÅæøåÉéÈèÊêÓóÒòÔôÜü",
-    "is": "ÁáÐðÉéÍíÓóÚúÝýÞþÆæÖö",
-    "de": "ÄäÖöÜüßẞ",
-    "sv": "ÅåÄäÖöÉé",
-    "da": "ÆæØøÅåÉé",
-    "pl": "ĄąĆćĘęŁłŃńÓóŚśŹźŻż",
-    "nl": "ÁáÉéÍíÓóÚúËëÏïÖöÜüÈèĲĳ",
-    "fi": "ÄäÖöÅåŠšŽž",
-}
 
 TYPOGRAPHY = "–—‘’‚“”„«»‹›…•·°±×÷€£$¢%‰©®™←↑→↓"
 
@@ -52,17 +37,18 @@ SYMBOLS = ("61441,61448,61451,61452,61453,61457,61459,61461,61465,61468,61473,61
 
 
 def i18n_chars():
-    src = open(os.path.join(ROOT, "main", "i18n.c"), encoding="utf-8").read()
+    """Every non-ASCII character in the watch strings and language letters."""
+    src = os.path.join(ROOT, "i18n")
     chars = set()
-    for lit in re.findall(r'"((?:[^"\\]|\\.)*)"', src):
-        chars.update(c for c in lit if ord(c) > 0x7E)
+    for code in json.load(open(os.path.join(src, "languages.json"), encoding="utf-8")):
+        lang = json.load(open(os.path.join(src, code + ".json"), encoding="utf-8"))
+        for text in [lang["name"], lang.get("letters", ""), *lang.get("watch", {}).values()]:
+            chars.update(c for c in text if ord(c) > 0x7E)
     return chars
 
 
 def main():
     chars = set(TYPOGRAPHY) | i18n_chars()
-    for letters in LANG_LETTERS.values():
-        chars.update(letters)
     extra = "".join(sorted(chars))
     print(f"{len(extra)} code points beyond ASCII: {extra}")
 

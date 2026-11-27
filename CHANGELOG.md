@@ -8,7 +8,22 @@ number is bumped automatically by every firmware build (see `README.md`).
 
 ## [Unreleased]
 
+### Added
+
+- *Rose gold* watch face (id `rose`): the guilloché layout with a warm,
+  shaded rose-gold dial and matching hands.
+- 20 new languages: Spanish, Portuguese, Italian, Latin, Basque, Hungarian,
+  Estonian, Latvian, Lithuanian, Czech, Slovak, Slovenian, Croatian,
+  Serbian (Cyrillic), Bosnian, Macedonian, Russian, Ukrainian, Belarusian
+  and Bulgarian, with flags on the watch. The language chooser opens
+  scrolled to the current language.
+
 ### Changed
+
+- Translations for the watch, the Android app and the web page now come
+  from one place, `i18n/<code>.json`; `tools/gen_i18n.py` generates
+  `main/i18n_table.c`, the Android resources and the web page's table.
+  `tools/gen_android_strings.py` is gone.
 
 - Navigation: the app list now lives to the left of the watch face. Swipe
   right on the face to open it, swipe left to go back. Settings moved from

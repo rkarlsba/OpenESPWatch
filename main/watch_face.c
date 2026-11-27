@@ -20,6 +20,7 @@ static const char *TAG = "watch_face";
 
 static const face_def_t *const s_faces[] = {
     &face_guilloche,
+    &face_rose,
     &face_classic,
 };
 #define NFACES (int)(sizeof(s_faces) / sizeof(s_faces[0]))

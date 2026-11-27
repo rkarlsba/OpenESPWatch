@@ -78,6 +78,109 @@ def stars_and_stripes():
     return 19, 13, draw
 
 
+def with_shield(base, fill, border, inner=None, x=1.1):
+    """A tricolour with a small coat-of-arms shield near the hoist."""
+    _, _, draw0 = base
+
+    def draw(d, sx, sy):
+        draw0(d, sx, sy)
+        l, r, t, m, b = (x - 0.38) * sx, (x + 0.38) * sx, 0.45 * sy, 1.15 * sy, 1.55 * sy
+        pts = [(l, t), (r, t), (r, m), ((l + r) / 2, b), (l, m)]
+        d.polygon(pts, fill=fill, outline=border, width=max(1, int(0.05 * sx)))
+        if inner:
+            inner(d, sx, sy, l, r, t, b)
+    return 3, 2, draw
+
+
+def white_cross(d, sx, sy, l, r, t, b):
+    cx, w = (l + r) / 2, (r - l) * 0.12
+    d.rectangle([cx - w, t + 0.12 * sy, cx + w, b - 0.2 * sy], fill=WHITE)
+    d.rectangle([l + 0.12 * sx, t + 0.35 * sy, r - 0.12 * sx, t + 0.35 * sy + 2 * w], fill=WHITE)
+
+
+def checkers(d, sx, sy, l, r, t, b):
+    n = 5
+    cw, ch = (r - l) / n, (b - t) * 0.75 / n
+    for i in range(n):
+        for j in range(n):
+            if (i + j) % 2 == 0:
+                d.rectangle([l + i * cw, t + j * ch, l + (i + 1) * cw, t + (j + 1) * ch], fill=RED)
+
+
+def czech(d, sx, sy):
+    d.rectangle([0, 0, 3 * sx, sy], fill=WHITE)
+    d.rectangle([0, sy, 3 * sx, 2 * sy], fill=(215, 20, 26))
+    d.polygon([(0, 0), (1.5 * sx, sy), (0, 2 * sy)], fill=(17, 69, 126))
+
+
+def portugal(d, sx, sy):
+    d.rectangle([0, 0, 1.2 * sx, 2 * sy], fill=(4, 106, 56))
+    d.rectangle([1.2 * sx, 0, 3 * sx, 2 * sy], fill=(218, 41, 28))
+    d.ellipse([0.8 * sx, 0.6 * sy, 1.6 * sx, 1.4 * sy], fill=(255, 225, 0))
+    d.ellipse([0.98 * sx, 0.78 * sy, 1.42 * sx, 1.24 * sy], fill=(218, 41, 28))
+
+
+def vatican(d, sx, sy):
+    """Latin: the Holy See, the one state where it is still official."""
+    d.rectangle([0, 0, 1.5 * sx, 2 * sy], fill=(255, 224, 0))
+    d.rectangle([1.5 * sx, 0, 3 * sx, 2 * sy], fill=WHITE)
+    d.line([(2.0 * sx, 0.6 * sy), (2.5 * sx, 1.4 * sy)], fill=(200, 160, 40), width=max(1, int(0.12 * sx)))
+    d.line([(2.5 * sx, 0.6 * sy), (2.0 * sx, 1.4 * sy)], fill=(160, 160, 170), width=max(1, int(0.12 * sx)))
+
+
+def ikurrina(d, sx, sy):
+    d.rectangle([0, 0, 3 * sx, 2 * sy], fill=(213, 43, 30))
+    d.line([(0, 0), (3 * sx, 2 * sy)], fill=(0, 155, 72), width=int(0.3 * sy))
+    d.line([(0, 2 * sy), (3 * sx, 0)], fill=(0, 155, 72), width=int(0.3 * sy))
+    d.rectangle([1.4 * sx, 0, 1.6 * sx, 2 * sy], fill=WHITE)
+    d.rectangle([0, 0.9 * sy, 3 * sx, 1.1 * sy], fill=WHITE)
+
+
+def bosnia(d, sx, sy):
+    d.rectangle([0, 0, 3 * sx, 2 * sy], fill=(0, 35, 149))
+    d.polygon([(0.75 * sx, 0), (2.25 * sx, 0), (2.25 * sx, 2 * sy)], fill=(254, 203, 0))
+    for i in range(7):
+        x, y = (0.55 + i * 0.25) * sx, (0.1 + i * 0.28) * sy
+        r = 0.08 * sx
+        d.ellipse([x - r, y - r, x + r, y + r], fill=WHITE)
+
+
+def macedonia(d, sx, sy):
+    import math
+    gold = (248, 224, 30)
+    d.rectangle([0, 0, 3 * sx, 2 * sy], fill=(206, 32, 39))
+    cx, cy = 1.5 * sx, sy
+    for i in range(8):
+        a = math.radians(i * 45 + 22.5)
+        w = math.radians(9)
+        far = 2.2 * sx
+        d.polygon([(cx, cy), (cx + far * math.cos(a - w), cy + far * math.sin(a - w)),
+                   (cx + far * math.cos(a + w), cy + far * math.sin(a + w))], fill=gold)
+    r = 0.32 * sy
+    d.ellipse([cx - r * 1.25, cy - r * 1.25, cx + r * 1.25, cy + r * 1.25], fill=(206, 32, 39))
+    d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=gold)
+
+
+def belarus(d, sx, sy):
+    d.rectangle([0, 0, 3 * sx, 4 / 3 * sy], fill=(200, 49, 62))
+    d.rectangle([0, 4 / 3 * sy, 3 * sx, 2 * sy], fill=(0, 122, 61))
+    d.rectangle([0, 0, 0.33 * sx, 2 * sy], fill=WHITE)
+    for i in range(6):
+        y = (i + 0.5) / 6 * 2 * sy
+        h = 0.12 * sy
+        d.polygon([(0.165 * sx, y - h), (0.28 * sx, y), (0.165 * sx, y + h), (0.05 * sx, y)], fill=(200, 49, 62))
+
+
+def latvia(d, sx, sy):
+    car = (158, 48, 57)
+    d.rectangle([0, 0, 3 * sx, 2 * sy], fill=car)
+    d.rectangle([0, 0.8 * sy, 3 * sx, 1.2 * sy], fill=WHITE)
+
+
+TRI_SK = stripes([WHITE, (11, 78, 162), (238, 28, 37)])
+TRI_SI = stripes([WHITE, (0, 93, 164), (237, 28, 36)])
+TRI_HR = stripes([(255, 0, 0), WHITE, (23, 23, 150)])
+
 FLAGS = {
     "en": union_jack(),
     "en-US": stars_and_stripes(),
@@ -90,6 +193,26 @@ FLAGS = {
     "pl": stripes([WHITE, (220, 20, 60)]),
     "nl": stripes([(174, 28, 40), WHITE, (33, 70, 139)]),
     "fi": nordic(18, 11, WHITE, (0, 47, 108), 6.5, 3),
+    "es": stripes([(170, 21, 27), (241, 191, 0), (241, 191, 0), (170, 21, 27)]),
+    "pt": (3, 2, portugal),
+    "it": stripes([(0, 146, 70), WHITE, (206, 43, 55)], vertical=True),
+    "la": (3, 2, vatican),
+    "eu": (3, 2, ikurrina),
+    "hu": stripes([(205, 42, 62), WHITE, (67, 111, 77)]),
+    "et": stripes([(0, 114, 206), (0, 0, 0), WHITE]),
+    "lv": (3, 2, latvia),
+    "lt": stripes([(253, 185, 19), (0, 106, 68), (193, 39, 45)]),
+    "cs": (3, 2, czech),
+    "sk": with_shield(TRI_SK, (238, 28, 37), WHITE, white_cross),
+    "sl": with_shield(TRI_SI, (0, 93, 164), (237, 28, 36), x=0.9),
+    "hr": with_shield(TRI_HR, WHITE, (23, 23, 150), checkers, x=1.5),
+    "sr": stripes([(198, 54, 60), (12, 64, 118), WHITE]),
+    "bs": (3, 2, bosnia),
+    "mk": (3, 2, macedonia),
+    "ru": stripes([WHITE, (0, 57, 166), (213, 43, 30)]),
+    "uk": stripes([(0, 87, 183), (255, 215, 0)]),
+    "be": (3, 2, belarus),
+    "bg": stripes([WHITE, (0, 150, 110), (214, 38, 18)]),
 }
 
 

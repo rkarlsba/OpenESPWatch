@@ -113,32 +113,20 @@ object WatchProtocol {
     /** Watch face ids and language codes the app knows names for. */
     const val FACE_CLASSIC = "classic"
     const val FACE_GUILLOCHE = "guilloche"
-    val LANGUAGES = listOf("en", "en-US", "nb", "nn", "is", "de", "sv", "da", "pl", "nl", "fi")
+    const val FACE_ROSE = "rose"
+    val LANGUAGES = Languages.CODES
 
     /** Translated name of a watch face, or null for unknown ids (show the raw id). */
     @StringRes
     fun faceName(id: String): Int? = when (id) {
         FACE_CLASSIC -> R.string.face_classic
         FACE_GUILLOCHE -> R.string.face_guilloche
+        FACE_ROSE -> R.string.face_rose
         else -> null
     }
 
     /** A language's name in that language, or null for unknown codes (show the raw code). */
-    @StringRes
-    fun languageName(code: String): Int? = when (code) {
-        "en" -> R.string.lang_en
-        "en-US" -> R.string.lang_en_US
-        "nb" -> R.string.lang_nb
-        "nn" -> R.string.lang_nn
-        "is" -> R.string.lang_is
-        "de" -> R.string.lang_de
-        "sv" -> R.string.lang_sv
-        "da" -> R.string.lang_da
-        "pl" -> R.string.lang_pl
-        "nl" -> R.string.lang_nl
-        "fi" -> R.string.lang_fi
-        else -> null
-    }
+    fun languageName(code: String): String? = Languages.NAMES[code]
 
     /** Translated name of a units id from the watch, or null if unknown. */
     @StringRes
@@ -157,19 +145,7 @@ object WatchProtocol {
     }
 
     /** Unicode flag for a language, or "" if there is none. */
-    fun languageFlag(code: String): String = when (code) {
-        "en" -> "🇬🇧"
-        "en-US" -> "🇺🇸"
-        "nb", "nn" -> "🇳🇴"
-        "is" -> "🇮🇸"
-        "de" -> "🇩🇪"
-        "sv" -> "🇸🇪"
-        "da" -> "🇩🇰"
-        "pl" -> "🇵🇱"
-        "nl" -> "🇳🇱"
-        "fi" -> "🇫🇮"
-        else -> ""
-    }
+    fun languageFlag(code: String): String = Languages.FLAGS[code].orEmpty()
 
     data class WatchSettings(
         val face: String,

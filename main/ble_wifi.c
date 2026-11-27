@@ -128,7 +128,7 @@ static int write_creds(struct os_mbuf *om)
 static int settings_access(struct ble_gatt_access_ctxt *ctxt)
 {
     if (ctxt->op == BLE_GATT_ACCESS_OP_READ_CHR) {
-        char out[320];
+        static char out[512];
         int n = snprintf(out, sizeof(out), "face=%s\nlang=%s\nfaces=", settings_face(), settings_lang());
         for (int i = 0; i < watch_face_count() && n < (int)sizeof(out); i++) {
             n += snprintf(out + n, sizeof(out) - n, "%s%s", i ? "," : "", watch_face_id(i));

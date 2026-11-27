@@ -77,6 +77,7 @@ void ui_chooser_show(const char *title, int count, const char *(*label)(int),
     lv_obj_set_flex_grow(list, 1);
     lv_obj_set_style_bg_opa(list, LV_OPA_TRANSP, 0);
     lv_obj_set_style_border_width(list, 0, 0);
+    lv_obj_t *cur_btn = NULL;
     for (int i = 0; i < count; i++) {
         char text[64];
         snprintf(text, sizeof(text), "%s%s", label(i), i == current ? "  " LV_SYMBOL_OK : "");
@@ -86,5 +87,13 @@ void ui_chooser_show(const char *title, int count, const char *(*label)(int),
         lv_obj_set_style_bg_color(btn, lv_color_hex(i == current ? 0x2C2C3A : 0x1C1C22), 0);
         lv_obj_set_style_text_color(btn, lv_color_white(), 0);
         lv_obj_add_event_cb(btn, pick_cb, LV_EVENT_CLICKED, (void *)(intptr_t)i);
+        if (i == current) {
+            cur_btn = btn;
+        }
+    }
+    /* Long lists (languages) open scrolled to the current choice. */
+    if (cur_btn) {
+        lv_obj_update_layout(s_popup);
+        lv_obj_scroll_to_view(cur_btn, LV_ANIM_OFF);
     }
 }

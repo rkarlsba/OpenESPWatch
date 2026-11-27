@@ -5,8 +5,8 @@ Open firmware for the
 smartwatch, written in plain ESP-IDF with LVGL 9, plus a small Android
 companion app and a Web Bluetooth page.
 
-- Analog watch faces (*guilloche* and *classic*), date, tap the date for a
-  calendar.
+- Analog watch faces (*guilloche* in silver or rose gold, and *classic*),
+  date, tap the date for a calendar.
 - Time sync over Bluetooth LE (Current Time Service), kept in the
   PCF85063 RTC. No network needed.
 - Optional Wi-Fi: off, always on, or a short periodic sync (NTP time and
@@ -17,9 +17,13 @@ companion app and a Web Bluetooth page.
   Settings.
 - Wrist-raise wake (QMI8658), screen timeout, buttons (BOOT = home,
   PWR = screen on/off).
-- 11 languages: English (UK, default), English (US), Norwegian Bokmål,
-  Norwegian Nynorsk, Icelandic, German, Swedish, Danish, Polish, Dutch and
-  Finnish. Units follow the language or can be set explicitly.
+- 31 languages: English (UK, default), English (US), Norwegian Bokmål,
+  Norwegian Nynorsk, Icelandic, German, Swedish, Danish, Polish, Dutch,
+  Finnish, Spanish, Portuguese, Italian, Latin, Basque, Hungarian,
+  Estonian, Latvian, Lithuanian, Czech, Slovak, Slovenian, Croatian,
+  Serbian, Bosnian, Macedonian, Russian, Ukrainian, Belarusian and
+  Bulgarian. All translations live in `i18n/<code>.json`. Units follow the
+  language or can be set explicitly.
 
 Licence: **AGPL-3.0-or-later** (see `LICENSE`).
 
@@ -130,13 +134,13 @@ uses whatever version is in the file when it is built.
 
 | Script | Purpose |
 |---|---|
+| `tools/gen_i18n.py` | Generates the watch, Android and web translation tables from `i18n/<lang>.json`. |
 | `tools/gen_fonts.py` | Builds `main/fonts/` with exactly the characters the languages need (`lv_font_conv --no-compress`). Rerun after adding strings. |
-| `tools/gen_faces.py` | Renders the *guilloche* watch-face bitmaps. |
+| `tools/gen_faces.py` | Renders the bitmaps for the *guilloche* faces (silver and rose gold). |
 | `tools/gen_ui_icons.py` | Flags, app icons and weather icons for the watch. |
 | `tools/gen_icon.py` | The Android launcher icon. |
 | `tools/pack_assets.py` | Packs bitmaps into `build/assets.bin` (run by CMake). |
 | `tools/build_info.cmake` | Version bump and `build_info.h` (run by CMake). |
-| `tools/gen_android_strings.py` | Generates the Android `values*/strings.xml` for all languages. |
 | `tools/ble_sync.py` | Sets the watch time from a computer over BLE. |
 
 ### Adding things
@@ -148,10 +152,11 @@ uses whatever version is in the file when it is built.
 - **App:** add `main/apps/app_<name>.c` exporting a `watch_app_t` (see
   `main/ui_apps.h`), list it in `s_apps` in `main/ui_apps.c`, and draw an
   icon in `tools/gen_ui_icons.py`.
-- **Language:** add a column in `main/i18n.c`, the alphabet in
-  `LANG_LETTERS` in `tools/gen_fonts.py`, a flag in
-  `tools/gen_ui_icons.py`, a column in `tools/gen_android_strings.py` and
-  a block in `web/index.html`; then rerun the generators.
+- **Language:** add `i18n/<code>.json` (copy `i18n/en.json`: native
+  name, flag, extra letters and the watch, Android and web strings) and the
+  code in `i18n/languages.json`, draw a flag in `tools/gen_ui_icons.py`,
+  then run `tools/gen_i18n.py`, `tools/gen_fonts.py` and
+  `tools/gen_ui_icons.py`.
 
 ---
 

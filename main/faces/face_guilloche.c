@@ -1,7 +1,8 @@
 /* SPDX-License-Identifier: AGPL-3.0-or-later */
 /*
- * "guilloche": light textured dial with applied baton indices, dauphine
- * hands, small seconds at 6 and a date window at 3.
+ * "guilloche" and "rose": textured dial with applied baton indices,
+ * dauphine hands, small seconds at 6 and a date window at 3. The two share
+ * the layout and differ in colour: pale silver and warm rose gold.
  *
  * The dial and hands are pre-rendered by tools/gen_faces.py and read from
  * the storage partition (assets.c); only the hands, the small-seconds hand
@@ -22,6 +23,21 @@
 #define CX (GUILLOCHE_DIAL_W / 2)
 #define CY (GUILLOCHE_DIAL_H / 2)
 #define SUB_HAND_LEN (GUILLOCHE_SUB_R - 12)
+
+typedef struct {
+    const char *dial, *hour, *min;   /* asset names */
+    uint32_t date, sec, cap, cap_border, pin;
+} style_t;
+
+static const style_t s_silver = {
+    "guilloche_dial", "guilloche_hour", "guilloche_min",
+    .date = 0x4A4A58, .sec = 0x2E2E3A, .cap = 0xD8D9E2, .cap_border = 0x60606E, .pin = 0x2E2E3A,
+};
+
+static const style_t s_rose = {
+    "rose_dial", "rose_hour", "rose_min",
+    .date = 0x5C3628, .sec = 0x50301E, .cap = 0xECC4AC, .cap_border = 0x6E402E, .pin = 0x3C2218,
+};
 
 static lv_image_dsc_t s_dial_dsc, s_hour_dsc, s_min_dsc;
 static lv_obj_t *s_hour, *s_min, *s_sec, *s_date;
@@ -68,10 +84,9 @@ static lv_obj_t *make_dot(lv_obj_t *root, int cx, int cy, int d, uint32_t fill, 
     return o;
 }
 
-static bool available(void)
+static bool available(const style_t *st)
 {
-    return assets_get("guilloche_dial", NULL) && assets_get("guilloche_hour", NULL) &&
-           assets_get("guilloche_min", NULL);
+    return assets_get(st->dial, NULL) && assets_get(st->hour, NULL) && assets_get(st->min, NULL);
 }
 
 static void date_click_cb(lv_event_t *e)
@@ -80,11 +95,11 @@ static void date_click_cb(lv_event_t *e)
     calendar_open();
 }
 
-static void create(lv_obj_t *root)
+static void create(lv_obj_t *root, const style_t *st)
 {
-    const uint8_t *dial_start = assets_get("guilloche_dial", NULL);
-    const uint8_t *hour_start = assets_get("guilloche_hour", NULL);
-    const uint8_t *min_start = assets_get("guilloche_min", NULL);
+    const uint8_t *dial_start = assets_get(st->dial, NULL);
+    const uint8_t *hour_start = assets_get(st->hour, NULL);
+    const uint8_t *min_start = assets_get(st->min, NULL);
     init_dsc(&s_dial_dsc, dial_start, GUILLOCHE_DIAL_W, GUILLOCHE_DIAL_H, LV_COLOR_FORMAT_RGB565, 2);
     init_dsc(&s_hour_dsc, hour_start, GUILLOCHE_HOUR_W, GUILLOCHE_HOUR_H, LV_COLOR_FORMAT_ARGB8888, 4);
     init_dsc(&s_min_dsc,  min_start,  GUILLOCHE_MIN_W,  GUILLOCHE_MIN_H,  LV_COLOR_FORMAT_ARGB8888, 4);
@@ -96,7 +111,7 @@ static void create(lv_obj_t *root)
 
     s_date = lv_label_create(root);
     lv_obj_set_style_text_font(s_date, &watch_font_24, 0);
-    lv_obj_set_style_text_color(s_date, lv_color_hex(0x4A4A58), 0);
+    lv_obj_set_style_text_color(s_date, lv_color_hex(st->date), 0);
     lv_obj_set_style_text_align(s_date, LV_TEXT_ALIGN_CENTER, 0);
     lv_obj_set_width(s_date, 44);
     lv_label_set_text(s_date, "");
@@ -109,16 +124,16 @@ static void create(lv_obj_t *root)
     /* Small seconds hand with a short counterweight tail. */
     s_sec = lv_line_create(root);
     lv_obj_set_style_line_width(s_sec, 2, 0);
-    lv_obj_set_style_line_color(s_sec, lv_color_hex(0x2E2E3A), 0);
+    lv_obj_set_style_line_color(s_sec, lv_color_hex(st->sec), 0);
     lv_obj_set_style_line_rounded(s_sec, true, 0);
     lv_obj_remove_flag(s_sec, LV_OBJ_FLAG_CLICKABLE);
-    make_dot(root, GUILLOCHE_SUB_CX, GUILLOCHE_SUB_CY, 7, 0x2E2E3A, 0);
+    make_dot(root, GUILLOCHE_SUB_CX, GUILLOCHE_SUB_CY, 7, st->sec, 0);
 
     s_hour = make_hand(root, &s_hour_dsc, GUILLOCHE_HOUR_PIVOT_X, GUILLOCHE_HOUR_PIVOT_Y);
     s_min  = make_hand(root, &s_min_dsc,  GUILLOCHE_MIN_PIVOT_X,  GUILLOCHE_MIN_PIVOT_Y);
 
-    make_dot(root, CX, CY, 16, 0xD8D9E2, 0x60606E);
-    make_dot(root, CX, CY, 5, 0x2E2E3A, 0);
+    make_dot(root, CX, CY, 16, st->cap, st->cap_border);
+    make_dot(root, CX, CY, 5, st->pin, 0);
 
     s_last_min_step = s_last_hour_step = s_last_mday = -1;
 }
@@ -154,11 +169,25 @@ static void destroy(void)
     s_hour = s_min = s_sec = s_date = NULL;
 }
 
+static bool silver_available(void) { return available(&s_silver); }
+static void silver_create(lv_obj_t *root) { create(root, &s_silver); }
+static bool rose_available(void) { return available(&s_rose); }
+static void rose_create(lv_obj_t *root) { create(root, &s_rose); }
+
 const face_def_t face_guilloche = {
     .id = "guilloche",
     .name = S_FACE_GUILLOCHE,
-    .available = available,
-    .create = create,
+    .available = silver_available,
+    .create = silver_create,
+    .update = update,
+    .destroy = destroy,
+};
+
+const face_def_t face_rose = {
+    .id = "rose",
+    .name = S_FACE_ROSE,
+    .available = rose_available,
+    .create = rose_create,
     .update = update,
     .destroy = destroy,
 };
