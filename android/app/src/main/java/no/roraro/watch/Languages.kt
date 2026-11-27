@@ -25,6 +25,12 @@ object Languages {
         "et",
         "lv",
         "lt",
+        "cs",
+        "sk",
+        "sl",
+        "hr",
+        "sr",
+        "bs",
     )
 
     val NAMES = mapOf(
@@ -48,6 +54,12 @@ object Languages {
         "et" to "Eesti",
         "lv" to "Latviešu",
         "lt" to "Lietuvių",
+        "cs" to "Čeština",
+        "sk" to "Slovenčina",
+        "sl" to "Slovenščina",
+        "hr" to "Hrvatski",
+        "sr" to "Српски",
+        "bs" to "Bosanski",
     )
 
     val FLAGS = mapOf(
@@ -71,5 +83,11 @@ object Languages {
         "et" to "🇪🇪",
         "lv" to "🇱🇻",
         "lt" to "🇱🇹",
+        "cs" to "🇨🇿",
+        "sk" to "🇸🇰",
+        "sl" to "🇸🇮",
+        "hr" to "🇭🇷",
+        "sr" to "🇷🇸",
+        "bs" to "🇧🇦",
     )
 }
