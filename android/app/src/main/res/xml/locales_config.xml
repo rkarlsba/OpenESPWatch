@@ -27,4 +27,9 @@
     <locale android:name="hr" />
     <locale android:name="sr" />
     <locale android:name="bs" />
+    <locale android:name="mk" />
+    <locale android:name="ru" />
+    <locale android:name="uk" />
+    <locale android:name="be" />
+    <locale android:name="bg" />
 </locale-config>
