@@ -40,7 +40,7 @@
     <string name="error_unknown">tuntematon virhe</string>
     <string name="face_classic">Klassinen</string>
     <string name="face_guilloche">Guilloché</string>
-    <string name="face_rose">Ruusukulta</string>
+    <string name="face_sunburst">Aurinkokuvio</string>
     <string name="find_watch">Etsi ja yhdistä kello</string>
     <string name="grant_permission">Salli käyttö</string>
     <string name="hidden_ssid">Verkon nimi (SSID)</string>
@@ -52,8 +52,19 @@
     <string name="no_networks">Kello ei löytänyt verkkoja.</string>
     <string name="no_watch_yet">Sovellukseen ei ole vielä yhdistetty kelloa.</string>
     <string name="not_synced_yet">Ei vielä synkronoitu</string>
+    <string name="notify_apps">Sovellukset: %1$s</string>
+    <string name="notify_choose_apps">Valitse sovellukset</string>
+    <string name="notify_grant_access">Salli ilmoitusten käyttö</string>
+    <string name="notify_hint">Valittujen sovellusten viestit näkyvät kellossa. Ne kulkevat paritetun Bluetooth-yhteyden kautta ja säilyvät vain kellon muistissa.</string>
+    <string name="notify_need_access">Sovellus tarvitsee ilmoitusten käyttöoikeuden viestien välittämiseen.</string>
     <string name="other_network">Muu tai piilotettu verkko…</string>
     <string name="pairing_hint">Ensimmäisellä kerralla puhelin pyytää pariliitosta: tarkista, että koodi täsmää, ja napauta kellosta Kyllä.</string>
+    <string name="palette_anthracite">Antrasiitti</string>
+    <string name="palette_blue">Sininen</string>
+    <string name="palette_champagne">Samppanja</string>
+    <string name="palette_green">Vihreä</string>
+    <string name="palette_rose">Ruusukulta</string>
+    <string name="palette_silver">Hopea</string>
     <string name="password_for">Verkon %1$s salasana</string>
     <string name="presence_synced_no_time">%1$s (kellossa ei ollut aikaa)</string>
     <string name="presence_synced_offset">%1$s (poikkeama %2$d s)</string>
@@ -61,6 +72,7 @@
     <string name="save_and_connect">Tallenna ja yhdistä</string>
     <string name="scan">Hae</string>
     <string name="section_diag">Diagnostiikka</string>
+    <string name="section_notifications">Ilmoitukset</string>
     <string name="section_watch">Kello</string>
     <string name="section_weather">Sää</string>
     <string name="section_wifi">Kellon Wi-Fi</string>
@@ -94,6 +106,7 @@
     <string name="watch_address">Kello: %1$s</string>
     <string name="watch_face">Kellotaulu</string>
     <string name="watch_language">Kellon kieli</string>
+    <string name="watch_palette">Kellotaulun väri</string>
     <string name="watch_units">Yksiköt</string>
     <string name="weather_grant_location">Salli sijainti</string>
     <string name="weather_last">%1$s, haettu %2$s</string>

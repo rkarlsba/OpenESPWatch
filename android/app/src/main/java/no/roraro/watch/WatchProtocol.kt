@@ -27,6 +27,8 @@ object WatchProtocol {
     val DIAG: UUID = watchUuid(7)
     /** Weather forecast pushed to the watch (see Weather.kt); needs pairing. */
     val WEATHER: UUID = watchUuid(8)
+    /** Phone notification shown on the watch (see notify.c); needs pairing. */
+    val NOTIFICATION: UUID = watchUuid(9)
 
     private fun watchUuid(n: Int): UUID =
         UUID.fromString("7a3f%04x-5c1e-4b6e-9d2a-726f7261726f".format(n))
@@ -113,7 +115,7 @@ object WatchProtocol {
     /** Watch face ids and language codes the app knows names for. */
     const val FACE_CLASSIC = "classic"
     const val FACE_GUILLOCHE = "guilloche"
-    const val FACE_ROSE = "rose"
+    const val FACE_SUNBURST = "sunburst"
     val LANGUAGES = Languages.CODES
 
     /** Translated name of a watch face, or null for unknown ids (show the raw id). */
@@ -121,7 +123,19 @@ object WatchProtocol {
     fun faceName(id: String): Int? = when (id) {
         FACE_CLASSIC -> R.string.face_classic
         FACE_GUILLOCHE -> R.string.face_guilloche
-        FACE_ROSE -> R.string.face_rose
+        FACE_SUNBURST -> R.string.face_sunburst
+        else -> null
+    }
+
+    /** Translated name of a dial colour, or null for unknown ids (show the raw id). */
+    @StringRes
+    fun paletteName(id: String): Int? = when (id) {
+        "silver" -> R.string.palette_silver
+        "rose" -> R.string.palette_rose
+        "champagne" -> R.string.palette_champagne
+        "blue" -> R.string.palette_blue
+        "green" -> R.string.palette_green
+        "anthracite" -> R.string.palette_anthracite
         else -> null
     }
 
@@ -154,6 +168,8 @@ object WatchProtocol {
         val langs: List<String>,
         val firmware: String = "",
         val units: String = "",
+        val palette: String = "",
+        val palettes: List<String> = emptyList(),
         val unitsList: List<String> = emptyList(),
     )
 
@@ -174,6 +190,8 @@ object WatchProtocol {
             firmware = kv["fw"].orEmpty(),
             units = kv["units"].orEmpty(),
             unitsList = list("units_list"),
+            palette = kv["palette"].orEmpty(),
+            palettes = list("palettes"),
         )
     }
 
@@ -183,6 +201,19 @@ object WatchProtocol {
             val i = line.indexOf('=')
             if (i <= 0) null else line.substring(0, i) to line.substring(i + 1)
         }.toMap(LinkedHashMap())
+
+    /** "app\tsender\ttext", trimmed so it fits the watch's 512-byte buffer. */
+    fun notificationPayload(app: String, sender: String, text: String): ByteArray {
+        fun clean(s: String, max: Int): String {
+            val t = s.replace('\t', ' ').trim()
+            var out = t
+            while (out.toByteArray(Charsets.UTF_8).size > max) {
+                out = out.substring(0, out.offsetByCodePoints(out.length, -1))
+            }
+            return if (out.length < t.length) out.trimEnd() + "…" else out
+        }
+        return (clean(app, 28) + "\t" + clean(sender, 90) + "\t" + clean(text, 380)).toByteArray(Charsets.UTF_8)
+    }
 
     fun settingPayload(key: String, value: String): ByteArray = "$key=$value".toByteArray(Charsets.UTF_8)
 

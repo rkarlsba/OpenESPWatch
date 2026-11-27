@@ -182,3 +182,87 @@ fun PlacePicker(ctx: Context, enabled: Boolean, onChanged: () -> Unit, onError: 
         }, enabled = enabled) { Text(stringResource(R.string.weather_use_phone)) }
     }
 }
+
+/**
+ * Notifications forwarded to the watch: on/off, the system's notification
+ * access, and which apps (Signal by default).
+ */
+@Composable
+fun NotificationsSection(ctx: Context) {
+    var enabled by remember { mutableStateOf(NotificationRelay.enabled(ctx)) }
+    var apps by remember { mutableStateOf(NotificationRelay.apps(ctx)) }
+    var access by remember { mutableStateOf(NotificationRelay.accessGranted(ctx)) }
+    var picking by remember { mutableStateOf(false) }
+    val lifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current
+    // Re-check access when returning from the system settings.
+    androidx.compose.runtime.DisposableEffect(lifecycle) {
+        val obs = androidx.lifecycle.LifecycleEventObserver { _, e ->
+            if (e == androidx.lifecycle.Lifecycle.Event.ON_RESUME) access = NotificationRelay.accessGranted(ctx)
+        }
+        lifecycle.lifecycle.addObserver(obs)
+        onDispose { lifecycle.lifecycle.removeObserver(obs) }
+    }
+    val pm = ctx.packageManager
+    fun label(pkg: String) = runCatching {
+        pm.getApplicationLabel(pm.getApplicationInfo(pkg, 0)).toString()
+    }.getOrDefault(if (pkg == NotificationRelay.SIGNAL) "Signal" else pkg)
+
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Text(stringResource(R.string.section_notifications), style = MaterialTheme.typography.titleLarge,
+            modifier = Modifier.weight(1f))
+        Switch(enabled, { enabled = it; NotificationRelay.setEnabled(ctx, it) })
+    }
+    Text(stringResource(R.string.notify_hint), style = MaterialTheme.typography.bodySmall)
+    if (!enabled) return
+    if (!access) {
+        Text(stringResource(R.string.notify_need_access), style = MaterialTheme.typography.bodyMedium)
+        OutlinedButton({
+            ctx.startActivity(android.content.Intent(android.provider.Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS))
+        }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.notify_grant_access)) }
+    }
+    val names = apps.map(::label).sorted().joinToString(", ").ifEmpty { "–" }
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Text(stringResource(R.string.notify_apps, names), Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
+        TextButton({ picking = true }) { Text(stringResource(R.string.notify_choose_apps)) }
+    }
+    if (picking) {
+        AppPicker(ctx, apps, onDone = { chosen ->
+            picking = false
+            if (chosen != null) { apps = chosen; NotificationRelay.setApps(ctx, chosen) }
+        })
+    }
+}
+
+@Composable
+private fun AppPicker(ctx: Context, selected: Set<String>, onDone: (Set<String>?) -> Unit) {
+    val pm = ctx.packageManager
+    val all = remember {
+        val launcher = android.content.Intent(android.content.Intent.ACTION_MAIN)
+            .addCategory(android.content.Intent.CATEGORY_LAUNCHER)
+        pm.queryIntentActivities(launcher, 0)
+            .map { it.activityInfo.packageName to it.loadLabel(pm).toString() }
+            .distinctBy { it.first }
+            .filter { it.first != ctx.packageName }
+            .sortedWith(compareBy({ it.first !in selected }, { it.second.lowercase() }))
+    }
+    var chosen by remember { mutableStateOf(selected) }
+    androidx.compose.material3.AlertDialog(
+        onDismissRequest = { onDone(null) },
+        title = { Text(stringResource(R.string.notify_choose_apps)) },
+        text = {
+            androidx.compose.foundation.lazy.LazyColumn {
+                items(all.size) { i ->
+                    val (pkg, name) = all[i]
+                    Row(Modifier.fillMaxWidth().clickable {
+                        chosen = if (pkg in chosen) chosen - pkg else chosen + pkg
+                    }, verticalAlignment = Alignment.CenterVertically) {
+                        androidx.compose.material3.Checkbox(pkg in chosen, null)
+                        Text(name)
+                    }
+                }
+            }
+        },
+        confirmButton = { TextButton({ onDone(chosen) }) { Text(stringResource(android.R.string.ok)) } },
+        dismissButton = { TextButton({ onDone(null) }) { Text(stringResource(android.R.string.cancel)) } },
+    )
+}

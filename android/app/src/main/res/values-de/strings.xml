@@ -40,7 +40,7 @@
     <string name="error_unknown">unbekannter Fehler</string>
     <string name="face_classic">Klassisch</string>
     <string name="face_guilloche">Guilloché</string>
-    <string name="face_rose">Roségold</string>
+    <string name="face_sunburst">Sonnenschliff</string>
     <string name="find_watch">Uhr suchen und verbinden</string>
     <string name="grant_permission">Zugriff erlauben</string>
     <string name="hidden_ssid">Netzwerkname (SSID)</string>
@@ -52,8 +52,19 @@
     <string name="no_networks">Die Uhr hat keine Netzwerke gefunden.</string>
     <string name="no_watch_yet">Noch keine Uhr mit der App verbunden.</string>
     <string name="not_synced_yet">Noch nicht synchronisiert</string>
+    <string name="notify_apps">Apps: %1$s</string>
+    <string name="notify_choose_apps">Apps wählen</string>
+    <string name="notify_grant_access">Zugriff auf Benachrichtigungen erlauben</string>
+    <string name="notify_hint">Nachrichten der gewählten Apps erscheinen auf der Uhr. Sie werden über die gekoppelte Bluetooth-Verbindung übertragen und nur im Speicher der Uhr gehalten.</string>
+    <string name="notify_need_access">Die App benötigt Zugriff auf Benachrichtigungen, um Nachrichten weiterzuleiten.</string>
     <string name="other_network">Anderes oder verstecktes Netzwerk …</string>
     <string name="pairing_hint">Beim ersten Mal fragt das Telefon nach einer Kopplung: Prüfe, ob der Code übereinstimmt, und tippe auf der Uhr auf Ja.</string>
+    <string name="palette_anthracite">Anthrazit</string>
+    <string name="palette_blue">Blau</string>
+    <string name="palette_champagne">Champagner</string>
+    <string name="palette_green">Grün</string>
+    <string name="palette_rose">Roségold</string>
+    <string name="palette_silver">Silber</string>
     <string name="password_for">Passwort für %1$s</string>
     <string name="presence_synced_no_time">%1$s (die Uhr hatte keine Zeit)</string>
     <string name="presence_synced_offset">%1$s (Abweichung %2$d s)</string>
@@ -61,6 +72,7 @@
     <string name="save_and_connect">Speichern und verbinden</string>
     <string name="scan">Suchen</string>
     <string name="section_diag">Diagnose</string>
+    <string name="section_notifications">Benachrichtigungen</string>
     <string name="section_watch">Uhr</string>
     <string name="section_weather">Wetter</string>
     <string name="section_wifi">WLAN auf der Uhr</string>
@@ -94,6 +106,7 @@
     <string name="watch_address">Uhr: %1$s</string>
     <string name="watch_face">Zifferblatt</string>
     <string name="watch_language">Sprache der Uhr</string>
+    <string name="watch_palette">Zifferblattfarbe</string>
     <string name="watch_units">Einheiten</string>
     <string name="weather_grant_location">Standort erlauben</string>
     <string name="weather_last">%1$s, abgerufen %2$s</string>

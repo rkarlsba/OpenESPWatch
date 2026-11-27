@@ -20,13 +20,14 @@ static const char *TAG = "watch_face";
 
 static const face_def_t *const s_faces[] = {
     &face_guilloche,
-    &face_rose,
+    &face_sunburst,
     &face_classic,
 };
 #define NFACES (int)(sizeof(s_faces) / sizeof(s_faces[0]))
 
 static lv_obj_t *s_root = NULL;
 static const face_def_t *s_cur = NULL;
+static char s_cur_palette[16];
 static int s_last_second = -1;
 static uint32_t s_gen = 0;
 
@@ -60,9 +61,11 @@ static void show(const char *id)
         ESP_LOGW(TAG, "face %s lacks assets, using %s", f->id, face_classic.id);
         f = &face_classic;
     }
-    if (f == s_cur) {
+    /* Rebuild on a palette change too; it swaps the bitmaps. */
+    if (f == s_cur && strcmp(s_cur_palette, settings_palette()) == 0) {
         return;
     }
+    strlcpy(s_cur_palette, settings_palette(), sizeof(s_cur_palette));
     if (s_cur) {
         s_cur->destroy();
     }

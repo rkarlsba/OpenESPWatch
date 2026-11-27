@@ -189,6 +189,9 @@ class WatchGatt private constructor() : BluetoothGattCallback(), Closeable {
     suspend fun writeWeather(payload: ByteArray) =
         write(WatchProtocol.WIFI_SERVICE, WatchProtocol.WEATHER, payload)
 
+    suspend fun writeNotification(payload: ByteArray) =
+        write(WatchProtocol.WIFI_SERVICE, WatchProtocol.NOTIFICATION, payload)
+
     suspend fun readSettings(): WatchProtocol.WatchSettings =
         WatchProtocol.parseSettings(read(WatchProtocol.WIFI_SERVICE, WatchProtocol.SETTINGS))
 

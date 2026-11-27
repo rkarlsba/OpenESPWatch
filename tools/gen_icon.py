@@ -26,13 +26,14 @@ R = 205           # crop radius on the 410-wide dial
 
 
 def dial_with_hands():
-    img = g.compose_dial().convert("RGBA")
+    pal = g.PALETTES["silver"]
+    img = g.compose_dial(g.texture_guilloche(), pal).convert("RGBA")
     # The dial already carries "RoRaRo"; add a date like the watch shows.
     d = ImageDraw.Draw(img)
     font = ImageFont.truetype(g.FONT, 24)
     d.text((g.DATE_CX, g.DATE_CY), "27", font=font, fill=(74, 74, 88, 255), anchor="mm")
     for (length, width, tail), deg in [((112, 17, 16), 10 * 30 + 9 * 0.5), ((178, 14, 20), 9 * 6)]:
-        data, w, h, px, py = g.hand(length, width, tail)
+        data, w, h, px, py = g.hand(length, width, tail, g.style(pal))
         a = np.frombuffer(data, np.uint8).reshape(h, w, 4)[..., [2, 1, 0, 3]]
         layer = Image.new("RGBA", (400, 400), (0, 0, 0, 0))
         layer.paste(Image.fromarray(a.copy()), (200 - px, 200 - py))

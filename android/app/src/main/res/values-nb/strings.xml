@@ -40,7 +40,7 @@
     <string name="error_unknown">ukjent feil</string>
     <string name="face_classic">Klassisk</string>
     <string name="face_guilloche">Guilloché</string>
-    <string name="face_rose">Roségull</string>
+    <string name="face_sunburst">Solstråle</string>
     <string name="find_watch">Finn og koble til klokka</string>
     <string name="grant_permission">Gi tilgang</string>
     <string name="hidden_ssid">Nettverksnavn (SSID)</string>
@@ -52,8 +52,19 @@
     <string name="no_networks">Klokka fant ingen nettverk.</string>
     <string name="no_watch_yet">Ingen klokke koblet til appen ennå.</string>
     <string name="not_synced_yet">Ikke synket ennå</string>
+    <string name="notify_apps">Apper: %1$s</string>
+    <string name="notify_choose_apps">Velg apper</string>
+    <string name="notify_grant_access">Gi varseltilgang</string>
+    <string name="notify_hint">Meldinger fra de valgte appene vises på klokka. De sendes over den parede Bluetooth-forbindelsen og lagres bare i minnet på klokka.</string>
+    <string name="notify_need_access">Appen trenger varseltilgang for å sende videre meldinger.</string>
     <string name="other_network">Annet eller skjult nettverk …</string>
     <string name="pairing_hint">Første gang ber telefonen om paring: sjekk at koden er lik, og trykk Ja på klokka.</string>
+    <string name="palette_anthracite">Antrasitt</string>
+    <string name="palette_blue">Blå</string>
+    <string name="palette_champagne">Champagne</string>
+    <string name="palette_green">Grønn</string>
+    <string name="palette_rose">Roségull</string>
+    <string name="palette_silver">Sølv</string>
     <string name="password_for">Passord for %1$s</string>
     <string name="presence_synced_no_time">%1$s (klokka hadde ingen tid)</string>
     <string name="presence_synced_offset">%1$s (avvik %2$d s)</string>
@@ -61,6 +72,7 @@
     <string name="save_and_connect">Lagre og koble til</string>
     <string name="scan">Søk</string>
     <string name="section_diag">Diagnostikk</string>
+    <string name="section_notifications">Varsler</string>
     <string name="section_watch">Klokke</string>
     <string name="section_weather">Vær</string>
     <string name="section_wifi">Wi-Fi på klokka</string>
@@ -94,6 +106,7 @@
     <string name="watch_address">Klokke: %1$s</string>
     <string name="watch_face">Urskive</string>
     <string name="watch_language">Språk på klokka</string>
+    <string name="watch_palette">Skivefarge</string>
     <string name="watch_units">Enheter</string>
     <string name="weather_grant_location">Tillat posisjon</string>
     <string name="weather_last">%1$s, hentet %2$s</string>

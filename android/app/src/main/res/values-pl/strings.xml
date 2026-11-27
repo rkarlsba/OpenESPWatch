@@ -40,7 +40,7 @@
     <string name="error_unknown">nieznany błąd</string>
     <string name="face_classic">Klasyczna</string>
     <string name="face_guilloche">Guilloché</string>
-    <string name="face_rose">Różowe złoto</string>
+    <string name="face_sunburst">Promienista</string>
     <string name="find_watch">Znajdź i połącz zegarek</string>
     <string name="grant_permission">Zezwól na dostęp</string>
     <string name="hidden_ssid">Nazwa sieci (SSID)</string>
@@ -52,8 +52,19 @@
     <string name="no_networks">Zegarek nie znalazł żadnych sieci.</string>
     <string name="no_watch_yet">Żaden zegarek nie jest jeszcze połączony z aplikacją.</string>
     <string name="not_synced_yet">Jeszcze nie zsynchronizowano</string>
+    <string name="notify_apps">Aplikacje: %1$s</string>
+    <string name="notify_choose_apps">Wybierz aplikacje</string>
+    <string name="notify_grant_access">Zezwól na dostęp do powiadomień</string>
+    <string name="notify_hint">Wiadomości z wybranych aplikacji pojawiają się na zegarku. Są przesyłane przez sparowane połączenie Bluetooth i przechowywane tylko w pamięci zegarka.</string>
+    <string name="notify_need_access">Aplikacja potrzebuje dostępu do powiadomień, aby przekazywać wiadomości.</string>
     <string name="other_network">Inna lub ukryta sieć…</string>
     <string name="pairing_hint">Za pierwszym razem telefon poprosi o sparowanie: sprawdź, czy kod się zgadza, i dotknij Tak na zegarku.</string>
+    <string name="palette_anthracite">Antracytowy</string>
+    <string name="palette_blue">Niebieski</string>
+    <string name="palette_champagne">Szampański</string>
+    <string name="palette_green">Zielony</string>
+    <string name="palette_rose">Różowe złoto</string>
+    <string name="palette_silver">Srebrny</string>
     <string name="password_for">Hasło do %1$s</string>
     <string name="presence_synced_no_time">%1$s (zegarek nie miał ustawionego czasu)</string>
     <string name="presence_synced_offset">%1$s (odchylenie %2$d s)</string>
@@ -61,6 +72,7 @@
     <string name="save_and_connect">Zapisz i połącz</string>
     <string name="scan">Szukaj</string>
     <string name="section_diag">Diagnostyka</string>
+    <string name="section_notifications">Powiadomienia</string>
     <string name="section_watch">Zegarek</string>
     <string name="section_weather">Pogoda</string>
     <string name="section_wifi">Wi-Fi w zegarku</string>
@@ -94,6 +106,7 @@
     <string name="watch_address">Zegarek: %1$s</string>
     <string name="watch_face">Tarcza</string>
     <string name="watch_language">Język zegarka</string>
+    <string name="watch_palette">Kolor tarczy</string>
     <string name="watch_units">Jednostki</string>
     <string name="weather_grant_location">Zezwól na lokalizację</string>
     <string name="weather_last">%1$s, pobrano %2$s</string>

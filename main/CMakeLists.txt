@@ -1,10 +1,10 @@
 idf_component_register(
     SRCS "main.c" "watch_face.c" "screen_power.c" "ble_time.c" "ble_pair.c"
          "pair_dialog.c" "ui_nav.c" "ui_chooser.c" "clock.c" "wrist_wake.c" "wifi_mgr.c"
-         "ble_wifi.c" "wifi_setup_ui.c" "i18n.c" "i18n_table.c" "settings.c" "power.c" "ui_apps.c"
+         "ble_wifi.c" "notify.c" "wifi_setup_ui.c" "i18n.c" "i18n_table.c" "settings.c" "power.c" "ui_apps.c"
          "diag.c" "weather.c" "assets.c" "buttons.c" "calendar.c" "units.c" "ui_anim.c" "wx_fetch.c" "ui_icons/ui_icons.c"
          "apps/app_debug.c" "apps/app_weather.c" "apps/app_snake.c" "apps/app_settings.c"
-         "faces/face_classic.c" "faces/face_guilloche.c"
+         "faces/face_classic.c" "faces/face_textured.c"
          "fonts/watch_font_20.c" "fonts/watch_font_24.c" "fonts/watch_font_32.c"
     INCLUDE_DIRS "." "faces" "fonts" "ui_icons"
     REQUIRES esp_http_client mbedtls esp_timer esp_partition esp_driver_i2c esp_app_format nvs_flash bt esp_wifi esp_netif esp_event

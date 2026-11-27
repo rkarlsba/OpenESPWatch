@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: AGPL-3.0-or-later */
 /*
- * Settings app: Bluetooth status, Wi-Fi, watch face, language, screen-off
+ * Settings app: Bluetooth status, Wi-Fi, watch face, dial colour, language, screen-off
  * mode and units. Every row with more than two options opens a chooser.
  * Wi-Fi: tap picks the mode (off / always on / periodic sync), long press
  * opens the network list. Swipe left to go back, as in every app.
@@ -11,6 +11,7 @@
 #include <string.h>
 
 #include "ble_time.h"
+#include "faces/face.h"
 #include "i18n.h"
 #include "screen_power.h"
 #include "settings.h"
@@ -25,7 +26,7 @@
 
 static lv_obj_t *s_root = NULL;
 static lv_obj_t *s_title, *s_lbl_ble, *s_lbl_wifi, *s_lbl_wifi_hint;
-static lv_obj_t *s_lbl_face, *s_lbl_lang, *s_lbl_scr, *s_lbl_units;
+static lv_obj_t *s_lbl_face, *s_lbl_palette, *s_lbl_lang, *s_lbl_scr, *s_lbl_units;
 static lv_timer_t *s_timer = NULL;
 
 static const i18n_str_t s_scr_modes[SCREEN_OFF_MODE_COUNT] = { S_SCR_ALWAYS, S_SCR_BATTERY, S_SCR_NEVER };
@@ -65,6 +66,7 @@ static void refresh(void)
     set_text(s_lbl_wifi_hint, "%s\n%s", mode, tr(S_HOLD_FOR_NETWORKS));
     set_text(s_lbl_ble, "%s", tr(ble_time_connected() ? S_BLE_CONNECTED : S_BLE_WAITING));
     set_text(s_lbl_face, tr(S_FACE_FMT), watch_face_name(watch_face_find(settings_face())));
+    set_text(s_lbl_palette, tr(S_DIAL_COLOR_FMT), face_palette_name(face_palette_find(settings_palette())));
     set_text(s_lbl_scr, tr(S_SCREEN_OFF_FMT), tr(s_scr_modes[screen_power_mode()]));
     set_text(s_lbl_units, tr(S_UNITS_FMT), units_summary());
     int li = i18n_lang_find(settings_lang());
@@ -101,6 +103,16 @@ static void face_click_cb(lv_event_t *e)
     (void)e;
     ui_chooser_show(tr(S_WATCH_FACE), watch_face_count(), watch_face_name, NULL,
                     watch_face_find(settings_face()), face_pick);
+}
+
+/* Dial colour of the textured faces */
+static void palette_pick(int i) { settings_set_palette(face_palette_id(i)); refresh(); }
+
+static void palette_click_cb(lv_event_t *e)
+{
+    (void)e;
+    ui_chooser_show(tr(S_DIAL_COLOR), face_palette_count(), face_palette_name, NULL,
+                    face_palette_find(settings_palette()), palette_pick);
 }
 
 /* Units */
@@ -200,6 +212,7 @@ static void settings_open(lv_obj_t *root)
     lv_obj_set_style_text_color(s_lbl_wifi_hint, lv_color_hex(0x9090A0), 0);
 
     s_lbl_face = make_button(s_root, face_click_cb);
+    s_lbl_palette = make_button(s_root, palette_click_cb);
     s_lbl_lang = make_button(s_root, lang_click_cb);
     s_lbl_scr = make_button(s_root, scr_click_cb);
     s_lbl_units = make_button(s_root, units_click_cb);

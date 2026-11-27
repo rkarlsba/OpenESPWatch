@@ -40,7 +40,7 @@
     <string name="error_unknown">onbekende fout</string>
     <string name="face_classic">Klassiek</string>
     <string name="face_guilloche">Guilloché</string>
-    <string name="face_rose">Roségoud</string>
+    <string name="face_sunburst">Zonnestraal</string>
     <string name="find_watch">Horloge zoeken en verbinden</string>
     <string name="grant_permission">Toegang verlenen</string>
     <string name="hidden_ssid">Netwerknaam (SSID)</string>
@@ -52,8 +52,19 @@
     <string name="no_networks">Het horloge heeft geen netwerken gevonden.</string>
     <string name="no_watch_yet">Nog geen horloge aan de app gekoppeld.</string>
     <string name="not_synced_yet">Nog niet gesynchroniseerd</string>
+    <string name="notify_apps">Apps: %1$s</string>
+    <string name="notify_choose_apps">Apps kiezen</string>
+    <string name="notify_grant_access">Toegang tot meldingen toestaan</string>
+    <string name="notify_hint">Berichten van de gekozen apps verschijnen op het horloge. Ze gaan via de gekoppelde Bluetooth-verbinding en blijven alleen in het geheugen van het horloge.</string>
+    <string name="notify_need_access">De app heeft toegang tot meldingen nodig om berichten door te sturen.</string>
     <string name="other_network">Ander of verborgen netwerk…</string>
     <string name="pairing_hint">De eerste keer vraagt de telefoon om te koppelen: controleer of de code overeenkomt en tik op Ja op het horloge.</string>
+    <string name="palette_anthracite">Antraciet</string>
+    <string name="palette_blue">Blauw</string>
+    <string name="palette_champagne">Champagne</string>
+    <string name="palette_green">Groen</string>
+    <string name="palette_rose">Roségoud</string>
+    <string name="palette_silver">Zilver</string>
     <string name="password_for">Wachtwoord voor %1$s</string>
     <string name="presence_synced_no_time">%1$s (het horloge had geen tijd)</string>
     <string name="presence_synced_offset">%1$s (afwijking %2$d s)</string>
@@ -61,6 +72,7 @@
     <string name="save_and_connect">Opslaan en verbinden</string>
     <string name="scan">Zoeken</string>
     <string name="section_diag">Diagnose</string>
+    <string name="section_notifications">Meldingen</string>
     <string name="section_watch">Horloge</string>
     <string name="section_weather">Weer</string>
     <string name="section_wifi">Wifi op het horloge</string>
@@ -94,6 +106,7 @@
     <string name="watch_address">Horloge: %1$s</string>
     <string name="watch_face">Wijzerplaat</string>
     <string name="watch_language">Taal op het horloge</string>
+    <string name="watch_palette">Kleur wijzerplaat</string>
     <string name="watch_units">Eenheden</string>
     <string name="weather_grant_location">Locatie toestaan</string>
     <string name="weather_last">%1$s, opgehaald %2$s</string>

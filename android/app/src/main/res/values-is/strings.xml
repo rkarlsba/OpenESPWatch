@@ -40,7 +40,7 @@
     <string name="error_unknown">óþekkt villa</string>
     <string name="face_classic">Klassísk</string>
     <string name="face_guilloche">Guilloché</string>
-    <string name="face_rose">Rósagull</string>
+    <string name="face_sunburst">Sólargeislar</string>
     <string name="find_watch">Finna og tengja úrið</string>
     <string name="grant_permission">Veita aðgang</string>
     <string name="hidden_ssid">Heiti nets (SSID)</string>
@@ -52,8 +52,19 @@
     <string name="no_networks">Úrið fann engin net.</string>
     <string name="no_watch_yet">Ekkert úr tengt við appið enn.</string>
     <string name="not_synced_yet">Ekki samstillt enn</string>
+    <string name="notify_apps">Öpp: %1$s</string>
+    <string name="notify_choose_apps">Velja öpp</string>
+    <string name="notify_grant_access">Leyfa aðgang að tilkynningum</string>
+    <string name="notify_hint">Skilaboð frá völdum öppum birtast á úrinu. Þau fara um paraða Bluetooth-tengingu og eru aðeins geymd í minni úrsins.</string>
+    <string name="notify_need_access">Appið þarf aðgang að tilkynningum til að áframsenda skilaboð.</string>
     <string name="other_network">Annað eða falið net …</string>
     <string name="pairing_hint">Í fyrsta skipti biður síminn um pörun: athugaðu að kóðinn sé sá sami og ýttu á Já á úrinu.</string>
+    <string name="palette_anthracite">Antrasít</string>
+    <string name="palette_blue">Blár</string>
+    <string name="palette_champagne">Kampavín</string>
+    <string name="palette_green">Grænn</string>
+    <string name="palette_rose">Rósagull</string>
+    <string name="palette_silver">Silfur</string>
     <string name="password_for">Lykilorð fyrir %1$s</string>
     <string name="presence_synced_no_time">%1$s (úrið hafði engan tíma)</string>
     <string name="presence_synced_offset">%1$s (frávik %2$d s)</string>
@@ -61,6 +72,7 @@
     <string name="save_and_connect">Vista og tengjast</string>
     <string name="scan">Leita</string>
     <string name="section_diag">Greining</string>
+    <string name="section_notifications">Tilkynningar</string>
     <string name="section_watch">Úr</string>
     <string name="section_weather">Veður</string>
     <string name="section_wifi">Wi-Fi á úrinu</string>
@@ -94,6 +106,7 @@
     <string name="watch_address">Úr: %1$s</string>
     <string name="watch_face">Úrskífa</string>
     <string name="watch_language">Tungumál á úrinu</string>
+    <string name="watch_palette">Litur skífu</string>
     <string name="watch_units">Einingar</string>
     <string name="weather_grant_location">Leyfa staðsetningu</string>
     <string name="weather_last">%1$s, sótt %2$s</string>

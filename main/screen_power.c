@@ -2,6 +2,11 @@
  * Screen power management: display off after inactivity, wake on touch,
  * wrist raise or BLE pairing request.
  *
+ * A wrist raise is a glance: the screen goes dark again after the short
+ * CONFIG_WATCH_GLANCE_TIMEOUT_S unless it is touched, which switches to
+ * the normal timeout. Turning the wrist away turns it off at once, except
+ * right after a touch (the watch may be held at an odd angle).
+ *
  * All panel access happens from an LVGL timer, i.e. in the LVGL task, so it
  * never races with an ongoing flush. Inactivity is LVGL's own counter, which
  * is reset by any touch. Other tasks request a wake via screen_power_wake().
@@ -19,10 +24,15 @@
 static const char *TAG = "screen_power";
 
 #define SCREEN_TIMEOUT_MS (CONFIG_WATCH_SCREEN_TIMEOUT_S * 1000U)
+#define GLANCE_TIMEOUT_MS (CONFIG_WATCH_GLANCE_TIMEOUT_S * 1000U)
+#define TOUCH_HOLD_MS     2000U   /* no turn-away sleep this soon after a touch */
 
 static atomic_bool s_screen_on = true;
 static atomic_bool s_wake_req = false;
 static atomic_bool s_sleep_req = false;
+static atomic_bool s_glance_req = false;
+static atomic_bool s_away_req = false;
+static bool s_glance = false;     /* woken by a raise, not touched since */
 static uint32_t s_wake_tick = 0;
 static screen_off_mode_t s_mode = SCREEN_OFF_ALWAYS;
 static bool s_on_usb = false;
@@ -55,11 +65,29 @@ static void power_timer_cb(lv_timer_t *t)
     if (atomic_exchange(&s_wake_req, false)) {
         lv_display_trigger_activity(NULL);
         s_wake_tick = lv_tick_get();
+        s_glance = false;
         if (!on) {
             set_on(true);
         }
         return;
     }
+
+    if (atomic_exchange(&s_glance_req, false)) {
+        if (!on) {
+            lv_display_trigger_activity(NULL);
+            s_wake_tick = lv_tick_get();
+            s_glance = true;
+            set_on(true);
+        }
+        return;
+    }
+
+    /* The first touch after a glance makes it a normal session. */
+    uint32_t inactive = lv_display_get_inactive_time(NULL);
+    if (s_glance && lv_tick_elaps(s_wake_tick) > inactive + 50) {
+        s_glance = false;
+    }
+    bool away = atomic_exchange(&s_away_req, false);
 
     /* USB power is checked every few seconds (one I2C read). */
     if (s_mode == SCREEN_OFF_ON_BATTERY && lv_tick_elaps(s_usb_tick) > 3000) {
@@ -73,10 +101,18 @@ static void power_timer_cb(lv_timer_t *t)
         return;
     }
 
+    if (!on) {
+        return;
+    }
+    if (away && inactive > TOUCH_HOLD_MS) {
+        ESP_LOGI(TAG, "wrist turned away");
+        set_on(false);
+        return;
+    }
     /* Grace period after a wake so a stale inactivity value can't
      * immediately turn the screen off again. */
-    if (on && lv_tick_elaps(s_wake_tick) > 1000 &&
-        lv_display_get_inactive_time(NULL) > SCREEN_TIMEOUT_MS) {
+    uint32_t timeout = s_glance ? GLANCE_TIMEOUT_MS : SCREEN_TIMEOUT_MS;
+    if (lv_tick_elaps(s_wake_tick) > 1000 && inactive > timeout) {
         set_on(false);
     }
 }
@@ -90,6 +126,7 @@ static void indev_cb(lv_event_t *e)
         lv_indev_stop_processing(indev);
         lv_indev_wait_release(indev);
         s_wake_tick = lv_tick_get();
+        s_glance = false;
         set_on(true);
     }
 }
@@ -129,6 +166,16 @@ screen_off_mode_t screen_power_mode(void)
 void screen_power_wake(void)
 {
     atomic_store(&s_wake_req, true);
+}
+
+void screen_power_glance(void)
+{
+    atomic_store(&s_glance_req, true);
+}
+
+void screen_power_turned_away(void)
+{
+    atomic_store(&s_away_req, true);
 }
 
 bool screen_power_is_on(void)

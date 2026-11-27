@@ -14,9 +14,11 @@
  *                                wifi_mgr_state_t, ntp 0/1, mode as in
  *                                wifi_mgr_mode_t
  *   ...0006 settings     read    "face=<id>\nlang=<code>\nfaces=..\nlangs=.."
- *                        write   "face=<id>" or "lang=<code>" (no pairing)
+ *                        write   "face=<id>", "palette=<id>", "lang=<code>"
+ *                                or "units=<id>" (no pairing)
  *   ...0007 diagnostics  read    "key=value" lines, see diag.c
  *   ...0008 weather      write   forecast from the phone, see weather.c
+ *   ...0009 notification write   "app\tsender\ttext" from the phone, see notify.c
  *
  * Wi-Fi start/stop can block for a while, so writes are handed to a worker
  * task instead of running on the NimBLE host task.
@@ -41,6 +43,8 @@
 #include "settings.h"
 #include "units.h"
 #include "watch_face.h"
+#include "faces/face.h"
+#include "notify.h"
 #include "wifi_mgr.h"
 
 static const char *TAG = "ble_wifi";
@@ -56,6 +60,7 @@ static const ble_uuid128_t s_stat_uuid  = WATCH_UUID(0x05);
 static const ble_uuid128_t s_set_uuid   = WATCH_UUID(0x06);
 static const ble_uuid128_t s_diag_uuid  = WATCH_UUID(0x07);
 static const ble_uuid128_t s_wx_uuid    = WATCH_UUID(0x08);
+static const ble_uuid128_t s_note_uuid  = WATCH_UUID(0x09);
 
 typedef enum {
     CMD_CREDS,
@@ -134,6 +139,12 @@ static int settings_access(struct ble_gatt_access_ctxt *ctxt)
             n += snprintf(out + n, sizeof(out) - n, "%s%s", i ? "," : "", watch_face_id(i));
         }
         if (n < (int)sizeof(out)) {
+            n += snprintf(out + n, sizeof(out) - n, "\npalette=%s\npalettes=", settings_palette());
+        }
+        for (int i = 0; i < face_palette_count() && n < (int)sizeof(out); i++) {
+            n += snprintf(out + n, sizeof(out) - n, "%s%s", i ? "," : "", face_palette_id(i));
+        }
+        if (n < (int)sizeof(out)) {
             n += snprintf(out + n, sizeof(out) - n, "\nlangs=");
         }
         for (int i = 0; i < i18n_lang_count() && n < (int)sizeof(out); i++) {
@@ -165,6 +176,8 @@ static int settings_access(struct ble_gatt_access_ctxt *ctxt)
     bool ok = false;
     if (strcmp(buf, "face") == 0) {
         ok = settings_set_face(val);
+    } else if (strcmp(buf, "palette") == 0) {
+        ok = settings_set_palette(val);
     } else if (strcmp(buf, "lang") == 0) {
         ok = settings_set_lang(val);
     } else if (strcmp(buf, "units") == 0) {
@@ -260,6 +273,18 @@ static int access_cb(uint16_t conn_handle, uint16_t attr_handle,
         return weather_set(buf, len) ? 0 : BLE_ATT_ERR_VALUE_NOT_ALLOWED;
     }
 
+    if (ble_uuid_cmp(uuid, &s_note_uuid.u) == 0) {
+        static char buf[512];
+        uint16_t len = 0;
+        if (OS_MBUF_PKTLEN(ctxt->om) > sizeof(buf) ||
+            ble_hs_mbuf_to_flat(ctxt->om, buf, sizeof(buf), &len) != 0) {
+            return BLE_ATT_ERR_INVALID_ATTR_VALUE_LEN;
+        }
+        bool ok = notify_post(buf, len);
+        memset(buf, 0, len);
+        return ok ? 0 : BLE_ATT_ERR_VALUE_NOT_ALLOWED;
+    }
+
     return BLE_ATT_ERR_UNLIKELY;
 }
 
@@ -279,6 +304,7 @@ const struct ble_gatt_svc_def ble_wifi_gatt_svcs[] = {
               .flags = BLE_GATT_CHR_F_READ | BLE_GATT_CHR_F_WRITE },
             { .uuid = &s_diag_uuid.u,  .access_cb = access_cb, .flags = F_R },
             { .uuid = &s_wx_uuid.u,    .access_cb = access_cb, .flags = F_W },
+            { .uuid = &s_note_uuid.u,  .access_cb = access_cb, .flags = F_W },
             { 0 }
         },
     },

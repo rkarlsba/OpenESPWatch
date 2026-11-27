@@ -42,7 +42,7 @@
     <string name="error_unknown">unknown error</string>
     <string name="face_classic">Classic</string>
     <string name="face_guilloche">Guilloché</string>
-    <string name="face_rose">Rose gold</string>
+    <string name="face_sunburst">Sunburst</string>
     <string name="find_watch">Find and connect the watch</string>
     <string name="grant_permission">Grant access</string>
     <string name="hidden_ssid">Network name (SSID)</string>
@@ -54,8 +54,19 @@
     <string name="no_networks">The watch found no networks.</string>
     <string name="no_watch_yet">No watch connected to the app yet.</string>
     <string name="not_synced_yet">Not synced yet</string>
+    <string name="notify_apps">Apps: %1$s</string>
+    <string name="notify_choose_apps">Choose apps</string>
+    <string name="notify_grant_access">Allow notification access</string>
+    <string name="notify_hint">Messages from the chosen apps are shown on the watch. They travel over the paired Bluetooth link and are kept only in the watch\'s memory.</string>
+    <string name="notify_need_access">The app needs notification access to forward messages.</string>
     <string name="other_network">Other or hidden network…</string>
     <string name="pairing_hint">The first time, the phone asks to pair: check that the code matches and tap Yes on the watch.</string>
+    <string name="palette_anthracite">Anthracite</string>
+    <string name="palette_blue">Blue</string>
+    <string name="palette_champagne">Champagne</string>
+    <string name="palette_green">Green</string>
+    <string name="palette_rose">Rose gold</string>
+    <string name="palette_silver">Silver</string>
     <string name="password_for">Password for %1$s</string>
     <string name="presence_synced_no_time">%1$s (the watch had no time)</string>
     <string name="presence_synced_offset">%1$s (off by %2$d s)</string>
@@ -63,6 +74,7 @@
     <string name="save_and_connect">Save and connect</string>
     <string name="scan">Search</string>
     <string name="section_diag">Diagnostics</string>
+    <string name="section_notifications">Notifications</string>
     <string name="section_watch">Watch</string>
     <string name="section_weather">Weather</string>
     <string name="section_wifi">Wi-Fi on the watch</string>
@@ -96,6 +108,7 @@
     <string name="watch_address">Watch: %1$s</string>
     <string name="watch_face">Watch face</string>
     <string name="watch_language">Language on the watch</string>
+    <string name="watch_palette">Dial colour</string>
     <string name="watch_units">Units</string>
     <string name="weather_grant_location">Allow location</string>
     <string name="weather_last">%1$s, fetched %2$s</string>

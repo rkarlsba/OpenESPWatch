@@ -56,6 +56,8 @@
     <h2 data-i18n="watch_h"></h2>
     <label for="face" data-i18n="face_label"></label>
     <select id="face"></select>
+    <label for="palette" data-i18n="palette_label"></label>
+    <select id="palette"></select>
     <label for="wlang" data-i18n="wlang_label"></label>
     <select id="wlang"></select>
   </section>
@@ -144,7 +146,15 @@ const T = {
     wlang_label: "Watch language",
     face_classic: "Classic (minimal black)",
     face_guilloche: "Guilloché (light textured dial, small seconds, date)",
-    face_rose: "Rose gold (warm sunburst dial, small seconds, date)",
+    face_sunburst: "Sunburst (rays from the centre, small seconds, date)",
+    palette_label: "Dial colour",
+    st_paletteset: "Dial colour changed to {palette}.",
+    palette_silver: "Silver",
+    palette_rose: "Rose gold",
+    palette_champagne: "Champagne",
+    palette_blue: "Blue",
+    palette_green: "Green",
+    palette_anthracite: "Anthracite",
     st_faceset: "Watch face changed to {face}.",
     st_wlangset: "Watch language changed to {lang}.",
     err_settings: "Couldn't change the setting: {err}",
@@ -223,7 +233,15 @@ const T = {
     wlang_label: "Språk på klokka",
     face_classic: "Klassisk (minimalistisk svart)",
     face_guilloche: "Guilloché (lys, mønstret urskive med liten sekundviser og dato)",
-    face_rose: "Roségull (varm, sjattert urskive med liten sekundviser og dato)",
+    face_sunburst: "Solstråle (stråler fra sentrum, liten sekundviser og dato)",
+    palette_label: "Skivefarge",
+    st_paletteset: "Skivefarge endret til {palette}.",
+    palette_silver: "Sølv",
+    palette_rose: "Roségull",
+    palette_champagne: "Champagne",
+    palette_blue: "Blå",
+    palette_green: "Grønn",
+    palette_anthracite: "Antrasitt",
     st_faceset: "Urskiven er endret til {face}.",
     st_wlangset: "Språket på klokka er endret til {lang}.",
     err_settings: "Kunne ikke endre innstillingen: {err}",
@@ -292,7 +310,15 @@ const T = {
     wlang_label: "Språk på klokka",
     face_classic: "Klassisk (minimalistisk svart)",
     face_guilloche: "Guilloché (lys, mønstra urskive med liten sekundvisar og dato)",
-    face_rose: "Roségull (varm, sjattert urskive med liten sekundvisar og dato)",
+    face_sunburst: "Solstråle (strålar frå sentrum, liten sekundvisar og dato)",
+    palette_label: "Skivefarge",
+    st_paletteset: "Skivefarge endra til {palette}.",
+    palette_silver: "Sølv",
+    palette_rose: "Roségull",
+    palette_champagne: "Champagne",
+    palette_blue: "Blå",
+    palette_green: "Grøn",
+    palette_anthracite: "Antrasitt",
     st_faceset: "Urskiva er endra til {face}.",
     st_wlangset: "Språket på klokka er endra til {lang}.",
     err_settings: "Kunne ikkje endre innstillinga: {err}",
@@ -361,7 +387,15 @@ const T = {
     wlang_label: "Tungumál úrsins",
     face_classic: "Klassísk (einföld, svört)",
     face_guilloche: "Guilloché (ljós, mynstruð skífa með litlum sekúnduvísi og dagsetningu)",
-    face_rose: "Rósagull (hlý, skyggð skífa með litlum sekúnduvísi og dagsetningu)",
+    face_sunburst: "Sólargeislar (geislar frá miðju, lítill sekúnduvísir og dagsetning)",
+    palette_label: "Litur skífu",
+    st_paletteset: "Litur skífu breytt í {palette}.",
+    palette_silver: "Silfur",
+    palette_rose: "Rósagull",
+    palette_champagne: "Kampavín",
+    palette_blue: "Blár",
+    palette_green: "Grænn",
+    palette_anthracite: "Antrasít",
     st_faceset: "Úrskífu breytt í {face}.",
     st_wlangset: "Tungumáli úrsins breytt í {lang}.",
     err_settings: "Ekki tókst að breyta stillingunni: {err}",
@@ -430,7 +464,15 @@ const T = {
     wlang_label: "Sprache der Uhr",
     face_classic: "Klassisch (minimalistisch schwarz)",
     face_guilloche: "Guilloché (helles, strukturiertes Zifferblatt mit kleiner Sekunde und Datum)",
-    face_rose: "Roségold (warmes, schattiertes Zifferblatt mit kleiner Sekunde und Datum)",
+    face_sunburst: "Sonnenschliff (Strahlen aus der Mitte, kleine Sekunde, Datum)",
+    palette_label: "Zifferblattfarbe",
+    st_paletteset: "Zifferblattfarbe auf {palette} geändert.",
+    palette_silver: "Silber",
+    palette_rose: "Roségold",
+    palette_champagne: "Champagner",
+    palette_blue: "Blau",
+    palette_green: "Grün",
+    palette_anthracite: "Anthrazit",
     st_faceset: "Zifferblatt auf {face} umgestellt.",
     st_wlangset: "Sprache der Uhr auf {lang} umgestellt.",
     err_settings: "Einstellung konnte nicht geändert werden: {err}",
@@ -499,7 +541,15 @@ const T = {
     wlang_label: "Klockans språk",
     face_classic: "Klassisk (minimalistisk svart)",
     face_guilloche: "Guilloché (ljus, mönstrad urtavla med liten sekundvisare och datum)",
-    face_rose: "Roséguld (varm, skuggad urtavla med liten sekundvisare och datum)",
+    face_sunburst: "Solstråle (strålar från mitten, liten sekundvisare och datum)",
+    palette_label: "Urtavlans färg",
+    st_paletteset: "Urtavlans färg ändrad till {palette}.",
+    palette_silver: "Silver",
+    palette_rose: "Roséguld",
+    palette_champagne: "Champagne",
+    palette_blue: "Blå",
+    palette_green: "Grön",
+    palette_anthracite: "Antracit",
     st_faceset: "Urtavlan har ändrats till {face}.",
     st_wlangset: "Klockans språk har ändrats till {lang}.",
     err_settings: "Kunde inte ändra inställningen: {err}",
@@ -568,7 +618,15 @@ const T = {
     wlang_label: "Urets sprog",
     face_classic: "Klassisk (minimalistisk sort)",
     face_guilloche: "Guilloché (lys, mønstret urskive med lille sekundviser og dato)",
-    face_rose: "Rosaguld (varm, skraveret urskive med lille sekundviser og dato)",
+    face_sunburst: "Solstråle (stråler fra midten, lille sekundviser og dato)",
+    palette_label: "Urskivefarve",
+    st_paletteset: "Urskivefarve ændret til {palette}.",
+    palette_silver: "Sølv",
+    palette_rose: "Rosaguld",
+    palette_champagne: "Champagne",
+    palette_blue: "Blå",
+    palette_green: "Grøn",
+    palette_anthracite: "Antracit",
     st_faceset: "Urskiven er skiftet til {face}.",
     st_wlangset: "Urets sprog er skiftet til {lang}.",
     err_settings: "Kunne ikke ændre indstillingen: {err}",
@@ -637,7 +695,15 @@ const T = {
     wlang_label: "Język zegarka",
     face_classic: "Klasyczna (minimalistyczna czarna)",
     face_guilloche: "Guilloché (jasna, zdobiona tarcza z małym sekundnikiem i datą)",
-    face_rose: "Różowe złoto (ciepła, cieniowana tarcza z małym sekundnikiem i datą)",
+    face_sunburst: "Promienista (promienie od środka, mały sekundnik i data)",
+    palette_label: "Kolor tarczy",
+    st_paletteset: "Kolor tarczy zmieniono na {palette}.",
+    palette_silver: "Srebrny",
+    palette_rose: "Różowe złoto",
+    palette_champagne: "Szampański",
+    palette_blue: "Niebieski",
+    palette_green: "Zielony",
+    palette_anthracite: "Antracytowy",
     st_faceset: "Zmieniono tarczę na: {face}.",
     st_wlangset: "Zmieniono język zegarka na: {lang}.",
     err_settings: "Nie udało się zmienić ustawienia: {err}",
@@ -706,7 +772,15 @@ const T = {
     wlang_label: "Taal van het horloge",
     face_classic: "Klassiek (minimalistisch zwart)",
     face_guilloche: "Guilloché (lichte, bewerkte wijzerplaat met kleine secondewijzer en datum)",
-    face_rose: "Roségoud (warme, gearceerde wijzerplaat met kleine secondewijzer en datum)",
+    face_sunburst: "Zonnestraal (stralen vanuit het midden, kleine secondewijzer en datum)",
+    palette_label: "Kleur wijzerplaat",
+    st_paletteset: "Kleur wijzerplaat gewijzigd in {palette}.",
+    palette_silver: "Zilver",
+    palette_rose: "Roségoud",
+    palette_champagne: "Champagne",
+    palette_blue: "Blauw",
+    palette_green: "Groen",
+    palette_anthracite: "Antraciet",
     st_faceset: "Wijzerplaat gewijzigd in {face}.",
     st_wlangset: "Taal van het horloge gewijzigd in {lang}.",
     err_settings: "Kan de instelling niet wijzigen: {err}",
@@ -775,7 +849,15 @@ const T = {
     wlang_label: "Kellon kieli",
     face_classic: "Klassinen (minimalistinen musta)",
     face_guilloche: "Guilloché (vaalea kuvioitu kellotaulu, pieni sekuntiosoitin ja päivämäärä)",
-    face_rose: "Ruusukulta (lämmin, sävytetty kellotaulu, pieni sekuntiosoitin ja päivämäärä)",
+    face_sunburst: "Aurinkokuvio (säteet keskeltä, pieni sekuntiosoitin ja päivämäärä)",
+    palette_label: "Kellotaulun väri",
+    st_paletteset: "Kellotaulun väriksi vaihdettiin {palette}.",
+    palette_silver: "Hopea",
+    palette_rose: "Ruusukulta",
+    palette_champagne: "Samppanja",
+    palette_blue: "Sininen",
+    palette_green: "Vihreä",
+    palette_anthracite: "Antrasiitti",
     st_faceset: "Kellotaulu vaihdettu: {face}.",
     st_wlangset: "Kellon kieli vaihdettu: {lang}.",
     err_settings: "Asetuksen muuttaminen epäonnistui: {err}",
@@ -829,7 +911,7 @@ const T = {
 
 let device = null, server = null, timeChr = null, wifi = null, settingsChr = null;
 let nets = null;           // scan result, null until scanned
-let settings = null;       // { face, lang, faces: [], langs: [] }
+let settings = null;       // { face, palette, lang, faces: [], palettes: [], langs: [] }
 let statusLines = [["st_idle"]];
 let wifiInfo = null;       // null = show pairing note
 
@@ -881,6 +963,7 @@ function setStatus(key, params) { statusLines = [[key, params]]; renderStatus();
 function addStatus(key, params) { statusLines.push([key, params]); renderStatus(); }
 
 const faceName = (id) => (T[lang]["face_" + id] || T.en["face_" + id] || id);
+const paletteName = (id) => (T[lang]["palette_" + id] || T.en["palette_" + id] || id);
 const langName = (code) =>
   (LANG_FLAGS[code] ? LANG_FLAGS[code] + "  " : "") + (LANG_NAMES[code] || code);
 
@@ -977,13 +1060,13 @@ async function loadSettings(ws) {
     return;
   }
   try {
-    const s = { face: "", lang: "", faces: [], langs: [] };
+    const s = { face: "", palette: "", lang: "", faces: [], palettes: [], langs: [] };
     for (const line of dec.decode(await settingsChr.readValue()).split("\n")) {
       const i = line.indexOf("=");
       if (i < 0) continue;
       const k = line.slice(0, i).trim(), v = line.slice(i + 1).trim();
-      if (k === "face" || k === "lang") s[k] = v;
-      else if (k === "faces" || k === "langs") s[k] = v.split(",").map((x) => x.trim()).filter(Boolean);
+      if (k === "face" || k === "palette" || k === "lang") s[k] = v;
+      else if (k === "faces" || k === "palettes" || k === "langs") s[k] = v.split(",").map((x) => x.trim()).filter(Boolean);
     }
     if (s.face && !s.faces.includes(s.face)) s.faces.unshift(s.face);
     if (s.lang && !s.langs.includes(s.lang)) s.langs.unshift(s.lang);
@@ -1007,8 +1090,9 @@ function renderWatch() {
   $("watch").style.display = show ? "block" : "none";
   if (!show) return;
   fillSelect($("face"), settings.faces, settings.face, faceName);
+  fillSelect($("palette"), settings.palettes, settings.palette, paletteName);
   fillSelect($("wlang"), settings.langs, settings.lang, langName);
-  for (const id of ["face", "wlang"]) {
+  for (const id of ["face", "palette", "wlang"]) {
     const hidden = !$(id).options.length;
     $(id).style.display = hidden ? "none" : "";
     $(id).previousElementSibling.style.display = hidden ? "none" : "";
@@ -1022,6 +1106,7 @@ async function writeSetting(key, sel) {
     await settingsChr.writeValueWithResponse(enc.encode(key + "=" + v));
     settings[key] = v;
     if (key === "face") setStatus("st_faceset", { face: () => faceName(v) });
+    else if (key === "palette") setStatus("st_paletteset", { palette: () => paletteName(v) });
     else setStatus("st_wlangset", { lang: () => langName(v) });
   } catch (e) {
     sel.value = settings[key];
@@ -1031,6 +1116,7 @@ async function writeSetting(key, sel) {
   }
 }
 $("face").onchange = () => writeSetting("face", $("face"));
+$("palette").onchange = () => writeSetting("palette", $("palette"));
 $("wlang").onchange = () => writeSetting("lang", $("wlang"));
 
 // The Wi-Fi characteristics need a paired link. The first access makes

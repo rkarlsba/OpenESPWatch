@@ -29,6 +29,16 @@ menu "rorawatch"
         default 20
         range 3 600
 
+    config WATCH_GLANCE_TIMEOUT_S
+        int "Screen timeout after a wrist raise, until touched (seconds)"
+        default 4
+        range 2 60
+
+    config WATCH_WRIST_SLEEP
+        bool "Turn the screen off when the wrist is turned away"
+        depends on WATCH_WRIST_WAKE
+        default y
+
     config WATCH_WRIST_WAKE
         bool "Wake screen on wrist raise (QMI8658)"
         default y

@@ -5,8 +5,11 @@ Open firmware for the
 smartwatch, written in plain ESP-IDF with LVGL 9, plus a small Android
 companion app and a Web Bluetooth page.
 
-- Analog watch faces (*guilloche* in silver or rose gold, and *classic*),
-  date, tap the date for a calendar.
+- Analog watch faces: *Guilloché* (wavy rings) and *Sunburst* (rays from
+  the centre) in six dial colours, and *Classic*. Date; tap it for a
+  calendar.
+- Phone notifications on the watch: Signal by default, other apps can be
+  chosen in the Android app.
 - Time sync over Bluetooth LE (Current Time Service), kept in the
   PCF85063 RTC. No network needed.
 - Optional Wi-Fi: off, always on, or a short periodic sync (NTP time and
@@ -15,8 +18,9 @@ companion app and a Web Bluetooth page.
   fetched by the watch itself over Wi-Fi.
 - Apps: Weather, Snake, Debug (live sensor and system readings) and
   Settings.
-- Wrist-raise wake (QMI8658), screen timeout, buttons (BOOT = home,
-  PWR = screen on/off).
+- Wrist-raise wake (QMI8658): a glance lights the screen for 4 s unless
+  touched, and turning the wrist away turns it off at once. Screen
+  timeout, buttons (BOOT = home, PWR = screen on/off).
 - 31 languages: English (UK, default), English (US), Norwegian Bokmål,
   Norwegian Nynorsk, Icelandic, German, Swedish, Danish, Polish, Dutch,
   Finnish, Spanish, Portuguese, Italian, Latin, Basque, Hungarian,
@@ -64,7 +68,7 @@ to fit in the ~330 KB heap; see `sdkconfig.defaults`.
 
 - *Wi-Fi*: tap to choose the mode (off / always on / sync every few hours);
   press and hold to choose a network and type the password on the watch.
-- *Watch face*, *Language*, *Screen off* (always / on battery only / never)
+- *Watch face*, *Dial colour*, *Language*, *Screen off* (always / on battery only / never)
   and *Units* (automatic / metric / UK / US) open a chooser.
 
 **Wi-Fi modes**
@@ -136,7 +140,7 @@ uses whatever version is in the file when it is built.
 |---|---|
 | `tools/gen_i18n.py` | Generates the watch, Android and web translation tables from `i18n/<lang>.json`. |
 | `tools/gen_fonts.py` | Builds `main/fonts/` with exactly the characters the languages need (`lv_font_conv --no-compress`). Rerun after adding strings. |
-| `tools/gen_faces.py` | Renders the bitmaps for the *guilloche* faces (silver and rose gold). |
+| `tools/gen_faces.py` | Renders the dials and hands of the textured faces in every dial colour; `--preview TEXTURE PALETTE` writes a PNG. |
 | `tools/gen_ui_icons.py` | Flags, app icons and weather icons for the watch. |
 | `tools/gen_icon.py` | The Android launcher icon. |
 | `tools/pack_assets.py` | Packs bitmaps into `build/assets.bin` (run by CMake). |
@@ -152,11 +156,7 @@ uses whatever version is in the file when it is built.
 - **App:** add `main/apps/app_<name>.c` exporting a `watch_app_t` (see
   `main/ui_apps.h`), list it in `s_apps` in `main/ui_apps.c`, and draw an
   icon in `tools/gen_ui_icons.py`.
-- **Language:** add `i18n/<code>.json` (copy `i18n/en.json`: native
-  name, flag, extra letters and the watch, Android and web strings) and the
-  code in `i18n/languages.json`, draw a flag in `tools/gen_ui_icons.py`,
-  then run `tools/gen_i18n.py`, `tools/gen_fonts.py` and
-  `tools/gen_ui_icons.py`.
+- **Language:** see `i18n/README.md`.
 
 ---
 
@@ -169,7 +169,10 @@ Kotlin + Jetpack Compose, Android 12+, package `no.roraro.watch`.
 - Syncs the time in the background whenever the watch comes into range,
   even with the app closed; it reads the watch's time first and only writes
   if it is off by more than 2 s.
-- Sets watch face, language and units; shows live diagnostics.
+- Sets watch face, dial colour, language and units; shows live
+  diagnostics.
+- Forwards notifications from chosen apps (Signal by default) to the
+  watch. Needs notification access (the app asks) and a paired watch.
 - Wi-Fi: scan from the watch, pick a network, password, mode, forget.
 - Weather: phone location or a fixed place (yr.no search).
 
@@ -203,9 +206,10 @@ link.
 | `7a3f0003` | write / read | write starts a scan; read = 1 status byte (0 idle, 1 busy, 2 done, 3 failed) + lines `rssi\topen\tssid` |
 | `7a3f0004` | write | 1 byte: 0 Wi-Fi off, 1 always on, 2 forget network, 3 periodic sync |
 | `7a3f0005` | read | `state\tntp\tssid\tip\tmode` (mode: 0 off, 1 on, 2 periodic) |
-| `7a3f0006` | read / write | settings `key=value` lines: `face`, `lang`, `units` (no pairing) |
+| `7a3f0006` | read / write | settings `key=value` lines: `face`, `palette`, `lang`, `units` (no pairing) |
 | `7a3f0007` | read | diagnostics, `key=value` lines (see `main/diag.c`) |
 | `7a3f0008` | write | weather forecast from the phone (see `main/weather.c`) |
+| `7a3f0009` | write | notification `app\tsender\ttext`, UTF-8, ≤ 512 bytes (see `main/notify.c`) |
 
 ---
 

@@ -24,6 +24,7 @@
 #include "power.h"
 #include "ui_apps.h"
 #include "ble_wifi.h"
+#include "notify.h"
 
 static const char *TAG = "app_main";
 
@@ -64,6 +65,7 @@ void app_main(void)
         ui_apps_create();
         ui_nav_create();
         screen_power_init();
+        notify_ui_init();
         bsp_display_unlock();
     } else {
         ESP_LOGE(TAG, "could not take display lock");

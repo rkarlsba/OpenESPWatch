@@ -10,8 +10,20 @@ number is bumped automatically by every firmware build (see `README.md`).
 
 ### Added
 
-- *Rose gold* watch face (id `rose`): the guilloché layout with a warm,
-  shaded rose-gold dial and matching hands.
+- *Sunburst* watch face (id `sunburst`): chevron rings whose kinks line
+  up into rays from the centre, faceted wedges and bright and dark sectors.
+- Dial colours for the textured faces (*Guilloché*, *Sunburst*): silver,
+  rose gold, champagne, blue, green and anthracite. Chosen on the watch
+  (Settings → Dial colour), in the app or on the web page; BLE settings
+  key `palette`. All combinations are pre-rendered by `tools/gen_faces.py`.
+- Phone notifications on the watch. The Android app forwards notifications
+  from chosen apps (Signal by default) over the paired link to the new
+  characteristic `7a3f0009`; the watch wakes and shows a card, closed with
+  a tap. Message text is only kept in RAM.
+- Glance mode: a wrist raise lights the screen for 4 s
+  (`WATCH_GLANCE_TIMEOUT_S`) unless it is touched, and turning the wrist
+  away turns it off at once (`WATCH_WRIST_SLEEP`), except right after a
+  touch.
 - 20 new languages: Spanish, Portuguese, Italian, Latin, Basque, Hungarian,
   Estonian, Latvian, Lithuanian, Czech, Slovak, Slovenian, Croatian,
   Serbian (Cyrillic), Bosnian, Macedonian, Russian, Ukrainian, Belarusian
@@ -23,7 +35,10 @@ number is bumped automatically by every firmware build (see `README.md`).
 - Translations for the watch, the Android app and the web page now come
   from one place, `i18n/<code>.json`; `tools/gen_i18n.py` generates
   `main/i18n_table.c`, the Android resources and the web page's table.
-  `tools/gen_android_strings.py` is gone.
+  `tools/gen_android_strings.py` is gone. Translator notes are in
+  `i18n/README.md`; `tools/gen_i18n.py --check` validates.
+- `face_guilloche.c` became `face_textured.c`; face assets are named
+  `<texture>_<palette>_dial` and `hand_<palette>_{hour,min}`.
 
 - Navigation: the app list now lives to the left of the watch face. Swipe
   right on the face to open it, swipe left to go back. Settings moved from

@@ -40,7 +40,7 @@
     <string name="error_unknown">okänt fel</string>
     <string name="face_classic">Klassisk</string>
     <string name="face_guilloche">Guilloché</string>
-    <string name="face_rose">Roséguld</string>
+    <string name="face_sunburst">Solstråle</string>
     <string name="find_watch">Hitta och anslut klockan</string>
     <string name="grant_permission">Ge åtkomst</string>
     <string name="hidden_ssid">Nätverksnamn (SSID)</string>
@@ -52,8 +52,19 @@
     <string name="no_networks">Klockan hittade inga nätverk.</string>
     <string name="no_watch_yet">Ingen klocka ansluten till appen ännu.</string>
     <string name="not_synced_yet">Inte synkad än</string>
+    <string name="notify_apps">Appar: %1$s</string>
+    <string name="notify_choose_apps">Välj appar</string>
+    <string name="notify_grant_access">Tillåt aviseringsåtkomst</string>
+    <string name="notify_hint">Meddelanden från de valda apparna visas på klockan. De skickas över den parkopplade Bluetooth-länken och sparas bara i klockans minne.</string>
+    <string name="notify_need_access">Appen behöver aviseringsåtkomst för att vidarebefordra meddelanden.</string>
     <string name="other_network">Annat eller dolt nätverk …</string>
     <string name="pairing_hint">Första gången ber telefonen om parkoppling: kontrollera att koden stämmer och tryck Ja på klockan.</string>
+    <string name="palette_anthracite">Antracit</string>
+    <string name="palette_blue">Blå</string>
+    <string name="palette_champagne">Champagne</string>
+    <string name="palette_green">Grön</string>
+    <string name="palette_rose">Roséguld</string>
+    <string name="palette_silver">Silver</string>
     <string name="password_for">Lösenord för %1$s</string>
     <string name="presence_synced_no_time">%1$s (klockan hade ingen tid)</string>
     <string name="presence_synced_offset">%1$s (avvikelse %2$d s)</string>
@@ -61,6 +72,7 @@
     <string name="save_and_connect">Spara och anslut</string>
     <string name="scan">Sök</string>
     <string name="section_diag">Diagnostik</string>
+    <string name="section_notifications">Aviseringar</string>
     <string name="section_watch">Klocka</string>
     <string name="section_weather">Väder</string>
     <string name="section_wifi">Wi-Fi på klockan</string>
@@ -94,6 +106,7 @@
     <string name="watch_address">Klocka: %1$s</string>
     <string name="watch_face">Urtavla</string>
     <string name="watch_language">Språk på klockan</string>
+    <string name="watch_palette">Urtavlans färg</string>
     <string name="watch_units">Enheter</string>
     <string name="weather_grant_location">Tillåt plats</string>
     <string name="weather_last">%1$s, hämtad %2$s</string>

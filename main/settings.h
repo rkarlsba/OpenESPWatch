@@ -15,11 +15,13 @@ void settings_init(void);
 
 const char *settings_face(void);
 const char *settings_lang(void);
+const char *settings_palette(void);   /* dial colour of the textured faces */
 
 /* Validate, persist and apply. Returns false for unknown values.
  * Safe from any task; the UI picks changes up via settings_generation(). */
 bool settings_set_face(const char *id);
 bool settings_set_lang(const char *code);
+bool settings_set_palette(const char *id);
 
 /* Small per-feature values (NVS namespace "watch"). Keys max 15 chars. */
 bool settings_get_bool(const char *key, bool def);

@@ -6,6 +6,9 @@
  * along +Z) shortly after it was not facing up (arm hanging or turned).
  * The detector is edge-triggered: it re-arms only once the watch has been
  * turned away again, so resting the arm on a table doesn't keep waking it.
+ *
+ * The reverse edge, facing up and then turned away for a moment while the
+ * screen is on, tells screen_power the user stopped looking.
  */
 
 #include "wrist_wake.h"
@@ -43,6 +46,7 @@ static const char *TAG = "wrist";
 #define SIDE_MAX_G          0.65f   /* x/y must be small when facing up */
 #define STABLE_SAMPLES      3       /* ~150 ms facing up before waking */
 #define RAISE_WINDOW_MS     1500    /* turned away no longer ago than this */
+#define AWAY_SAMPLES        4       /* ~200 ms turned away before sleeping */
 
 #ifdef CONFIG_WATCH_IMU_Z_INVERT
 #define Z_SIGN (-1.0f)
@@ -123,6 +127,8 @@ static void wrist_task(void *arg)
     bool armed = false;
     int64_t away_ms = 0;
     int stable = 0;
+    int away_count = 0;
+    bool seen_facing = false;    /* faced up since the screen came on */
     int log_div = 0;
 
     while (1) {
@@ -144,7 +150,18 @@ static void wrist_task(void *arg)
             ESP_LOGD(TAG, "accel x=%.2f y=%.2f z=%.2f g", x, y, z);
         }
 
+        bool lit = screen_power_is_on();
+        if (!lit) {
+            seen_facing = false;
+        }
+
         if (z < AWAY_G) {
+#ifdef CONFIG_WATCH_WRIST_SLEEP
+            if (lit && seen_facing && ++away_count >= AWAY_SAMPLES) {
+                seen_facing = false;
+                screen_power_turned_away();
+            }
+#endif
             s_armed = true;
             s_facing = false;
             armed = true;
@@ -153,8 +170,12 @@ static void wrist_task(void *arg)
             continue;
         }
 
+        away_count = 0;
         bool facing = z > FACE_UP_G && fabsf(x) < SIDE_MAX_G && fabsf(y) < SIDE_MAX_G;
         s_facing = facing;
+        if (facing && lit) {
+            seen_facing = true;
+        }
         if (!facing) {
             stable = 0;
             continue;
@@ -170,9 +191,10 @@ static void wrist_task(void *arg)
             taskENTER_CRITICAL(&s_mux);
             s_raises++;
             taskEXIT_CRITICAL(&s_mux);
-            if (!screen_power_is_on()) {
+            if (!lit) {
                 ESP_LOGI(TAG, "wrist raise -> wake");
-                screen_power_wake();
+                screen_power_glance();
+                seen_facing = true;
             }
         }
     }

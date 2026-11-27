@@ -40,7 +40,7 @@
     <string name="error_unknown">ukendt fejl</string>
     <string name="face_classic">Klassisk</string>
     <string name="face_guilloche">Guilloché</string>
-    <string name="face_rose">Rosaguld</string>
+    <string name="face_sunburst">Solstråle</string>
     <string name="find_watch">Find og forbind uret</string>
     <string name="grant_permission">Giv adgang</string>
     <string name="hidden_ssid">Netværksnavn (SSID)</string>
@@ -52,8 +52,19 @@
     <string name="no_networks">Uret fandt ingen netværk.</string>
     <string name="no_watch_yet">Intet ur forbundet til appen endnu.</string>
     <string name="not_synced_yet">Ikke synkroniseret endnu</string>
+    <string name="notify_apps">Apps: %1$s</string>
+    <string name="notify_choose_apps">Vælg apps</string>
+    <string name="notify_grant_access">Giv adgang til notifikationer</string>
+    <string name="notify_hint">Beskeder fra de valgte apps vises på uret. De sendes over den parrede Bluetooth-forbindelse og gemmes kun i urets hukommelse.</string>
+    <string name="notify_need_access">Appen skal have adgang til notifikationer for at videresende beskeder.</string>
     <string name="other_network">Andet eller skjult netværk …</string>
     <string name="pairing_hint">Første gang beder telefonen om parring: tjek, at koden er ens, og tryk Ja på uret.</string>
+    <string name="palette_anthracite">Antracit</string>
+    <string name="palette_blue">Blå</string>
+    <string name="palette_champagne">Champagne</string>
+    <string name="palette_green">Grøn</string>
+    <string name="palette_rose">Rosaguld</string>
+    <string name="palette_silver">Sølv</string>
     <string name="password_for">Adgangskode til %1$s</string>
     <string name="presence_synced_no_time">%1$s (uret havde ingen tid)</string>
     <string name="presence_synced_offset">%1$s (afvigelse %2$d s)</string>
@@ -61,6 +72,7 @@
     <string name="save_and_connect">Gem og forbind</string>
     <string name="scan">Søg</string>
     <string name="section_diag">Diagnostik</string>
+    <string name="section_notifications">Notifikationer</string>
     <string name="section_watch">Ur</string>
     <string name="section_weather">Vejr</string>
     <string name="section_wifi">Wi-Fi på uret</string>
@@ -94,6 +106,7 @@
     <string name="watch_address">Ur: %1$s</string>
     <string name="watch_face">Urskive</string>
     <string name="watch_language">Sprog på uret</string>
+    <string name="watch_palette">Urskivefarve</string>
     <string name="watch_units">Enheder</string>
     <string name="weather_grant_location">Tillad placering</string>
     <string name="weather_last">%1$s, hentet %2$s</string>

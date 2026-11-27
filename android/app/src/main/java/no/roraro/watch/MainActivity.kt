@@ -267,6 +267,20 @@ private fun WatchScreen(activity: ComponentActivity) {
                     activity.getString(R.string.status_saved)
                 }
             }
+            if (s.palettes.isNotEmpty()) {
+                SettingPicker(
+                    label = stringResource(R.string.watch_palette),
+                    current = s.palette,
+                    options = s.palettes,
+                    name = { id -> WatchProtocol.paletteName(id)?.let { stringResource(it) } ?: id },
+                    enabled = !busy,
+                ) { id ->
+                    withWatch(activity.getString(R.string.status_saving)) { g ->
+                        g.writeSetting("palette", id); loadSettings(g)
+                        activity.getString(R.string.status_saved)
+                    }
+                }
+            }
             SettingPicker(
                 label = stringResource(R.string.watch_language),
                 current = s.lang,
@@ -334,6 +348,10 @@ private fun WatchScreen(activity: ComponentActivity) {
             }
         }) { status = it }
         Text(stringResource(R.string.weather_source), style = MaterialTheme.typography.bodySmall)
+
+        // --- Notifications ---
+        HorizontalDivider(Modifier.padding(vertical = 8.dp))
+        NotificationsSection(activity)
 
         // --- Diagnostics ---
         HorizontalDivider(Modifier.padding(vertical = 8.dp))

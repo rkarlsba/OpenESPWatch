@@ -1,43 +1,74 @@
 /* SPDX-License-Identifier: AGPL-3.0-or-later */
 /*
- * "guilloche" and "rose": textured dial with applied baton indices,
- * dauphine hands, small seconds at 6 and a date window at 3. The two share
- * the layout and differ in colour: pale silver and warm rose gold.
+ * Textured faces, "guilloche" (wavy rings) and "sunburst" (rays from the
+ * center): applied baton indices, dauphine hands, small seconds at 6 and
+ * a date window at 3, in the dial colour chosen in settings (palette).
  *
- * The dial and hands are pre-rendered by tools/gen_faces.py and read from
- * the storage partition (assets.c); only the hands, the small-seconds hand
- * and the date are drawn at runtime. The minute hand moves in 30 s steps
- * and the hour hand per minute, which keeps the large rotated redraws rare.
+ * Dials and hands are pre-rendered for every palette by tools/gen_faces.py
+ * and read from the storage partition (assets.c); only the hands, the
+ * small-seconds hand and the date are drawn at runtime. The minute hand
+ * moves in 30 s steps and the hour hand per minute, which keeps the large
+ * rotated redraws rare.
  */
 
 #include <math.h>
 #include <stdio.h>
+#include <string.h>
 
 #include "face.h"
-#include "guilloche_assets.h"
+#include "faces_assets.h"
 #include "watch_fonts.h"
 
 #include "assets.h"
 #include "calendar.h"
+#include "settings.h"
 
-#define CX (GUILLOCHE_DIAL_W / 2)
-#define CY (GUILLOCHE_DIAL_H / 2)
-#define SUB_HAND_LEN (GUILLOCHE_SUB_R - 12)
+#define CX (FACE_DIAL_W / 2)
+#define CY (FACE_DIAL_H / 2)
+#define SUB_HAND_LEN (FACE_SUB_R - 12)
 
 typedef struct {
-    const char *dial, *hour, *min;   /* asset names */
-    uint32_t date, sec, cap, cap_border, pin;
-} style_t;
+    const char *id;
+    i18n_str_t name;
+    uint32_t date, sec, cap, cap_border, pin;   /* runtime colours */
+} palette_t;
 
-static const style_t s_silver = {
-    "guilloche_dial", "guilloche_hour", "guilloche_min",
-    .date = 0x4A4A58, .sec = 0x2E2E3A, .cap = 0xD8D9E2, .cap_border = 0x60606E, .pin = 0x2E2E3A,
-};
+static const palette_t s_palettes[FACE_PALETTE_COUNT] = { FACE_PALETTES };
 
-static const style_t s_rose = {
-    "rose_dial", "rose_hour", "rose_min",
-    .date = 0x5C3628, .sec = 0x50301E, .cap = 0xECC4AC, .cap_border = 0x6E402E, .pin = 0x3C2218,
-};
+int face_palette_count(void) { return FACE_PALETTE_COUNT; }
+
+const char *face_palette_id(int idx)
+{
+    return s_palettes[(idx >= 0 && idx < FACE_PALETTE_COUNT) ? idx : 0].id;
+}
+
+const char *face_palette_name(int idx)
+{
+    return tr(s_palettes[(idx >= 0 && idx < FACE_PALETTE_COUNT) ? idx : 0].name);
+}
+
+int face_palette_find(const char *id)
+{
+    for (int i = 0; id && i < FACE_PALETTE_COUNT; i++) {
+        if (strcmp(id, s_palettes[i].id) == 0) {
+            return i;
+        }
+    }
+    return -1;
+}
+
+static const palette_t *cur_palette(void)
+{
+    int i = face_palette_find(settings_palette());
+    return &s_palettes[i < 0 ? 0 : i];
+}
+
+static const uint8_t *asset(const char *fmt, const char *a, const char *b)
+{
+    char name[32];
+    snprintf(name, sizeof(name), fmt, a, b);
+    return assets_get(name, NULL);
+}
 
 static lv_image_dsc_t s_dial_dsc, s_hour_dsc, s_min_dsc;
 static lv_obj_t *s_hour, *s_min, *s_sec, *s_date;
@@ -84,9 +115,11 @@ static lv_obj_t *make_dot(lv_obj_t *root, int cx, int cy, int d, uint32_t fill, 
     return o;
 }
 
-static bool available(const style_t *st)
+static bool available(const char *texture)
 {
-    return assets_get(st->dial, NULL) && assets_get(st->hour, NULL) && assets_get(st->min, NULL);
+    const char *pal = cur_palette()->id;
+    return asset("%s_%s_dial", texture, pal) && asset("hand_%s_%s", pal, "hour") &&
+           asset("hand_%s_%s", pal, "min");
 }
 
 static void date_click_cb(lv_event_t *e)
@@ -95,14 +128,15 @@ static void date_click_cb(lv_event_t *e)
     calendar_open();
 }
 
-static void create(lv_obj_t *root, const style_t *st)
+static void create(lv_obj_t *root, const char *texture)
 {
-    const uint8_t *dial_start = assets_get(st->dial, NULL);
-    const uint8_t *hour_start = assets_get(st->hour, NULL);
-    const uint8_t *min_start = assets_get(st->min, NULL);
-    init_dsc(&s_dial_dsc, dial_start, GUILLOCHE_DIAL_W, GUILLOCHE_DIAL_H, LV_COLOR_FORMAT_RGB565, 2);
-    init_dsc(&s_hour_dsc, hour_start, GUILLOCHE_HOUR_W, GUILLOCHE_HOUR_H, LV_COLOR_FORMAT_ARGB8888, 4);
-    init_dsc(&s_min_dsc,  min_start,  GUILLOCHE_MIN_W,  GUILLOCHE_MIN_H,  LV_COLOR_FORMAT_ARGB8888, 4);
+    const palette_t *st = cur_palette();
+    const uint8_t *dial_start = asset("%s_%s_dial", texture, st->id);
+    const uint8_t *hour_start = asset("hand_%s_%s", st->id, "hour");
+    const uint8_t *min_start = asset("hand_%s_%s", st->id, "min");
+    init_dsc(&s_dial_dsc, dial_start, FACE_DIAL_W, FACE_DIAL_H, LV_COLOR_FORMAT_RGB565, 2);
+    init_dsc(&s_hour_dsc, hour_start, FACE_HOUR_W, FACE_HOUR_H, LV_COLOR_FORMAT_ARGB8888, 4);
+    init_dsc(&s_min_dsc,  min_start,  FACE_MIN_W,  FACE_MIN_H,  LV_COLOR_FORMAT_ARGB8888, 4);
 
     lv_obj_t *dial = lv_image_create(root);
     lv_image_set_src(dial, &s_dial_dsc);
@@ -115,7 +149,7 @@ static void create(lv_obj_t *root, const style_t *st)
     lv_obj_set_style_text_align(s_date, LV_TEXT_ALIGN_CENTER, 0);
     lv_obj_set_width(s_date, 44);
     lv_label_set_text(s_date, "");
-    lv_obj_set_pos(s_date, GUILLOCHE_DATE_CX - 22, GUILLOCHE_DATE_CY - 13);
+    lv_obj_set_pos(s_date, FACE_DATE_CX - 22, FACE_DATE_CY - 13);
     /* Tap the date for the calendar. */
     lv_obj_add_flag(s_date, LV_OBJ_FLAG_CLICKABLE);
     lv_obj_set_ext_click_area(s_date, 18);
@@ -127,10 +161,10 @@ static void create(lv_obj_t *root, const style_t *st)
     lv_obj_set_style_line_color(s_sec, lv_color_hex(st->sec), 0);
     lv_obj_set_style_line_rounded(s_sec, true, 0);
     lv_obj_remove_flag(s_sec, LV_OBJ_FLAG_CLICKABLE);
-    make_dot(root, GUILLOCHE_SUB_CX, GUILLOCHE_SUB_CY, 7, st->sec, 0);
+    make_dot(root, FACE_SUB_CX, FACE_SUB_CY, 7, st->sec, 0);
 
-    s_hour = make_hand(root, &s_hour_dsc, GUILLOCHE_HOUR_PIVOT_X, GUILLOCHE_HOUR_PIVOT_Y);
-    s_min  = make_hand(root, &s_min_dsc,  GUILLOCHE_MIN_PIVOT_X,  GUILLOCHE_MIN_PIVOT_Y);
+    s_hour = make_hand(root, &s_hour_dsc, FACE_HOUR_PIVOT_X, FACE_HOUR_PIVOT_Y);
+    s_min  = make_hand(root, &s_min_dsc,  FACE_MIN_PIVOT_X,  FACE_MIN_PIVOT_Y);
 
     make_dot(root, CX, CY, 16, st->cap, st->cap_border);
     make_dot(root, CX, CY, 5, st->pin, 0);
@@ -142,10 +176,10 @@ static void update(const struct tm *t)
 {
     float rad = (t->tm_sec * 6.0f - 90.0f) * (float)M_PI / 180.0f;
     float c = cosf(rad), s = sinf(rad);
-    s_sec_pts[0].x = GUILLOCHE_SUB_CX - c * 10;
-    s_sec_pts[0].y = GUILLOCHE_SUB_CY - s * 10;
-    s_sec_pts[1].x = GUILLOCHE_SUB_CX + c * SUB_HAND_LEN;
-    s_sec_pts[1].y = GUILLOCHE_SUB_CY + s * SUB_HAND_LEN;
+    s_sec_pts[0].x = FACE_SUB_CX - c * 10;
+    s_sec_pts[0].y = FACE_SUB_CY - s * 10;
+    s_sec_pts[1].x = FACE_SUB_CX + c * SUB_HAND_LEN;
+    s_sec_pts[1].y = FACE_SUB_CY + s * SUB_HAND_LEN;
     lv_line_set_points(s_sec, s_sec_pts, 2);
 
     int min_step = t->tm_min * 2 + t->tm_sec / 30;
@@ -169,25 +203,25 @@ static void destroy(void)
     s_hour = s_min = s_sec = s_date = NULL;
 }
 
-static bool silver_available(void) { return available(&s_silver); }
-static void silver_create(lv_obj_t *root) { create(root, &s_silver); }
-static bool rose_available(void) { return available(&s_rose); }
-static void rose_create(lv_obj_t *root) { create(root, &s_rose); }
+static bool guilloche_available(void) { return available("guilloche"); }
+static void guilloche_create(lv_obj_t *root) { create(root, "guilloche"); }
+static bool sunburst_available(void) { return available("sunburst"); }
+static void sunburst_create(lv_obj_t *root) { create(root, "sunburst"); }
 
 const face_def_t face_guilloche = {
     .id = "guilloche",
     .name = S_FACE_GUILLOCHE,
-    .available = silver_available,
-    .create = silver_create,
+    .available = guilloche_available,
+    .create = guilloche_create,
     .update = update,
     .destroy = destroy,
 };
 
-const face_def_t face_rose = {
-    .id = "rose",
-    .name = S_FACE_ROSE,
-    .available = rose_available,
-    .create = rose_create,
+const face_def_t face_sunburst = {
+    .id = "sunburst",
+    .name = S_FACE_SUNBURST,
+    .available = sunburst_available,
+    .create = sunburst_create,
     .update = update,
     .destroy = destroy,
 };

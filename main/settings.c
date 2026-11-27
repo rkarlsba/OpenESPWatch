@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: AGPL-3.0-or-later */
-/* Persistent user settings (watch face, language) in NVS. */
+/* Persistent user settings (watch face, dial colour, language) in NVS. */
 
 #include "settings.h"
 
@@ -11,6 +11,7 @@
 
 #include "i18n.h"
 #include "watch_face.h"
+#include "faces/face.h"
 
 static const char *TAG = "settings";
 
@@ -18,6 +19,7 @@ static const char *TAG = "settings";
 
 static char s_face[16];
 static char s_lang[8] = "en";
+static char s_palette[16];
 static atomic_uint s_gen = 0;
 
 static void load(const char *key, char *buf, size_t len)
@@ -51,6 +53,11 @@ void settings_init(void)
     strlcpy(s_face, watch_face_id(0), sizeof(s_face));
     load("face", s_face, sizeof(s_face));
     load("lang", s_lang, sizeof(s_lang));
+    strlcpy(s_palette, face_palette_id(0), sizeof(s_palette));
+    load("palette", s_palette, sizeof(s_palette));
+    if (face_palette_find(s_palette) < 0) {
+        strlcpy(s_palette, face_palette_id(0), sizeof(s_palette));
+    }
     if (watch_face_find(s_face) < 0) {
         strlcpy(s_face, watch_face_id(0), sizeof(s_face));
     }
@@ -63,6 +70,19 @@ void settings_init(void)
 
 const char *settings_face(void) { return s_face; }
 const char *settings_lang(void) { return s_lang; }
+const char *settings_palette(void) { return s_palette; }
+
+bool settings_set_palette(const char *id)
+{
+    if (face_palette_find(id) < 0) {
+        return false;
+    }
+    strlcpy(s_palette, id, sizeof(s_palette));
+    store("palette", s_palette);
+    atomic_fetch_add(&s_gen, 1);
+    ESP_LOGI(TAG, "palette -> %s", s_palette);
+    return true;
+}
 
 bool settings_set_face(const char *id)
 {

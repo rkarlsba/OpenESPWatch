@@ -27,6 +27,13 @@ void screen_power_sleep(void);
 /* Request the screen on and restart the timeout. Safe from any task. */
 void screen_power_wake(void);
 
+/* Wrist raise: screen on with the short glance timeout until touched. */
+void screen_power_glance(void);
+
+/* Wrist turned away: screen off unless it was just touched or the mode
+ * keeps it on. Safe from any task. */
+void screen_power_turned_away(void);
+
 /* True while the display is lit. Safe from any task. */
 bool screen_power_is_on(void);
 
