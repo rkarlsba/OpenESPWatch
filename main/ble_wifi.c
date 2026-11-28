@@ -70,6 +70,10 @@ static const ble_uuid128_t s_note_uuid  = WATCH_UUID(0x09);
 static const ble_uuid128_t s_req_uuid   = WATCH_UUID(0x0a);
 static const ble_uuid128_t s_ans_uuid   = WATCH_UUID(0x0b);
 static uint16_t s_req_handle;
+
+/* Writes are handled one at a time on the NimBLE host task, so the larger
+ * ones share one receive buffer. */
+static char s_rx[600];
 static volatile uint16_t s_link_conn = BLE_HS_CONN_HANDLE_NONE;   /* subscribed connection */
 
 typedef enum {
@@ -298,10 +302,10 @@ static int access_cb(uint16_t conn_handle, uint16_t attr_handle,
     }
 
     if (ble_uuid_cmp(uuid, &s_wx_uuid.u) == 0) {
-        static char buf[512];
+        char *buf = s_rx;
         uint16_t len = 0;
-        if (OS_MBUF_PKTLEN(ctxt->om) > sizeof(buf) ||
-            ble_hs_mbuf_to_flat(ctxt->om, buf, sizeof(buf), &len) != 0) {
+        if (OS_MBUF_PKTLEN(ctxt->om) > sizeof(s_rx) ||
+            ble_hs_mbuf_to_flat(ctxt->om, buf, sizeof(s_rx), &len) != 0) {
             return BLE_ATT_ERR_INVALID_ATTR_VALUE_LEN;
         }
         return weather_set(buf, len) ? 0 : BLE_ATT_ERR_VALUE_NOT_ALLOWED;
@@ -312,10 +316,10 @@ static int access_cb(uint16_t conn_handle, uint16_t attr_handle,
     }
 
     if (ble_uuid_cmp(uuid, &s_ans_uuid.u) == 0) {
-        static char buf[600];
+        char *buf = s_rx;
         uint16_t len = 0;
-        if (OS_MBUF_PKTLEN(ctxt->om) > sizeof(buf) ||
-            ble_hs_mbuf_to_flat(ctxt->om, buf, sizeof(buf), &len) != 0) {
+        if (OS_MBUF_PKTLEN(ctxt->om) > sizeof(s_rx) ||
+            ble_hs_mbuf_to_flat(ctxt->om, buf, sizeof(s_rx), &len) != 0) {
             return BLE_ATT_ERR_INVALID_ATTR_VALUE_LEN;
         }
         if (len > 7 && memcmp(buf, "places\n", 7) == 0) {
@@ -325,10 +329,10 @@ static int access_cb(uint16_t conn_handle, uint16_t attr_handle,
     }
 
     if (ble_uuid_cmp(uuid, &s_note_uuid.u) == 0) {
-        static char buf[512];
+        char *buf = s_rx;
         uint16_t len = 0;
-        if (OS_MBUF_PKTLEN(ctxt->om) > sizeof(buf) ||
-            ble_hs_mbuf_to_flat(ctxt->om, buf, sizeof(buf), &len) != 0) {
+        if (OS_MBUF_PKTLEN(ctxt->om) > sizeof(s_rx) ||
+            ble_hs_mbuf_to_flat(ctxt->om, buf, sizeof(s_rx), &len) != 0) {
             return BLE_ATT_ERR_INVALID_ATTR_VALUE_LEN;
         }
         bool ok = notify_post(buf, len);
