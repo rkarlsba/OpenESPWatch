@@ -455,11 +455,51 @@ static char s_query[64];
 static atomic_bool s_lingering = false;   /* search task keeps Wi-Fi up for a pick */
 static atomic_bool s_pick = false;
 
+/* yr returns up to 20 matches worldwide; keep them all, then rank. */
+#define SEARCH_PARSE_MAX 20
+
 typedef struct {
-    wx_place_t places[WX_SEARCH_MAX];
+    wx_place_t places[SEARCH_PARSE_MAX];
     char region[40], country[40];
     int n;
 } search_ctx_t;
+
+static float dist2(const wx_place_t *p, float lat, float lon)
+{
+    float dy = p->lat - lat;
+    float dx = (p->lon - lon) * cosf(lat * (float)M_PI / 180.0f);
+    return dx * dx + dy * dy;
+}
+
+/* Nearest first (to the place the forecast is for: the phone's position,
+ * the fixed place or the last forecast), dropping repeats of the same
+ * name and region close together. */
+static void rank(search_ctx_t *s)
+{
+    float lat, lon;
+    bool here = weather_location(&lat, &lon, NULL, 0);
+    for (int i = 1; here && i < s->n; i++) {
+        wx_place_t p = s->places[i];
+        float d = dist2(&p, lat, lon);
+        int j = i - 1;
+        while (j >= 0 && dist2(&s->places[j], lat, lon) > d) {
+            s->places[j + 1] = s->places[j];
+            j--;
+        }
+        s->places[j + 1] = p;
+    }
+    int k = 0;
+    for (int i = 0; i < s->n; i++) {
+        bool dup = false;
+        for (int j = 0; j < k && !dup; j++) {
+            dup = strcmp(s->places[j].name, s->places[i].name) == 0 &&
+                  strcmp(s->places[j].region, s->places[i].region) == 0 &&
+                  dist2(&s->places[j], s->places[i].lat, s->places[i].lon) < 0.0004f;   /* ~2 km */
+        }
+        if (!dup) s->places[k++] = s->places[i];
+    }
+    s->n = k;
+}
 
 static void search_finish_entry(search_ctx_t *s)
 {
@@ -475,7 +515,7 @@ static void search_push(parser_t *p)
     /* An object in _embedded.location (_links.location only has links). */
     if (p->stack[p->depth - 1].type == 'o' && frame_name(p, 0)[0] == '\0' &&
         strcmp(frame_name(p, 1), "location") == 0 && strcmp(frame_name(p, 2), "_embedded") == 0 &&
-        s->n < WX_SEARCH_MAX) {
+        s->n < SEARCH_PARSE_MAX) {
         search_finish_entry(s);
         memset(&s->places[s->n++], 0, sizeof(wx_place_t));
     }
@@ -509,7 +549,7 @@ static void set_search(wx_search_state_t st, const search_ctx_t *s)
     s_search_state = st;
     if (s) {
         s_nresults = 0;
-        for (int i = 0; i < s->n; i++) {
+        for (int i = 0; i < s->n && s_nresults < WX_SEARCH_MAX; i++) {
             if (s->places[i].name[0]) s_results[s_nresults++] = s->places[i];
         }
     }
@@ -541,6 +581,7 @@ static void do_search(void)
         p->user = s;
         if (http_get(url, parser_sink, p) == ESP_OK) {
             search_finish_entry(s);
+            rank(s);
             ESP_LOGI(TAG, "search \"%s\": %d places", query, s->n);
             set_search(WX_SEARCH_DONE, s);
         } else {
@@ -622,7 +663,7 @@ void wx_search_phone_result(const char *payload, size_t len)
         free(s);   /* an answer to an older query */
         return;
     }
-    for (char *line = strtok_r(NULL, "\n", &save); line && s->n < WX_SEARCH_MAX;
+    for (char *line = strtok_r(NULL, "\n", &save); line && s->n < SEARCH_PARSE_MAX;
          line = strtok_r(NULL, "\n", &save)) {
         char *f[4], *fs = NULL;
         int k = 0;
@@ -635,6 +676,7 @@ void wx_search_phone_result(const char *payload, size_t len)
         pl->lon = strtof(f[3], NULL);
     }
     s_phone_query_us = 0;
+    rank(s);
     set_search(WX_SEARCH_DONE, s);
     free(s);
 }
@@ -646,8 +688,13 @@ void wx_search_start(const char *query)
     s_search_state = WX_SEARCH_BUSY;
     taskEXIT_CRITICAL(&s_search_mux);
     if (phone_link_up()) {
-        char req[96];
-        snprintf(req, sizeof(req), "search\t%s\t%s", search_lang(), query);
+        /* Where to rank from, so the phone sends the nearest matches. */
+        char req[128];
+        float lat, lon;
+        int n = snprintf(req, sizeof(req), "search\t%s\t%s", search_lang(), query);
+        if (weather_location(&lat, &lon, NULL, 0)) {
+            snprintf(req + n, sizeof(req) - n, "\t%.3f|%.3f", lat, lon);
+        }
         if (phone_link_request(req)) {
             s_phone_query_us = esp_timer_get_time();
             return;

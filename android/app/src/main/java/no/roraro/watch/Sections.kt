@@ -148,7 +148,9 @@ fun PlacePicker(ctx: Context, enabled: Boolean, onChanged: () -> Unit, onError: 
             searching = true
             scope.launch {
                 results = try {
-                    Weather.searchPlaces(query.trim())
+                    val here = Weather.location(ctx)
+                    if (here != null) Weather.searchNear(query.trim(), here.latitude, here.longitude)
+                    else Weather.searchPlaces(query.trim())
                 } catch (e: Exception) {
                     onError(ctx.getString(R.string.error_prefix, e.describe(ctx)))
                     null

@@ -30,7 +30,10 @@ number is bumped automatically by every firmware build (see `README.md`).
   the phone's position and recent places; typing searches yr.no's places
   as you go, through the phone app when it is connected (new request
   channel `7a3f000a`/`000b`), else over Wi-Fi (joined for a moment if
-  off). Rows are short: name · region.
+  off). Rows are short: name · region. yr ranks matches worldwide (it
+  has no search-near-a-point), so the up to 20 matches are sorted by
+  distance from where the forecast is for and repeats dropped, on the
+  watch, in the phone's answer and in the app's own place search.
 - Android: "Stay connected to the watch" keeps a low-power link open from
   the notification service, answers the watch's requests and tells it the
   phone's position (`phone_loc` setting). The place is fixed on the watch and shared with the phone app

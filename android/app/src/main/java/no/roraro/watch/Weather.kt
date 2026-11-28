@@ -69,6 +69,26 @@ object Weather {
      * Searches places with the location search yr.no itself uses
      * (www.yr.no/api/v0/locations/search; not an official, documented API).
      */
+    /**
+     * Like [searchPlaces], nearest to ([lat], [lon]) first, with repeats of
+     * the same name and region close together dropped. yr's search ranks
+     * worldwide and ignores the query when given a position, so this sorts
+     * its (at most 20) matches itself.
+     */
+    suspend fun searchNear(query: String, lat: Double, lon: Double, language: String? = null): List<Place> {
+        fun d2(p: Place): Double {
+            val dy = p.lat - lat
+            val dx = (p.lon - lon) * kotlin.math.cos(Math.toRadians(lat))
+            return dx * dx + dy * dy
+        }
+        val out = mutableListOf<Place>()
+        for (p in searchPlaces(query, language).sortedBy(::d2)) {
+            if (out.none { it.name == p.name && it.region == p.region &&
+                    (it.lat - p.lat) * (it.lat - p.lat) + (it.lon - p.lon) * (it.lon - p.lon) < 0.0004 }) out += p
+        }
+        return out
+    }
+
     suspend fun searchPlaces(query: String, language: String? = null): List<Place> = withContext(Dispatchers.IO) {
         val lang = language ?: if (Locale.getDefault().language in listOf("nb", "nn", "no")) "nb" else "en"
         val url = URL("https://www.yr.no/api/v0/locations/search?language=$lang&q=" +

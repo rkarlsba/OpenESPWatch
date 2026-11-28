@@ -144,7 +144,11 @@ class NotificationRelay : NotificationListenerService() {
         when (p[0]) {
             "search" -> if (p.size >= 3) {
                 val query = p[2]
-                val places = Weather.searchPlaces(query, p[1].ifBlank { null })
+                val lang = p[1].ifBlank { null }
+                val near = p.getOrNull(3)?.split('|')?.mapNotNull { it.toDoubleOrNull() }?.takeIf { it.size == 2 }
+                    ?: Weather.location(this)?.let { listOf(it.latitude, it.longitude) }
+                val places = if (near != null) Weather.searchNear(query, near[0], near[1], lang)
+                    else Weather.searchPlaces(query, lang)
                 val sb = StringBuilder("places\n").append(query).append('\n')
                 for (pl in places.take(8)) {
                     val line = "%s|%s|%.4f|%.4f\n".format(java.util.Locale.ROOT,

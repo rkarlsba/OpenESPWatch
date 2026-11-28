@@ -13,7 +13,9 @@ extern "C" {
  * the app keeps a connection open and listens (characteristic ...000a,
  * notify). The app answers on ...000b. Implemented in ble_wifi.c.
  *
- *   "search\t<lang>\t<query>"  -> "places\n<query>\n<name>|<region>|<lat>|<lon>\n..."
+ *   "search\t<lang>\t<query>[\t<lat>|<lon>]"
+ *                              -> "places\n<query>\n<name>|<region>|<lat>|<lon>\n...",
+ *                                 nearest to <lat>|<lon> first
  *   "weather"                  -> the app pushes a fresh forecast (...0008)
  */
 
