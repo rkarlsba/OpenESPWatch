@@ -15,8 +15,12 @@ number is bumped automatically by every firmware build (see `README.md`).
   or a typed text, or mark as read; the phone uses the notification's own
   reply/read actions. Tapping a notification card opens it.
 - *Reader* app: text-only web browsing through the phone (search,
-  address, bookmarks, pages, links). The phone fetches the page, strips it
-  to text and sends it a page at a time.
+  address, bookmarks, links). The phone fetches the page, strips it to
+  text and sends it in pieces; the watch shows one scrolling text and
+  fetches the next piece as you scroll.
+- The fonts cover all of Latin-1, Latin Extended-A and basic Cyrillic;
+  the phone replaces other characters (accents dropped, emoji left out)
+  before sending web text.
 
 - *Sunburst* watch face (id `sunburst`): fine zigzag rings whose kinks
   line up into soft, uneven rays from the centre, over broad sectors of

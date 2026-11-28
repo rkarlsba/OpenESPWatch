@@ -11,13 +11,15 @@ import java.net.URLEncoder
 
 /**
  * The watch's Reader app, phone side: fetches a page, keeps its readable
- * text and links, and hands the watch one small page of text at a time
- * (BLE answers are limited to 512 bytes). Searches go to DuckDuckGo's HTML
+ * text and links, and hands the watch the text a piece at a time (BLE
+ * answers are limited to 512 bytes); the watch shows the pieces as one
+ * scrolling text and asks for the next as the reader nears the end. Searches go to DuckDuckGo's HTML
  * version. Only one document stack, as there is only one watch.
  */
 object WebReader {
-    /** Text per watch page, in UTF-8 bytes; the rest of an answer is the header. */
-    private const val PAGE_BYTES = 320
+    /** Text per piece, in UTF-8 bytes; the first piece's header also has the title and URL. */
+    private const val FIRST_BYTES = 330
+    private const val PAGE_BYTES = 480
     private const val MAX_HTML = 3 * 1024 * 1024
     private const val MAX_LINKS = 300
     private const val UA = "Mozilla/5.0 (Linux; Android 14; Mobile) rorawatch-reader"
@@ -89,7 +91,7 @@ object WebReader {
     }
 
     private val DROP = listOf("script", "style", "noscript", "svg", "template", "iframe", "nav", "footer",
-        "form", "aside", "button", "select", "figure", "picture", "video", "audio")
+        "form", "aside", "button", "select", "figure", "picture", "video", "audio", "table", "sup")
 
     private fun parsePage(start: String, fetched: Pair<String, String>): Doc {
         val (url, raw) = fetched
@@ -113,7 +115,7 @@ object WebReader {
                 val abs = runCatching { URL(URL(url), href).toString() }.getOrNull() ?: return@forEach
                 if (abs != url && abs !in links && links.size < MAX_LINKS) links[abs] = text
             }
-        return Doc(url, title, paginate(text(main)), links.map { it.value to it.key })
+        return Doc(url, watchText(title), paginate(text(main)), links.map { watchText(it.value) to it.key })
     }
 
     private fun parseSearch(query: String, url: String, html: String): Doc {
@@ -125,36 +127,63 @@ object WebReader {
             var href = Html.fromHtml(m.groupValues[1], Html.FROM_HTML_MODE_LEGACY).toString()
             Regex("[?&]uddg=([^&]+)").find(href)?.let { href = URLDecoder.decode(it.groupValues[1], "UTF-8") }
             if (href.startsWith("//")) href = "https:$href"
-            val title = plain(m.groupValues[2])
+            val title = watchText(plain(m.groupValues[2]))
             results += title to href
             sb.append(results.size).append(". ").append(title).append('\n').append(plain(m.groupValues[3])).append("\n\n")
         }
-        return Doc(url, query, paginate(sb.toString().trim()), results)
+        return Doc(url, watchText(query), paginate(watchText(sb.toString()).trim()), results)
     }
 
     /** Readable text of an HTML fragment: paragraphs on their own lines. */
     private fun text(html: String): String =
-        Html.fromHtml(html, Html.FROM_HTML_MODE_COMPACT).toString()
-            .replace('\uFFFC', ' ')
+        watchText(Html.fromHtml(html, Html.FROM_HTML_MODE_COMPACT).toString())
             .lines().map { it.replace(Regex("\\s+"), " ").trim() }
             .filter { it.isNotEmpty() }
             .joinToString("\n")
+
+    private val glyphs = WatchGlyphs.EXTRA.toSet()
+    private val SUBST = mapOf('\u00A0' to " ", '\u2002' to " ", '\u2003' to " ", '\u2009' to " ", '\u202F' to " ",
+        '\u2010' to "-", '\u2011' to "-", '\u2012' to "-", '\u2212' to "-", '\u2015' to "—",
+        '\u2032' to "'", '\u2033' to "\"", '\u201B' to "'", '\u201F' to "\"", '\u2039' to "‹", '\u2026' to "…",
+        '\u2192' to "→", '\u21D2' to "→", '\u25B6' to ">", '\u25BA' to ">", '\u2713' to "v", '\u2714' to "v")
+
+    /** [s] with only what the watch's font can draw: accents dropped where
+     *  needed (NFKD), a few look-alikes, the rest (emoji, other scripts) left out. */
+    fun watchText(s: String): String {
+        val sb = StringBuilder(s.length)
+        var i = 0
+        while (i < s.length) {
+            val cp = s.codePointAt(i)
+            i += Character.charCount(cp)
+            val c = cp.toChar()
+            when {
+                cp == '\n'.code || cp in 0x20..0x7E -> sb.append(c)
+                cp < 0x10000 && c in glyphs -> sb.append(c)
+                cp < 0x10000 && c in SUBST -> sb.append(SUBST[c])
+                Character.isWhitespace(cp) -> sb.append(' ')
+                else -> java.text.Normalizer.normalize(String(Character.toChars(cp)), java.text.Normalizer.Form.NFKD)
+                    .filter { it.code in 0x20..0x7E || it in glyphs }.let(sb::append)
+            }
+        }
+        return sb.toString()
+    }
 
     private fun plain(html: String): String =
         Html.fromHtml(html, Html.FROM_HTML_MODE_LEGACY).toString().replace('\uFFFC', ' ')
             .replace(Regex("\\s+"), " ").trim()
 
-    /** Splits text into pages of at most PAGE_BYTES, at line or word breaks. */
+    /** Splits text into pieces of at most FIRST_BYTES / PAGE_BYTES, at line or word breaks. */
     private fun paginate(text: String): List<String> {
         val pages = mutableListOf<String>()
         var rest = text
         while (rest.isNotEmpty()) {
-            var cut = minOf(rest.length, PAGE_BYTES)
-            while (rest.substring(0, cut).toByteArray(Charsets.UTF_8).size > PAGE_BYTES) {
+            val max = if (pages.isEmpty()) FIRST_BYTES else PAGE_BYTES
+            var cut = minOf(rest.length, max)
+            while (rest.substring(0, cut).toByteArray(Charsets.UTF_8).size > max) {
                 cut = (cut * 3 / 4).coerceAtLeast(1)
             }
             // Grow back as far as it fits, then step back to a break.
-            while (cut < rest.length && rest.substring(0, cut + 1).toByteArray(Charsets.UTF_8).size <= PAGE_BYTES) cut++
+            while (cut < rest.length && rest.substring(0, cut + 1).toByteArray(Charsets.UTF_8).size <= max) cut++
             if (cut < rest.length) {
                 val nl = rest.lastIndexOf('\n', cut)
                 val sp = rest.lastIndexOf(' ', cut)
@@ -171,7 +200,8 @@ object WebReader {
     fun pageAnswer(n: Int): String {
         val d = current ?: return "weberr\n–"
         val i = n.coerceIn(0, d.pages.size - 1)
-        return "page\n$i\t${d.pages.size}\t${fit(d.title, 60)}\t${fit(d.url, 80)}\n${d.pages[i]}"
+        val head = if (i == 0) "$i\t${d.pages.size}\t${fit(d.title, 60)}\t${fit(d.url, 80)}" else "$i\t${d.pages.size}\t\t"
+        return "page\n$head\n${d.pages[i]}"
     }
 
     /** Up to 8 links from [from], within the 500-byte answer limit. */

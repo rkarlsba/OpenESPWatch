@@ -1,9 +1,10 @@
 /* SPDX-License-Identifier: AGPL-3.0-or-later */
 /*
  * Reader app: a text-only "browser" through the phone app (app_reader.h).
- * Start view: search (DuckDuckGo) and bookmarks. Page view: the text of
- * one page with ◀ ▶ to turn pages, ↩ back, links, and ★ to bookmark.
- * Swipe left leaves the app, as everywhere.
+ * Start view: search (DuckDuckGo) and bookmarks. Page view: the page's
+ * text in one scrolling column; the phone sends it in pieces, and the next
+ * piece is fetched as you scroll towards the end. A fixed bar holds home,
+ * back, links and bookmark. Swipe left leaves the app, as everywhere.
  */
 
 #include "app_reader.h"
@@ -26,19 +27,22 @@
 #define DEFAULT_BOOKMARKS "NRK|https://www.nrk.no/\nWikipedia|https://no.m.wikipedia.org/\n" \
                           "Hacker News|https://news.ycombinator.com/\n"
 #define LINKS_PER_LIST 8
+#define TEXT_MAX 6144    /* text kept on screen; then "more" starts afresh */
 
 /* What the phone sent last; the BLE task writes, the UI reads. */
 typedef struct {
     int kind;            /* 0 none, 1 page, 2 links, 3 error */
     char head[160];
-    char body[420];
+    char body[504];
 } answer_t;
 
 static portMUX_TYPE s_mux = portMUX_INITIALIZER_UNLOCKED;
 static answer_t *s_answer;          /* allocated while the app is open */
 static volatile uint32_t s_answer_gen;
 
-static lv_obj_t *s_root, *s_view, *s_status;
+static lv_obj_t *s_root, *s_view, *s_status, *s_bar, *s_text, *s_more;
+static bool s_loading;
+static uint32_t s_loading_since;
 static lv_timer_t *s_timer;
 static uint32_t s_seen_gen;
 static int s_page, s_pages;
@@ -55,6 +59,8 @@ typedef struct {
     int nlinks, links_from, links_total;
     char nvs[MAX_BOOKMARKS * 140];
     answer_t view;       /* the UI's copy of the last answer */
+    char text[TEXT_MAX]; /* the page text shown so far (static label text) */
+    size_t text_len;
 } state_t;
 
 static state_t *S;
@@ -124,6 +130,8 @@ static bool request(const char *fmt, const char *arg)
     char req[200];
     snprintf(req, sizeof(req), fmt, arg);
     bool ok = phone_link_request(req);
+    s_loading = ok;
+    s_loading_since = lv_tick_get();
     lv_label_set_text(s_status, tr(ok ? S_RD_LOADING : S_MSG_NO_PHONE));
     return ok;
 }
@@ -131,7 +139,7 @@ static bool request(const char *fmt, const char *arg)
 static lv_obj_t *button(lv_obj_t *parent, const char *text, lv_event_cb_t cb)
 {
     lv_obj_t *b = lv_button_create(parent);
-    lv_obj_set_height(b, 52);
+    lv_obj_set_height(b, 48);
     lv_obj_set_flex_grow(b, 1);
     lv_obj_set_style_bg_color(b, lv_color_hex(0x2A2A2A), 0);
     lv_obj_add_event_cb(b, cb, LV_EVENT_CLICKED, NULL);
@@ -204,6 +212,9 @@ static void bookmark_del_cb(lv_event_t *e)
 static void show_start(void)
 {
     lv_obj_clean(s_view);
+    s_text = s_more = NULL;
+    s_pages = 0;
+    lv_obj_add_flag(s_bar, LV_OBJ_FLAG_HIDDEN);
     lv_obj_t *list = lv_list_create(s_view);
     lv_obj_set_size(list, LV_PCT(100), LV_PCT(100));
     lv_obj_set_style_bg_opa(list, LV_OPA_TRANSP, 0);
@@ -225,24 +236,26 @@ static void show_start(void)
 
 /* ---------- Page view ---------- */
 
-static void prev_cb(lv_event_t *e)
+static void load_next(void)
 {
-    (void)e;
-    if (s_page > 0) {
-        char n[12];
-        snprintf(n, sizeof(n), "%d", s_page - 1);
-        request("web\tpage\t%s", n);
-    }
+    if ((s_loading && lv_tick_elaps(s_loading_since) < 10000) || s_page + 1 >= s_pages) return;
+    char n[12];
+    snprintf(n, sizeof(n), "%d", s_page + 1);
+    request("web\tpage\t%s", n);
 }
 
-static void next_cb(lv_event_t *e)
+/* Near the end of the text: fetch the next piece. */
+static void scroll_cb(lv_event_t *e)
 {
     (void)e;
-    if (s_page + 1 < s_pages) {
-        char n[12];
-        snprintf(n, sizeof(n), "%d", s_page + 1);
-        request("web\tpage\t%s", n);
-    }
+    if (s_text && !s_more && lv_obj_get_scroll_bottom(s_view) < lv_obj_get_height(s_view)) load_next();
+}
+
+static void more_cb(lv_event_t *e)
+{
+    (void)e;
+    S->text_len = 0;   /* the next piece starts a fresh view */
+    load_next();
 }
 
 static void back_cb(lv_event_t *e)
@@ -293,7 +306,7 @@ static void links_cb(lv_event_t *e)
 
 static void show_page(const char *head, const char *body)
 {
-    /* head: "<n>\t<pages>\t<title>\t<url>" */
+    /* head: "<n>\t<pages>\t<title>\t<url>"; title and url only on piece 0 */
     char h[160];
     strlcpy(h, head, sizeof(h));
     char *f[4] = { h, NULL, NULL, NULL };
@@ -301,38 +314,54 @@ static void show_page(const char *head, const char *body)
         char *t = strchr(f[i - 1], '\t');
         if (t) { *t = '\0'; f[i] = t + 1; }
     }
-    s_page = atoi(f[0]);
+    int n = atoi(f[0]);
+    bool append = s_text && n == s_page + 1 && S->text_len > 0;
+    s_page = n;
     s_pages = f[1] ? atoi(f[1]) : 1;
-    strlcpy(s_title, f[2] ? f[2] : "", sizeof(s_title));
-    strlcpy(s_url, f[3] ? f[3] : "", sizeof(s_url));
+    if (f[2] && f[2][0]) strlcpy(s_title, f[2], sizeof(s_title));
+    if (f[3] && f[3][0]) strlcpy(s_url, f[3], sizeof(s_url));
+    s_loading = false;
 
-    lv_obj_clean(s_view);
-    lv_obj_t *title = lv_label_create(s_view);
-    lv_obj_set_width(title, LV_PCT(100));
-    lv_label_set_long_mode(title, LV_LABEL_LONG_MODE_DOTS);
-    lv_obj_set_style_text_font(title, &watch_font_20, 0);
-    lv_obj_set_style_text_color(title, lv_color_hex(0x8AB4F8), 0);
-    lv_label_set_text(title, s_title);
+    size_t bl = strlen(body);
+    if (append && S->text_len + 1 + bl >= TEXT_MAX) append = false;
+    if (!append) {
+        lv_obj_clean(s_view);
+        lv_obj_remove_flag(s_bar, LV_OBJ_FLAG_HIDDEN);
+        lv_obj_t *title = lv_label_create(s_view);
+        lv_obj_set_width(title, LV_PCT(100));
+        lv_label_set_long_mode(title, LV_LABEL_LONG_MODE_WRAP);
+        lv_obj_set_style_text_font(title, &watch_font_24, 0);
+        lv_obj_set_style_text_color(title, lv_color_hex(0x8AB4F8), 0);
+        lv_label_set_text(title, s_title);
+        s_text = lv_label_create(s_view);
+        lv_obj_set_width(s_text, LV_PCT(100));
+        lv_label_set_long_mode(s_text, LV_LABEL_LONG_MODE_WRAP);
+        lv_obj_set_style_text_line_space(s_text, 4, 0);
+        s_more = NULL;
+        S->text_len = 0;
+        lv_obj_scroll_to_y(s_view, 0, LV_ANIM_OFF);
+    } else {
+        S->text[S->text_len++] = '\n';
+    }
+    memcpy(S->text + S->text_len, body, bl);
+    S->text_len += bl;
+    S->text[S->text_len] = '\0';
+    lv_label_set_text_static(s_text, S->text);
 
-    lv_obj_t *text = lv_label_create(s_view);
-    lv_obj_set_width(text, LV_PCT(100));
-    lv_obj_set_flex_grow(text, 1);
-    lv_label_set_long_mode(text, LV_LABEL_LONG_MODE_WRAP);
-    lv_label_set_text(text, body);
-
-    lv_obj_t *bar = lv_obj_create(s_view);
-    lv_obj_remove_style_all(bar);
-    lv_obj_set_size(bar, LV_PCT(100), LV_SIZE_CONTENT);
-    lv_obj_set_flex_flow(bar, LV_FLEX_FLOW_ROW);
-    lv_obj_set_style_pad_column(bar, 6, 0);
-    button(bar, LV_SYMBOL_HOME, home_cb);
-    button(bar, LV_SYMBOL_UP, back_cb);
-    button(bar, LV_SYMBOL_LEFT, prev_cb);
-    button(bar, LV_SYMBOL_RIGHT, next_cb);
-    button(bar, LV_SYMBOL_LIST, links_cb);
-    button(bar, LV_SYMBOL_PLUS, star_cb);
+    /* Room for no more: a button to go on in a fresh view. */
+    if (s_more) {
+        lv_obj_delete(s_more);
+        s_more = NULL;
+    }
+    if (s_page + 1 < s_pages && S->text_len + 600 >= TEXT_MAX) {
+        s_more = button(s_view, LV_SYMBOL_DOWN, more_cb);
+        lv_obj_set_flex_grow(s_more, 0);
+        lv_obj_set_width(s_more, LV_PCT(100));
+    }
     lv_label_set_text_fmt(s_status, "%d / %d", s_page + 1, s_pages);
-    lv_obj_scroll_to_y(s_view, 0, LV_ANIM_OFF);
+    /* Keep a screenful or two ahead. */
+    lv_obj_update_layout(s_view);
+    if (!s_more && lv_obj_get_scroll_bottom(s_view) < lv_obj_get_height(s_view)) load_next();
 }
 
 static void show_links(const char *head, const char *body)
@@ -380,7 +409,10 @@ static void tick(lv_timer_t *t)
     taskEXIT_CRITICAL(&s_mux);
     if (a->kind == 1) show_page(a->head, a->body);
     else if (a->kind == 2) show_links(a->head, a->body);
-    else if (a->kind == 3) lv_label_set_text(s_status, a->head);
+    else if (a->kind == 3) {
+        s_loading = false;
+        lv_label_set_text(s_status, a->head);
+    }
 }
 
 static void reader_open(lv_obj_t *root)
@@ -419,6 +451,18 @@ static void reader_open(lv_obj_t *root)
     lv_obj_set_flex_flow(s_view, LV_FLEX_FLOW_COLUMN);
     lv_obj_set_style_pad_row(s_view, 8, 0);
     lv_obj_set_scroll_dir(s_view, LV_DIR_VER);
+    lv_obj_add_event_cb(s_view, scroll_cb, LV_EVENT_SCROLL_END, NULL);
+
+    s_bar = lv_obj_create(root);
+    lv_obj_remove_style_all(s_bar);
+    lv_obj_set_size(s_bar, LV_PCT(100), LV_SIZE_CONTENT);
+    lv_obj_set_flex_flow(s_bar, LV_FLEX_FLOW_ROW);
+    lv_obj_set_style_pad_column(s_bar, 6, 0);
+    button(s_bar, LV_SYMBOL_HOME, home_cb);
+    button(s_bar, LV_SYMBOL_UP, back_cb);
+    button(s_bar, LV_SYMBOL_LIST, links_cb);
+    button(s_bar, LV_SYMBOL_PLUS, star_cb);
+    s_loading = false;
 
     load_bookmarks();
     show_start();
@@ -446,7 +490,7 @@ static void reader_close(void)
     free(a);
     free(S);
     S = NULL;
-    s_root = s_view = s_status = NULL;
+    s_root = s_view = s_status = s_bar = s_text = s_more = NULL;
 }
 
 const watch_app_t app_reader = {
