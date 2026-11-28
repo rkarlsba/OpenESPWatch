@@ -32,6 +32,7 @@ static atomic_bool s_wake_req = false;
 static atomic_bool s_sleep_req = false;
 static atomic_bool s_glance_req = false;
 static atomic_bool s_away_req = false;
+static atomic_bool s_hold = false;
 static bool s_glance = false;     /* woken by a raise, not touched since */
 static uint32_t s_wake_tick = 0;
 static screen_off_mode_t s_mode = SCREEN_OFF_ALWAYS;
@@ -97,7 +98,7 @@ static void power_timer_cb(lv_timer_t *t)
         s_on_usb = p.vbus_present;
     }
     bool may_sleep = s_mode == SCREEN_OFF_ALWAYS || (s_mode == SCREEN_OFF_ON_BATTERY && !s_on_usb);
-    if (!may_sleep) {
+    if (!may_sleep || atomic_load(&s_hold)) {
         return;
     }
 
@@ -167,6 +168,11 @@ screen_off_mode_t screen_power_mode(void)
 void screen_power_wake(void)
 {
     atomic_store(&s_wake_req, true);
+}
+
+void screen_power_hold(bool hold)
+{
+    atomic_store(&s_hold, hold);
 }
 
 void screen_power_glance(void)

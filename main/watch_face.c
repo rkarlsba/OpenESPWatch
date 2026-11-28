@@ -16,6 +16,7 @@
 #include "faces/face.h"
 #include "assets.h"
 #include "settings.h"
+#include "ui_apps.h"
 #include "ui_chooser.h"
 
 static const char *TAG = "watch_face";
@@ -110,6 +111,13 @@ static void face_pick(int i)
     settings_set_face(watch_face_id(i));
 }
 
+/* A tap on the face opens the alarms. */
+static void click_cb(lv_event_t *e)
+{
+    (void)e;
+    ui_apps_open(&app_alarm);
+}
+
 /* Press and hold the face to choose another. */
 static void long_press_cb(lv_event_t *e)
 {
@@ -128,6 +136,7 @@ void watch_face_create(void)
     lv_obj_set_style_bg_opa(s_root, LV_OPA_COVER, 0);
     lv_obj_remove_flag(s_root, LV_OBJ_FLAG_SCROLLABLE);
     lv_obj_add_event_cb(s_root, long_press_cb, LV_EVENT_LONG_PRESSED, NULL);
+    lv_obj_add_event_cb(s_root, click_cb, LV_EVENT_SHORT_CLICKED, NULL);
     lv_obj_move_background(s_root);
 
     s_gen = settings_generation();

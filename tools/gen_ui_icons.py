@@ -524,6 +524,44 @@ def app_reader():
     return img.resize((64, 64), Image.LANCZOS)
 
 
+def app_stopwatch():
+    img = tile((70, 200, 120), (24, 130, 70))
+    d = ImageDraw.Draw(img)
+    k = SS
+    d.rounded_rectangle([28 * k, 8 * k, 36 * k, 15 * k], radius=2 * k, fill=(255, 255, 255, 255))
+    d.ellipse([12 * k, 14 * k, 52 * k, 54 * k], outline=(255, 255, 255, 255), width=4 * k)
+    d.line([(32 * k, 34 * k), (32 * k, 21 * k)], fill=(255, 255, 255, 255), width=4 * k)
+    d.line([(32 * k, 34 * k), (41 * k, 40 * k)], fill=(255, 255, 255, 255), width=3 * k)
+    return img.resize((64, 64), Image.LANCZOS)
+
+
+def app_timer():
+    img = tile((255, 170, 60), (220, 110, 20))
+    d = ImageDraw.Draw(img)
+    k = SS
+    d.polygon([(18 * k, 10 * k), (46 * k, 10 * k), (32 * k, 32 * k)], fill=(255, 255, 255, 255))
+    d.polygon([(32 * k, 32 * k), (18 * k, 54 * k), (46 * k, 54 * k)], outline=(255, 255, 255, 255), width=3 * k)
+    d.polygon([(26 * k, 54 * k), (38 * k, 54 * k), (32 * k, 46 * k)], fill=(255, 255, 255, 255))
+    d.line([(15 * k, 10 * k), (49 * k, 10 * k)], fill=(255, 255, 255, 255), width=3 * k)
+    d.line([(15 * k, 54 * k), (49 * k, 54 * k)], fill=(255, 255, 255, 255), width=3 * k)
+    return img.resize((64, 64), Image.LANCZOS)
+
+
+def app_alarm():
+    img = tile((236, 84, 72), (170, 36, 40))
+    d = ImageDraw.Draw(img)
+    k = SS
+    w = (255, 255, 255, 255)
+    d.ellipse([8 * k, 8 * k, 22 * k, 22 * k], fill=w)
+    d.ellipse([42 * k, 8 * k, 56 * k, 22 * k], fill=w)
+    d.ellipse([14 * k, 14 * k, 50 * k, 50 * k], fill=(200, 50, 50, 255), outline=w, width=4 * k)
+    d.line([(32 * k, 32 * k), (32 * k, 21 * k)], fill=w, width=3 * k)
+    d.line([(32 * k, 32 * k), (40 * k, 36 * k)], fill=w, width=3 * k)
+    d.line([(20 * k, 48 * k), (16 * k, 55 * k)], fill=w, width=3 * k)
+    d.line([(44 * k, 48 * k), (48 * k, 55 * k)], fill=w, width=3 * k)
+    return img.resize((64, 64), Image.LANCZOS)
+
+
 def save(img, name):
     a = np.asarray(img.convert("RGBA"), dtype=np.uint8)
     with open(os.path.join(OUT, name + ".bin"), "wb") as f:
@@ -540,6 +578,9 @@ def main():
     save(app_settings(), "app_settings")
     save(app_messages(), "app_messages")
     save(app_reader(), "app_reader")
+    save(app_stopwatch(), "app_stopwatch")
+    save(app_timer(), "app_timer")
+    save(app_alarm(), "app_alarm")
     for cat in WX_CATS:
         for size in (96, 40):
             save(weather_icon(cat, size), f"wx_{cat}_{size}")

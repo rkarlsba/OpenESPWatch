@@ -10,6 +10,15 @@ number is bumped automatically by every firmware build (see `README.md`).
 
 ### Added
 
+- *Alarm*, *Stopwatch* and *Timer* apps. Three alarms (once, daily,
+  Monday–Friday) with snooze, an hourly chime, laps, a countdown that runs
+  with the app closed. Beeps through the ES8311 speaker (`main/beeper.c`);
+  a ringing alarm wakes the screen and keeps it on. Tap the watch face to
+  open *Alarm*.
+- The *LCD* face is now *Casio-style LCD*: metal frame, printed bezel and
+  ALM/SIG indicators for the alarms and the chime.
+- The brand on the dials is now "RoRaWatch".
+
 - Press and hold the watch face to choose another face.
 
 - Seven watch faces: *Diver* (60-minute bezel, lume plots, "Mercedes"

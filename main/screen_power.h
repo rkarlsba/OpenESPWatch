@@ -37,6 +37,10 @@ void screen_power_turned_away(void);
 /* True while the display is lit. Safe from any task. */
 bool screen_power_is_on(void);
 
+/* While held (an alarm ringing), the screen doesn't time out or go dark
+ * when the wrist turns away; the PWR key still turns it off. */
+void screen_power_hold(bool hold);
+
 #ifdef __cplusplus
 }
 #endif

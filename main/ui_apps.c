@@ -22,11 +22,17 @@ extern const watch_app_t app_snake;
 extern const watch_app_t app_settings;
 extern const watch_app_t app_messages;
 extern const watch_app_t app_reader;
+extern const watch_app_t app_stopwatch;
+extern const watch_app_t app_timer;
+extern const watch_app_t app_alarm;
 
 static const watch_app_t *const s_apps[] = {
     &app_messages,
     &app_weather,
     &app_reader,
+    &app_alarm,
+    &app_stopwatch,
+    &app_timer,
     &app_snake,
     &app_debug,
     &app_settings,

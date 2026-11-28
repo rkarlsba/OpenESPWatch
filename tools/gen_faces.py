@@ -269,7 +269,7 @@ def date_window(d, s, st):
 def brand(d, s, st):
     """Printed name between 12 o'clock and the center."""
     font = ImageFont.truetype(FONT, 30 * s)
-    d.text((CX * s, (CY - 88) * s), "RoRaRo", font=font, fill=rgba(st["brand"]), anchor="mm")
+    d.text((CX * s, (CY - 88) * s), "RoRaWatch", font=font, fill=rgba(st["brand"]), anchor="mm")
 
 
 def compose_dial(lum, pal):

@@ -10,6 +10,7 @@
 
 #include "watch_face.h"
 #include "screen_power.h"
+#include "chrono.h"
 #include "ble_time.h"
 #include "ui_nav.h"
 #include "clock.h"
@@ -66,6 +67,7 @@ void app_main(void)
         ui_nav_create();
         screen_power_init();
         notify_ui_init();
+        chrono_init();
         bsp_display_unlock();
     } else {
         ESP_LOGE(TAG, "could not take display lock");

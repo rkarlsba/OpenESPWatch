@@ -130,6 +130,18 @@ typedef enum {
     S_RD_LINKS,
     S_RD_MORE,
     S_RD_NO_LINKS,
+    S_APP_STOPWATCH,
+    S_APP_TIMER,
+    S_APP_ALARM,
+    S_SW_LAP,
+    S_TIMER_DONE,
+    S_ALARM_SNOOZE,
+    S_ALARM_STOP,
+    S_ALARM_ONCE,
+    S_ALARM_DAILY,
+    S_ALARM_WEEKDAYS,
+    S_ALARM_CHIME,
+    S_ALARM_TEST,
     S_COUNT
 } i18n_str_t;
 

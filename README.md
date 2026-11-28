@@ -9,12 +9,15 @@ companion app and a Web Bluetooth page.
   *Sunburst* (fine rays from the centre), *Diver* (bezel, lume, date with
   cyclops), *Pilot* (observer's watch), *Bauhaus* (plain cream) and
   *Classic*. Digital: *Modern* (bold hours over thin minutes, seconds
-  ring, date, weather, battery), *Nixie* (glowing tubes), *LCD* (an
-  early-eighties LCD watch with faint unlit segments) and *LED* (seventies
+  ring, date, weather, battery), *Nixie* (glowing tubes), *Casio-style LCD* (an
+  early-eighties LCD watch with faint unlit segments and ALM/SIG marks) and *LED* (seventies
   red LED). The dial colour (six choices) tints Guilloché, Sunburst,
   Diver, Classic and Modern. Tap the date for a calendar.
 - Phone notifications on the watch: Signal by default, other apps can be
   chosen in the Android app.
+- *Alarm* (three alarms: once, every day or Monday–Friday; hourly chime;
+  snooze 5 min), *Stopwatch* (laps) and *Timer* (countdown). They beep
+  through the speaker and ring with the app closed and the screen dark.
 - *Messages*: the open conversations from those apps; read them and reply
   with a quick reply or a typed answer (sent through the app's own
   notification reply), or mark them as read.
@@ -77,7 +80,8 @@ to fit in the ~330 KB heap; see `sdkconfig.defaults`.
 - Tap an app to open it. Swipe **left** to go back (app → list → face).
 - **BOOT** returns to the watch face from anywhere; **PWR** turns the
   screen off/on (a long press is still the PMU's power switch).
-- Press and hold the watch face to choose another face.
+- Tap the watch face for the alarms; press and hold it to choose another
+  face.
 - Tap the date on the watch face for a month calendar (swipe to change
   month).
 - A touch that moves more than a few pixels is a swipe, never a tap.

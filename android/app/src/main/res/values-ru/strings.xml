@@ -42,7 +42,7 @@
     <string name="face_classic">Классический</string>
     <string name="face_diver">Дайвер</string>
     <string name="face_guilloche">Guilloché</string>
-    <string name="face_lcd">LCD</string>
+    <string name="face_lcd">LCD в стиле Casio</string>
     <string name="face_led">LED</string>
     <string name="face_modern">Модерн</string>
     <string name="face_nixie">Никси</string>

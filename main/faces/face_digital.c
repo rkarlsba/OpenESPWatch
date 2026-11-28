@@ -1,9 +1,10 @@
 /* SPDX-License-Identifier: AGPL-3.0-or-later */
 /*
  * Digital faces, drawn at runtime with segment fonts (DSEG):
- *   lcd  an early-eighties LCD watch: grey-green panel, italic segments
- *        with the unlit ones faintly visible, day and date on top,
- *        small seconds.
+ *   lcd  Casio-style LCD: printed bezel, metal frame, grey-green panel,
+ *        italic segments with the unlit ones faintly visible, day and
+ *        date on top, small seconds, ALM/SIG indicators for the alarms
+ *        and the hourly chime.
  *   led  a seventies red LED watch: gold case, dark red window, glowing
  *        segments and a blinking colon.
  * Tap the date for the calendar.
@@ -15,6 +16,7 @@
 #include "watch_fonts.h"
 
 #include "calendar.h"
+#include "chrono.h"
 
 static lv_obj_t *s_time, *s_sec, *s_date, *s_day;
 static int s_last_min, s_last_mday, s_blink;
@@ -74,9 +76,11 @@ static void caption(lv_obj_t *root, const lv_font_t *font, uint32_t color, const
     lv_obj_align(l, align, x, y);
 }
 
+static lv_obj_t *s_alm, *s_sig;
+
 static void reset(void)
 {
-    s_time = s_sec = s_date = s_day = NULL;
+    s_time = s_sec = s_date = s_day = s_alm = s_sig = NULL;
     s_last_min = s_last_mday = s_blink = -1;
 }
 
@@ -91,30 +95,53 @@ static void tappable(lv_obj_t *o)
 
 #define LCD_INK 0x1C2119
 
+/* An indicator printed in the panel, lit (dark) or faint like an unlit segment. */
+static lv_obj_t *indicator(lv_obj_t *lcd, const char *t, lv_align_t al, int x, int y)
+{
+    lv_obj_t *l = text(lcd, &watch_font_20, LCD_INK, 34, t);
+    lv_obj_align(l, al, x, y);
+    return l;
+}
+
 static void lcd_create(lv_obj_t *root)
 {
     reset();
-    lv_obj_set_style_bg_color(root, lv_color_hex(0x0E0F11), 0);
-    caption(root, &watch_font_32, 0xF2F2F2, "rorawatch", LV_ALIGN_TOP_MID, 0, 26);
-    caption(root, &watch_font_20, 0xB4B4B4, "LIGHT", LV_ALIGN_TOP_LEFT, 26, 80);
-    caption(root, &watch_font_20, 0xC9A24C, "ALARM CHRONOGRAPH", LV_ALIGN_TOP_RIGHT, -26, 80);
+    lv_obj_set_style_bg_color(root, lv_color_hex(0x101114), 0);
+    caption(root, &watch_font_32, 0xF4F4F4, "RoRaWatch", LV_ALIGN_TOP_MID, 0, 20);
+    /* The printed bezel: button names in the corners, the model line. */
+    caption(root, &watch_font_20, 0xB8B8B8, "LIGHT", LV_ALIGN_TOP_LEFT, 22, 66);
+    caption(root, &watch_font_20, 0xB8B8B8, "ALARM", LV_ALIGN_TOP_RIGHT, -22, 66);
+    lv_obj_t *line = box(root, 22, 94, 366, 3, 1, 0xD6402E, 0, 0);
+    (void)line;
+    caption(root, &watch_font_20, 0xE8C25A, "ALARM CHRONOGRAPH", LV_ALIGN_TOP_MID, 0, 102);
 
-    box(root, 16, 114, 378, 266, 18, 0x24272B, 2, 0x3C4046);
-    lv_obj_t *lcd = box(root, 30, 128, 350, 238, 8, 0xB1BBA2, 0, 0);
-    lv_obj_set_style_bg_grad_color(lcd, lv_color_hex(0x939D86), 0);
+    /* Brushed metal frame around the panel. */
+    lv_obj_t *frame = box(root, 14, 136, 382, 250, 20, 0xA7ABB2, 0, 0);
+    lv_obj_set_style_bg_grad_color(frame, lv_color_hex(0x5E6269), 0);
+    lv_obj_set_style_bg_grad_dir(frame, LV_GRAD_DIR_VER, 0);
+    box(root, 22, 144, 366, 234, 14, 0x16171A, 0, 0);
+    lv_obj_t *lcd = box(root, 30, 152, 350, 218, 8, 0xB7C2A6, 0, 0);
+    lv_obj_set_style_bg_grad_color(lcd, lv_color_hex(0x8F9A80), 0);
     lv_obj_set_style_bg_grad_dir(lcd, LV_GRAD_DIR_VER, 0);
 
-    const lv_opa_t ghost = 34;
-    s_day = segments(lcd, &watch_seg14i_40, LCD_INK, ghost, "~~", LV_ALIGN_TOP_LEFT, 16, 14);
-    s_date = segments(lcd, &watch_seg7i_44, LCD_INK, ghost, "88", LV_ALIGN_TOP_RIGHT, -16, 12);
+    const lv_opa_t ghost = 30;
+    s_day = segments(lcd, &watch_seg14i_40, LCD_INK, ghost, "~~", LV_ALIGN_TOP_LEFT, 14, 12);
+    s_date = segments(lcd, &watch_seg7i_44, LCD_INK, ghost, "88", LV_ALIGN_TOP_RIGHT, -14, 10);
     tappable(s_date);
-    s_time = segments(lcd, &watch_seg7i_88, LCD_INK, ghost, "88:88", LV_ALIGN_TOP_LEFT, 14, 80);
-    s_sec = segments(lcd, &watch_seg7i_44, LCD_INK, ghost, "88", LV_ALIGN_BOTTOM_RIGHT, -16, -12);
-    lv_obj_t *l = text(lcd, &watch_font_20, LCD_INK, LV_OPA_80, "24H");
-    lv_obj_align(l, LV_ALIGN_BOTTOM_LEFT, 18, -16);
+    s_alm = indicator(lcd, "ALM", LV_ALIGN_TOP_MID, -6, 8);
+    s_sig = indicator(lcd, "SIG", LV_ALIGN_TOP_MID, -6, 32);
+    s_time = segments(lcd, &watch_seg7i_88, LCD_INK, ghost, "88:88", LV_ALIGN_BOTTOM_LEFT, 8, -14);
+    s_sec = segments(lcd, &watch_seg7i_44, LCD_INK, ghost, "88", LV_ALIGN_BOTTOM_RIGHT, -12, -14);
+    indicator(lcd, "24H", LV_ALIGN_BOTTOM_RIGHT, -16, -64);
+    lv_obj_set_style_text_opa(lv_obj_get_child(lcd, -1), LV_OPA_80, 0);
 
-    caption(root, &watch_font_20, 0x5A8AD0, "WATER   WR   RESIST", LV_ALIGN_TOP_MID, 0, 398);
-    caption(root, &watch_font_20, 0x8A8A8A, "LCD", LV_ALIGN_TOP_MID, 0, 436);
+    caption(root, &watch_font_20, 0xB8B8B8, "MODE", LV_ALIGN_TOP_LEFT, 22, 396);
+    caption(root, &watch_font_20, 0xB8B8B8, "START", LV_ALIGN_TOP_RIGHT, -22, 396);
+    lv_obj_t *wr = box(root, 160, 430, 90, 30, 4, 0xFFFFFFFF, 2, 0x5A8AD0);
+    lv_obj_t *wrt = text(wr, &watch_font_20, 0x5A8AD0, LV_OPA_COVER, "WR");
+    lv_obj_center(wrt);
+    caption(root, &watch_font_20, 0x5A8AD0, "WATER", LV_ALIGN_TOP_LEFT, 66, 434);
+    caption(root, &watch_font_20, 0x5A8AD0, "RESIST", LV_ALIGN_TOP_RIGHT, -60, 434);
 }
 
 /* ---- led ---- */
@@ -128,7 +155,7 @@ static void led_create(lv_obj_t *root)
     lv_obj_set_style_bg_color(root, lv_color_black(), 0);
     lv_obj_t *frame = box(root, 12, 22, 386, 458, 70, 0xFFFFFFFF, 4, LED_GOLD);
     lv_obj_set_style_border_opa(frame, LV_OPA_80, 0);
-    caption(root, &watch_font_24, LED_GOLD, "rorawatch", LV_ALIGN_TOP_MID, 0, 72);
+    caption(root, &watch_font_24, LED_GOLD, "RoRaWatch", LV_ALIGN_TOP_MID, 0, 72);
 
     lv_obj_t *win = box(root, 40, 146, 330, 210, 32, 0x140303, 2, 0x2E0A0A);
     const lv_opa_t ghost = 26;
@@ -154,6 +181,8 @@ static void update(const struct tm *t)
                  t->tm_hour % 10, blink ? ' ' : ':', t->tm_min);
         lv_label_set_text(s_time, buf);
     }
+    if (s_alm) lv_obj_set_style_text_opa(s_alm, chrono_any_alarm() ? LV_OPA_COVER : 34, 0);
+    if (s_sig) lv_obj_set_style_text_opa(s_sig, chrono_chime() ? LV_OPA_COVER : 34, 0);
     snprintf(buf, sizeof(buf), "%02d", t->tm_sec);
     lv_label_set_text(s_sec, buf);
     if (t->tm_mday != s_last_mday) {

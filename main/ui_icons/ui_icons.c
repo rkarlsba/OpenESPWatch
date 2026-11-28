@@ -17,7 +17,7 @@ typedef struct {
 } slot_t;
 
 /* Flags + app icons + weather icons in two sizes. */
-static slot_t s_slots[48];
+static slot_t s_slots[80];
 
 static const lv_image_dsc_t *argb(const char *name, int w, int h)
 {
@@ -86,6 +86,21 @@ const lv_image_dsc_t *ui_icon_app_messages(void)
 const lv_image_dsc_t *ui_icon_app_reader(void)
 {
     return argb("app_reader", UI_APP_ICON_SIZE, UI_APP_ICON_SIZE);
+}
+
+const lv_image_dsc_t *ui_icon_app_stopwatch(void)
+{
+    return argb("app_stopwatch", UI_APP_ICON_SIZE, UI_APP_ICON_SIZE);
+}
+
+const lv_image_dsc_t *ui_icon_app_timer(void)
+{
+    return argb("app_timer", UI_APP_ICON_SIZE, UI_APP_ICON_SIZE);
+}
+
+const lv_image_dsc_t *ui_icon_app_alarm(void)
+{
+    return argb("app_alarm", UI_APP_ICON_SIZE, UI_APP_ICON_SIZE);
 }
 
 const lv_image_dsc_t *ui_icon_weather(wx_icon_t icon, bool big)
