@@ -79,7 +79,7 @@ void ui_chooser_show(const char *title, int count, const char *(*label)(int),
     lv_obj_set_style_border_width(list, 0, 0);
     lv_obj_t *cur_btn = NULL;
     for (int i = 0; i < count; i++) {
-        char text[64];
+        char text[136];
         snprintf(text, sizeof(text), "%s%s", label(i), i == current ? "  " LV_SYMBOL_OK : "");
         lv_obj_t *btn = lv_list_add_button(list, icon ? icon(i) : NULL, text);
         lv_obj_set_style_pad_column(btn, 14, 0);

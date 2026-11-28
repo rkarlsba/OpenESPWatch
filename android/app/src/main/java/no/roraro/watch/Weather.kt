@@ -48,9 +48,14 @@ object Weather {
             p.getFloat("fixed_lat", 0f).toDouble(), p.getFloat("fixed_lon", 0f).toDouble())
     }
 
-    /** Sets (or clears, with null) the fixed place; forces a new fetch. */
-    fun setFixedPlace(ctx: Context, place: Place?) {
+    /**
+     * Sets (or clears, with null) the fixed place; forces a new fetch.
+     * [byUser] marks a choice made in the app, which is then sent to the
+     * watch; otherwise the place was adopted from the watch.
+     */
+    fun setFixedPlace(ctx: Context, place: Place?, byUser: Boolean = true) {
         val e = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
+        e.putBoolean("place_dirty", byUser)
         if (place == null) {
             e.remove("fixed_name").remove("fixed_detail").remove("fixed_lat").remove("fixed_lon")
         } else {
@@ -83,6 +88,13 @@ object Weather {
             Place(l.optString("name"), detail, pos.getDouble("lat"), pos.getDouble("lon"))
         }
     }
+
+    /** True if the user changed the place in the app since the watch last heard. */
+    fun placeDirty(ctx: Context) =
+        ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean("place_dirty", false)
+
+    fun clearPlaceDirty(ctx: Context) =
+        ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putBoolean("place_dirty", false).apply()
 
     fun hasLocationPermission(ctx: Context) =
         ctx.checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED

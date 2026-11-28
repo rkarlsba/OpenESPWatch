@@ -9,10 +9,16 @@
  * parsed as a stream with a tiny tokenizer that keeps only what we show,
  * then summarised the same way the phone app does and stored through
  * weather_set(), so the rest of the firmware can't tell the difference.
+ *
+ * Place search (weather app, long press) uses the location search behind
+ * yr.no (www.yr.no/api/v0/locations/search, not an official API), parsed
+ * with the same tokenizer. Both join the saved network for a moment if
+ * Wi-Fi is off (wifi_mgr_temp_on).
  */
 
 #include "wx_fetch.h"
 
+#include <ctype.h>
 #include <math.h>
 #include <stdatomic.h>
 #include <stdio.h>
@@ -27,7 +33,9 @@
 #include "esp_log.h"
 
 #include "build_info.h"
+#include "settings.h"
 #include "weather.h"
+#include "wifi_mgr.h"
 
 static const char *TAG = "wx_fetch";
 
@@ -52,7 +60,13 @@ typedef struct {
     char name[24];       /* key that opened it, "" in arrays */
 } frame_t;
 
-typedef struct {
+typedef struct parser parser_t;
+
+struct parser {
+    void (*on_value)(parser_t *p, const char *v);
+    void (*on_push)(parser_t *p);    /* optional, after an object/array opens */
+    void *user;
+    int uni, ulen;                   /* \uXXXX being read */
     frame_t stack[STACK_DEPTH];
     int depth;
     bool in_str, esc, expect_key;
@@ -62,7 +76,7 @@ typedef struct {
     char key[24];
     entry_t *entries;
     int n;               /* entries filled; current is n-1 */
-} parser_t;
+};
 
 static const char *frame_name(parser_t *p, int up)
 {
@@ -81,7 +95,7 @@ static long days_from_civil(int y, int m, int d)
     return era * 146097 + (long)doe - 719468;
 }
 
-static void value(parser_t *p, const char *v)
+static void met_value(parser_t *p, const char *v)
 {
     const char *top = frame_name(p, 0), *parent = frame_name(p, 1);
     if (strcmp(p->key, "time") == 0 && strcmp(parent, "timeseries") == 0) {
@@ -119,15 +133,30 @@ static void push(parser_t *p, char type)
     }
     p->depth++;
     p->expect_key = type == 'o';
+    if (p->on_push) p->on_push(p);
 }
 
 static void end_literal(parser_t *p)
 {
     if (p->in_lit) {
         p->tok[p->tlen] = '\0';
-        value(p, p->tok);
+        p->on_value(p, p->tok);
         p->in_lit = false;
         p->tlen = 0;
+    }
+}
+
+/* Append a code point from a \u escape as UTF-8 (BMP only, as JSON). */
+static void put_utf8(parser_t *p, int cp)
+{
+    char u[3];
+    int n = cp < 0x80 ? 1 : cp < 0x800 ? 2 : 3;
+    if (n == 1) u[0] = (char)cp;
+    else if (n == 2) { u[0] = (char)(0xC0 | cp >> 6); u[1] = (char)(0x80 | (cp & 0x3F)); }
+    else { u[0] = (char)(0xE0 | cp >> 12); u[1] = (char)(0x80 | (cp >> 6 & 0x3F)); u[2] = (char)(0x80 | (cp & 0x3F)); }
+    if (p->tlen + n < (int)sizeof(p->tok)) {
+        memcpy(p->tok + p->tlen, u, n);
+        p->tlen += n;
     }
 }
 
@@ -136,14 +165,26 @@ static void feed(parser_t *p, const char *buf, int len)
     for (int i = 0; i < len; i++) {
         char c = buf[i];
         if (p->in_str) {
-            if (p->esc) { p->esc = false; continue; }
+            if (p->ulen > 0) {
+                int d = (c >= '0' && c <= '9') ? c - '0' : (c | 0x20) >= 'a' && (c | 0x20) <= 'f' ? (c | 0x20) - 'a' + 10 : 0;
+                p->uni = p->uni * 16 + d;
+                if (--p->ulen == 0) put_utf8(p, p->uni);
+                continue;
+            }
+            if (p->esc) {
+                p->esc = false;
+                if (c == 'u') { p->uni = 0; p->ulen = 4; continue; }
+                c = c == 'n' || c == 't' || c == 'r' ? ' ' : c;
+                if (p->tlen < (int)sizeof(p->tok) - 1) p->tok[p->tlen++] = c;
+                continue;
+            }
             if (c == '\\') { p->esc = true; continue; }
             if (c == '"') {
                 p->in_str = false;
                 p->tok[p->tlen] = '\0';
                 bool in_obj = p->depth > 0 && p->depth <= STACK_DEPTH && p->stack[p->depth - 1].type == 'o';
                 if (in_obj && p->expect_key) strlcpy(p->key, p->tok, sizeof(p->key));
-                else value(p, p->tok);
+                else p->on_value(p, p->tok);
                 p->tlen = 0;
                 continue;
             }
@@ -335,6 +376,7 @@ static void fetch_task(void *arg)
         goto done;
     }
     p->entries = entries;
+    p->on_value = met_value;
     char url[128];
     snprintf(url, sizeof(url),
              "https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=%.4f&lon=%.4f", lat, lon);
@@ -369,4 +411,234 @@ void wx_fetch_kick(void)
 bool wx_fetch_busy(void)
 {
     return atomic_load(&s_busy);
+}
+
+/* ---------- Network for a moment ---------- */
+
+/* Make sure the watch is online; *temp is set if Wi-Fi was turned on for
+ * this. False if no network is saved or joining failed. */
+static bool net_up(bool *temp)
+{
+    *temp = false;
+    if (wifi_mgr_state() == WIFI_MGR_CONNECTED) {
+        return true;
+    }
+    if (!wifi_mgr_temp_on()) {
+        return false;
+    }
+    *temp = true;
+    for (int i = 0; i < 50 && wifi_mgr_state() != WIFI_MGR_CONNECTED; i++) {
+        vTaskDelay(pdMS_TO_TICKS(500));
+    }
+    return wifi_mgr_state() == WIFI_MGR_CONNECTED;
+}
+
+/* Joining starts a forecast fetch (wifi_mgr kicks one); wait for it so
+ * two TLS sessions never run at once. */
+static void wait_fetch(int seconds)
+{
+    vTaskDelay(pdMS_TO_TICKS(500));
+    for (int i = 0; i < seconds * 2 && atomic_load(&s_busy); i++) {
+        vTaskDelay(pdMS_TO_TICKS(500));
+    }
+}
+
+/* ---------- Place search ---------- */
+
+static portMUX_TYPE s_search_mux = portMUX_INITIALIZER_UNLOCKED;
+static wx_search_state_t s_search_state = WX_SEARCH_IDLE;
+static wx_place_t s_results[WX_SEARCH_MAX];
+static int s_nresults;
+static char s_query[64];
+static atomic_bool s_lingering = false;   /* search task keeps Wi-Fi up for a pick */
+static atomic_bool s_pick = false;
+
+typedef struct {
+    wx_place_t places[WX_SEARCH_MAX];
+    char region[40], country[40];
+    int n;
+} search_ctx_t;
+
+static void search_finish_entry(search_ctx_t *s)
+{
+    if (s->n == 0) return;
+    wx_place_t *pl = &s->places[s->n - 1];
+    snprintf(pl->detail, sizeof(pl->detail), "%s%s%s", s->region,
+             s->region[0] && s->country[0] ? ", " : "", s->country);
+    s->region[0] = s->country[0] = '\0';
+}
+
+static void search_push(parser_t *p)
+{
+    search_ctx_t *s = p->user;
+    /* An object in _embedded.location (_links.location only has links). */
+    if (p->stack[p->depth - 1].type == 'o' && frame_name(p, 0)[0] == '\0' &&
+        strcmp(frame_name(p, 1), "location") == 0 && strcmp(frame_name(p, 2), "_embedded") == 0 &&
+        s->n < WX_SEARCH_MAX) {
+        search_finish_entry(s);
+        memset(&s->places[s->n++], 0, sizeof(wx_place_t));
+    }
+}
+
+static void search_value(parser_t *p, const char *v)
+{
+    search_ctx_t *s = p->user;
+    if (s->n == 0) return;
+    wx_place_t *pl = &s->places[s->n - 1];
+    const char *top = frame_name(p, 0), *parent = frame_name(p, 1);
+    bool entry = top[0] == '\0' && strcmp(parent, "location") == 0 && strcmp(frame_name(p, 2), "_embedded") == 0;
+    bool in_entry = parent[0] == '\0' && strcmp(frame_name(p, 2), "location") == 0 &&
+                    strcmp(frame_name(p, 3), "_embedded") == 0;
+    if (entry && strcmp(p->key, "name") == 0) {
+        strlcpy(pl->name, v, sizeof(pl->name));
+    } else if (!in_entry) {
+        return;
+    } else if (strcmp(top, "position") == 0) {
+        if (strcmp(p->key, "lat") == 0) pl->lat = strtof(v, NULL);
+        else if (strcmp(p->key, "lon") == 0) pl->lon = strtof(v, NULL);
+    } else if (strcmp(p->key, "name") == 0) {
+        if (strcmp(top, "region") == 0) strlcpy(s->region, v, sizeof(s->region));
+        else if (strcmp(top, "country") == 0) strlcpy(s->country, v, sizeof(s->country));
+    }
+}
+
+static void set_search(wx_search_state_t st, const search_ctx_t *s)
+{
+    taskENTER_CRITICAL(&s_search_mux);
+    s_search_state = st;
+    if (s) {
+        s_nresults = 0;
+        for (int i = 0; i < s->n; i++) {
+            if (s->places[i].name[0]) s_results[s_nresults++] = s->places[i];
+        }
+    }
+    taskEXIT_CRITICAL(&s_search_mux);
+}
+
+static atomic_bool s_requery = false;
+
+static void do_search(void)
+{
+    /* yr's search speaks a few languages; names come back localised. */
+    const char *l = settings_lang();
+    const char *lang = strcmp(l, "nb") == 0 || strcmp(l, "nn") == 0 || strcmp(l, "se") == 0 ? l : "en";
+    char query[sizeof(s_query)];
+    taskENTER_CRITICAL(&s_search_mux);
+    memcpy(query, s_query, sizeof(query));
+    taskEXIT_CRITICAL(&s_search_mux);
+    char url[256];
+    int n = snprintf(url, sizeof(url), "https://www.yr.no/api/v0/locations/search?language=%s&q=", lang);
+    for (const unsigned char *c = (const unsigned char *)query; *c && n < (int)sizeof(url) - 4; c++) {
+        n += isalnum(*c) ? snprintf(url + n, sizeof(url) - n, "%c", *c)
+                         : snprintf(url + n, sizeof(url) - n, "%%%02X", *c);
+    }
+
+    parser_t *p = calloc(1, sizeof(*p));
+    search_ctx_t *s = calloc(1, sizeof(*s));
+    if (p && s) {
+        p->on_value = search_value;
+        p->on_push = search_push;
+        p->user = s;
+        if (http_get(url, parser_sink, p) == ESP_OK) {
+            search_finish_entry(s);
+            ESP_LOGI(TAG, "search \"%s\": %d places", query, s->n);
+            set_search(WX_SEARCH_DONE, s);
+        } else {
+            set_search(WX_SEARCH_FAILED, NULL);
+        }
+    } else {
+        set_search(WX_SEARCH_FAILED, NULL);
+    }
+    free(p);
+    free(s);
+}
+
+static void search_task(void *arg)
+{
+    (void)arg;
+    bool temp;
+    if (!net_up(&temp)) {
+        set_search(temp ? WX_SEARCH_FAILED : WX_SEARCH_NO_WIFI, NULL);
+        if (temp) wifi_mgr_temp_off();
+        atomic_store(&s_lingering, false);
+        vTaskDelete(NULL);
+        return;
+    }
+    wait_fetch(45);
+    do_search();
+
+    /* On a temporary connection, stay online for a minute so another
+     * search or a pick doesn't have to join the network again. */
+    if (temp) {
+        for (int i = 0; i < 120; i++) {
+            if (atomic_exchange(&s_requery, false)) {
+                do_search();
+                i = 0;
+            }
+            if (atomic_load(&s_pick)) break;
+            vTaskDelay(pdMS_TO_TICKS(500));
+        }
+        /* Last chance for a new query to be noticed before letting go. */
+        atomic_store(&s_lingering, false);
+        if (atomic_exchange(&s_pick, false)) {
+            wx_fetch_kick();
+            wait_fetch(60);
+        }
+        if (atomic_exchange(&s_requery, false)) {
+            set_search(WX_SEARCH_FAILED, NULL);
+        }
+        wifi_mgr_temp_off();
+    }
+    atomic_store(&s_lingering, false);
+    vTaskDelete(NULL);
+}
+
+void wx_search_start(const char *query)
+{
+    taskENTER_CRITICAL(&s_search_mux);
+    strlcpy(s_query, query, sizeof(s_query));
+    s_search_state = WX_SEARCH_BUSY;
+    taskEXIT_CRITICAL(&s_search_mux);
+    if (atomic_exchange(&s_lingering, true)) {
+        /* The previous search still holds the connection: reuse it. */
+        atomic_store(&s_requery, true);
+        return;
+    }
+    atomic_store(&s_pick, false);
+    if (xTaskCreate(search_task, "wx_search", 8192, NULL, 4, NULL) != pdPASS) {
+        atomic_store(&s_lingering, false);
+        set_search(WX_SEARCH_FAILED, NULL);
+    }
+}
+
+wx_search_state_t wx_search_result(wx_place_t *out, int max, int *n)
+{
+    taskENTER_CRITICAL(&s_search_mux);
+    wx_search_state_t st = s_search_state;
+    int k = s_nresults < max ? s_nresults : max;
+    for (int i = 0; out && i < k; i++) out[i] = s_results[i];
+    taskEXIT_CRITICAL(&s_search_mux);
+    if (n) *n = k;
+    return st;
+}
+
+static void fetch_now_task(void *arg)
+{
+    (void)arg;
+    bool temp;
+    if (net_up(&temp)) {
+        wx_fetch_kick();
+        wait_fetch(60);
+    }
+    if (temp) wifi_mgr_temp_off();
+    vTaskDelete(NULL);
+}
+
+void wx_fetch_now(void)
+{
+    if (atomic_load(&s_lingering)) {
+        atomic_store(&s_pick, true);
+        return;
+    }
+    xTaskCreate(fetch_now_task, "wx_now", 3072, NULL, 3, NULL);
 }

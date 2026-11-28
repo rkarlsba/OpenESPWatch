@@ -42,7 +42,7 @@ class WatchPresenceService : CompanionDeviceService() {
                     val offset = g.syncTime()
                     // Refresh the forecast too (cached for 30 min; uses the
                     // last known position when running in the background).
-                    runCatching { Weather.forecast(this@WatchPresenceService)?.let { g.writeWeather(it.payload) } }
+                    runCatching { g.pushWeather(this@WatchPresenceService) }
                         .onFailure { Log.w(TAG, "weather push failed", it) }
                     lastSyncMillis = System.currentTimeMillis()
                     val time = LocalDateTime.now().format(DateTimeFormatter.ofPattern("dd.MM HH:mm"))

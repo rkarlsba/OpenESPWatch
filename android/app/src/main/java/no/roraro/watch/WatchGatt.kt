@@ -189,6 +189,34 @@ class WatchGatt private constructor() : BluetoothGattCallback(), Closeable {
     suspend fun writeWeather(payload: ByteArray) =
         write(WatchProtocol.WIFI_SERVICE, WatchProtocol.WEATHER, payload)
 
+    /**
+     * Agrees on the weather place with the watch, then fetches (or reuses)
+     * the forecast and sends it. A place picked in the app goes to the
+     * watch; otherwise the watch's choice is adopted, so the last choice on
+     * either side wins.
+     */
+    suspend fun pushWeather(ctx: Context, force: Boolean = false): Weather.Forecast? {
+        val s = runCatching { readSettings() }.getOrNull()
+        var refetch = force
+        if (s != null && s.hasWxPlace) {
+            val mine = Weather.fixedPlace(ctx)
+            if (Weather.placeDirty(ctx)) {
+                writeSetting("wx_place", WatchProtocol.placeSetting(mine))
+                Weather.clearPlaceDirty(ctx)
+            } else if (!samePlace(mine, s.wxPlace)) {
+                Weather.setFixedPlace(ctx, s.wxPlace, byUser = false)
+                refetch = true
+            }
+        }
+        val f = Weather.forecast(ctx, refetch) ?: return null
+        writeWeather(f.payload)
+        return f
+    }
+
+    private fun samePlace(a: Weather.Place?, b: Weather.Place?) =
+        if (a == null || b == null) a == b
+        else abs(a.lat - b.lat) < 0.01 && abs(a.lon - b.lon) < 0.01
+
     suspend fun writeNotification(payload: ByteArray) =
         write(WatchProtocol.WIFI_SERVICE, WatchProtocol.NOTIFICATION, payload)
 

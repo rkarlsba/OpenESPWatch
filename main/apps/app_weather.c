@@ -3,6 +3,10 @@
  * Weather app: shows the forecast the phone app pushed (MET Norway / yr.no
  * data): now, the next hours and the next days. Scroll vertically, swipe
  * right to go back. Rebuilds itself when a new forecast arrives.
+ *
+ * Long press: search for a place on the on-screen keyboard (yr.no's place
+ * search, over Wi-Fi) and fix the forecast to it, or go back to the
+ * phone's position.
  */
 
 #include <stdio.h>
@@ -10,15 +14,25 @@
 #include <string.h>
 #include <time.h>
 
+#include "i18n.h"
+#include "ui_chooser.h"
 #include "units.h"
 #include "ui_apps.h"
 #include "ui_icons.h"
 #include "watch_fonts.h"
 #include "weather.h"
+#include "wx_fetch.h"
 
 static lv_obj_t *s_root = NULL;
 static lv_timer_t *s_timer = NULL;
 static uint32_t s_gen;
+
+/* Place search overlay. */
+static lv_obj_t *s_search, *s_search_status, *s_search_ta;
+static lv_timer_t *s_search_timer;
+static wx_place_t s_places[WX_SEARCH_MAX];
+static int s_nplaces;
+static char s_place_labels[WX_SEARCH_MAX + 1][128];
 
 /* Whole degrees in the chosen unit; units.c does the conversions. */
 static int deg(int t10)
@@ -82,10 +96,19 @@ static void build(void)
         lv_obj_t *l = label(s_root, &watch_font_24, 0xB0B0C0, tr(S_WX_NO_DATA));
         lv_obj_set_width(l, LV_PCT(100));
         lv_label_set_long_mode(l, LV_LABEL_LONG_MODE_WRAP);
+        label(s_root, &watch_font_20, 0x9090A0, tr(S_WX_HOLD_PLACE));
         return;
     }
 
     char buf[64];
+    char fixed[40];
+    if (weather_fixed_place(fixed, sizeof(fixed), NULL, NULL) && strcmp(fixed, wx.place) != 0) {
+        /* Just picked: the old forecast is for somewhere else. */
+        label(s_root, &watch_font_24, 0xB0B0C0, fixed);
+        label(s_root, &watch_font_20, 0x9090A0, tr(S_WX_FETCHING));
+        label(s_root, &watch_font_20, 0x9090A0, tr(S_WX_HOLD_PLACE));
+        return;
+    }
     if (wx.place[0]) {
         label(s_root, &watch_font_24, 0xB0B0C0, wx.place);
     }
@@ -163,6 +186,125 @@ static void build(void)
     lv_obj_t *u = label(s_root, &watch_font_20, 0x9090A0, line);
     lv_obj_set_style_pad_top(u, 14, 0);
     label(s_root, &watch_font_20, 0x9090A0, tr(S_WX_SOURCE));
+    label(s_root, &watch_font_20, 0x9090A0, tr(S_WX_HOLD_PLACE));
+}
+
+/* ---------- Place search ---------- */
+
+static void search_close(void)
+{
+    if (s_search_timer) {
+        lv_timer_delete(s_search_timer);
+        s_search_timer = NULL;
+    }
+    if (s_search) {
+        lv_obj_delete(s_search);
+        s_search = NULL;
+    }
+}
+
+static const char *place_label(int i) { return s_place_labels[i]; }
+
+static void place_pick(int i)
+{
+    if (i == 0) {
+        weather_set_place(NULL, 0, 0);
+    } else {
+        const wx_place_t *p = &s_places[i - 1];
+        weather_set_place(p->name, p->lat, p->lon);
+        wx_fetch_now();
+    }
+    search_close();
+}
+
+static void search_poll_cb(lv_timer_t *t)
+{
+    (void)t;
+    wx_search_state_t st = wx_search_result(s_places, WX_SEARCH_MAX, &s_nplaces);
+    if (st == WX_SEARCH_BUSY) {
+        return;
+    }
+    lv_timer_delete(s_search_timer);
+    s_search_timer = NULL;
+    if (st == WX_SEARCH_NO_WIFI) {
+        lv_label_set_text(s_search_status, tr(S_WX_NEED_WIFI));
+    } else if (st != WX_SEARCH_DONE) {
+        lv_label_set_text(s_search_status, tr(S_WX_SEARCH_FAILED));
+    } else if (s_nplaces == 0) {
+        lv_label_set_text(s_search_status, tr(S_WX_NO_PLACES));
+    } else {
+        lv_label_set_text(s_search_status, "");
+        strlcpy(s_place_labels[0], tr(S_WX_USE_PHONE), sizeof(s_place_labels[0]));
+        for (int i = 0; i < s_nplaces; i++) {
+            snprintf(s_place_labels[i + 1], sizeof(s_place_labels[i + 1]), "%s%s%s", s_places[i].name,
+                     s_places[i].detail[0] ? ", " : "", s_places[i].detail);
+        }
+        ui_chooser_show(tr(S_WX_SEARCH_TITLE), s_nplaces + 1, place_label, NULL, -1, place_pick);
+    }
+}
+
+static void search_kb_cb(lv_event_t *e)
+{
+    if (lv_event_get_code(e) == LV_EVENT_CANCEL) {
+        search_close();
+        return;
+    }
+    const char *q = lv_textarea_get_text(s_search_ta);
+    if (!q[0] || s_search_timer) {
+        return;
+    }
+    lv_label_set_text(s_search_status, tr(S_WX_SEARCHING));
+    wx_search_start(q);
+    s_search_timer = lv_timer_create(search_poll_cb, 300, NULL);
+}
+
+static void search_open(void)
+{
+    if (s_search) {
+        return;
+    }
+    s_search = lv_obj_create(lv_screen_active());
+    lv_obj_set_size(s_search, LV_PCT(100), LV_PCT(100));
+    lv_obj_center(s_search);
+    lv_obj_set_style_bg_color(s_search, lv_color_black(), 0);
+    lv_obj_set_style_border_width(s_search, 0, 0);
+    lv_obj_set_style_radius(s_search, 0, 0);
+    lv_obj_set_style_pad_all(s_search, 14, 0);
+    lv_obj_set_style_pad_row(s_search, 8, 0);
+    lv_obj_set_style_text_font(s_search, &watch_font_24, 0);
+    lv_obj_set_style_text_color(s_search, lv_color_white(), 0);
+    lv_obj_set_flex_flow(s_search, LV_FLEX_FLOW_COLUMN);
+    lv_obj_remove_flag(s_search, LV_OBJ_FLAG_SCROLLABLE);
+
+    lv_obj_t *title = lv_label_create(s_search);
+    lv_label_set_text(title, tr(S_WX_SEARCH_TITLE));
+
+    s_search_ta = lv_textarea_create(s_search);
+    lv_textarea_set_one_line(s_search_ta, true);
+    lv_textarea_set_max_length(s_search_ta, 60);
+    lv_textarea_set_placeholder_text(s_search_ta, tr(S_WX_SEARCH_PH));
+    lv_obj_set_width(s_search_ta, LV_PCT(100));
+    lv_obj_add_state(s_search_ta, LV_STATE_FOCUSED);
+
+    s_search_status = lv_label_create(s_search);
+    lv_obj_set_width(s_search_status, LV_PCT(100));
+    lv_label_set_long_mode(s_search_status, LV_LABEL_LONG_MODE_WRAP);
+    lv_obj_set_style_text_font(s_search_status, &watch_font_20, 0);
+    lv_obj_set_style_text_color(s_search_status, lv_color_hex(0xB0B0C0), 0);
+    lv_label_set_text(s_search_status, "");
+
+    lv_obj_t *kb = lv_keyboard_create(s_search);
+    lv_obj_set_width(kb, LV_PCT(100));
+    lv_obj_set_flex_grow(kb, 1);
+    lv_keyboard_set_textarea(kb, s_search_ta);
+    lv_obj_add_event_cb(kb, search_kb_cb, LV_EVENT_READY, NULL);
+    lv_obj_add_event_cb(kb, search_kb_cb, LV_EVENT_CANCEL, NULL);
+}
+
+static void long_press_cb(lv_event_t *e)
+{
+    (void)e;
+    search_open();
 }
 
 static void tick(lv_timer_t *t)
@@ -185,6 +327,7 @@ static void wx_open(lv_obj_t *root)
     lv_obj_set_style_pad_ver(root, 18, 0);
     lv_obj_set_flex_flow(root, LV_FLEX_FLOW_COLUMN);
     lv_obj_set_style_pad_row(root, 8, 0);
+    lv_obj_add_event_cb(root, long_press_cb, LV_EVENT_LONG_PRESSED, NULL);
     s_gen = weather_generation();
     build();
     s_timer = lv_timer_create(tick, 1000, NULL);
@@ -192,6 +335,8 @@ static void wx_open(lv_obj_t *root)
 
 static void wx_close(void)
 {
+    ui_chooser_close();
+    search_close();
     if (s_timer) {
         lv_timer_delete(s_timer);
         s_timer = NULL;

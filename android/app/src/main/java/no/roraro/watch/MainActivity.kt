@@ -151,7 +151,7 @@ private fun WatchScreen(activity: ComponentActivity) {
             wifi = runCatching { g.wifiStatus() }.getOrNull()
             loadSettings(g)
             // Push the (cached or fresh) forecast along with the time.
-            runCatching { Weather.forecast(activity)?.let { g.writeWeather(it.payload); forecast = it } }
+            runCatching { g.pushWeather(activity)?.let { forecast = it } }
             if (offset == null) activity.getString(R.string.status_time_set_no_time)
             else activity.getString(R.string.status_time_ok, offset.seconds)
         }
@@ -333,16 +333,14 @@ private fun WatchScreen(activity: ComponentActivity) {
         } ?: stringResource(R.string.weather_none))
         Button({
             withWatch(activity.getString(R.string.status_weather_fetching)) { g ->
-                val f = Weather.forecast(activity, force = true) ?: throw WatchException(R.string.error_no_location)
-                g.writeWeather(f.payload)
+                val f = g.pushWeather(activity, force = true) ?: throw WatchException(R.string.error_no_location)
                 forecast = f
                 activity.getString(R.string.status_weather_sent, f.place)
             }
         }, Modifier.fillMaxWidth(), enabled = !busy) { Text(stringResource(R.string.weather_update)) }
         PlacePicker(activity, enabled = !busy, onChanged = {
             withWatch(activity.getString(R.string.status_weather_fetching)) { g ->
-                val f = Weather.forecast(activity, force = true) ?: throw WatchException(R.string.error_no_location)
-                g.writeWeather(f.payload)
+                val f = g.pushWeather(activity, force = true) ?: throw WatchException(R.string.error_no_location)
                 forecast = f
                 activity.getString(R.string.status_weather_sent, f.place)
             }

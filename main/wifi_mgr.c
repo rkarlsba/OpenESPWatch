@@ -366,6 +366,32 @@ void wifi_mgr_auto_sync_start(void)
 #endif
 }
 
+bool wifi_mgr_temp_on(void)
+{
+    xSemaphoreTake(s_lock, portMAX_DELAY);
+    bool have_ssid = s_ssid[0] != '\0';
+    bool already = s_enabled;
+    xSemaphoreGive(s_lock);
+    if (!have_ssid) {
+        return false;
+    }
+    if (!already) {
+        ESP_LOGI(TAG, "temporary connection");
+        set_enabled(true, true);
+    }
+    return true;
+}
+
+void wifi_mgr_temp_off(void)
+{
+    xSemaphoreTake(s_lock, portMAX_DELAY);
+    bool temp = s_auto;
+    xSemaphoreGive(s_lock);
+    if (temp) {
+        set_enabled(false, true);
+    }
+}
+
 bool wifi_mgr_enabled(void)
 {
     return s_enabled;

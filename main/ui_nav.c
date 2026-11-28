@@ -73,7 +73,7 @@ static void click_filter_cb(lv_event_t *e)
     }
 }
 
-/* BOOT: back to the watch face from anywhere. */
+/* BOOT, or the screen going dark: back to the watch face from anywhere. */
 static void go_home(void)
 {
     ui_chooser_close();
@@ -85,6 +85,14 @@ static void go_home(void)
 static void buttons_timer_cb(lv_timer_t *t)
 {
     (void)t;
+    /* The next wake should show the time, not whatever app was open. */
+    static bool was_on = true;
+    bool on = screen_power_is_on();
+    if (was_on && !on) {
+        go_home();
+    }
+    was_on = on;
+
     if (buttons_take_boot()) {
         go_home();
         screen_power_wake();

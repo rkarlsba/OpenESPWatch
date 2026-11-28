@@ -63,6 +63,12 @@ wifi_mgr_scan_state_t wifi_mgr_scan_result(char *buf, size_t len);
  * Wi-Fi off again. */
 void wifi_mgr_auto_sync_start(void);
 
+/* Join the saved network for a moment (e.g. a place search) unless Wi-Fi
+ * is already on. False if no network is saved. wifi_mgr_temp_off() turns
+ * it off again only if this (or a periodic sync) turned it on. */
+bool wifi_mgr_temp_on(void);
+void wifi_mgr_temp_off(void);
+
 wifi_mgr_state_t wifi_mgr_state(void);
 bool wifi_mgr_ntp_synced(void);
 

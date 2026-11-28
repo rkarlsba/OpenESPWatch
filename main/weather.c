@@ -13,11 +13,18 @@
  *   d=<unix midnight>|<min x10>|<max x10>|<symbol_code>|<precip x10>  (up to 5)
  *
  * The raw payload is saved in NVS so the forecast survives a reboot.
+ *
+ * A place picked on the watch (weather app, long press) is fixed: it is
+ * saved in NVS ("wx_place" = "lat|lon|name"), the watch fetches for it,
+ * the phone app reads it from the settings characteristic, and forecasts
+ * for any other position are refused.
  */
 
 #include "weather.h"
 
+#include <math.h>
 #include <stdatomic.h>
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -34,6 +41,13 @@ static const char *TAG = "weather";
 static SemaphoreHandle_t s_lock;
 static weather_t s_wx;
 static atomic_uint s_gen = 0;
+
+/* Fixed place chosen on the watch; empty name = follow the phone. */
+static char s_fix_name[40];
+static float s_fix_lat, s_fix_lon;
+
+/* A forecast within this many degrees counts as the same place. */
+#define SAME_PLACE_DEG 0.05f
 
 wx_icon_t weather_icon_for_symbol(const char *sym)
 {
@@ -113,6 +127,18 @@ static bool parse(const char *payload, size_t len, weather_t *wx)
 void weather_init(void)
 {
     s_lock = xSemaphoreCreateMutex();
+    char fix[64];
+    size_t flen = sizeof(fix) - 1;
+    if (settings_get_blob("wx_place", fix, &flen)) {
+        fix[flen] = '\0';
+        char *f[3];
+        if (fields(fix, f, 3) == 3) {
+            s_fix_lat = strtof(f[0], NULL);
+            s_fix_lon = strtof(f[1], NULL);
+            strlcpy(s_fix_name, f[2], sizeof(s_fix_name));
+            ESP_LOGI(TAG, "fixed place %s", s_fix_name);
+        }
+    }
     char buf[MAX_PAYLOAD];
     size_t len = sizeof(buf);
     if (settings_get_blob("wx", buf, &len)) {
@@ -132,8 +158,16 @@ bool weather_set(const char *payload, size_t len)
         return false;
     }
     xSemaphoreTake(s_lock, portMAX_DELAY);
-    s_wx = wx;
+    bool other = s_fix_name[0] && (!wx.has_loc || fabsf(wx.lat - s_fix_lat) > SAME_PLACE_DEG ||
+                                   fabsf(wx.lon - s_fix_lon) > SAME_PLACE_DEG);
+    if (!other) {
+        s_wx = wx;
+    }
     xSemaphoreGive(s_lock);
+    if (other) {
+        ESP_LOGW(TAG, "forecast for %s refused: place fixed to %s", wx.place, s_fix_name);
+        return false;
+    }
     settings_set_blob("wx", payload, len);
     atomic_fetch_add(&s_gen, 1);
     ESP_LOGI(TAG, "forecast for %s: %d.%d C, %d h, %d days", wx.place, wx.temp10 / 10,
@@ -151,6 +185,13 @@ void weather_get(weather_t *out)
 bool weather_location(float *lat, float *lon, char *place, size_t len)
 {
     xSemaphoreTake(s_lock, portMAX_DELAY);
+    if (s_fix_name[0]) {
+        *lat = s_fix_lat;
+        *lon = s_fix_lon;
+        if (place) strlcpy(place, s_fix_name, len);
+        xSemaphoreGive(s_lock);
+        return true;
+    }
     bool ok = s_wx.has_loc;
     if (ok) {
         *lat = s_wx.lat;
@@ -159,6 +200,43 @@ bool weather_location(float *lat, float *lon, char *place, size_t len)
     }
     xSemaphoreGive(s_lock);
     return ok;
+}
+
+bool weather_fixed_place(char *name, size_t len, float *lat, float *lon)
+{
+    xSemaphoreTake(s_lock, portMAX_DELAY);
+    bool ok = s_fix_name[0] != '\0';
+    if (ok) {
+        if (name) strlcpy(name, s_fix_name, len);
+        if (lat) *lat = s_fix_lat;
+        if (lon) *lon = s_fix_lon;
+    }
+    xSemaphoreGive(s_lock);
+    return ok;
+}
+
+void weather_set_place(const char *name, float lat, float lon)
+{
+    char blob[64] = "";
+    xSemaphoreTake(s_lock, portMAX_DELAY);
+    if (name && name[0]) {
+        /* '|' separates the fields; keep it out of the name. */
+        strlcpy(s_fix_name, name, sizeof(s_fix_name));
+        for (char *c = s_fix_name; *c; c++) {
+            if (*c == '|' || *c == '\n') *c = ' ';
+        }
+        s_fix_lat = lat;
+        s_fix_lon = lon;
+        snprintf(blob, sizeof(blob), "%.4f|%.4f|%s", lat, lon, s_fix_name);
+    } else {
+        s_fix_name[0] = '\0';
+    }
+    /* Old data is for another place: make the next fetch happen now. */
+    s_wx.updated = 0;
+    xSemaphoreGive(s_lock);
+    settings_set_blob("wx_place", blob, strlen(blob));
+    atomic_fetch_add(&s_gen, 1);
+    ESP_LOGI(TAG, "place -> %s", name && name[0] ? name : "(phone)");
 }
 
 uint32_t weather_generation(void)

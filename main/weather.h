@@ -58,7 +58,14 @@ void weather_get(weather_t *out);
 /* Position of the last forecast (from the phone or IP lookup). */
 bool weather_location(float *lat, float *lon, char *place, size_t len);
 
-/* Increments when a new forecast arrives. */
+/* Place fixed on the watch, if any (false = follows the phone). */
+bool weather_fixed_place(char *name, size_t len, float *lat, float *lon);
+
+/* Fix the forecast to a place (name NULL or "" = follow the phone again).
+ * Persists, and makes the next fetch happen right away. Any task. */
+void weather_set_place(const char *name, float lat, float lon);
+
+/* Increments when a new forecast arrives or the place changes. */
 uint32_t weather_generation(void);
 
 wx_icon_t weather_icon_for_symbol(const char *symbol_code);

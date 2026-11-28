@@ -170,6 +170,10 @@ object WatchProtocol {
         val units: String = "",
         val palette: String = "",
         val palettes: List<String> = emptyList(),
+        /** Firmware reports the weather place (null field = no support). */
+        val hasWxPlace: Boolean = false,
+        /** Place fixed on the watch, or null when it follows the phone. */
+        val wxPlace: Weather.Place? = null,
         val unitsList: List<String> = emptyList(),
     )
 
@@ -192,6 +196,12 @@ object WatchProtocol {
             unitsList = list("units_list"),
             palette = kv["palette"].orEmpty(),
             palettes = list("palettes"),
+            hasWxPlace = kv.containsKey("wx_place"),
+            wxPlace = kv["wx_place"]?.split('|', limit = 3)?.takeIf { it.size == 3 }?.let { (lat, lon, name) ->
+                val la = lat.toDoubleOrNull()
+                val lo = lon.toDoubleOrNull()
+                if (la == null || lo == null || name.isBlank()) null else Weather.Place(name, "", la, lo)
+            },
         )
     }
 
@@ -214,6 +224,10 @@ object WatchProtocol {
         }
         return (clean(app, 28) + "\t" + clean(sender, 90) + "\t" + clean(text, 380)).toByteArray(Charsets.UTF_8)
     }
+
+    /** Value of the "wx_place" setting: "lat|lon|name", or "" to follow the phone. */
+    fun placeSetting(p: Weather.Place?): String =
+        p?.let { "%.4f|%.4f|%s".format(Locale.ROOT, it.lat, it.lon, it.name.replace('|', ' ').take(40)) } ?: ""
 
     fun settingPayload(key: String, value: String): ByteArray = "$key=$value".toByteArray(Charsets.UTF_8)
 

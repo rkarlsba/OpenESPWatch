@@ -14,8 +14,9 @@
  *                                wifi_mgr_state_t, ntp 0/1, mode as in
  *                                wifi_mgr_mode_t
  *   ...0006 settings     read    "face=<id>\nlang=<code>\nfaces=..\nlangs=.."
- *                        write   "face=<id>", "palette=<id>", "lang=<code>"
- *                                or "units=<id>" (no pairing)
+ *                        write   "face=<id>", "palette=<id>", "lang=<code>",
+ *                                "units=<id>" or "wx_place=<lat>|<lon>|<name>"
+ *                                ("" = follow the phone) (no pairing)
  *   ...0007 diagnostics  read    "key=value" lines, see diag.c
  *   ...0008 weather      write   forecast from the phone, see weather.c
  *   ...0009 notification write   "app\tsender\ttext" from the phone, see notify.c
@@ -27,6 +28,7 @@
 #include "ble_wifi.h"
 
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
 #include "freertos/FreeRTOS.h"
@@ -154,13 +156,21 @@ static int settings_access(struct ble_gatt_access_ctxt *ctxt)
             n += snprintf(out + n, sizeof(out) - n, "\nunits=%s\nunits_list=auto,metric,uk,us\nfw=%s",
                           units_id(units_setting()), WATCH_VERSION_FULL);
         }
+        char pname[40];
+        float plat, plon;
+        bool fixed = weather_fixed_place(pname, sizeof(pname), &plat, &plon);
+        if (n < (int)sizeof(out)) {
+            /* Always present, so the phone can tell "follow the phone" from old firmware. */
+            n += fixed ? snprintf(out + n, sizeof(out) - n, "\nwx_place=%.4f|%.4f|%s", plat, plon, pname)
+                       : snprintf(out + n, sizeof(out) - n, "\nwx_place=");
+        }
         if (n >= (int)sizeof(out)) {
             return BLE_ATT_ERR_INSUFFICIENT_RES;
         }
         return os_mbuf_append(ctxt->om, out, n) == 0 ? 0 : BLE_ATT_ERR_INSUFFICIENT_RES;
     }
 
-    char buf[40];
+    char buf[112];
     uint16_t len = 0;
     if (OS_MBUF_PKTLEN(ctxt->om) >= sizeof(buf) ||
         ble_hs_mbuf_to_flat(ctxt->om, buf, sizeof(buf) - 1, &len) != 0) {
@@ -180,6 +190,15 @@ static int settings_access(struct ble_gatt_access_ctxt *ctxt)
         ok = settings_set_palette(val);
     } else if (strcmp(buf, "lang") == 0) {
         ok = settings_set_lang(val);
+    } else if (strcmp(buf, "wx_place") == 0) {
+        char *a = strchr(val, '|'), *b = a ? strchr(a + 1, '|') : NULL;
+        if (!val[0]) {
+            weather_set_place(NULL, 0, 0);
+            ok = true;
+        } else if (b && b[1]) {
+            weather_set_place(b + 1, strtof(val, NULL), strtof(a + 1, NULL));
+            ok = true;
+        }
     } else if (strcmp(buf, "units") == 0) {
         int u = units_find(val);
         if (u >= 0) {
