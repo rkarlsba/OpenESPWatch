@@ -16,6 +16,7 @@
 #include "faces/face.h"
 #include "assets.h"
 #include "settings.h"
+#include "ui_chooser.h"
 
 static const char *TAG = "watch_face";
 
@@ -104,6 +105,18 @@ static void tick_cb(lv_timer_t *timer)
     }
 }
 
+static void face_pick(int i)
+{
+    settings_set_face(watch_face_id(i));
+}
+
+/* Press and hold the face to choose another. */
+static void long_press_cb(lv_event_t *e)
+{
+    (void)e;
+    ui_chooser_show(tr(S_WATCH_FACE), NFACES, watch_face_name, NULL, watch_face_find(settings_face()), face_pick);
+}
+
 void watch_face_create(void)
 {
     if (s_root) {
@@ -113,7 +126,8 @@ void watch_face_create(void)
     lv_obj_remove_style_all(s_root);
     lv_obj_set_size(s_root, LV_PCT(100), LV_PCT(100));
     lv_obj_set_style_bg_opa(s_root, LV_OPA_COVER, 0);
-    lv_obj_remove_flag(s_root, LV_OBJ_FLAG_CLICKABLE | LV_OBJ_FLAG_SCROLLABLE);
+    lv_obj_remove_flag(s_root, LV_OBJ_FLAG_SCROLLABLE);
+    lv_obj_add_event_cb(s_root, long_press_cb, LV_EVENT_LONG_PRESSED, NULL);
     lv_obj_move_background(s_root);
 
     s_gen = settings_generation();

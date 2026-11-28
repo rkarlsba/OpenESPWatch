@@ -77,6 +77,7 @@ to fit in the ~330 KB heap; see `sdkconfig.defaults`.
 - Tap an app to open it. Swipe **left** to go back (app → list → face).
 - **BOOT** returns to the watch face from anywhere; **PWR** turns the
   screen off/on (a long press is still the PMU's power switch).
+- Press and hold the watch face to choose another face.
 - Tap the date on the watch face for a month calendar (swipe to change
   month).
 - A touch that moves more than a few pixels is a swipe, never a tap.

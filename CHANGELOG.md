@@ -10,6 +10,8 @@ number is bumped automatically by every firmware build (see `README.md`).
 
 ### Added
 
+- Press and hold the watch face to choose another face.
+
 - Seven watch faces: *Diver* (60-minute bezel, lume plots, "Mercedes"
   hour hand, lollipop seconds, date under a cyclops; follows the dial
   colour), *Pilot* (observer's watch), *Bauhaus* (plain cream dial),
