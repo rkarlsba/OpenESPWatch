@@ -118,13 +118,10 @@
   "S_MSG_SENT": "Sent",
   "S_MSG_NO_PHONE": "The phone is not connected",
   "S_APP_READER": "Reader",
-  "S_RD_SEARCH": "Search or address",
-  "S_RD_SEARCH_PH": "Search or web address",
   "S_RD_LOADING": "Loading…",
   "S_RD_LINKS": "Links",
   "S_RD_MORE": "More…",
-  "S_RD_NO_LINKS": "No links on this page",
-  "S_RD_BOOKMARKED": "Bookmarked"
+  "S_RD_NO_LINKS": "No links on this page"
  },
  "android": {
   "auto_sync_hint": "The time is synced automatically when the watch comes into range.",
@@ -261,7 +258,8 @@
   "units_metric": "Metric (°C, m/s, mm)",
   "units_uk": "British (°C, mph, mm)",
   "units_us": "US (°F, mph, in)",
-  "notify_replies": "Quick replies on the watch (separate with |)"
+  "notify_replies": "Quick replies on the watch (separate with |)",
+  "reader_feeds": "Reader feeds on the watch (RSS/Atom or site address, one per line)"
  },
  "android_plurals": {
   "status_found_networks": {

@@ -117,13 +117,10 @@
   "S_MSG_SENT": "Poslano",
   "S_MSG_NO_PHONE": "Telefon nije povezan",
   "S_APP_READER": "Čitač",
-  "S_RD_SEARCH": "Traži ili adresa",
-  "S_RD_SEARCH_PH": "Traži ili web-adresa",
   "S_RD_LOADING": "Učitavanje…",
   "S_RD_LINKS": "Linkovi",
   "S_RD_MORE": "Više…",
-  "S_RD_NO_LINKS": "Nema linkova na stranici",
-  "S_RD_BOOKMARKED": "Oznaka sačuvana"
+  "S_RD_NO_LINKS": "Nema linkova na stranici"
  },
  "android": {
   "auto_sync_hint": "Vrijeme se automatski usklađuje kad je sat u dometu.",
@@ -260,7 +257,8 @@
   "units_metric": "Metričke (°C, m/s, mm)",
   "units_uk": "Britanske (°C, mph, mm)",
   "units_us": "SAD (°F, mph, in)",
-  "notify_replies": "Brzi odgovori na satu (odvojite sa |)"
+  "notify_replies": "Brzi odgovori na satu (odvojite sa |)",
+  "reader_feeds": "Feedovi za Čitač na satu (RSS/Atom ili adresa stranice, jedan po redu)"
  },
  "android_plurals": {
   "status_found_networks": {

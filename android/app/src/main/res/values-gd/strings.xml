@@ -71,6 +71,7 @@
     <string name="password_for">Facal-faire airson %1$s</string>
     <string name="presence_synced_no_time">%1$s (cha robh àm aig an uaireadair)</string>
     <string name="presence_synced_offset">%1$s (eadar-dhealachadh %2$d s)</string>
+    <string name="reader_feeds">Inbhirean airson an Leughadair air an uaireadair (RSS/Atom no seòladh làraich, fear air gach loidhne)</string>
     <string name="refresh_status">Staid</string>
     <string name="save_and_connect">Sàbhail is ceangail</string>
     <string name="scan">Lorg</string>

@@ -71,6 +71,7 @@
     <string name="password_for">Ger-tremen evit %1$s</string>
     <string name="presence_synced_no_time">%1$s (n\'en doa ket an horolaj eur ebet)</string>
     <string name="presence_synced_offset">%1$s (diforc\'h %2$d s)</string>
+    <string name="reader_feeds">Lanvioù evit al Lenner war an eurier (RSS/Atom pe chomlec\'h al lec\'hienn, unan dre linenn)</string>
     <string name="refresh_status">Stad</string>
     <string name="save_and_connect">Enrollañ ha kevreañ</string>
     <string name="scan">Klask</string>

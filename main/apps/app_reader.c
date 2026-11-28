@@ -1,14 +1,15 @@
 /* SPDX-License-Identifier: AGPL-3.0-or-later */
 /*
- * Reader app: a text-only "browser" through the phone app (app_reader.h).
- * Start view: search (DuckDuckGo) and bookmarks. Page view: the page's
- * text in one scrolling column; the phone sends it in pieces, and the next
- * piece is fetched as you scroll towards the end. A fixed bar holds home,
- * back, links and bookmark. Swipe left leaves the app, as everywhere.
+ * Reader app: RSS/Atom feeds through the phone (app_reader.h).
+ * Feeds → items (time and title) → the item as one scrolling text; the
+ * phone sends text in pieces and the next is fetched as you scroll towards
+ * the end. A bar holds home (feeds), back, the full article and links.
+ * Swipe left leaves the app, as everywhere.
  */
 
 #include "app_reader.h"
 
+#include <stdarg.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -17,21 +18,20 @@
 
 #include "i18n.h"
 #include "phone_link.h"
-#include "settings.h"
 #include "ui_apps.h"
 #include "ui_chooser.h"
 #include "ui_icons.h"
 #include "watch_fonts.h"
 
-#define MAX_BOOKMARKS 8
-#define DEFAULT_BOOKMARKS "NRK|https://www.nrk.no/\nWikipedia|https://no.m.wikipedia.org/\n" \
-                          "Hacker News|https://news.ycombinator.com/\n"
 #define LINKS_PER_LIST 8
 #define TEXT_MAX 6144    /* text kept on screen; then "more" starts afresh */
+#define FEEDS_MAX 500
+
+enum { A_NONE, A_PAGE, A_LINKS, A_ERROR, A_FEEDS, A_ITEMS };
 
 /* What the phone sent last; the BLE task writes, the UI reads. */
 typedef struct {
-    int kind;            /* 0 none, 1 page, 2 links, 3 error */
+    int kind;
     char head[160];
     char body[504];
 } answer_t;
@@ -40,26 +40,24 @@ static portMUX_TYPE s_mux = portMUX_INITIALIZER_UNLOCKED;
 static answer_t *s_answer;          /* allocated while the app is open */
 static volatile uint32_t s_answer_gen;
 
-static lv_obj_t *s_root, *s_view, *s_status, *s_bar, *s_text, *s_more;
-static bool s_loading;
-static uint32_t s_loading_since;
+static lv_obj_t *s_root, *s_status, *s_list, *s_page_view, *s_bar, *s_text, *s_more, *s_items_more;
+static lv_obj_t *s_btn_back, *s_btn_article, *s_btn_links;
 static lv_timer_t *s_timer;
 static uint32_t s_seen_gen;
+static bool s_loading;
+static uint32_t s_loading_since;
 static int s_page, s_pages;
-static char s_title[64], s_url[96];
+static int s_feed = -1;          /* feed whose items are in s_list, -1 = feed list */
+static int s_items_next, s_items_total;
+static int s_depth;              /* 0 = feed item, >0 = article/links followed from it */
 
-/* Bookmarks (NVS "bookmarks", lines "title|url") and the link list,
- * allocated only while the app is open. */
 typedef struct {
-    char bm_title[MAX_BOOKMARKS][40];
-    char bm_url[MAX_BOOKMARKS][96];
-    int nbm;
+    char feeds[FEEDS_MAX + 1];   /* last "feeds" body, to go home without asking */
     char link_title[LINKS_PER_LIST + 1][64];
     int link_index[LINKS_PER_LIST];
     int nlinks, links_from, links_total;
-    char nvs[MAX_BOOKMARKS * 140];
-    answer_t view;       /* the UI's copy of the last answer */
-    char text[TEXT_MAX]; /* the page text shown so far (static label text) */
+    answer_t view;               /* the UI's copy of the last answer */
+    char text[TEXT_MAX];         /* the item text shown so far (static label text) */
     size_t text_len;
 } state_t;
 
@@ -67,16 +65,21 @@ static state_t *S;
 
 void reader_from_phone(const char *payload, size_t len)
 {
+    static const struct { const char *name; int kind; } kinds[] = {
+        { "page", A_PAGE }, { "links", A_LINKS }, { "weberr", A_ERROR },
+        { "feeds", A_FEEDS }, { "items", A_ITEMS },
+    };
     const char *nl = memchr(payload, '\n', len);
     if (!nl) return;
-    int kind = 0;
+    int kind = A_NONE;
     size_t kl = nl - payload;
-    if (kl == 4 && memcmp(payload, "page", 4) == 0) kind = 1;
-    else if (kl == 5 && memcmp(payload, "links", 5) == 0) kind = 2;
-    else if (kl == 6 && memcmp(payload, "weberr", 6) == 0) kind = 3;
-    if (!kind) return;
+    for (size_t i = 0; i < sizeof(kinds) / sizeof(kinds[0]); i++) {
+        if (strlen(kinds[i].name) == kl && memcmp(payload, kinds[i].name, kl) == 0) kind = kinds[i].kind;
+    }
+    if (kind == A_NONE) return;
     const char *rest = nl + 1, *end = payload + len;
-    const char *nl2 = kind == 3 ? end : memchr(rest, '\n', end - rest);
+    /* Errors and the feed list have no header line. */
+    const char *nl2 = (kind == A_ERROR || kind == A_FEEDS) ? rest : memchr(rest, '\n', end - rest);
     if (!nl2) nl2 = end;
     taskENTER_CRITICAL(&s_mux);
     if (s_answer) {
@@ -84,56 +87,37 @@ void reader_from_phone(const char *payload, size_t len)
         size_t hl = nl2 - rest < sizeof(s_answer->head) - 1 ? nl2 - rest : sizeof(s_answer->head) - 1;
         memcpy(s_answer->head, rest, hl);
         s_answer->head[hl] = '\0';
-        const char *b = nl2 < end ? nl2 + 1 : end;
+        const char *b = kind == A_FEEDS ? rest : kind == A_ERROR ? end : (nl2 < end ? nl2 + 1 : end);
         size_t bl = end - b < sizeof(s_answer->body) - 1 ? end - b : sizeof(s_answer->body) - 1;
         memcpy(s_answer->body, b, bl);
         s_answer->body[bl] = '\0';
+        if (kind == A_ERROR) {
+            hl = end - rest < sizeof(s_answer->head) - 1 ? end - rest : sizeof(s_answer->head) - 1;
+            memcpy(s_answer->head, rest, hl);
+            s_answer->head[hl] = '\0';
+        }
         s_answer_gen++;
     }
     taskEXIT_CRITICAL(&s_mux);
 }
 
-static void load_bookmarks(void)
+static bool request(const char *req)
 {
-    char *buf = S->nvs;
-    size_t len = sizeof(S->nvs) - 1;
-    if (!settings_get_blob("bookmarks", buf, &len)) {
-        strlcpy(buf, DEFAULT_BOOKMARKS, sizeof(S->nvs));
-    } else {
-        buf[len] = '\0';
-    }
-    S->nbm = 0;
-    char *save = NULL;
-    for (char *l = strtok_r(buf, "\n", &save); l && S->nbm < MAX_BOOKMARKS; l = strtok_r(NULL, "\n", &save)) {
-        char *bar = strchr(l, '|');
-        if (!bar) continue;
-        *bar = '\0';
-        strlcpy(S->bm_title[S->nbm], l, sizeof(S->bm_title[0]));
-        strlcpy(S->bm_url[S->nbm], bar + 1, sizeof(S->bm_url[0]));
-        S->nbm++;
-    }
-}
-
-static void save_bookmarks(void)
-{
-    char *buf = S->nvs;
-    int n = 0;
-    for (int i = 0; i < S->nbm && n < (int)sizeof(S->nvs); i++) {
-        n += snprintf(buf + n, sizeof(S->nvs) - n, "%s|%s\n", S->bm_title[i], S->bm_url[i]);
-    }
-    if (n > (int)sizeof(S->nvs)) n = sizeof(S->nvs);
-    settings_set_blob("bookmarks", buf, n);
-}
-
-static bool request(const char *fmt, const char *arg)
-{
-    char req[200];
-    snprintf(req, sizeof(req), fmt, arg);
     bool ok = phone_link_request(req);
     s_loading = ok;
     s_loading_since = lv_tick_get();
     lv_label_set_text(s_status, tr(ok ? S_RD_LOADING : S_MSG_NO_PHONE));
     return ok;
+}
+
+static bool __attribute__((format(printf, 1, 2))) requestf(const char *fmt, ...)
+{
+    char req[48];
+    va_list ap;
+    va_start(ap, fmt);
+    vsnprintf(req, sizeof(req), fmt, ap);
+    va_end(ap);
+    return request(req);
 }
 
 static lv_obj_t *button(lv_obj_t *parent, const char *text, lv_event_cb_t cb)
@@ -149,106 +133,159 @@ static lv_obj_t *button(lv_obj_t *parent, const char *text, lv_event_cb_t cb)
     return b;
 }
 
-/* ---------- Start view: search and bookmarks ---------- */
-
-static void show_start(void);
-static lv_obj_t *s_kb_box, *s_kb_ta;
-
-static void kb_cb(lv_event_t *e)
+static lv_obj_t *label(lv_obj_t *parent, const lv_font_t *font, uint32_t color, const char *text)
 {
-    if (lv_event_get_code(e) == LV_EVENT_READY) {
-        const char *q = lv_textarea_get_text(s_kb_ta);
-        if (q[0]) {
-            /* Looks like an address: open it, else search. */
-            bool url = strchr(q, '.') && !strchr(q, ' ');
-            request(url ? "web\turl\t%s" : "web\tsearch\t%s", q);
-        }
-    }
-    lv_obj_delete(s_kb_box);
-    s_kb_box = NULL;
+    lv_obj_t *l = lv_label_create(parent);
+    lv_obj_set_width(l, LV_PCT(100));
+    lv_label_set_long_mode(l, LV_LABEL_LONG_MODE_WRAP);
+    lv_obj_set_style_text_font(l, font, 0);
+    lv_obj_set_style_text_color(l, lv_color_hex(color), 0);
+    lv_label_set_text(l, text);
+    return l;
 }
 
-static void search_cb(lv_event_t *e)
+static lv_obj_t *row(lv_obj_t *parent, lv_event_cb_t cb, int arg)
+{
+    lv_obj_t *r = lv_obj_create(parent);
+    lv_obj_set_size(r, LV_PCT(100), LV_SIZE_CONTENT);
+    lv_obj_set_style_bg_color(r, lv_color_hex(0x1C1C22), 0);
+    lv_obj_set_style_border_width(r, 0, 0);
+    lv_obj_set_style_radius(r, 12, 0);
+    lv_obj_set_style_pad_all(r, 10, 0);
+    lv_obj_set_style_pad_row(r, 2, 0);
+    lv_obj_set_flex_flow(r, LV_FLEX_FLOW_COLUMN);
+    lv_obj_remove_flag(r, LV_OBJ_FLAG_SCROLLABLE);
+    lv_obj_add_flag(r, LV_OBJ_FLAG_CLICKABLE);
+    lv_obj_add_event_cb(r, cb, LV_EVENT_SHORT_CLICKED, (void *)(intptr_t)arg);
+    return r;
+}
+
+static int field(const char **p, char sep)
+{
+    int v = atoi(*p);
+    const char *t = strchr(*p, sep);
+    *p = t ? t + 1 : *p + strlen(*p);
+    return v;
+}
+
+/* ---------- Feed list and items (s_list) ---------- */
+
+static void close_page(void)
+{
+    if (s_page_view) {
+        lv_obj_delete(s_page_view);
+        s_page_view = s_text = s_more = NULL;
+    }
+    s_pages = 0;
+    s_depth = 0;
+    lv_obj_remove_flag(s_list, LV_OBJ_FLAG_HIDDEN);
+}
+
+static void feed_cb(lv_event_t *e)
+{
+    requestf("feed\titems\t%d\t%d", (int)(intptr_t)lv_event_get_user_data(e), 0);
+}
+
+static void show_feeds(void)
+{
+    close_page();
+    lv_obj_clean(s_list);
+    s_items_more = NULL;
+    s_feed = -1;
+    lv_obj_add_flag(s_bar, LV_OBJ_FLAG_HIDDEN);
+    label(s_list, &watch_font_32, 0xFFFFFF, tr(S_APP_READER));
+    const char *p = S->feeds;
+    while (*p) {
+        const char *e = strchr(p, '\n');
+        size_t len = e ? (size_t)(e - p) : strlen(p);
+        const char *tab = memchr(p, '\t', len);
+        if (tab) {
+            char t[64];
+            size_t tl = len - (tab + 1 - p);
+            if (tl >= sizeof(t)) tl = sizeof(t) - 1;
+            memcpy(t, tab + 1, tl);
+            t[tl] = '\0';
+            lv_obj_t *r = row(s_list, feed_cb, atoi(p));
+            label(r, &watch_font_24, 0xE8E8F0, t);
+        }
+        p = e ? e + 1 : p + len;
+    }
+    lv_obj_scroll_to_y(s_list, 0, LV_ANIM_OFF);
+}
+
+static void item_cb(lv_event_t *e)
+{
+    requestf("feed\titem\t%d\t%d", s_feed, (int)(intptr_t)lv_event_get_user_data(e));
+}
+
+static void items_more_cb(lv_event_t *e)
 {
     (void)e;
-    s_kb_box = lv_obj_create(lv_screen_active());
-    lv_obj_set_size(s_kb_box, LV_PCT(100), LV_PCT(100));
-    lv_obj_set_style_bg_color(s_kb_box, lv_color_black(), 0);
-    lv_obj_set_style_border_width(s_kb_box, 0, 0);
-    lv_obj_set_style_radius(s_kb_box, 0, 0);
-    lv_obj_set_style_pad_all(s_kb_box, 14, 0);
-    lv_obj_set_style_pad_top(s_kb_box, 60, 0);
-    lv_obj_set_flex_flow(s_kb_box, LV_FLEX_FLOW_COLUMN);
-    lv_obj_remove_flag(s_kb_box, LV_OBJ_FLAG_SCROLLABLE);
-    s_kb_ta = lv_textarea_create(s_kb_box);
-    lv_textarea_set_one_line(s_kb_ta, true);
-    lv_textarea_set_placeholder_text(s_kb_ta, tr(S_RD_SEARCH_PH));
-    lv_obj_set_width(s_kb_ta, LV_PCT(100));
-    lv_obj_add_state(s_kb_ta, LV_STATE_FOCUSED);
-    lv_obj_t *kb = lv_keyboard_create(s_kb_box);
-    lv_obj_set_size(kb, LV_PCT(100), 220);
-    lv_keyboard_set_textarea(kb, s_kb_ta);
-    lv_obj_add_event_cb(kb, kb_cb, LV_EVENT_READY, NULL);
-    lv_obj_add_event_cb(kb, kb_cb, LV_EVENT_CANCEL, NULL);
+    requestf("feed\titems\t%d\t%d", s_feed, s_items_next);
 }
 
-static void bookmark_cb(lv_event_t *e)
+static void show_items(const char *head, const char *body)
 {
-    int i = (int)(intptr_t)lv_event_get_user_data(e);
-    request("web\turl\t%s", S->bm_url[i]);
-}
-
-/* Long press on a bookmark removes it. */
-static void bookmark_del_cb(lv_event_t *e)
-{
-    int i = (int)(intptr_t)lv_event_get_user_data(e);
-    memmove(&S->bm_title[i], &S->bm_title[i + 1], (S->nbm - i - 1) * sizeof(S->bm_title[0]));
-    memmove(&S->bm_url[i], &S->bm_url[i + 1], (S->nbm - i - 1) * sizeof(S->bm_url[0]));
-    S->nbm--;
-    save_bookmarks();
-    show_start();
-}
-
-static void show_start(void)
-{
-    lv_obj_clean(s_view);
-    s_text = s_more = NULL;
-    s_pages = 0;
-    lv_obj_add_flag(s_bar, LV_OBJ_FLAG_HIDDEN);
-    lv_obj_t *list = lv_list_create(s_view);
-    lv_obj_set_size(list, LV_PCT(100), LV_PCT(100));
-    lv_obj_set_style_bg_opa(list, LV_OPA_TRANSP, 0);
-    lv_obj_set_style_border_width(list, 0, 0);
-    lv_obj_set_style_pad_row(list, 6, 0);
-    lv_obj_t *b = lv_list_add_button(list, LV_SYMBOL_EDIT, tr(S_RD_SEARCH));
-    lv_obj_set_style_bg_color(b, lv_color_hex(0x1C1C22), 0);
-    lv_obj_set_style_text_color(b, lv_color_white(), 0);
-    lv_obj_add_event_cb(b, search_cb, LV_EVENT_SHORT_CLICKED, NULL);
-    for (int i = 0; i < S->nbm; i++) {
-        b = lv_list_add_button(list, LV_SYMBOL_FILE, S->bm_title[i]);
-        lv_obj_set_style_bg_color(b, lv_color_hex(0x1C1C22), 0);
-        lv_obj_set_style_text_color(b, lv_color_white(), 0);
-        lv_obj_add_event_cb(b, bookmark_cb, LV_EVENT_SHORT_CLICKED, (void *)(intptr_t)i);
-        lv_obj_add_event_cb(b, bookmark_del_cb, LV_EVENT_LONG_PRESSED, (void *)(intptr_t)i);
+    /* head: "<feed>\t<from>\t<total>\t<title>" */
+    const char *p = head;
+    int feed = field(&p, '\t');
+    int from = field(&p, '\t');
+    s_items_total = field(&p, '\t');
+    if (from == 0 || feed != s_feed) {
+        close_page();
+        lv_obj_clean(s_list);
+        s_feed = feed;
+        lv_obj_remove_flag(s_bar, LV_OBJ_FLAG_HIDDEN);
+        lv_obj_add_flag(s_btn_article, LV_OBJ_FLAG_HIDDEN);
+        lv_obj_add_flag(s_btn_links, LV_OBJ_FLAG_HIDDEN);
+        label(s_list, &watch_font_24, 0x8AB4F8, p);
+        lv_obj_scroll_to_y(s_list, 0, LV_ANIM_OFF);
+    } else if (s_items_more) {
+        lv_obj_delete(s_items_more);
+    }
+    s_items_more = NULL;
+    s_items_next = from;
+    for (p = body; *p;) {
+        const char *e = strchr(p, '\n');
+        size_t len = e ? (size_t)(e - p) : strlen(p);
+        char line[128];
+        if (len >= sizeof(line)) len = sizeof(line) - 1;
+        memcpy(line, p, len);
+        line[len] = '\0';
+        char *when = strchr(line, '\t');
+        char *title = when ? strchr(when + 1, '\t') : NULL;
+        if (title) {
+            *when++ = '\0';
+            *title++ = '\0';
+            int j = atoi(line);
+            lv_obj_t *r = row(s_list, item_cb, j);
+            if (*when) label(r, &watch_font_20, 0x9090A0, when);
+            label(r, &watch_font_24, 0xE8E8F0, title);
+            s_items_next = j + 1;
+        }
+        p = e ? e + 1 : p + len;
+    }
+    if (s_items_next < s_items_total) {
+        s_items_more = button(s_list, tr(S_RD_MORE), items_more_cb);
+        lv_obj_set_flex_grow(s_items_more, 0);
+        lv_obj_set_width(s_items_more, LV_PCT(100));
     }
     lv_label_set_text(s_status, "");
 }
 
-/* ---------- Page view ---------- */
+/* ---------- Item / article text (s_page_view) ---------- */
 
 static void load_next(void)
 {
     if ((s_loading && lv_tick_elaps(s_loading_since) < 10000) || s_page + 1 >= s_pages) return;
-    char n[12];
-    snprintf(n, sizeof(n), "%d", s_page + 1);
-    request("web\tpage\t%s", n);
+    requestf("web\tpage\t%d", s_page + 1);
 }
 
 /* Near the end of the text: fetch the next piece. */
 static void scroll_cb(lv_event_t *e)
 {
     (void)e;
-    if (s_text && !s_more && lv_obj_get_scroll_bottom(s_view) < lv_obj_get_height(s_view)) load_next();
+    if (s_text && !s_more && lv_obj_get_scroll_bottom(s_page_view) < lv_obj_get_height(s_page_view)) load_next();
 }
 
 static void more_cb(lv_event_t *e)
@@ -258,88 +295,91 @@ static void more_cb(lv_event_t *e)
     load_next();
 }
 
-static void back_cb(lv_event_t *e)
-{
-    (void)e;
-    request("web\tback%s", "");
-}
-
 static void home_cb(lv_event_t *e)
 {
     (void)e;
-    show_start();
+    show_feeds();
 }
 
-static void star_cb(lv_event_t *e)
+static void back_cb(lv_event_t *e)
 {
     (void)e;
-    if (!s_url[0] || strncmp(s_url, "http", 4) != 0) return;
-    if (S->nbm == MAX_BOOKMARKS) S->nbm--;
-    memmove(&S->bm_title[1], &S->bm_title[0], S->nbm * sizeof(S->bm_title[0]));
-    memmove(&S->bm_url[1], &S->bm_url[0], S->nbm * sizeof(S->bm_url[0]));
-    strlcpy(S->bm_title[0], s_title, sizeof(S->bm_title[0]));
-    strlcpy(S->bm_url[0], s_url, sizeof(S->bm_url[0]));
-    S->nbm++;
-    save_bookmarks();
-    lv_label_set_text(s_status, tr(S_RD_BOOKMARKED));
+    if (s_depth > 0) {
+        s_depth--;
+        request("web\tback");
+    } else if (s_page_view) {
+        close_page();
+        lv_obj_remove_flag(s_bar, LV_OBJ_FLAG_HIDDEN);
+        lv_obj_add_flag(s_btn_article, LV_OBJ_FLAG_HIDDEN);
+        lv_obj_add_flag(s_btn_links, LV_OBJ_FLAG_HIDDEN);
+        lv_label_set_text(s_status, "");
+    } else {
+        show_feeds();
+    }
+}
+
+static void article_cb(lv_event_t *e)
+{
+    (void)e;
+    if (request("web\tlink\t0")) s_depth++;
 }
 
 static const char *link_label(int i) { return S->link_title[i]; }
 
 static void link_pick(int i)
 {
-    char n[12];
     if (i == S->nlinks) {   /* "more" */
-        snprintf(n, sizeof(n), "%d", S->links_from + LINKS_PER_LIST);
-        request("web\tlinks\t%s", n);
+        requestf("web\tlinks\t%d", S->links_from + LINKS_PER_LIST);
         return;
     }
-    snprintf(n, sizeof(n), "%d", S->link_index[i]);
-    request("web\tlink\t%s", n);
+    if (requestf("web\tlink\t%d", S->link_index[i])) s_depth++;
 }
 
 static void links_cb(lv_event_t *e)
 {
     (void)e;
-    request("web\tlinks\t%s", "0");
+    request("web\tlinks\t0");
 }
 
 static void show_page(const char *head, const char *body)
 {
     /* head: "<n>\t<pages>\t<title>\t<url>"; title and url only on piece 0 */
-    char h[160];
-    strlcpy(h, head, sizeof(h));
-    char *f[4] = { h, NULL, NULL, NULL };
-    for (int i = 1; i < 4 && f[i - 1]; i++) {
-        char *t = strchr(f[i - 1], '\t');
-        if (t) { *t = '\0'; f[i] = t + 1; }
-    }
-    int n = atoi(f[0]);
+    const char *p = head;
+    int n = field(&p, '\t');
     bool append = s_text && n == s_page + 1 && S->text_len > 0;
     s_page = n;
-    s_pages = f[1] ? atoi(f[1]) : 1;
-    if (f[2] && f[2][0]) strlcpy(s_title, f[2], sizeof(s_title));
-    if (f[3] && f[3][0]) strlcpy(s_url, f[3], sizeof(s_url));
+    s_pages = field(&p, '\t');
+    if (s_pages < 1) s_pages = 1;
+    char title[64];
+    const char *t = strchr(p, '\t');
+    size_t tl = t ? (size_t)(t - p) : strlen(p);
+    if (tl >= sizeof(title)) tl = sizeof(title) - 1;
+    memcpy(title, p, tl);
+    title[tl] = '\0';
     s_loading = false;
 
     size_t bl = strlen(body);
     if (append && S->text_len + 1 + bl >= TEXT_MAX) append = false;
     if (!append) {
-        lv_obj_clean(s_view);
+        if (s_page_view) lv_obj_delete(s_page_view);
+        s_page_view = lv_obj_create(s_root);
+        lv_obj_remove_style_all(s_page_view);
+        lv_obj_set_width(s_page_view, LV_PCT(100));
+        lv_obj_set_flex_grow(s_page_view, 1);
+        lv_obj_set_flex_flow(s_page_view, LV_FLEX_FLOW_COLUMN);
+        lv_obj_set_style_pad_row(s_page_view, 8, 0);
+        lv_obj_set_scroll_dir(s_page_view, LV_DIR_VER);
+        lv_obj_add_event_cb(s_page_view, scroll_cb, LV_EVENT_SCROLL_END, NULL);
+        lv_obj_move_to_index(s_page_view, 1);   /* between status and bar */
+        lv_obj_add_flag(s_list, LV_OBJ_FLAG_HIDDEN);
         lv_obj_remove_flag(s_bar, LV_OBJ_FLAG_HIDDEN);
-        lv_obj_t *title = lv_label_create(s_view);
-        lv_obj_set_width(title, LV_PCT(100));
-        lv_label_set_long_mode(title, LV_LABEL_LONG_MODE_WRAP);
-        lv_obj_set_style_text_font(title, &watch_font_24, 0);
-        lv_obj_set_style_text_color(title, lv_color_hex(0x8AB4F8), 0);
-        lv_label_set_text(title, s_title);
-        s_text = lv_label_create(s_view);
-        lv_obj_set_width(s_text, LV_PCT(100));
-        lv_label_set_long_mode(s_text, LV_LABEL_LONG_MODE_WRAP);
+        lv_obj_remove_flag(s_btn_article, LV_OBJ_FLAG_HIDDEN);
+        lv_obj_remove_flag(s_btn_links, LV_OBJ_FLAG_HIDDEN);
+        if (title[0]) label(s_page_view, &watch_font_24, 0x8AB4F8, title);
+        s_text = label(s_page_view, &watch_font_24, 0xE8E8F0, "");
         lv_obj_set_style_text_line_space(s_text, 4, 0);
         s_more = NULL;
         S->text_len = 0;
-        lv_obj_scroll_to_y(s_view, 0, LV_ANIM_OFF);
     } else {
         S->text[S->text_len++] = '\n';
     }
@@ -354,24 +394,23 @@ static void show_page(const char *head, const char *body)
         s_more = NULL;
     }
     if (s_page + 1 < s_pages && S->text_len + 600 >= TEXT_MAX) {
-        s_more = button(s_view, LV_SYMBOL_DOWN, more_cb);
+        s_more = button(s_page_view, LV_SYMBOL_DOWN, more_cb);
         lv_obj_set_flex_grow(s_more, 0);
         lv_obj_set_width(s_more, LV_PCT(100));
     }
-    lv_label_set_text_fmt(s_status, "%d / %d", s_page + 1, s_pages);
+    lv_label_set_text(s_status, "");
     /* Keep a screenful or two ahead. */
-    lv_obj_update_layout(s_view);
-    if (!s_more && lv_obj_get_scroll_bottom(s_view) < lv_obj_get_height(s_view)) load_next();
+    lv_obj_update_layout(s_page_view);
+    if (!s_more && lv_obj_get_scroll_bottom(s_page_view) < lv_obj_get_height(s_page_view)) load_next();
 }
 
 static void show_links(const char *head, const char *body)
 {
-    S->links_from = atoi(head);
-    const char *t = strchr(head, '\t');
-    S->links_total = t ? atoi(t + 1) : 0;
+    const char *p = head;
+    S->links_from = field(&p, '\t');
+    S->links_total = field(&p, '\t');
     S->nlinks = 0;
-    const char *p = body;
-    while (*p && S->nlinks < LINKS_PER_LIST) {
+    for (p = body; *p && S->nlinks < LINKS_PER_LIST;) {
         const char *e = strchr(p, '\n');
         size_t len = e ? (size_t)(e - p) : strlen(p);
         const char *tab = memchr(p, '\t', len);
@@ -385,11 +424,11 @@ static void show_links(const char *head, const char *body)
         }
         p = e ? e + 1 : p + len;
     }
-    lv_label_set_text(s_status, "");
     if (S->nlinks == 0) {
         lv_label_set_text(s_status, tr(S_RD_NO_LINKS));
         return;
     }
+    lv_label_set_text(s_status, "");
     int count = S->nlinks;
     if (S->links_from + S->nlinks < S->links_total) {
         snprintf(S->link_title[S->nlinks], sizeof(S->link_title[0]), "%s", tr(S_RD_MORE));
@@ -407,11 +446,17 @@ static void tick(lv_timer_t *t)
     s_seen_gen = s_answer_gen;
     *a = *s_answer;
     taskEXIT_CRITICAL(&s_mux);
-    if (a->kind == 1) show_page(a->head, a->body);
-    else if (a->kind == 2) show_links(a->head, a->body);
-    else if (a->kind == 3) {
-        s_loading = false;
-        lv_label_set_text(s_status, a->head);
+    s_loading = false;
+    switch (a->kind) {
+    case A_PAGE: show_page(a->head, a->body); break;
+    case A_LINKS: show_links(a->head, a->body); break;
+    case A_ITEMS: show_items(a->head, a->body); break;
+    case A_FEEDS:
+        strlcpy(S->feeds, a->body, sizeof(S->feeds));
+        lv_label_set_text(s_status, "");
+        if (s_feed < 0 && !s_page_view) show_feeds();
+        break;
+    case A_ERROR: lv_label_set_text(s_status, a->head); break;
     }
 }
 
@@ -432,11 +477,15 @@ static void reader_open(lv_obj_t *root)
     taskEXIT_CRITICAL(&s_mux);
     s_seen_gen = s_answer_gen;
     s_root = root;
+    s_feed = -1;
+    s_depth = 0;
+    s_loading = false;
     lv_obj_set_style_pad_hor(root, 22, 0);
     lv_obj_set_style_pad_top(root, 16, 0);
     lv_obj_set_style_pad_bottom(root, 8, 0);
     lv_obj_set_flex_flow(root, LV_FLEX_FLOW_COLUMN);
     lv_obj_set_style_pad_row(root, 4, 0);
+    lv_obj_remove_flag(root, LV_OBJ_FLAG_SCROLLABLE);
 
     s_status = lv_label_create(root);
     lv_obj_set_width(s_status, LV_PCT(100));
@@ -444,14 +493,13 @@ static void reader_open(lv_obj_t *root)
     lv_obj_set_style_text_color(s_status, lv_color_hex(0x9090A0), 0);
     lv_obj_set_style_text_align(s_status, LV_TEXT_ALIGN_CENTER, 0);
 
-    s_view = lv_obj_create(root);
-    lv_obj_remove_style_all(s_view);
-    lv_obj_set_width(s_view, LV_PCT(100));
-    lv_obj_set_flex_grow(s_view, 1);
-    lv_obj_set_flex_flow(s_view, LV_FLEX_FLOW_COLUMN);
-    lv_obj_set_style_pad_row(s_view, 8, 0);
-    lv_obj_set_scroll_dir(s_view, LV_DIR_VER);
-    lv_obj_add_event_cb(s_view, scroll_cb, LV_EVENT_SCROLL_END, NULL);
+    s_list = lv_obj_create(root);
+    lv_obj_remove_style_all(s_list);
+    lv_obj_set_width(s_list, LV_PCT(100));
+    lv_obj_set_flex_grow(s_list, 1);
+    lv_obj_set_flex_flow(s_list, LV_FLEX_FLOW_COLUMN);
+    lv_obj_set_style_pad_row(s_list, 8, 0);
+    lv_obj_set_scroll_dir(s_list, LV_DIR_VER);
 
     s_bar = lv_obj_create(root);
     lv_obj_remove_style_all(s_bar);
@@ -459,26 +507,19 @@ static void reader_open(lv_obj_t *root)
     lv_obj_set_flex_flow(s_bar, LV_FLEX_FLOW_ROW);
     lv_obj_set_style_pad_column(s_bar, 6, 0);
     button(s_bar, LV_SYMBOL_HOME, home_cb);
-    button(s_bar, LV_SYMBOL_UP, back_cb);
-    button(s_bar, LV_SYMBOL_LIST, links_cb);
-    button(s_bar, LV_SYMBOL_PLUS, star_cb);
-    s_loading = false;
+    s_btn_back = button(s_bar, LV_SYMBOL_LEFT, back_cb);
+    s_btn_article = button(s_bar, LV_SYMBOL_FILE, article_cb);
+    s_btn_links = button(s_bar, LV_SYMBOL_LIST, links_cb);
 
-    load_bookmarks();
-    show_start();
-    if (!phone_link_up()) {
-        lv_label_set_text(s_status, tr(S_MSG_NO_PHONE));
-    }
+    show_feeds();
+    if (!phone_link_up()) lv_label_set_text(s_status, tr(S_MSG_NO_PHONE));
+    else request("feed\tlist");
     s_timer = lv_timer_create(tick, 150, NULL);
 }
 
 static void reader_close(void)
 {
     ui_chooser_close();
-    if (s_kb_box) {
-        lv_obj_delete(s_kb_box);
-        s_kb_box = NULL;
-    }
     if (s_timer) {
         lv_timer_delete(s_timer);
         s_timer = NULL;
@@ -490,7 +531,8 @@ static void reader_close(void)
     free(a);
     free(S);
     S = NULL;
-    s_root = s_view = s_status = s_bar = s_text = s_more = NULL;
+    s_root = s_status = s_list = s_page_view = s_bar = s_text = s_more = s_items_more = NULL;
+    s_btn_back = s_btn_article = s_btn_links = NULL;
 }
 
 const watch_app_t app_reader = {

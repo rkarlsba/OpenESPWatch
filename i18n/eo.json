@@ -117,13 +117,10 @@
   "S_MSG_SENT": "Sendita",
   "S_MSG_NO_PHONE": "La telefono ne estas konektita",
   "S_APP_READER": "Legilo",
-  "S_RD_SEARCH": "Serĉo aŭ adreso",
-  "S_RD_SEARCH_PH": "Serĉo aŭ retadreso",
   "S_RD_LOADING": "Ŝargas…",
   "S_RD_LINKS": "Ligiloj",
   "S_RD_MORE": "Pli…",
-  "S_RD_NO_LINKS": "Neniuj ligiloj en la paĝo",
-  "S_RD_BOOKMARKED": "Legosigno konservita"
+  "S_RD_NO_LINKS": "Neniuj ligiloj en la paĝo"
  },
  "android": {
   "auto_sync_hint": "La horo sinkroniĝas aŭtomate kiam la horloĝo estas atingebla.",
@@ -260,7 +257,8 @@
   "units_metric": "Metraj (°C, m/s, mm)",
   "units_uk": "Britaj (°C, mph, mm)",
   "units_us": "Usonaj (°F, mph, in)",
-  "notify_replies": "Rapidaj respondoj en la horloĝo (apartigu per |)"
+  "notify_replies": "Rapidaj respondoj en la horloĝo (apartigu per |)",
+  "reader_feeds": "Fluoj por la Legilo sur la horloĝo (RSS/Atom aŭ retadreso, po unu por linio)"
  },
  "android_plurals": {
   "status_found_networks": {

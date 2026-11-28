@@ -71,6 +71,7 @@
     <string name="password_for">Palavra-passe de %1$s</string>
     <string name="presence_synced_no_time">%1$s (o relógio não tinha hora)</string>
     <string name="presence_synced_offset">%1$s (desvio de %2$d s)</string>
+    <string name="reader_feeds">Feeds para o Leitor do relógio (RSS/Atom ou endereço do site, um por linha)</string>
     <string name="refresh_status">Estado</string>
     <string name="save_and_connect">Guardar e ligar</string>
     <string name="scan">Procurar</string>

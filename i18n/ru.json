@@ -117,13 +117,10 @@
   "S_MSG_SENT": "Отправлено",
   "S_MSG_NO_PHONE": "Телефон не подключён",
   "S_APP_READER": "Читалка",
-  "S_RD_SEARCH": "Поиск или адрес",
-  "S_RD_SEARCH_PH": "Поиск или веб-адрес",
   "S_RD_LOADING": "Загрузка…",
   "S_RD_LINKS": "Ссылки",
   "S_RD_MORE": "Ещё…",
-  "S_RD_NO_LINKS": "На странице нет ссылок",
-  "S_RD_BOOKMARKED": "Закладка сохранена"
+  "S_RD_NO_LINKS": "На странице нет ссылок"
  },
  "android": {
   "auto_sync_hint": "Время синхронизируется автоматически, когда часы в зоне действия.",
@@ -260,7 +257,8 @@
   "units_metric": "Метрические (°C, m/s, mm)",
   "units_uk": "Британские (°C, mph, mm)",
   "units_us": "США (°F, mph, in)",
-  "notify_replies": "Быстрые ответы на часах (разделяйте |)"
+  "notify_replies": "Быстрые ответы на часах (разделяйте |)",
+  "reader_feeds": "Ленты для Читалки на часах (RSS/Atom или адрес сайта, по одной в строке)"
  },
  "android_plurals": {
   "status_found_networks": {

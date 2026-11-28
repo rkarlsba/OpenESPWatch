@@ -117,13 +117,10 @@
   "S_MSG_SENT": "Lähetetty",
   "S_MSG_NO_PHONE": "Puhelin ei ole yhdistetty",
   "S_APP_READER": "Lukija",
-  "S_RD_SEARCH": "Haku tai osoite",
-  "S_RD_SEARCH_PH": "Haku tai verkko-osoite",
   "S_RD_LOADING": "Ladataan…",
   "S_RD_LINKS": "Linkit",
   "S_RD_MORE": "Lisää…",
-  "S_RD_NO_LINKS": "Sivulla ei ole linkkejä",
-  "S_RD_BOOKMARKED": "Kirjanmerkki tallennettu"
+  "S_RD_NO_LINKS": "Sivulla ei ole linkkejä"
  },
  "android": {
   "auto_sync_hint": "Aika synkronoidaan automaattisesti, kun kello tulee kantaman sisälle.",
@@ -260,7 +257,8 @@
   "units_metric": "Metrinen (°C, m/s, mm)",
   "units_uk": "Brittiläinen (°C, mph, mm)",
   "units_us": "Amerikkalainen (°F, mph, in)",
-  "notify_replies": "Pikavastaukset kellossa (erota |-merkillä)"
+  "notify_replies": "Pikavastaukset kellossa (erota |-merkillä)",
+  "reader_feeds": "Syötteet kellon lukijalle (RSS/Atom tai sivuston osoite, yksi per rivi)"
  },
  "android_plurals": {
   "status_found_networks": {

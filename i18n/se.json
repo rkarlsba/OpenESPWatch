@@ -117,13 +117,10 @@
   "S_MSG_SENT": "Sáddejuvvon",
   "S_MSG_NO_PHONE": "Telefovdna ii leat čatnon",
   "S_APP_READER": "Lohkki",
-  "S_RD_SEARCH": "Oza dahje čujuhus",
-  "S_RD_SEARCH_PH": "Oza dahje neahttačujuhus",
   "S_RD_LOADING": "Viežžá…",
   "S_RD_LINKS": "Liŋkkat",
   "S_RD_MORE": "Eanet…",
-  "S_RD_NO_LINKS": "Siiddus eai leat liŋkkat",
-  "S_RD_BOOKMARKED": "Girjemearka vurkejuvvon"
+  "S_RD_NO_LINKS": "Siiddus eai leat liŋkkat"
  },
  "android": {
   "auto_sync_hint": "Áigi ovttastuvvo automáhtalaččat go diibmu lea olámuttus.",
@@ -260,7 +257,8 @@
   "units_metric": "Metralaš (°C, m/s, mm)",
   "units_uk": "Brihttalaš (°C, mph, mm)",
   "units_us": "USA (°F, mph, in)",
-  "notify_replies": "Jođánis vástádusat diimmus (earut |:in)"
+  "notify_replies": "Jođánis vástádusat diimmus (earut |:in)",
+  "reader_feeds": "Ođasrávdnjit diimmu Lohkki várás (RSS/Atom dahje neahttačujuhus, okta juohke linnjás)"
  },
  "android_plurals": {
   "status_found_networks": {

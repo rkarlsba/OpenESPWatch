@@ -117,13 +117,10 @@
   "S_MSG_SENT": "Nosūtīts",
   "S_MSG_NO_PHONE": "Tālrunis nav savienots",
   "S_APP_READER": "Lasītājs",
-  "S_RD_SEARCH": "Meklēt vai adrese",
-  "S_RD_SEARCH_PH": "Meklēt vai tīmekļa adrese",
   "S_RD_LOADING": "Ielādē…",
   "S_RD_LINKS": "Saites",
   "S_RD_MORE": "Vēl…",
-  "S_RD_NO_LINKS": "Lapā nav saišu",
-  "S_RD_BOOKMARKED": "Grāmatzīme saglabāta"
+  "S_RD_NO_LINKS": "Lapā nav saišu"
  },
  "android": {
   "auto_sync_hint": "Laiks tiek sinhronizēts automātiski, kad pulkstenis ir sasniedzamības zonā.",
@@ -260,7 +257,8 @@
   "units_metric": "Metriskās (°C, m/s, mm)",
   "units_uk": "Britu (°C, mph, mm)",
   "units_us": "ASV (°F, mph, in)",
-  "notify_replies": "Ātrās atbildes pulkstenī (atdaliet ar |)"
+  "notify_replies": "Ātrās atbildes pulkstenī (atdaliet ar |)",
+  "reader_feeds": "Plūsmas pulksteņa lasītājam (RSS/Atom vai vietnes adrese, viena katrā rindā)"
  },
  "android_plurals": {
   "status_found_networks": {

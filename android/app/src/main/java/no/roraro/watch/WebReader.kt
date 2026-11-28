@@ -6,15 +6,13 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.net.HttpURLConnection
 import java.net.URL
-import java.net.URLDecoder
-import java.net.URLEncoder
 
 /**
- * The watch's Reader app, phone side: fetches a page, keeps its readable
- * text and links, and hands the watch the text a piece at a time (BLE
- * answers are limited to 512 bytes); the watch shows the pieces as one
- * scrolling text and asks for the next as the reader nears the end. Searches go to DuckDuckGo's HTML
- * version. Only one document stack, as there is only one watch.
+ * Documents for the watch's Reader app, phone side: a feed item (see
+ * Feeds) or an article page, as readable text plus links. The watch gets
+ * the text a piece at a time (BLE answers are limited to 512 bytes), shows
+ * the pieces as one scrolling text and asks for the next as the reader
+ * nears the end. One document stack, as there is only one watch.
  */
 object WebReader {
     /** Text per piece, in UTF-8 bytes; the first piece's header also has the title and URL. */
@@ -35,16 +33,17 @@ object WebReader {
         return push(withContext(Dispatchers.IO) { parsePage(u, fetch(u)) })
     }
 
-    suspend fun search(query: String): Doc {
-        val url = "https://html.duckduckgo.com/html/?q=" + URLEncoder.encode(query, "UTF-8")
-        return push(withContext(Dispatchers.IO) { parseSearch(query, url, fetch(url).second) })
-    }
-
     suspend fun link(i: Int): Doc? = current?.links?.getOrNull(i)?.let { open(it.second) }
 
     fun back(): Doc? {
         if (stack.size > 1) stack.removeLast()
         return current
+    }
+
+    /** Starts a fresh stack with [d] (a feed item). */
+    fun start(d: Doc): Doc {
+        stack.clear()
+        return push(d)
     }
 
     private fun push(d: Doc): Doc {
@@ -54,7 +53,7 @@ object WebReader {
     }
 
     /** Final URL and HTML; follows redirects, including http <-> https. */
-    private fun fetch(start: String): Pair<String, String> {
+    internal fun fetch(start: String): Pair<String, String> {
         var url = start
         repeat(6) {
             val c = URL(url).openConnection() as HttpURLConnection
@@ -83,6 +82,7 @@ object WebReader {
             val head = String(bytes, 0, minOf(bytes.size, 4096), Charsets.ISO_8859_1)
             val cs = Regex("charset=[\"']?([\\w-]+)", RegexOption.IGNORE_CASE)
                 .find(c.contentType.orEmpty())?.groupValues?.get(1)
+                ?: Regex("<\\?xml[^>]+encoding=[\"']([\\w-]+)").find(head)?.groupValues?.get(1)
                 ?: Regex("<meta[^>]+charset=[\"']?([\\w-]+)", RegexOption.IGNORE_CASE).find(head)?.groupValues?.get(1)
             val charset = runCatching { charset(cs ?: "UTF-8") }.getOrDefault(Charsets.UTF_8)
             return url to String(bytes, charset)
@@ -118,24 +118,8 @@ object WebReader {
         return Doc(url, watchText(title), paginate(text(main)), links.map { watchText(it.value) to it.key })
     }
 
-    private fun parseSearch(query: String, url: String, html: String): Doc {
-        val results = mutableListOf<Pair<String, String>>()
-        val sb = StringBuilder()
-        val re = Regex("class=\"result__a\"[^>]*href=\"([^\"]+)\"[^>]*>(.*?)</a>.*?class=\"result__snippet\"[^>]*>(.*?)</a>",
-            RegexOption.DOT_MATCHES_ALL)
-        for (m in re.findAll(html)) {
-            var href = Html.fromHtml(m.groupValues[1], Html.FROM_HTML_MODE_LEGACY).toString()
-            Regex("[?&]uddg=([^&]+)").find(href)?.let { href = URLDecoder.decode(it.groupValues[1], "UTF-8") }
-            if (href.startsWith("//")) href = "https:$href"
-            val title = watchText(plain(m.groupValues[2]))
-            results += title to href
-            sb.append(results.size).append(". ").append(title).append('\n').append(plain(m.groupValues[3])).append("\n\n")
-        }
-        return Doc(url, watchText(query), paginate(watchText(sb.toString()).trim()), results)
-    }
-
     /** Readable text of an HTML fragment: paragraphs on their own lines. */
-    private fun text(html: String): String =
+    internal fun text(html: String): String =
         watchText(Html.fromHtml(html, Html.FROM_HTML_MODE_COMPACT).toString())
             .lines().map { it.replace(Regex("\\s+"), " ").trim() }
             .filter { it.isNotEmpty() }
@@ -168,12 +152,12 @@ object WebReader {
         return sb.toString()
     }
 
-    private fun plain(html: String): String =
+    internal fun plain(html: String): String =
         Html.fromHtml(html, Html.FROM_HTML_MODE_LEGACY).toString().replace('\uFFFC', ' ')
             .replace(Regex("\\s+"), " ").trim()
 
     /** Splits text into pieces of at most FIRST_BYTES / PAGE_BYTES, at line or word breaks. */
-    private fun paginate(text: String): List<String> {
+    internal fun paginate(text: String): List<String> {
         val pages = mutableListOf<String>()
         var rest = text
         while (rest.isNotEmpty()) {

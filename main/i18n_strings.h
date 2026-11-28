@@ -119,13 +119,10 @@ typedef enum {
     S_MSG_SENT,
     S_MSG_NO_PHONE,
     S_APP_READER,
-    S_RD_SEARCH,
-    S_RD_SEARCH_PH,
     S_RD_LOADING,
     S_RD_LINKS,
     S_RD_MORE,
     S_RD_NO_LINKS,
-    S_RD_BOOKMARKED,
     S_COUNT
 } i18n_str_t;
 

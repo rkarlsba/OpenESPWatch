@@ -117,13 +117,10 @@
   "S_MSG_SENT": "Inviato",
   "S_MSG_NO_PHONE": "Il telefono non è connesso",
   "S_APP_READER": "Lettore",
-  "S_RD_SEARCH": "Cerca o indirizzo",
-  "S_RD_SEARCH_PH": "Cerca o indirizzo web",
   "S_RD_LOADING": "Caricamento…",
   "S_RD_LINKS": "Link",
   "S_RD_MORE": "Altri…",
-  "S_RD_NO_LINKS": "Nessun link nella pagina",
-  "S_RD_BOOKMARKED": "Segnalibro salvato"
+  "S_RD_NO_LINKS": "Nessun link nella pagina"
  },
  "android": {
   "auto_sync_hint": "L'ora viene sincronizzata automaticamente quando l'orologio è nel raggio d'azione.",
@@ -260,7 +257,8 @@
   "units_metric": "Metrico (°C, m/s, mm)",
   "units_uk": "Britannico (°C, mph, mm)",
   "units_us": "USA (°F, mph, in)",
-  "notify_replies": "Risposte rapide sull'orologio (separate da |)"
+  "notify_replies": "Risposte rapide sull'orologio (separate da |)",
+  "reader_feeds": "Feed per il Lettore dell'orologio (RSS/Atom o indirizzo del sito, uno per riga)"
  },
  "android_plurals": {
   "status_found_networks": {

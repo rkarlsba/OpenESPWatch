@@ -14,10 +14,11 @@ number is bumped automatically by every firmware build (see `README.md`).
   RAM on the watch. Reply with a quick reply (editable in the Android app)
   or a typed text, or mark as read; the phone uses the notification's own
   reply/read actions. Tapping a notification card opens it.
-- *Reader* app: text-only web browsing through the phone (search,
-  address, bookmarks, links). The phone fetches the page, strips it to
-  text and sends it in pieces; the watch shows one scrolling text and
-  fetches the next piece as you scroll.
+- *Reader* app: RSS/Atom feeds through the phone. Feeds, then items
+  (time and title), then the item as one scrolling text, fetched in pieces
+  as you scroll; one button gets the full article as text, another its
+  links. The feeds are edited in the Android app (NRK and Hacker News by
+  default); a site's address finds its feed.
 - The fonts cover all of Latin-1, Latin Extended-A and basic Cyrillic;
   the phone replaces other characters (accents dropped, emoji left out)
   before sending web text.

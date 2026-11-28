@@ -117,13 +117,10 @@
   "S_MSG_SENT": "Bičhaldo",
   "S_MSG_NO_PHONE": "O telefono nai phandlo",
   "S_APP_READER": "Ginavno",
-  "S_RD_SEARCH": "Rode vaj adresa",
-  "S_RD_SEARCH_PH": "Rode vaj web adresa",
   "S_RD_LOADING": "Anel…",
   "S_RD_LINKS": "Phandipena",
   "S_RD_MORE": "Maj but…",
-  "S_RD_NO_LINKS": "Nai phandipena pe kadi rig",
-  "S_RD_BOOKMARKED": "Semno garado"
+  "S_RD_NO_LINKS": "Nai phandipena pe kadi rig"
  },
  "android": {
   "auto_sync_hint": "O ćiro lačhardol automatikane kana e ora si pašal.",
@@ -260,7 +257,8 @@
   "units_metric": "Metrikane (°C, m/s, mm)",
   "units_uk": "Britanikane (°C, mph, mm)",
   "units_us": "SUA (°F, mph, in)",
-  "notify_replies": "Sigo palpale vorbi pe ora (ulav le | sa)"
+  "notify_replies": "Sigo palpale vorbi pe ora (ulav le | sa)",
+  "reader_feeds": "Feeduria vash o Ginavno pe ceaso (RSS/Atom vai adresa le sitosqi, jekh pe rând)"
  },
  "android_plurals": {
   "status_found_networks": {

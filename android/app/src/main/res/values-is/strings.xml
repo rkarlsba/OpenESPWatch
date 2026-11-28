@@ -71,6 +71,7 @@
     <string name="password_for">Lykilorð fyrir %1$s</string>
     <string name="presence_synced_no_time">%1$s (úrið hafði engan tíma)</string>
     <string name="presence_synced_offset">%1$s (frávik %2$d s)</string>
+    <string name="reader_feeds">Fréttaveitur fyrir lesarann á úrinu (RSS/Atom eða vefslóð, ein í línu)</string>
     <string name="refresh_status">Staða</string>
     <string name="save_and_connect">Vista og tengjast</string>
     <string name="scan">Leita</string>

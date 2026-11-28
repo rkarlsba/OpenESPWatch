@@ -117,13 +117,10 @@
   "S_MSG_SENT": "Elküldve",
   "S_MSG_NO_PHONE": "A telefon nincs csatlakoztatva",
   "S_APP_READER": "Olvasó",
-  "S_RD_SEARCH": "Keresés vagy cím",
-  "S_RD_SEARCH_PH": "Keresés vagy webcím",
   "S_RD_LOADING": "Betöltés…",
   "S_RD_LINKS": "Hivatkozások",
   "S_RD_MORE": "Továbbiak…",
-  "S_RD_NO_LINKS": "Nincs hivatkozás az oldalon",
-  "S_RD_BOOKMARKED": "Könyvjelző mentve"
+  "S_RD_NO_LINKS": "Nincs hivatkozás az oldalon"
  },
  "android": {
   "auto_sync_hint": "Az idő automatikusan szinkronizálódik, amikor az óra hatótávon belül van.",
@@ -260,7 +257,8 @@
   "units_metric": "Metrikus (°C, m/s, mm)",
   "units_uk": "Brit (°C, mph, mm)",
   "units_us": "USA (°F, mph, in)",
-  "notify_replies": "Gyorsválaszok az órán (| jellel elválasztva)"
+  "notify_replies": "Gyorsválaszok az órán (| jellel elválasztva)",
+  "reader_feeds": "Hírcsatornák az óra Olvasójához (RSS/Atom vagy webcím, soronként egy)"
  },
  "android_plurals": {
   "status_found_networks": {

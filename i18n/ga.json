@@ -117,13 +117,10 @@
   "S_MSG_SENT": "Seolta",
   "S_MSG_NO_PHONE": "Níl an guthán ceangailte",
   "S_APP_READER": "Léitheoir",
-  "S_RD_SEARCH": "Cuardach nó seoladh",
-  "S_RD_SEARCH_PH": "Cuardach nó seoladh gréasáin",
   "S_RD_LOADING": "Á lódáil…",
   "S_RD_LINKS": "Naisc",
   "S_RD_MORE": "Tuilleadh…",
-  "S_RD_NO_LINKS": "Níl naisc ar an leathanach",
-  "S_RD_BOOKMARKED": "Leabharmharc sábháilte"
+  "S_RD_NO_LINKS": "Níl naisc ar an leathanach"
  },
  "android": {
   "auto_sync_hint": "Sioncronaítear an t-am go huathoibríoch nuair a bhíonn an clog i raon.",
@@ -260,7 +257,8 @@
   "units_metric": "Méadrach (°C, m/s, mm)",
   "units_uk": "Briotanach (°C, mph, mm)",
   "units_us": "SAM (°F, mph, in)",
-  "notify_replies": "Freagraí tapa ar an gclog (scar le |)"
+  "notify_replies": "Freagraí tapa ar an gclog (scar le |)",
+  "reader_feeds": "Fothaí don Léitheoir ar an uaireadóir (RSS/Atom nó seoladh suímh, ceann in aghaidh an líne)"
  },
  "android_plurals": {
   "status_found_networks": {

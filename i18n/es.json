@@ -117,13 +117,10 @@
   "S_MSG_SENT": "Enviado",
   "S_MSG_NO_PHONE": "El móvil no está conectado",
   "S_APP_READER": "Lector",
-  "S_RD_SEARCH": "Buscar o dirección",
-  "S_RD_SEARCH_PH": "Buscar o dirección web",
   "S_RD_LOADING": "Cargando…",
   "S_RD_LINKS": "Enlaces",
   "S_RD_MORE": "Más…",
-  "S_RD_NO_LINKS": "No hay enlaces en esta página",
-  "S_RD_BOOKMARKED": "Marcador guardado"
+  "S_RD_NO_LINKS": "No hay enlaces en esta página"
  },
  "android": {
   "auto_sync_hint": "La hora se sincroniza automáticamente cuando el reloj está al alcance.",
@@ -260,7 +257,8 @@
   "units_metric": "Métrico (°C, m/s, mm)",
   "units_uk": "Británico (°C, mph, mm)",
   "units_us": "EE. UU. (°F, mph, in)",
-  "notify_replies": "Respuestas rápidas en el reloj (separadas con |)"
+  "notify_replies": "Respuestas rápidas en el reloj (separadas con |)",
+  "reader_feeds": "Fuentes para el Lector del reloj (RSS/Atom o dirección web, una por línea)"
  },
  "android_plurals": {
   "status_found_networks": {

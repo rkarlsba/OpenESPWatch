@@ -117,13 +117,10 @@
   "S_MSG_SENT": "Poslano",
   "S_MSG_NO_PHONE": "Telefon ni povezan",
   "S_APP_READER": "Bralnik",
-  "S_RD_SEARCH": "Iskanje ali naslov",
-  "S_RD_SEARCH_PH": "Iskanje ali spletni naslov",
   "S_RD_LOADING": "Nalaganje…",
   "S_RD_LINKS": "Povezave",
   "S_RD_MORE": "Več…",
-  "S_RD_NO_LINKS": "Na strani ni povezav",
-  "S_RD_BOOKMARKED": "Zaznamek shranjen"
+  "S_RD_NO_LINKS": "Na strani ni povezav"
  },
  "android": {
   "auto_sync_hint": "Čas se samodejno uskladi, ko je ura v dosegu.",
@@ -260,7 +257,8 @@
   "units_metric": "Metrične (°C, m/s, mm)",
   "units_uk": "Britanske (°C, mph, mm)",
   "units_us": "ZDA (°F, mph, in)",
-  "notify_replies": "Hitri odgovori na uri (ločite z |)"
+  "notify_replies": "Hitri odgovori na uri (ločite z |)",
+  "reader_feeds": "Viri za Bralnik na uri (RSS/Atom ali naslov strani, en na vrstico)"
  },
  "android_plurals": {
   "status_found_networks": {

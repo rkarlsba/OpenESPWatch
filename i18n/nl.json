@@ -117,13 +117,10 @@
   "S_MSG_SENT": "Verzonden",
   "S_MSG_NO_PHONE": "De telefoon is niet verbonden",
   "S_APP_READER": "Lezer",
-  "S_RD_SEARCH": "Zoeken of adres",
-  "S_RD_SEARCH_PH": "Zoeken of webadres",
   "S_RD_LOADING": "Laden…",
   "S_RD_LINKS": "Links",
   "S_RD_MORE": "Meer…",
-  "S_RD_NO_LINKS": "Geen links op deze pagina",
-  "S_RD_BOOKMARKED": "Bladwijzer toegevoegd"
+  "S_RD_NO_LINKS": "Geen links op deze pagina"
  },
  "android": {
   "auto_sync_hint": "De tijd wordt automatisch gesynchroniseerd zodra het horloge binnen bereik is.",
@@ -260,7 +257,8 @@
   "units_metric": "Metrisch (°C, m/s, mm)",
   "units_uk": "Brits (°C, mph, mm)",
   "units_us": "Amerikaans (°F, mph, in)",
-  "notify_replies": "Snelle antwoorden op het horloge (scheiden met |)"
+  "notify_replies": "Snelle antwoorden op het horloge (scheiden met |)",
+  "reader_feeds": "Feeds voor de Lezer op het horloge (RSS/Atom of websiteadres, één per regel)"
  },
  "android_plurals": {
   "status_found_networks": {

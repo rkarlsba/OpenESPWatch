@@ -117,13 +117,10 @@
   "S_MSG_SENT": "Air a chur",
   "S_MSG_NO_PHONE": "Chan eil am fòn ceangailte",
   "S_APP_READER": "Leughadair",
-  "S_RD_SEARCH": "Lorg no seòladh",
-  "S_RD_SEARCH_PH": "Lorg no seòladh-lìn",
   "S_RD_LOADING": "Ga luchdadh…",
   "S_RD_LINKS": "Ceanglaichean",
   "S_RD_MORE": "Barrachd…",
-  "S_RD_NO_LINKS": "Chan eil ceangal air an duilleag",
-  "S_RD_BOOKMARKED": "Comharra-lìn air a shàbhaladh"
+  "S_RD_NO_LINKS": "Chan eil ceangal air an duilleag"
  },
  "android": {
   "auto_sync_hint": "Thèid an t-àm a cho-thìmeachadh gu fèin-obrachail nuair a bhios an t-uaireadair faisg.",
@@ -260,7 +257,8 @@
   "units_metric": "Meatrach (°C, m/s, mm)",
   "units_uk": "Breatannach (°C, mph, mm)",
   "units_us": "SA (°F, mph, in)",
-  "notify_replies": "Freagairtean luath air an uaireadair (dealaich le |)"
+  "notify_replies": "Freagairtean luath air an uaireadair (dealaich le |)",
+  "reader_feeds": "Inbhirean airson an Leughadair air an uaireadair (RSS/Atom no seòladh làraich, fear air gach loidhne)"
  },
  "android_plurals": {
   "status_found_networks": {

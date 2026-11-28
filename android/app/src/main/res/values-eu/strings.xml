@@ -71,6 +71,7 @@
     <string name="password_for">%1$s sarearen pasahitza</string>
     <string name="presence_synced_no_time">%1$s (erlojuak ez zuen ordurik)</string>
     <string name="presence_synced_offset">%1$s (%2$d s-ko desbideratzea)</string>
+    <string name="reader_feeds">Erlojuko irakurgailurako jarioak (RSS/Atom edo webgunearen helbidea, bat lerroko)</string>
     <string name="refresh_status">Egoera</string>
     <string name="save_and_connect">Gorde eta konektatu</string>
     <string name="scan">Bilatu</string>

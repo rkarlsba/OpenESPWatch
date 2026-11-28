@@ -13,9 +13,10 @@ companion app and a Web Bluetooth page.
 - *Messages*: the open conversations from those apps; read them and reply
   with a quick reply or a typed answer (sent through the app's own
   notification reply), or mark them as read.
-- *Reader*: text-only web pages fetched and boiled down by the phone —
-  search (DuckDuckGo), address or bookmark, scroll through the text (the
-  next part loads as you near the end), follow links.
+- *Reader*: RSS/Atom feeds through the phone — feeds, items with time,
+  and the item as one scrolling text; one button fetches the full article
+  as text. The list of feeds is kept in the Android app (a site's address
+  works too; its advertised feed is used).
 - Time sync over Bluetooth LE (Current Time Service), kept in the
   PCF85063 RTC. No network needed.
 - Optional Wi-Fi: off, always on, or a short periodic sync (NTP time and
@@ -192,8 +193,10 @@ Kotlin + Jetpack Compose, Android 12+, package `no.roraro.watch`.
 - Quick replies for *Messages* (`|`-separated), sent to the watch as the
   `replies` setting.
 - Answers the watch's *Messages* and *Reader* requests (needs the
-  persistent link): replies go through the notification's reply action,
-  web pages are fetched, stripped to text and paginated on the phone.
+  persistent link): replies go through the notification's reply action;
+  feeds are fetched and parsed, items and articles turned into text and
+  sent in pieces.
+- Feeds for *Reader*, one per line (NRK and Hacker News to begin with).
 - Wi-Fi: scan from the watch, pick a network, password, mode, forget.
 - Weather: phone location or a fixed place (yr.no search).
 
@@ -231,8 +234,8 @@ link.
 | `7a3f0007` | read | diagnostics, `key=value` lines (see `main/diag.c`) |
 | `7a3f0008` | write | weather forecast from the phone (see `main/weather.c`) |
 | `7a3f0009` | write | notification `app\tsender\ttext`, UTF-8, ≤ 512 bytes (see `main/notify.c`) |
-| `7a3f000a` | notify | requests from the watch to the app: `search\t<lang>\t<query>`, `weather`, `msg\treply\t<id>\t<text>`, `msg\tread\t<id>`, `web\t<url\|search\|page\|links\|link\|back>\t<arg>` (see `main/phone_link.h`) |
-| `7a3f000b` | write | the app's answers (≤ 500 bytes): `places\n<query>\n<name>\|<region>\|<lat>\|<lon>…`; `conv\n<id>\t<app>\t<title>\t<flags>\n<sender>\t<text>…`, `convdel\n<id>`, `convs\n` (start of a full sync) (see `main/messages.c`); `page\n<n>\t<pages>\t<title>\t<url>\n<text>` (title and URL only in piece 0), `links\n<from>\t<total>\n<i>\t<title>…`, `weberr\n<msg>` (see `main/apps/app_reader.c`) |
+| `7a3f000a` | notify | requests from the watch to the app: `search\t<lang>\t<query>`, `weather`, `msg\treply\t<id>\t<text>`, `msg\tread\t<id>`, `feed\t<list\|items\|item>\t<args>`, `web\t<page\|links\|link\|back>\t<arg>` (see `main/phone_link.h`) |
+| `7a3f000b` | write | the app's answers (≤ 500 bytes): `places\n<query>\n<name>\|<region>\|<lat>\|<lon>…`; `conv\n<id>\t<app>\t<title>\t<flags>\n<sender>\t<text>…`, `convdel\n<id>`, `convs\n` (start of a full sync) (see `main/messages.c`); `feeds\n…`, `items\n…`, `page\n<n>\t<pages>\t<title>\t<url>\n<text>` (title and URL only in piece 0), `links\n<from>\t<total>\n<i>\t<title>…`, `weberr\n<msg>` (see `main/apps/app_reader.c`) |
 
 ---
 

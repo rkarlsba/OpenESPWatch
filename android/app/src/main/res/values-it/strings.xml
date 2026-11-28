@@ -71,6 +71,7 @@
     <string name="password_for">Password per %1$s</string>
     <string name="presence_synced_no_time">%1$s (l\'orologio non aveva l\'ora)</string>
     <string name="presence_synced_offset">%1$s (scarto di %2$d s)</string>
+    <string name="reader_feeds">Feed per il Lettore dell\'orologio (RSS/Atom o indirizzo del sito, uno per riga)</string>
     <string name="refresh_status">Stato</string>
     <string name="save_and_connect">Salva e connetti</string>
     <string name="scan">Cerca</string>

@@ -178,11 +178,14 @@ class NotificationRelay : NotificationListenerService() {
                 "read" -> if (p.size >= 3) markRead(p[2])
                 "sync" -> syncConversations(g)
             }
-            "web" -> {
+            "web", "feed" -> {
                 val out = try {
-                    when (p.getOrNull(1)) {
-                        "url" -> { WebReader.open(p[2]); WebReader.pageAnswer(0) }
-                        "search" -> { WebReader.search(p[2]); WebReader.pageAnswer(0) }
+                    if (p[0] == "feed") when (p.getOrNull(1)) {
+                        "list" -> Feeds.listAnswer(this)
+                        "items" -> Feeds.itemsAnswer(this, p[2].toInt(), p.getOrNull(3)?.toInt() ?: 0)
+                        "item" -> Feeds.itemAnswer(this, p[2].toInt(), p[3].toInt())
+                        else -> null
+                    } else when (p.getOrNull(1)) {
                         "page" -> WebReader.pageAnswer(p[2].toInt())
                         "links" -> WebReader.linksAnswer(p[2].toInt())
                         "link" -> { WebReader.link(p[2].toInt()); WebReader.pageAnswer(0) }

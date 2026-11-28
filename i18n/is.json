@@ -117,13 +117,10 @@
   "S_MSG_SENT": "Sent",
   "S_MSG_NO_PHONE": "Síminn er ekki tengdur",
   "S_APP_READER": "Lesari",
-  "S_RD_SEARCH": "Leit eða slóð",
-  "S_RD_SEARCH_PH": "Leit eða vefslóð",
   "S_RD_LOADING": "Hleð …",
   "S_RD_LINKS": "Tenglar",
   "S_RD_MORE": "Meira …",
-  "S_RD_NO_LINKS": "Engir tenglar á síðunni",
-  "S_RD_BOOKMARKED": "Bókamerki vistað"
+  "S_RD_NO_LINKS": "Engir tenglar á síðunni"
  },
  "android": {
   "auto_sync_hint": "Tíminn er samstilltur sjálfkrafa þegar úrið kemur innan seilingar.",
@@ -260,7 +257,8 @@
   "units_metric": "Metrakerfi (°C, m/s, mm)",
   "units_uk": "Breskt (°C, mph, mm)",
   "units_us": "Bandarískt (°F, mph, in)",
-  "notify_replies": "Hraðsvör á úrinu (aðskilin með |)"
+  "notify_replies": "Hraðsvör á úrinu (aðskilin með |)",
+  "reader_feeds": "Fréttaveitur fyrir lesarann á úrinu (RSS/Atom eða vefslóð, ein í línu)"
  },
  "android_plurals": {
   "status_found_networks": {

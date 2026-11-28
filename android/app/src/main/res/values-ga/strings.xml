@@ -71,6 +71,7 @@
     <string name="password_for">Pasfhocal do %1$s</string>
     <string name="presence_synced_no_time">%1$s (ní raibh am ar an gclog)</string>
     <string name="presence_synced_offset">%1$s (difríocht %2$d s)</string>
+    <string name="reader_feeds">Fothaí don Léitheoir ar an uaireadóir (RSS/Atom nó seoladh suímh, ceann in aghaidh an líne)</string>
     <string name="refresh_status">Stádas</string>
     <string name="save_and_connect">Sábháil agus ceangail</string>
     <string name="scan">Cuardaigh</string>

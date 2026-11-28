@@ -231,6 +231,9 @@ fun NotificationsSection(ctx: Context) {
     var replies by remember { mutableStateOf(NotificationRelay.replies(ctx)) }
     OutlinedTextField(replies, { replies = it; NotificationRelay.setReplies(ctx, it) }, Modifier.fillMaxWidth(),
         label = { Text(stringResource(R.string.notify_replies)) })
+    var feeds by remember { mutableStateOf(Feeds.text(ctx)) }
+    OutlinedTextField(feeds, { feeds = it; Feeds.setText(ctx, it) }, Modifier.fillMaxWidth(),
+        label = { Text(stringResource(R.string.reader_feeds)) })
     val names = apps.map(::label).sorted().joinToString(", ").ifEmpty { "–" }
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Text(stringResource(R.string.notify_apps, names), Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)

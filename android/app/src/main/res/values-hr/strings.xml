@@ -71,6 +71,7 @@
     <string name="password_for">Lozinka za %1$s</string>
     <string name="presence_synced_no_time">%1$s (sat nije imao vrijeme)</string>
     <string name="presence_synced_offset">%1$s (odstupanje %2$d s)</string>
+    <string name="reader_feeds">Feedovi za Čitač na satu (RSS/Atom ili adresa stranice, jedan po retku)</string>
     <string name="refresh_status">Stanje</string>
     <string name="save_and_connect">Spremi i poveži</string>
     <string name="scan">Traži</string>

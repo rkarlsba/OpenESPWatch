@@ -71,6 +71,7 @@
     <string name="password_for">Verkon %1$s salasana</string>
     <string name="presence_synced_no_time">%1$s (kellossa ei ollut aikaa)</string>
     <string name="presence_synced_offset">%1$s (poikkeama %2$d s)</string>
+    <string name="reader_feeds">Syötteet kellon lukijalle (RSS/Atom tai sivuston osoite, yksi per rivi)</string>
     <string name="refresh_status">Tila</string>
     <string name="save_and_connect">Tallenna ja yhdistä</string>
     <string name="scan">Hae</string>

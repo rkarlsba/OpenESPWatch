@@ -117,13 +117,10 @@
   "S_MSG_SENT": "Sendt",
   "S_MSG_NO_PHONE": "Telefonen er ikke forbundet",
   "S_APP_READER": "Læser",
-  "S_RD_SEARCH": "Søg eller adresse",
-  "S_RD_SEARCH_PH": "Søg eller webadresse",
   "S_RD_LOADING": "Henter …",
   "S_RD_LINKS": "Links",
   "S_RD_MORE": "Flere …",
-  "S_RD_NO_LINKS": "Ingen links på siden",
-  "S_RD_BOOKMARKED": "Bogmærke gemt"
+  "S_RD_NO_LINKS": "Ingen links på siden"
  },
  "android": {
   "auto_sync_hint": "Tiden synkroniseres automatisk, når uret kommer inden for rækkevidde.",
@@ -260,7 +257,8 @@
   "units_metric": "Metrisk (°C, m/s, mm)",
   "units_uk": "Britisk (°C, mph, mm)",
   "units_us": "Amerikansk (°F, mph, in)",
-  "notify_replies": "Hurtigsvar på uret (adskil med |)"
+  "notify_replies": "Hurtigsvar på uret (adskil med |)",
+  "reader_feeds": "Feeds til Læseren på uret (RSS/Atom eller webadresse, én pr. linje)"
  },
  "android_plurals": {
   "status_found_networks": {

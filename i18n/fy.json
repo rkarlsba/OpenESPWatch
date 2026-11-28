@@ -117,13 +117,10 @@
   "S_MSG_SENT": "Stjoerd",
   "S_MSG_NO_PHONE": "De tillefoan is net ferbûn",
   "S_APP_READER": "Lêzer",
-  "S_RD_SEARCH": "Sykje of adres",
-  "S_RD_SEARCH_PH": "Sykje of webadres",
   "S_RD_LOADING": "Lade…",
   "S_RD_LINKS": "Keppelings",
   "S_RD_MORE": "Mear…",
-  "S_RD_NO_LINKS": "Gjin keppelings op dizze side",
-  "S_RD_BOOKMARKED": "Blêdwizer bewarre"
+  "S_RD_NO_LINKS": "Gjin keppelings op dizze side"
  },
  "android": {
   "auto_sync_hint": "De tiid wurdt automatysk syngronisearre as it horloazje binnen berik is.",
@@ -260,7 +257,8 @@
   "units_metric": "Metrysk (°C, m/s, mm)",
   "units_uk": "Britsk (°C, mph, mm)",
   "units_us": "FS (°F, mph, in)",
-  "notify_replies": "Flugge antwurden op it horloazje (skied mei |)"
+  "notify_replies": "Flugge antwurden op it horloazje (skied mei |)",
+  "reader_feeds": "Feeds foar de Lêzer op it horloazje (RSS/Atom of webadres, ien per rigel)"
  },
  "android_plurals": {
   "status_found_networks": {

@@ -117,13 +117,10 @@
   "S_MSG_SENT": "Sendt",
   "S_MSG_NO_PHONE": "Telefonen er ikkje tilkopla",
   "S_APP_READER": "Lesar",
-  "S_RD_SEARCH": "Søk eller adresse",
-  "S_RD_SEARCH_PH": "Søk eller nettadresse",
   "S_RD_LOADING": "Hentar …",
   "S_RD_LINKS": "Lenkjer",
   "S_RD_MORE": "Fleire …",
-  "S_RD_NO_LINKS": "Ingen lenkjer på denne sida",
-  "S_RD_BOOKMARKED": "Lagt til i bokmerke"
+  "S_RD_NO_LINKS": "Ingen lenkjer på denne sida"
  },
  "android": {
   "auto_sync_hint": "Tida blir synkronisert automatisk når klokka kjem innan rekkjevidd.",
@@ -260,7 +257,8 @@
   "units_metric": "Metrisk (°C, m/s, mm)",
   "units_uk": "Britisk (°C, mph, mm)",
   "units_us": "Amerikansk (°F, mph, in)",
-  "notify_replies": "Snøggsvar på klokka (skil med |)"
+  "notify_replies": "Snøggsvar på klokka (skil med |)",
+  "reader_feeds": "Nyheitsstraumar for Lesar på klokka (RSS/Atom eller nettadresse, éi per linje)"
  },
  "android_plurals": {
   "status_found_networks": {

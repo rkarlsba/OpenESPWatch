@@ -117,13 +117,10 @@
   "S_MSG_SENT": "Odesláno",
   "S_MSG_NO_PHONE": "Telefon není připojen",
   "S_APP_READER": "Čtečka",
-  "S_RD_SEARCH": "Hledat nebo adresa",
-  "S_RD_SEARCH_PH": "Hledat nebo webová adresa",
   "S_RD_LOADING": "Načítání…",
   "S_RD_LINKS": "Odkazy",
   "S_RD_MORE": "Další…",
-  "S_RD_NO_LINKS": "Na stránce nejsou odkazy",
-  "S_RD_BOOKMARKED": "Záložka uložena"
+  "S_RD_NO_LINKS": "Na stránce nejsou odkazy"
  },
  "android": {
   "auto_sync_hint": "Čas se synchronizuje automaticky, když jsou hodinky v dosahu.",
@@ -260,7 +257,8 @@
   "units_metric": "Metrické (°C, m/s, mm)",
   "units_uk": "Britské (°C, mph, mm)",
   "units_us": "USA (°F, mph, in)",
-  "notify_replies": "Rychlé odpovědi na hodinkách (oddělte |)"
+  "notify_replies": "Rychlé odpovědi na hodinkách (oddělte |)",
+  "reader_feeds": "Kanály pro Čtečku v hodinkách (RSS/Atom nebo adresa webu, jedna na řádek)"
  },
  "android_plurals": {
   "status_found_networks": {

@@ -117,13 +117,10 @@
   "S_MSG_SENT": "Wysłano",
   "S_MSG_NO_PHONE": "Telefon nie jest połączony",
   "S_APP_READER": "Czytnik",
-  "S_RD_SEARCH": "Szukaj lub adres",
-  "S_RD_SEARCH_PH": "Szukaj lub adres strony",
   "S_RD_LOADING": "Wczytywanie…",
   "S_RD_LINKS": "Linki",
   "S_RD_MORE": "Więcej…",
-  "S_RD_NO_LINKS": "Brak linków na stronie",
-  "S_RD_BOOKMARKED": "Dodano zakładkę"
+  "S_RD_NO_LINKS": "Brak linków na stronie"
  },
  "android": {
   "auto_sync_hint": "Czas synchronizuje się automatycznie, gdy zegarek jest w zasięgu.",
@@ -260,7 +257,8 @@
   "units_metric": "Metryczne (°C, m/s, mm)",
   "units_uk": "Brytyjskie (°C, mph, mm)",
   "units_us": "Amerykańskie (°F, mph, in)",
-  "notify_replies": "Szybkie odpowiedzi na zegarku (oddziel |)"
+  "notify_replies": "Szybkie odpowiedzi na zegarku (oddziel |)",
+  "reader_feeds": "Kanały dla Czytnika na zegarku (RSS/Atom lub adres strony, jeden w linii)"
  },
  "android_plurals": {
   "status_found_networks": {

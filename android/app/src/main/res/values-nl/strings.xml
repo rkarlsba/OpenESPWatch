@@ -71,6 +71,7 @@
     <string name="password_for">Wachtwoord voor %1$s</string>
     <string name="presence_synced_no_time">%1$s (het horloge had geen tijd)</string>
     <string name="presence_synced_offset">%1$s (afwijking %2$d s)</string>
+    <string name="reader_feeds">Feeds voor de Lezer op het horloge (RSS/Atom of websiteadres, één per regel)</string>
     <string name="refresh_status">Status</string>
     <string name="save_and_connect">Opslaan en verbinden</string>
     <string name="scan">Zoeken</string>

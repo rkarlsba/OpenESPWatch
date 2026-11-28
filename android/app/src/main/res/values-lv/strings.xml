@@ -71,6 +71,7 @@
     <string name="password_for">Tīkla %1$s parole</string>
     <string name="presence_synced_no_time">%1$s (pulkstenim nebija laika)</string>
     <string name="presence_synced_offset">%1$s (novirze %2$d s)</string>
+    <string name="reader_feeds">Plūsmas pulksteņa lasītājam (RSS/Atom vai vietnes adrese, viena katrā rindā)</string>
     <string name="refresh_status">Statuss</string>
     <string name="save_and_connect">Saglabāt un savienot</string>
     <string name="scan">Meklēt</string>

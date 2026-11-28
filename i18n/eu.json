@@ -117,13 +117,10 @@
   "S_MSG_SENT": "Bidalita",
   "S_MSG_NO_PHONE": "Telefonoa ez dago konektatuta",
   "S_APP_READER": "Irakurgailua",
-  "S_RD_SEARCH": "Bilatu edo helbidea",
-  "S_RD_SEARCH_PH": "Bilatu edo web-helbidea",
   "S_RD_LOADING": "Kargatzen…",
   "S_RD_LINKS": "Estekak",
   "S_RD_MORE": "Gehiago…",
-  "S_RD_NO_LINKS": "Ez dago estekarik orrian",
-  "S_RD_BOOKMARKED": "Laster-marka gordeta"
+  "S_RD_NO_LINKS": "Ez dago estekarik orrian"
  },
  "android": {
   "auto_sync_hint": "Ordua automatikoki sinkronizatzen da erlojua irismenean dagoenean.",
@@ -260,7 +257,8 @@
   "units_metric": "Metrikoa (°C, m/s, mm)",
   "units_uk": "Britainiarra (°C, mph, mm)",
   "units_us": "AEB (°F, mph, in)",
-  "notify_replies": "Erantzun azkarrak erlojuan (bereizi | bidez)"
+  "notify_replies": "Erantzun azkarrak erlojuan (bereizi | bidez)",
+  "reader_feeds": "Erlojuko irakurgailurako jarioak (RSS/Atom edo webgunearen helbidea, bat lerroko)"
  },
  "android_plurals": {
   "status_found_networks": {

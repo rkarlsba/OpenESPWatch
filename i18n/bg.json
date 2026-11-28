@@ -117,13 +117,10 @@
   "S_MSG_SENT": "Изпратено",
   "S_MSG_NO_PHONE": "Телефонът не е свързан",
   "S_APP_READER": "Четец",
-  "S_RD_SEARCH": "Търсене или адрес",
-  "S_RD_SEARCH_PH": "Търсене или уеб адрес",
   "S_RD_LOADING": "Зарежда се…",
   "S_RD_LINKS": "Връзки",
   "S_RD_MORE": "Още…",
-  "S_RD_NO_LINKS": "Няма връзки на страницата",
-  "S_RD_BOOKMARKED": "Отметката е запазена"
+  "S_RD_NO_LINKS": "Няма връзки на страницата"
  },
  "android": {
   "auto_sync_hint": "Часът се синхронизира автоматично, когато часовникът е в обхват.",
@@ -260,7 +257,8 @@
   "units_metric": "Метрични (°C, m/s, mm)",
   "units_uk": "Британски (°C, mph, mm)",
   "units_us": "САЩ (°F, mph, in)",
-  "notify_replies": "Бързи отговори на часовника (разделяйте с |)"
+  "notify_replies": "Бързи отговори на часовника (разделяйте с |)",
+  "reader_feeds": "Емисии за Четеца на часовника (RSS/Atom или адрес на сайт, по един на ред)"
  },
  "android_plurals": {
   "status_found_networks": {

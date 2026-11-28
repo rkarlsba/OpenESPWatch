@@ -117,13 +117,10 @@
   "S_MSG_SENT": "Missum",
   "S_MSG_NO_PHONE": "Telephonum non coniunctum est",
   "S_APP_READER": "Lector",
-  "S_RD_SEARCH": "Quaere vel inscriptio",
-  "S_RD_SEARCH_PH": "Quaere vel inscriptio interretialis",
   "S_RD_LOADING": "Oneratur…",
   "S_RD_LINKS": "Nexus",
   "S_RD_MORE": "Plura…",
-  "S_RD_NO_LINKS": "Nulli nexus in hac pagina",
-  "S_RD_BOOKMARKED": "Signaculum servatum"
+  "S_RD_NO_LINKS": "Nulli nexus in hac pagina"
  },
  "android": {
   "auto_sync_hint": "Hora sponte congruit cum horologium prope adest.",
@@ -260,7 +257,8 @@
   "units_metric": "Metrica (°C, m/s, mm)",
   "units_uk": "Britannica (°C, mph, mm)",
   "units_us": "Americana (°F, mph, in)",
-  "notify_replies": "Responsa celeria in horologio (| separa)"
+  "notify_replies": "Responsa celeria in horologio (| separa)",
+  "reader_feeds": "Fontes nuntiorum Lectoris in horologio (RSS/Atom vel inscriptio situs, una per versum)"
  },
  "android_plurals": {
   "status_found_networks": {

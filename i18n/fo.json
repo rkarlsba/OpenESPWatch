@@ -117,13 +117,10 @@
   "S_MSG_SENT": "Sent",
   "S_MSG_NO_PHONE": "Telefonin er ikki bundin",
   "S_APP_READER": "Lesari",
-  "S_RD_SEARCH": "Leita ella adressa",
-  "S_RD_SEARCH_PH": "Leita ella vevadressa",
   "S_RD_LOADING": "Heintar…",
   "S_RD_LINKS": "Leinkjur",
   "S_RD_MORE": "Fleiri…",
-  "S_RD_NO_LINKS": "Eingi leinkjur á síðuni",
-  "S_RD_BOOKMARKED": "Bókamerki goymt"
+  "S_RD_NO_LINKS": "Eingi leinkjur á síðuni"
  },
  "android": {
   "auto_sync_hint": "Tíðin verður samstillað sjálvvirkandi, tá ið klokkan er innan rækkivídd.",
@@ -260,7 +257,8 @@
   "units_metric": "Metrisk (°C, m/s, mm)",
   "units_uk": "Bretsk (°C, mph, mm)",
   "units_us": "USA (°F, mph, in)",
-  "notify_replies": "Skjótsvar á klokkuni (skil við |)"
+  "notify_replies": "Skjótsvar á klokkuni (skil við |)",
+  "reader_feeds": "Rásir til Lesaran á urinum (RSS/Atom ella heimasíðubústaður, ein á hvørja reglu)"
  },
  "android_plurals": {
   "status_found_networks": {

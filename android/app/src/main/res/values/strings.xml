@@ -73,6 +73,7 @@
     <string name="password_for">Password for %1$s</string>
     <string name="presence_synced_no_time">%1$s (the watch had no time)</string>
     <string name="presence_synced_offset">%1$s (off by %2$d s)</string>
+    <string name="reader_feeds">Reader feeds on the watch (RSS/Atom or site address, one per line)</string>
     <string name="refresh_status">Status</string>
     <string name="save_and_connect">Save and connect</string>
     <string name="scan">Search</string>

@@ -71,6 +71,7 @@
     <string name="password_for">Hasło do %1$s</string>
     <string name="presence_synced_no_time">%1$s (zegarek nie miał ustawionego czasu)</string>
     <string name="presence_synced_offset">%1$s (odchylenie %2$d s)</string>
+    <string name="reader_feeds">Kanały dla Czytnika na zegarku (RSS/Atom lub adres strony, jeden w linii)</string>
     <string name="refresh_status">Stan</string>
     <string name="save_and_connect">Zapisz i połącz</string>
     <string name="scan">Szukaj</string>
