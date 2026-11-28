@@ -139,7 +139,8 @@
   "S_ALARM_DAILY": "Hvønn dag",
   "S_ALARM_WEEKDAYS": "Mánadag–fríggjadag",
   "S_ALARM_CHIME": "Píp hvønn heilan tíma",
-  "S_ALARM_TEST": "Royn ljóð"
+  "S_ALARM_TEST": "Royn ljóð",
+  "S_SCREEN_TIMEOUT": "Skermtíð"
  },
  "android": {
   "auto_sync_hint": "Tíðin verður samstillað sjálvvirkandi, tá ið klokkan er innan rækkivídd.",

@@ -21,7 +21,6 @@ const lv_image_dsc_t *ui_icon_app_settings(void);
 const lv_image_dsc_t *ui_icon_app_messages(void);
 const lv_image_dsc_t *ui_icon_app_reader(void);
 const lv_image_dsc_t *ui_icon_app_stopwatch(void);
-const lv_image_dsc_t *ui_icon_app_timer(void);
 const lv_image_dsc_t *ui_icon_app_alarm(void);
 
 /* Weather icon, 96x96 (big) or 40x40. */

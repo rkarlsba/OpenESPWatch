@@ -139,7 +139,8 @@
   "S_ALARM_DAILY": "Každý den",
   "S_ALARM_WEEKDAYS": "Pondělí–pátek",
   "S_ALARM_CHIME": "Pípnutí každou hodinu",
-  "S_ALARM_TEST": "Vyzkoušet zvuk"
+  "S_ALARM_TEST": "Vyzkoušet zvuk",
+  "S_SCREEN_TIMEOUT": "Zhasnutí displeje"
  },
  "android": {
   "auto_sync_hint": "Čas se synchronizuje automaticky, když jsou hodinky v dosahu.",

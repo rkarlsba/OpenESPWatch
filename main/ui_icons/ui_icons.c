@@ -93,11 +93,6 @@ const lv_image_dsc_t *ui_icon_app_stopwatch(void)
     return argb("app_stopwatch", UI_APP_ICON_SIZE, UI_APP_ICON_SIZE);
 }
 
-const lv_image_dsc_t *ui_icon_app_timer(void)
-{
-    return argb("app_timer", UI_APP_ICON_SIZE, UI_APP_ICON_SIZE);
-}
-
 const lv_image_dsc_t *ui_icon_app_alarm(void)
 {
     return argb("app_alarm", UI_APP_ICON_SIZE, UI_APP_ICON_SIZE);

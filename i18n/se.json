@@ -139,7 +139,8 @@
   "S_ALARM_DAILY": "Juohke beaivvi",
   "S_ALARM_WEEKDAYS": "Mánnodat–bearjadat",
   "S_ALARM_CHIME": "Biipa juohke diimmu",
-  "S_ALARM_TEST": "Geahččal jiena"
+  "S_ALARM_TEST": "Geahččal jiena",
+  "S_SCREEN_TIMEOUT": "Šearbmaáigi"
  },
  "android": {
   "auto_sync_hint": "Áigi ovttastuvvo automáhtalaččat go diibmu lea olámuttus.",

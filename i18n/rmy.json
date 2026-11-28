@@ -139,7 +139,8 @@
   "S_ALARM_DAILY": "Sako dives",
   "S_ALARM_WEEKDAYS": "Luja–Paraštuj",
   "S_ALARM_CHIME": "Bip sako ora",
-  "S_ALARM_TEST": "Zumav o glaso"
+  "S_ALARM_TEST": "Zumav o glaso",
+  "S_SCREEN_TIMEOUT": "Vriama e ekranosqi"
  },
  "android": {
   "auto_sync_hint": "O ćiro lačhardol automatikane kana e ora si pašal.",

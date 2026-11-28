@@ -139,7 +139,8 @@
   "S_ALARM_DAILY": "Ogni giorno",
   "S_ALARM_WEEKDAYS": "Lunedì–venerdì",
   "S_ALARM_CHIME": "Bip ogni ora",
-  "S_ALARM_TEST": "Prova suono"
+  "S_ALARM_TEST": "Prova suono",
+  "S_SCREEN_TIMEOUT": "Spegnimento schermo"
  },
  "android": {
   "auto_sync_hint": "L'ora viene sincronizzata automaticamente quando l'orologio è nel raggio d'azione.",

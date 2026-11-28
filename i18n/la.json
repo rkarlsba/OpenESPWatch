@@ -139,7 +139,8 @@
   "S_ALARM_DAILY": "Cotidie",
   "S_ALARM_WEEKDAYS": "Lunae–Veneris",
   "S_ALARM_CHIME": "Sonus omni hora",
-  "S_ALARM_TEST": "Sonum proba"
+  "S_ALARM_TEST": "Sonum proba",
+  "S_SCREEN_TIMEOUT": "Tempus scrinii"
  },
  "android": {
   "auto_sync_hint": "Hora sponte congruit cum horologium prope adest.",

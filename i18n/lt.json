@@ -139,7 +139,8 @@
   "S_ALARM_DAILY": "Kasdien",
   "S_ALARM_WEEKDAYS": "Pirmadienis–penktadienis",
   "S_ALARM_CHIME": "Pyptelėjimas kas valandą",
-  "S_ALARM_TEST": "Išbandyti garsą"
+  "S_ALARM_TEST": "Išbandyti garsą",
+  "S_SCREEN_TIMEOUT": "Ekrano laikas"
  },
  "android": {
   "auto_sync_hint": "Laikas sinchronizuojamas automatiškai, kai laikrodis yra ryšio zonoje.",

@@ -23,7 +23,6 @@
 
 static const char *TAG = "screen_power";
 
-#define SCREEN_TIMEOUT_MS (CONFIG_WATCH_SCREEN_TIMEOUT_S * 1000U)
 #define GLANCE_TIMEOUT_MS (CONFIG_WATCH_GLANCE_TIMEOUT_S * 1000U)
 #define TOUCH_HOLD_MS     2000U   /* no turn-away sleep this soon after a touch */
 
@@ -33,6 +32,7 @@ static atomic_bool s_sleep_req = false;
 static atomic_bool s_glance_req = false;
 static atomic_bool s_away_req = false;
 static atomic_bool s_hold = false;
+static uint32_t s_timeout_ms = CONFIG_WATCH_SCREEN_TIMEOUT_S * 1000U;
 static bool s_glance = false;     /* woken by a raise, not touched since */
 static uint32_t s_wake_tick = 0;
 static screen_off_mode_t s_mode = SCREEN_OFF_ALWAYS;
@@ -113,7 +113,7 @@ static void power_timer_cb(lv_timer_t *t)
     }
     /* Grace period after a wake so a stale inactivity value can't
      * immediately turn the screen off again. */
-    uint32_t timeout = s_glance ? GLANCE_TIMEOUT_MS : SCREEN_TIMEOUT_MS;
+    uint32_t timeout = s_glance ? GLANCE_TIMEOUT_MS : s_timeout_ms;
     if (lv_tick_elaps(s_wake_tick) > 1000 && inactive > timeout) {
         set_on(false);
     }
@@ -168,6 +168,16 @@ screen_off_mode_t screen_power_mode(void)
 void screen_power_wake(void)
 {
     atomic_store(&s_wake_req, true);
+}
+
+void screen_power_set_timeout(int seconds)
+{
+    s_timeout_ms = (uint32_t)seconds * 1000U;
+}
+
+int screen_power_timeout(void)
+{
+    return (int)(s_timeout_ms / 1000U);
 }
 
 void screen_power_hold(bool hold)

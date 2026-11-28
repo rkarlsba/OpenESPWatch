@@ -142,6 +142,7 @@ typedef enum {
     S_ALARM_WEEKDAYS,
     S_ALARM_CHIME,
     S_ALARM_TEST,
+    S_SCREEN_TIMEOUT,
     S_COUNT
 } i18n_str_t;
 

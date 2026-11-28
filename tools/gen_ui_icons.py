@@ -535,18 +535,6 @@ def app_stopwatch():
     return img.resize((64, 64), Image.LANCZOS)
 
 
-def app_timer():
-    img = tile((255, 170, 60), (220, 110, 20))
-    d = ImageDraw.Draw(img)
-    k = SS
-    d.polygon([(18 * k, 10 * k), (46 * k, 10 * k), (32 * k, 32 * k)], fill=(255, 255, 255, 255))
-    d.polygon([(32 * k, 32 * k), (18 * k, 54 * k), (46 * k, 54 * k)], outline=(255, 255, 255, 255), width=3 * k)
-    d.polygon([(26 * k, 54 * k), (38 * k, 54 * k), (32 * k, 46 * k)], fill=(255, 255, 255, 255))
-    d.line([(15 * k, 10 * k), (49 * k, 10 * k)], fill=(255, 255, 255, 255), width=3 * k)
-    d.line([(15 * k, 54 * k), (49 * k, 54 * k)], fill=(255, 255, 255, 255), width=3 * k)
-    return img.resize((64, 64), Image.LANCZOS)
-
-
 def app_alarm():
     img = tile((236, 84, 72), (170, 36, 40))
     d = ImageDraw.Draw(img)
@@ -579,7 +567,6 @@ def main():
     save(app_messages(), "app_messages")
     save(app_reader(), "app_reader")
     save(app_stopwatch(), "app_stopwatch")
-    save(app_timer(), "app_timer")
     save(app_alarm(), "app_alarm")
     for cat in WX_CATS:
         for size in (96, 40):

@@ -139,7 +139,8 @@
   "S_ALARM_DAILY": "Codziennie",
   "S_ALARM_WEEKDAYS": "Poniedziałek–piątek",
   "S_ALARM_CHIME": "Sygnał co godzinę",
-  "S_ALARM_TEST": "Test dźwięku"
+  "S_ALARM_TEST": "Test dźwięku",
+  "S_SCREEN_TIMEOUT": "Wygaszanie ekranu"
  },
  "android": {
   "auto_sync_hint": "Czas synchronizuje się automatycznie, gdy zegarek jest w zasięgu.",

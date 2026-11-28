@@ -139,7 +139,8 @@
   "S_ALARM_DAILY": "Elke dag",
   "S_ALARM_WEEKDAYS": "Maandag–vrijdag",
   "S_ALARM_CHIME": "Elk uur piepen",
-  "S_ALARM_TEST": "Geluid testen"
+  "S_ALARM_TEST": "Geluid testen",
+  "S_SCREEN_TIMEOUT": "Schermtime-out"
  },
  "android": {
   "auto_sync_hint": "De tijd wordt automatisch gesynchroniseerd zodra het horloge binnen bereik is.",

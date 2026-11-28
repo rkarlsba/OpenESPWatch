@@ -139,7 +139,8 @@
   "S_ALARM_DAILY": "Gach latha",
   "S_ALARM_WEEKDAYS": "Diluain–Dihaoine",
   "S_ALARM_CHIME": "Bìog gach uair",
-  "S_ALARM_TEST": "Feuch an fhuaim"
+  "S_ALARM_TEST": "Feuch an fhuaim",
+  "S_SCREEN_TIMEOUT": "Ùine na sgrìn"
  },
  "android": {
   "auto_sync_hint": "Thèid an t-àm a cho-thìmeachadh gu fèin-obrachail nuair a bhios an t-uaireadair faisg.",

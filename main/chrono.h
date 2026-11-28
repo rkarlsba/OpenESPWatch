@@ -35,6 +35,7 @@ void chrono_timer_start(uint32_t seconds);
 void chrono_timer_pause(void);
 void chrono_timer_resume(void);
 void chrono_timer_reset(void);
+void chrono_timer_add(uint32_t seconds);     /* while running or paused */
 bool chrono_timer_running(void);
 bool chrono_timer_active(void);         /* running or paused */
 uint32_t chrono_timer_left_ms(void);

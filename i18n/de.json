@@ -139,7 +139,8 @@
   "S_ALARM_DAILY": "Täglich",
   "S_ALARM_WEEKDAYS": "Montag–Freitag",
   "S_ALARM_CHIME": "Stündlich piepen",
-  "S_ALARM_TEST": "Ton testen"
+  "S_ALARM_TEST": "Ton testen",
+  "S_SCREEN_TIMEOUT": "Bildschirmzeit"
  },
  "android": {
   "auto_sync_hint": "Die Zeit wird automatisch synchronisiert, sobald die Uhr in Reichweite ist.",

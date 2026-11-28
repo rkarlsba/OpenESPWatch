@@ -41,6 +41,12 @@ bool screen_power_is_on(void);
  * when the wrist turns away; the PWR key still turns it off. */
 void screen_power_hold(bool hold);
 
+/* Seconds without a touch before the screen goes dark (not a glance,
+ * which has its own short timeout). Saved by the settings app. */
+#define SCREEN_TIMEOUTS { 5, 10, 20, 30 }
+void screen_power_set_timeout(int seconds);
+int screen_power_timeout(void);
+
 #ifdef __cplusplus
 }
 #endif

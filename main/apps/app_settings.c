@@ -26,7 +26,9 @@
 
 static lv_obj_t *s_root = NULL;
 static lv_obj_t *s_title, *s_lbl_ble, *s_lbl_wifi, *s_lbl_wifi_hint;
-static lv_obj_t *s_lbl_face, *s_lbl_palette, *s_lbl_lang, *s_lbl_scr, *s_lbl_units;
+static lv_obj_t *s_lbl_face, *s_lbl_palette, *s_lbl_lang, *s_lbl_scr, *s_lbl_units, *s_lbl_scr_to;
+static const int s_timeouts[] = SCREEN_TIMEOUTS;
+#define NTIMEOUTS (int)(sizeof(s_timeouts) / sizeof(s_timeouts[0]))
 static lv_timer_t *s_timer = NULL;
 
 static const i18n_str_t s_scr_modes[SCREEN_OFF_MODE_COUNT] = { S_SCR_ALWAYS, S_SCR_BATTERY, S_SCR_NEVER };
@@ -69,6 +71,7 @@ static void refresh(void)
     set_text(s_lbl_palette, tr(S_DIAL_COLOR_FMT), face_palette_name(face_palette_find(settings_palette())));
     set_text(s_lbl_scr, tr(S_SCREEN_OFF_FMT), tr(s_scr_modes[screen_power_mode()]));
     set_text(s_lbl_units, tr(S_UNITS_FMT), units_summary());
+    set_text(s_lbl_scr_to, "%s: %d s", tr(S_SCREEN_TIMEOUT), screen_power_timeout());
     int li = i18n_lang_find(settings_lang());
     if (li == 0) {
         set_text(s_lbl_lang, "%s: %s", tr(S_LANGUAGE), i18n_lang_native_name(li));
@@ -140,6 +143,32 @@ static void scr_click_cb(lv_event_t *e)
 {
     (void)e;
     ui_chooser_show(tr(S_SCREEN_OFF), SCREEN_OFF_MODE_COUNT, scr_label, NULL, screen_power_mode(), scr_pick);
+}
+
+/* Screen timeout */
+static const char *to_label(int i)
+{
+    static char buf[8];
+    snprintf(buf, sizeof(buf), "%d s", s_timeouts[i]);
+    return buf;
+}
+
+static void to_pick(int i)
+{
+    uint8_t s = (uint8_t)s_timeouts[i];
+    screen_power_set_timeout(s);
+    settings_set_blob("scr_to", &s, 1);
+    refresh();
+}
+
+static void to_click_cb(lv_event_t *e)
+{
+    (void)e;
+    int cur = 0;
+    for (int i = 0; i < NTIMEOUTS; i++) {
+        if (s_timeouts[i] == screen_power_timeout()) cur = i;
+    }
+    ui_chooser_show(tr(S_SCREEN_TIMEOUT), NTIMEOUTS, to_label, NULL, cur, to_pick);
 }
 
 /* Wi-Fi */
@@ -215,6 +244,7 @@ static void settings_open(lv_obj_t *root)
     s_lbl_palette = make_button(s_root, palette_click_cb);
     s_lbl_lang = make_button(s_root, lang_click_cb);
     s_lbl_scr = make_button(s_root, scr_click_cb);
+    s_lbl_scr_to = make_button(s_root, to_click_cb);
     s_lbl_units = make_button(s_root, units_click_cb);
 
     refresh();

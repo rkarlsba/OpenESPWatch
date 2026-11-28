@@ -139,7 +139,8 @@
   "S_ALARM_DAILY": "Joka päivä",
   "S_ALARM_WEEKDAYS": "Maanantai–perjantai",
   "S_ALARM_CHIME": "Piippaus tasatunnein",
-  "S_ALARM_TEST": "Testaa ääni"
+  "S_ALARM_TEST": "Testaa ääni",
+  "S_SCREEN_TIMEOUT": "Näytön aikakatkaisu"
  },
  "android": {
   "auto_sync_hint": "Aika synkronoidaan automaattisesti, kun kello tulee kantaman sisälle.",

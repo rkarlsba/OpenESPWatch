@@ -139,7 +139,8 @@
   "S_ALARM_DAILY": "Elke dei",
   "S_ALARM_WEEKDAYS": "Moandei–freed",
   "S_ALARM_CHIME": "Elk oere piipje",
-  "S_ALARM_TEST": "Lûd teste"
+  "S_ALARM_TEST": "Lûd teste",
+  "S_SCREEN_TIMEOUT": "Skermtiid"
  },
  "android": {
   "auto_sync_hint": "De tiid wurdt automatysk syngronisearre as it horloazje binnen berik is.",

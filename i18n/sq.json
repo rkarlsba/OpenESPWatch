@@ -139,7 +139,8 @@
   "S_ALARM_DAILY": "Çdo ditë",
   "S_ALARM_WEEKDAYS": "E hënë–e premte",
   "S_ALARM_CHIME": "Bip çdo orë",
-  "S_ALARM_TEST": "Testo tingullin"
+  "S_ALARM_TEST": "Testo tingullin",
+  "S_SCREEN_TIMEOUT": "Koha e ekranit"
  },
  "android": {
   "auto_sync_hint": "Ora sinkronizohet automatikisht kur ora e dorës është në rreze.",

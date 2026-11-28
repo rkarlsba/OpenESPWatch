@@ -139,7 +139,8 @@
   "S_ALARM_DAILY": "Сваки дан",
   "S_ALARM_WEEKDAYS": "Понедељак–петак",
   "S_ALARM_CHIME": "Звучни сигнал сваког сата",
-  "S_ALARM_TEST": "Тестирај звук"
+  "S_ALARM_TEST": "Тестирај звук",
+  "S_SCREEN_TIMEOUT": "Време екрана"
  },
  "android": {
   "auto_sync_hint": "Време се аутоматски усклађује кад је сат у домету.",

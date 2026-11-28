@@ -139,7 +139,8 @@
   "S_ALARM_DAILY": "Iga päev",
   "S_ALARM_WEEKDAYS": "Esmaspäev–reede",
   "S_ALARM_CHIME": "Piiks iga täistund",
-  "S_ALARM_TEST": "Testi heli"
+  "S_ALARM_TEST": "Testi heli",
+  "S_SCREEN_TIMEOUT": "Ekraani aeg"
  },
  "android": {
   "auto_sync_hint": "Aeg sünkroonitakse automaatselt, kui kell on levialas.",

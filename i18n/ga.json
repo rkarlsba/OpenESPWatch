@@ -139,7 +139,8 @@
   "S_ALARM_DAILY": "Gach lá",
   "S_ALARM_WEEKDAYS": "Luan–Aoine",
   "S_ALARM_CHIME": "Bíp gach uair",
-  "S_ALARM_TEST": "Tástáil fuaim"
+  "S_ALARM_TEST": "Tástáil fuaim",
+  "S_SCREEN_TIMEOUT": "Am scáileáin"
  },
  "android": {
   "auto_sync_hint": "Sioncronaítear an t-am go huathoibríoch nuair a bhíonn an clog i raon.",

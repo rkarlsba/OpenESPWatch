@@ -139,7 +139,8 @@
   "S_ALARM_DAILY": "Katru dienu",
   "S_ALARM_WEEKDAYS": "Pirmdiena–piektdiena",
   "S_ALARM_CHIME": "Pīkstiens ik stundu",
-  "S_ALARM_TEST": "Pārbaudīt skaņu"
+  "S_ALARM_TEST": "Pārbaudīt skaņu",
+  "S_SCREEN_TIMEOUT": "Ekrāna noildze"
  },
  "android": {
   "auto_sync_hint": "Laiks tiek sinhronizēts automātiski, kad pulkstenis ir sasniedzamības zonā.",

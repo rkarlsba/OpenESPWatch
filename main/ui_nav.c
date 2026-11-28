@@ -128,6 +128,11 @@ void ui_nav_create(void)
     if (settings_get_blob("scr_off", &mode, &len) && mode < SCREEN_OFF_MODE_COUNT) {
         screen_power_set_mode(mode);
     }
+    uint8_t secs;
+    len = 1;
+    if (settings_get_blob("scr_to", &secs, &len) && secs >= 3) {
+        screen_power_set_timeout(secs);
+    }
     lv_timer_create(buttons_timer_cb, 50, NULL);
     ESP_LOGI(TAG, "navigation ready");
 }

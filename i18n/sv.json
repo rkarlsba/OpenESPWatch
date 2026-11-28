@@ -139,7 +139,8 @@
   "S_ALARM_DAILY": "Varje dag",
   "S_ALARM_WEEKDAYS": "Måndag–fredag",
   "S_ALARM_CHIME": "Pip varje hel timme",
-  "S_ALARM_TEST": "Testa ljud"
+  "S_ALARM_TEST": "Testa ljud",
+  "S_SCREEN_TIMEOUT": "Skärmtid"
  },
  "android": {
   "auto_sync_hint": "Tiden synkas automatiskt när klockan kommer inom räckvidd.",

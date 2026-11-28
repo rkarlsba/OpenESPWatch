@@ -140,7 +140,8 @@
   "S_ALARM_DAILY": "Every day",
   "S_ALARM_WEEKDAYS": "Monday–Friday",
   "S_ALARM_CHIME": "Beep every hour",
-  "S_ALARM_TEST": "Test sound"
+  "S_ALARM_TEST": "Test sound",
+  "S_SCREEN_TIMEOUT": "Screen timeout"
  },
  "android": {
   "auto_sync_hint": "The time is synced automatically when the watch comes into range.",

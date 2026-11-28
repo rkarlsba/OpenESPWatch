@@ -1,7 +1,7 @@
 idf_component_register(
     SRCS "main.c" "watch_face.c" "screen_power.c" "ble_time.c" "ble_pair.c"
          "pair_dialog.c" "ui_nav.c" "ui_chooser.c" "clock.c" "wrist_wake.c" "wifi_mgr.c"
-         "ble_wifi.c" "notify.c" "messages.c" "apps/app_messages.c" "apps/app_reader.c" "apps/app_stopwatch.c" "apps/app_timer.c" "apps/app_alarm.c" "chrono.c" "beeper.c" "wifi_setup_ui.c" "i18n.c" "i18n_table.c" "settings.c" "power.c" "ui_apps.c"
+         "ble_wifi.c" "notify.c" "messages.c" "apps/app_messages.c" "apps/app_reader.c" "apps/app_stopwatch.c" "apps/app_alarm.c" "chrono.c" "beeper.c" "wifi_setup_ui.c" "i18n.c" "i18n_table.c" "settings.c" "power.c" "ui_apps.c"
          "diag.c" "weather.c" "assets.c" "buttons.c" "calendar.c" "units.c" "ui_anim.c" "wx_fetch.c" "ui_icons/ui_icons.c"
          "apps/app_debug.c" "apps/app_weather.c" "apps/app_snake.c" "apps/app_settings.c"
          "faces/face_classic.c" "faces/face_textured.c" "faces/face_vintage.c" "faces/face_digital.c" "faces/face_modern.c"

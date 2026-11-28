@@ -25,8 +25,8 @@ menu "rorawatch"
             again. A failed attempt is retried after 15 minutes.
 
     config WATCH_SCREEN_TIMEOUT_S
-        int "Screen timeout (seconds)"
-        default 20
+        int "Default screen timeout (seconds; changed in Settings)"
+        default 10
         range 3 600
 
     config WATCH_GLANCE_TIMEOUT_S

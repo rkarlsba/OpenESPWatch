@@ -139,7 +139,8 @@
   "S_ALARM_DAILY": "Bob dydd",
   "S_ALARM_WEEKDAYS": "Llun–Gwener",
   "S_ALARM_CHIME": "Bîp bob awr",
-  "S_ALARM_TEST": "Profi sain"
+  "S_ALARM_TEST": "Profi sain",
+  "S_SCREEN_TIMEOUT": "Amser y sgrin"
  },
  "android": {
   "auto_sync_hint": "Mae'r amser yn cael ei gysoni'n awtomatig pan fydd yr oriawr o fewn cyrraedd.",

@@ -16,7 +16,8 @@ companion app and a Web Bluetooth page.
 - Phone notifications on the watch: Signal by default, other apps can be
   chosen in the Android app.
 - *Alarm* (three alarms: once, every day or Monday–Friday; hourly chime;
-  snooze 5 min), *Stopwatch* (laps) and *Timer* (countdown). They beep
+  snooze 5 min) and *Stopwatch* with a kitchen timer in the same app (two
+  tabs, each showing its time live; laps; +10 s / +1 min / +5 min). They beep
   through the speaker and ring with the app closed and the screen dark.
 - *Messages*: the open conversations from those apps; read them and reply
   with a quick reply or a typed answer (sent through the app's own
@@ -90,7 +91,7 @@ to fit in the ~330 KB heap; see `sdkconfig.defaults`.
 
 - *Wi-Fi*: tap to choose the mode (off / always on / sync every few hours);
   press and hold to choose a network and type the password on the watch.
-- *Watch face*, *Dial colour*, *Language*, *Screen off* (always / on battery only / never)
+- *Watch face*, *Dial colour*, *Language*, *Screen off* (always / on battery only / never), *Screen timeout* (5–30 s)
   and *Units* (automatic / metric / UK / US) open a chooser.
 
 **Wi-Fi modes**

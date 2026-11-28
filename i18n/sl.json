@@ -139,7 +139,8 @@
   "S_ALARM_DAILY": "Vsak dan",
   "S_ALARM_WEEKDAYS": "Ponedeljek–petek",
   "S_ALARM_CHIME": "Pisk vsako uro",
-  "S_ALARM_TEST": "Preizkusi zvok"
+  "S_ALARM_TEST": "Preizkusi zvok",
+  "S_SCREEN_TIMEOUT": "Čas zaslona"
  },
  "android": {
   "auto_sync_hint": "Čas se samodejno uskladi, ko je ura v dosegu.",

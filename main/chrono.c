@@ -201,6 +201,12 @@ void chrono_timer_reset(void)
     s_timer_run = s_timer_paused = false;
 }
 
+void chrono_timer_add(uint32_t seconds)
+{
+    if (s_timer_paused) s_timer_left_ms += seconds * 1000;
+    else if (s_timer_run) s_timer_end_us += (int64_t)seconds * 1000000;
+}
+
 bool chrono_timer_running(void) { return s_timer_run; }
 bool chrono_timer_active(void) { return s_timer_run || s_timer_paused; }
 uint32_t chrono_timer_last(void) { return s_cfg.timer_last; }

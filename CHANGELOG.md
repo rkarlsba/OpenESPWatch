@@ -10,14 +10,18 @@ number is bumped automatically by every firmware build (see `README.md`).
 
 ### Added
 
-- *Alarm*, *Stopwatch* and *Timer* apps. Three alarms (once, daily,
-  Monday–Friday) with snooze, an hourly chime, laps, a countdown that runs
-  with the app closed. Beeps through the ES8311 speaker (`main/beeper.c`);
+- *Alarm* and *Stopwatch* apps. Three alarms (once, daily,
+  Monday–Friday) with snooze and an hourly chime; the stopwatch (laps) and
+  a kitchen timer (+10 s / +1 min / +5 min, +1 min while running) share
+  one app with a tab each and run at the same time, also with the app
+  closed. Beeps through the ES8311 speaker (`main/beeper.c`);
   a ringing alarm wakes the screen and keeps it on. Tap the watch face to
   open *Alarm*.
 - The *LCD* face is now *Casio-style LCD*: metal frame, printed bezel and
   ALM/SIG indicators for the alarms and the chime.
 - The brand on the dials is now "RoRaWatch".
+- *Screen timeout* setting (5, 10, 20 or 30 s; default 10 s, was a fixed
+  20 s).
 
 - Press and hold the watch face to choose another face.
 

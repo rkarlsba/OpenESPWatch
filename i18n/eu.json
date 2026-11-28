@@ -139,7 +139,8 @@
   "S_ALARM_DAILY": "Egunero",
   "S_ALARM_WEEKDAYS": "Astelehena–ostirala",
   "S_ALARM_CHIME": "Bip ordu oro",
-  "S_ALARM_TEST": "Probatu soinua"
+  "S_ALARM_TEST": "Probatu soinua",
+  "S_SCREEN_TIMEOUT": "Pantailaren denbora"
  },
  "android": {
   "auto_sync_hint": "Ordua automatikoki sinkronizatzen da erlojua irismenean dagoenean.",
