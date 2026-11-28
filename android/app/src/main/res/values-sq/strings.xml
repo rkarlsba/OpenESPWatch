@@ -46,6 +46,8 @@
     <string name="hidden_ssid">Emri i rrjetit (SSID)</string>
     <string name="hide">Fshih</string>
     <string name="last_synced">Sinkronizimi i fundit: %1$s</string>
+    <string name="link_hint">Ora mund të kërkojë vende përmes telefonit, i merr mesazhet menjëherë dhe e di ku është telefoni. Harxhon pak më shumë bateri. Kërkon qasje te njoftimet.</string>
+    <string name="link_keep">Qëndro i lidhur me orën</string>
     <string name="need_bt_permission">Aplikacioni ka nevojë për qasje Bluetooth.</string>
     <string name="net_open">Rrjet i hapur</string>
     <string name="net_secured">I mbrojtur me fjalëkalim</string>

@@ -46,6 +46,8 @@
     <string name="hidden_ssid">Netnavn (SSID)</string>
     <string name="hide">Fjal</string>
     <string name="last_synced">Seinast samstillað: %1$s</string>
+    <string name="link_hint">Klokkan kann leita eftir støðum gjøgnum telefonina, fær boð beinanvegin og veit, hvar telefonin er. Brúkar eitt sindur meira streym. Krevur atgongd til fráboðanir.</string>
+    <string name="link_keep">Hald samband við klokkuna</string>
     <string name="need_bt_permission">Appin hevur brúk fyri Bluetooth-atgongd.</string>
     <string name="net_open">Opið net</string>
     <string name="net_secured">Vart við loyniorði</string>

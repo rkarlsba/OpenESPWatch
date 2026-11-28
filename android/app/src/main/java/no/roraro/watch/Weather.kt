@@ -38,7 +38,7 @@ object Weather {
     data class Forecast(val place: String, val payload: ByteArray, val tempNow: Int, val fetched: Long)
 
     /** A place from yr's location search. */
-    data class Place(val name: String, val detail: String, val lat: Double, val lon: Double)
+    data class Place(val name: String, val detail: String, val lat: Double, val lon: Double, val region: String = "")
 
     /** The place chosen by the user, or null for "use the phone's position". */
     fun fixedPlace(ctx: Context): Place? {
@@ -69,8 +69,8 @@ object Weather {
      * Searches places with the location search yr.no itself uses
      * (www.yr.no/api/v0/locations/search; not an official, documented API).
      */
-    suspend fun searchPlaces(query: String): List<Place> = withContext(Dispatchers.IO) {
-        val lang = if (Locale.getDefault().language in listOf("nb", "nn", "no")) "nb" else "en"
+    suspend fun searchPlaces(query: String, language: String? = null): List<Place> = withContext(Dispatchers.IO) {
+        val lang = language ?: if (Locale.getDefault().language in listOf("nb", "nn", "no")) "nb" else "en"
         val url = URL("https://www.yr.no/api/v0/locations/search?language=$lang&q=" +
             java.net.URLEncoder.encode(query, "UTF-8"))
         val conn = url.openConnection() as HttpURLConnection
@@ -85,7 +85,9 @@ object Weather {
             val detail = listOfNotNull(l.optJSONObject("category")?.optString("name"),
                 l.optJSONObject("region")?.optString("name"), l.optJSONObject("country")?.optString("name"))
                 .filter { it.isNotBlank() }.joinToString(", ")
-            Place(l.optString("name"), detail, pos.getDouble("lat"), pos.getDouble("lon"))
+            val region = l.optJSONObject("region")?.optString("name").orEmpty()
+                .ifBlank { l.optJSONObject("country")?.optString("name").orEmpty() }
+            Place(l.optString("name"), detail, pos.getDouble("lat"), pos.getDouble("lon"), region)
         }
     }
 
@@ -135,7 +137,7 @@ object Weather {
     }
 
     @Suppress("DEPRECATION")
-    private fun placeName(ctx: Context, loc: Location): String = runCatching {
+    fun placeName(ctx: Context, loc: Location): String = runCatching {
         Geocoder(ctx, Locale.getDefault()).getFromLocation(loc.latitude, loc.longitude, 1)
             ?.firstOrNull()?.let { it.locality ?: it.subAdminArea ?: it.adminArea }
     }.getOrNull() ?: "%.2f, %.2f".format(Locale.ROOT, loc.latitude, loc.longitude)

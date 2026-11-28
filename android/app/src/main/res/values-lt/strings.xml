@@ -46,6 +46,8 @@
     <string name="hidden_ssid">Tinklo pavadinimas (SSID)</string>
     <string name="hide">Slėpti</string>
     <string name="last_synced">Paskutinė sinchronizacija: %1$s</string>
+    <string name="link_hint">Laikrodis gali ieškoti vietų per telefoną, iškart gauna žinutes ir žino, kur yra telefonas. Naudoja šiek tiek daugiau baterijos. Reikia prieigos prie pranešimų.</string>
+    <string name="link_keep">Palaikyti ryšį su laikrodžiu</string>
     <string name="need_bt_permission">Programai reikia Bluetooth prieigos.</string>
     <string name="net_open">Atviras tinklas</string>
     <string name="net_secured">Apsaugotas slaptažodžiu</string>

@@ -36,6 +36,7 @@ void ble_store_config_init(void);
 #include "clock.h"
 #include "ble_pair.h"
 #include "ble_wifi.h"
+#include "phone_link.h"
 
 static const char *TAG = "ble_time";
 
@@ -115,8 +116,13 @@ static int gap_event(struct ble_gap_event *event, void *arg)
             advertise();
         }
         break;
+    case BLE_GAP_EVENT_SUBSCRIBE:
+        phone_link_subscribe_event(event->subscribe.conn_handle, event->subscribe.attr_handle,
+                                   event->subscribe.cur_notify);
+        break;
     case BLE_GAP_EVENT_DISCONNECT:
         s_conn_handle = BLE_HS_CONN_HANDLE_NONE;
+        phone_link_disconnected();
         s_last_contact_us = esp_timer_get_time();
         ESP_LOGI(TAG, "disconnected");
         advertise();

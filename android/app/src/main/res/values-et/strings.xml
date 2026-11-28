@@ -46,6 +46,8 @@
     <string name="hidden_ssid">Võrgu nimi (SSID)</string>
     <string name="hide">Peida</string>
     <string name="last_synced">Viimati sünkroonitud: %1$s</string>
+    <string name="link_hint">Kell saab telefoni kaudu kohti otsida, saab sõnumid kohe kätte ja teab, kus telefon on. Kulutab veidi rohkem akut. Vajab juurdepääsu teavitustele.</string>
+    <string name="link_keep">Hoia kellaga ühendust</string>
     <string name="need_bt_permission">Rakendus vajab Bluetoothi juurdepääsu.</string>
     <string name="net_open">Avatud võrk</string>
     <string name="net_secured">Parooliga kaitstud</string>

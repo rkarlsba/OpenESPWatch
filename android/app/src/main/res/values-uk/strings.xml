@@ -46,6 +46,8 @@
     <string name="hidden_ssid">Назва мережі (SSID)</string>
     <string name="hide">Сховати</string>
     <string name="last_synced">Остання синхронізація: %1$s</string>
+    <string name="link_hint">Годинник може шукати місця через телефон, одразу отримує повідомлення й знає, де телефон. Витрачає трохи більше заряду. Потрібен доступ до сповіщень.</string>
+    <string name="link_keep">Залишатися на зв’язку з годинником</string>
     <string name="need_bt_permission">Застосунку потрібен доступ до Bluetooth.</string>
     <string name="net_open">Відкрита мережа</string>
     <string name="net_secured">Захищена паролем</string>

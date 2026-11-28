@@ -20,6 +20,8 @@
  *   ...0007 diagnostics  read    "key=value" lines, see diag.c
  *   ...0008 weather      write   forecast from the phone, see weather.c
  *   ...0009 notification write   "app\tsender\ttext" from the phone, see notify.c
+ *   ...000a phone request notify requests to the phone app, see phone_link.h
+ *   ...000b phone answer  write   answers from the phone app
  *
  * Wi-Fi start/stop can block for a while, so writes are handed to a worker
  * task instead of running on the NimBLE host task.
@@ -47,6 +49,8 @@
 #include "watch_face.h"
 #include "faces/face.h"
 #include "notify.h"
+#include "phone_link.h"
+#include "wx_fetch.h"
 #include "wifi_mgr.h"
 
 static const char *TAG = "ble_wifi";
@@ -63,6 +67,10 @@ static const ble_uuid128_t s_set_uuid   = WATCH_UUID(0x06);
 static const ble_uuid128_t s_diag_uuid  = WATCH_UUID(0x07);
 static const ble_uuid128_t s_wx_uuid    = WATCH_UUID(0x08);
 static const ble_uuid128_t s_note_uuid  = WATCH_UUID(0x09);
+static const ble_uuid128_t s_req_uuid   = WATCH_UUID(0x0a);
+static const ble_uuid128_t s_ans_uuid   = WATCH_UUID(0x0b);
+static uint16_t s_req_handle;
+static volatile uint16_t s_link_conn = BLE_HS_CONN_HANDLE_NONE;   /* subscribed connection */
 
 typedef enum {
     CMD_CREDS,
@@ -199,6 +207,13 @@ static int settings_access(struct ble_gatt_access_ctxt *ctxt)
             weather_set_place(b + 1, strtof(val, NULL), strtof(a + 1, NULL));
             ok = true;
         }
+    } else if (strcmp(buf, "phone_loc") == 0) {
+        /* "lat|lon|name": where the phone is, for "use the phone's position". */
+        char *a = strchr(val, '|'), *b = a ? strchr(a + 1, '|') : NULL;
+        if (b) {
+            weather_set_phone_location(strtof(val, NULL), strtof(a + 1, NULL), b + 1);
+            ok = true;
+        }
     } else if (strcmp(buf, "units") == 0) {
         int u = units_find(val);
         if (u >= 0) {
@@ -292,6 +307,23 @@ static int access_cb(uint16_t conn_handle, uint16_t attr_handle,
         return weather_set(buf, len) ? 0 : BLE_ATT_ERR_VALUE_NOT_ALLOWED;
     }
 
+    if (ble_uuid_cmp(uuid, &s_req_uuid.u) == 0) {
+        return 0;   /* nothing to read; requests come as notifications */
+    }
+
+    if (ble_uuid_cmp(uuid, &s_ans_uuid.u) == 0) {
+        static char buf[600];
+        uint16_t len = 0;
+        if (OS_MBUF_PKTLEN(ctxt->om) > sizeof(buf) ||
+            ble_hs_mbuf_to_flat(ctxt->om, buf, sizeof(buf), &len) != 0) {
+            return BLE_ATT_ERR_INVALID_ATTR_VALUE_LEN;
+        }
+        if (len > 7 && memcmp(buf, "places\n", 7) == 0) {
+            wx_search_phone_result(buf + 7, len - 7);
+        }
+        return 0;
+    }
+
     if (ble_uuid_cmp(uuid, &s_note_uuid.u) == 0) {
         static char buf[512];
         uint16_t len = 0;
@@ -324,6 +356,9 @@ const struct ble_gatt_svc_def ble_wifi_gatt_svcs[] = {
             { .uuid = &s_diag_uuid.u,  .access_cb = access_cb, .flags = F_R },
             { .uuid = &s_wx_uuid.u,    .access_cb = access_cb, .flags = F_W },
             { .uuid = &s_note_uuid.u,  .access_cb = access_cb, .flags = F_W },
+            { .uuid = &s_req_uuid.u,   .access_cb = access_cb, .val_handle = &s_req_handle,
+              .flags = F_R | BLE_GATT_CHR_F_NOTIFY },
+            { .uuid = &s_ans_uuid.u,   .access_cb = access_cb, .flags = F_W },
             { 0 }
         },
     },
@@ -334,4 +369,42 @@ void ble_wifi_init(void)
 {
     s_queue = xQueueCreate(4, sizeof(cmd_t));
     xTaskCreate(worker, "ble_wifi", 4096, NULL, 4, NULL);
+}
+
+/* ---------- Requests to the phone app (phone_link.h) ---------- */
+
+void phone_link_subscribe_event(uint16_t conn_handle, uint16_t attr_handle, bool notify)
+{
+    ESP_LOGD(TAG, "subscribe attr=%u notify=%d (request handle %u)", attr_handle, notify, s_req_handle);
+    if (attr_handle == s_req_handle) {
+        s_link_conn = notify ? conn_handle : BLE_HS_CONN_HANDLE_NONE;
+        ESP_LOGI(TAG, "phone link %s", notify ? "up" : "down");
+    }
+}
+
+void phone_link_disconnected(void)
+{
+    s_link_conn = BLE_HS_CONN_HANDLE_NONE;
+}
+
+bool phone_link_up(void)
+{
+    return s_link_conn != BLE_HS_CONN_HANDLE_NONE;
+}
+
+bool phone_link_request(const char *text)
+{
+    uint16_t conn = s_link_conn;
+    if (conn == BLE_HS_CONN_HANDLE_NONE) {
+        return false;
+    }
+    struct os_mbuf *om = ble_hs_mbuf_from_flat(text, strlen(text));
+    if (!om) {
+        return false;
+    }
+    int rc = ble_gatts_notify_custom(conn, s_req_handle, om);
+    if (rc != 0) {
+        ESP_LOGW(TAG, "phone request failed rc=%d", rc);
+    }
+    return rc == 0;
 }

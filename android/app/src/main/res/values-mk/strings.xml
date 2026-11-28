@@ -46,6 +46,8 @@
     <string name="hidden_ssid">Име на мрежа (SSID)</string>
     <string name="hide">Скриј</string>
     <string name="last_synced">Последно усогласување: %1$s</string>
+    <string name="link_hint">Часовникот може да бара места преку телефонот, веднаш добива пораки и знае каде е телефонот. Троши малку повеќе батерија. Бара пристап до известувања.</string>
+    <string name="link_keep">Остани поврзан со часовникот</string>
     <string name="need_bt_permission">На апликацијата ѝ треба пристап до Bluetooth.</string>
     <string name="net_open">Отворена мрежа</string>
     <string name="net_secured">Заштитено со лозинка</string>

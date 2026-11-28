@@ -46,6 +46,8 @@
     <string name="hidden_ssid">Nazwa sieci (SSID)</string>
     <string name="hide">Ukryj</string>
     <string name="last_synced">Ostatnia synchronizacja: %1$s</string>
+    <string name="link_hint">Zegarek może szukać miejsc przez telefon, dostaje wiadomości od razu i wie, gdzie jest telefon. Zużywa nieco więcej baterii. Wymaga dostępu do powiadomień.</string>
+    <string name="link_keep">Utrzymuj połączenie z zegarkiem</string>
     <string name="need_bt_permission">Aplikacja potrzebuje dostępu do Bluetooth.</string>
     <string name="net_open">Sieć otwarta</string>
     <string name="net_secured">Chroniona hasłem</string>

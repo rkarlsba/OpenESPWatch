@@ -46,6 +46,8 @@
     <string name="hidden_ssid">Enw\'r rhwydwaith (SSID)</string>
     <string name="hide">Cuddio</string>
     <string name="last_synced">Cysonwyd ddiwethaf: %1$s</string>
+    <string name="link_hint">Mae\'r oriawr yn gallu chwilio am leoedd drwy\'r ffôn, cael negeseuon ar unwaith a gwybod ble mae\'r ffôn. Mae\'n defnyddio ychydig mwy o fatri. Angen mynediad at hysbysiadau.</string>
+    <string name="link_keep">Aros mewn cysylltiad â\'r oriawr</string>
     <string name="need_bt_permission">Mae angen mynediad Bluetooth ar yr ap.</string>
     <string name="net_open">Rhwydwaith agored</string>
     <string name="net_secured">Wedi\'i ddiogelu â chyfrinair</string>

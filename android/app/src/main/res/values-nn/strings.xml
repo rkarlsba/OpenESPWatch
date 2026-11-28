@@ -46,6 +46,8 @@
     <string name="hidden_ssid">Nettverksnamn (SSID)</string>
     <string name="hide">Gøym</string>
     <string name="last_synced">Sist synkronisert: %1$s</string>
+    <string name="link_hint">Lèt klokka søkje etter stader via telefonen, gir meldingar med ein gong og fortel klokka kvar telefonen er. Brukar litt meir straum. Krev varseltilgang.</string>
+    <string name="link_keep">Hald kontakt med klokka</string>
     <string name="need_bt_permission">Appen treng tilgang til Bluetooth.</string>
     <string name="net_open">Ope nettverk</string>
     <string name="net_secured">Passordverna</string>

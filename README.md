@@ -15,8 +15,10 @@ companion app and a Web Bluetooth page.
 - Optional Wi-Fi: off, always on, or a short periodic sync (NTP time and
   weather) every few hours. The choice is remembered across reboots.
 - Weather from MET Norway (the data behind yr.no), pushed from the phone or
-  fetched by the watch itself over Wi-Fi. Long press in the Weather app to
-  search for a place on the watch; the choice is shared with the phone.
+  fetched by the watch itself over Wi-Fi. Long press in the Weather app
+  for recent places, the phone's position, or a search that updates as
+  you type (through the phone when it is connected, else over Wi-Fi); the
+  choice is shared with the phone.
 - Apps: Weather, Snake, Debug (live sensor and system readings) and
   Settings.
 - Wrist-raise wake (QMI8658): a glance lights the screen for 4 s unless
@@ -176,6 +178,11 @@ Kotlin + Jetpack Compose, Android 12+, package `no.roraro.watch`.
   diagnostics.
 - Forwards notifications from chosen apps (Signal by default) to the
   watch. Needs notification access (the app asks) and a paired watch.
+- "Stay connected to the watch" (on by default) keeps a low-power link
+  open while the watch is in range: messages arrive at once, the watch can
+  search places through the phone, and it knows where the phone is. The
+  watch takes one connection at a time, so the web page can't connect
+  while this is on.
 - Wi-Fi: scan from the watch, pick a network, password, mode, forget.
 - Weather: phone location or a fixed place (yr.no search).
 
@@ -209,10 +216,12 @@ link.
 | `7a3f0003` | write / read | write starts a scan; read = 1 status byte (0 idle, 1 busy, 2 done, 3 failed) + lines `rssi\topen\tssid` |
 | `7a3f0004` | write | 1 byte: 0 Wi-Fi off, 1 always on, 2 forget network, 3 periodic sync |
 | `7a3f0005` | read | `state\tntp\tssid\tip\tmode` (mode: 0 off, 1 on, 2 periodic) |
-| `7a3f0006` | read / write | settings `key=value` lines: `face`, `palette`, `lang`, `units`, `wx_place` (`lat\|lon\|name`, empty = follow the phone) (no pairing) |
+| `7a3f0006` | read / write | settings `key=value` lines: `face`, `palette`, `lang`, `units`, `wx_place` (`lat\|lon\|name`, empty = follow the phone), `phone_loc` (where the phone is) (no pairing) |
 | `7a3f0007` | read | diagnostics, `key=value` lines (see `main/diag.c`) |
 | `7a3f0008` | write | weather forecast from the phone (see `main/weather.c`) |
 | `7a3f0009` | write | notification `app\tsender\ttext`, UTF-8, ≤ 512 bytes (see `main/notify.c`) |
+| `7a3f000a` | notify | requests from the watch to the app: `search\t<lang>\t<query>`, `weather` (see `main/phone_link.h`) |
+| `7a3f000b` | write | the app's answers: `places\n<query>\n<name>\|<region>\|<lat>\|<lon>…` |
 
 ---
 

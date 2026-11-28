@@ -46,6 +46,8 @@
     <string name="hidden_ssid">Heiti nets (SSID)</string>
     <string name="hide">Fela</string>
     <string name="last_synced">Síðast samstillt: %1$s</string>
+    <string name="link_hint">Leyfir úrinu að leita að stöðum í gegnum símann, skilar skilaboðum strax og segir úrinu hvar síminn er. Notar aðeins meiri rafhlöðu. Krefst aðgangs að tilkynningum.</string>
+    <string name="link_keep">Halda tengingu við úrið</string>
     <string name="need_bt_permission">Appið þarf aðgang að Bluetooth.</string>
     <string name="net_open">Opið net</string>
     <string name="net_secured">Varið með lykilorði</string>

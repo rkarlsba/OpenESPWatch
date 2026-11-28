@@ -31,8 +31,10 @@
 #include "esp_crt_bundle.h"
 #include "esp_http_client.h"
 #include "esp_log.h"
+#include "esp_timer.h"
 
 #include "build_info.h"
+#include "phone_link.h"
 #include "settings.h"
 #include "weather.h"
 #include "wifi_mgr.h"
@@ -463,8 +465,7 @@ static void search_finish_entry(search_ctx_t *s)
 {
     if (s->n == 0) return;
     wx_place_t *pl = &s->places[s->n - 1];
-    snprintf(pl->detail, sizeof(pl->detail), "%s%s%s", s->region,
-             s->region[0] && s->country[0] ? ", " : "", s->country);
+    strlcpy(pl->region, s->region[0] ? s->region : s->country, sizeof(pl->region));
     s->region[0] = s->country[0] = '\0';
 }
 
@@ -516,12 +517,11 @@ static void set_search(wx_search_state_t st, const search_ctx_t *s)
 }
 
 static atomic_bool s_requery = false;
+static const char *search_lang(void);
 
 static void do_search(void)
 {
-    /* yr's search speaks a few languages; names come back localised. */
-    const char *l = settings_lang();
-    const char *lang = strcmp(l, "nb") == 0 || strcmp(l, "nn") == 0 || strcmp(l, "se") == 0 ? l : "en";
+    const char *lang = search_lang();
     char query[sizeof(s_query)];
     taskENTER_CRITICAL(&s_search_mux);
     memcpy(query, s_query, sizeof(query));
@@ -593,12 +593,67 @@ static void search_task(void *arg)
     vTaskDelete(NULL);
 }
 
+static int64_t s_phone_query_us;   /* when the phone was asked; 0 = not */
+
+/* The yr search languages; names come back localised. */
+static const char *search_lang(void)
+{
+    const char *l = settings_lang();
+    return strcmp(l, "nb") == 0 || strcmp(l, "nn") == 0 || strcmp(l, "se") == 0 ? l : "en";
+}
+
+void wx_search_phone_result(const char *payload, size_t len)
+{
+    char buf[600];
+    if (len >= sizeof(buf)) len = sizeof(buf) - 1;
+    memcpy(buf, payload, len);
+    buf[len] = '\0';
+    char *save = NULL;
+    char *q = strtok_r(buf, "\n", &save);
+    search_ctx_t *s = calloc(1, sizeof(*s));
+    if (!q || !s) {
+        free(s);
+        return;
+    }
+    taskENTER_CRITICAL(&s_search_mux);
+    bool current = strcmp(q, s_query) == 0;
+    taskEXIT_CRITICAL(&s_search_mux);
+    if (!current) {
+        free(s);   /* an answer to an older query */
+        return;
+    }
+    for (char *line = strtok_r(NULL, "\n", &save); line && s->n < WX_SEARCH_MAX;
+         line = strtok_r(NULL, "\n", &save)) {
+        char *f[4], *fs = NULL;
+        int k = 0;
+        for (char *x = strtok_r(line, "|", &fs); x && k < 4; x = strtok_r(NULL, "|", &fs)) f[k++] = x;
+        if (k < 4) continue;
+        wx_place_t *pl = &s->places[s->n++];
+        strlcpy(pl->name, f[0], sizeof(pl->name));
+        strlcpy(pl->region, f[1], sizeof(pl->region));
+        pl->lat = strtof(f[2], NULL);
+        pl->lon = strtof(f[3], NULL);
+    }
+    s_phone_query_us = 0;
+    set_search(WX_SEARCH_DONE, s);
+    free(s);
+}
+
 void wx_search_start(const char *query)
 {
     taskENTER_CRITICAL(&s_search_mux);
     strlcpy(s_query, query, sizeof(s_query));
     s_search_state = WX_SEARCH_BUSY;
     taskEXIT_CRITICAL(&s_search_mux);
+    if (phone_link_up()) {
+        char req[96];
+        snprintf(req, sizeof(req), "search\t%s\t%s", search_lang(), query);
+        if (phone_link_request(req)) {
+            s_phone_query_us = esp_timer_get_time();
+            return;
+        }
+    }
+    s_phone_query_us = 0;
     if (atomic_exchange(&s_lingering, true)) {
         /* The previous search still holds the connection: reuse it. */
         atomic_store(&s_requery, true);
@@ -613,6 +668,11 @@ void wx_search_start(const char *query)
 
 wx_search_state_t wx_search_result(wx_place_t *out, int max, int *n)
 {
+    /* The phone went quiet (link dropped, app busy): give up. */
+    if (s_phone_query_us && esp_timer_get_time() - s_phone_query_us > 10 * 1000000LL) {
+        s_phone_query_us = 0;
+        set_search(WX_SEARCH_FAILED, NULL);
+    }
     taskENTER_CRITICAL(&s_search_mux);
     wx_search_state_t st = s_search_state;
     int k = s_nresults < max ? s_nresults : max;
@@ -636,6 +696,9 @@ static void fetch_now_task(void *arg)
 
 void wx_fetch_now(void)
 {
+    if (phone_link_up() && phone_link_request("weather")) {
+        return;   /* the phone fetches and pushes it */
+    }
     if (atomic_load(&s_lingering)) {
         atomic_store(&s_pick, true);
         return;

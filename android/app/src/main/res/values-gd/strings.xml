@@ -46,6 +46,8 @@
     <string name="hidden_ssid">Ainm an lìonraidh (SSID)</string>
     <string name="hide">Falaich</string>
     <string name="last_synced">Co-thìmichte mu dheireadh: %1$s</string>
+    <string name="link_hint">Faodaidh an t-uaireadair àiteachan a lorg tron fhòn, gheibh e teachdaireachdan sa bhad agus bidh fios aige càit a bheil am fòn. Cleachdaidh e beagan a bharrachd bataraidh. Feumaidh e cothrom air brathan.</string>
+    <string name="link_keep">Cùm ceangailte ris an uaireadair</string>
     <string name="need_bt_permission">Feumaidh an aplacaid cothrom air Bluetooth.</string>
     <string name="net_open">Lìonra fosgailte</string>
     <string name="net_secured">Dìonta le facal-faire</string>

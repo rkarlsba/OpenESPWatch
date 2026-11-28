@@ -29,6 +29,10 @@ object WatchProtocol {
     val WEATHER: UUID = watchUuid(8)
     /** Phone notification shown on the watch (see notify.c); needs pairing. */
     val NOTIFICATION: UUID = watchUuid(9)
+    /** Requests from the watch to the app (notify), see phone_link.h. */
+    val PHONE_REQUEST: UUID = watchUuid(10)
+    /** The app's answers to those requests. */
+    val PHONE_ANSWER: UUID = watchUuid(11)
 
     private fun watchUuid(n: Int): UUID =
         UUID.fromString("7a3f%04x-5c1e-4b6e-9d2a-726f7261726f".format(n))

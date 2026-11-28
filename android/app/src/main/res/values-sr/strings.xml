@@ -46,6 +46,8 @@
     <string name="hidden_ssid">Назив мреже (SSID)</string>
     <string name="hide">Сакриј</string>
     <string name="last_synced">Последње усклађивање: %1$s</string>
+    <string name="link_hint">Сат може да тражи места преко телефона, одмах добија поруке и зна где је телефон. Троши мало више батерије. Захтева приступ обавештењима.</string>
+    <string name="link_keep">Остани повезан са сатом</string>
     <string name="need_bt_permission">Апликацији треба приступ Bluetooth-у.</string>
     <string name="net_open">Отворена мрежа</string>
     <string name="net_secured">Заштићено лозинком</string>

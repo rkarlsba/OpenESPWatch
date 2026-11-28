@@ -46,6 +46,11 @@ static atomic_uint s_gen = 0;
 static char s_fix_name[40];
 static float s_fix_lat, s_fix_lon;
 
+/* Phone position, newest from the app; used when the place isn't fixed. */
+static char s_phone_name[40];
+static float s_phone_lat, s_phone_lon;
+static bool s_phone_ok;
+
 /* A forecast within this many degrees counts as the same place. */
 #define SAME_PLACE_DEG 0.05f
 
@@ -139,6 +144,17 @@ void weather_init(void)
             ESP_LOGI(TAG, "fixed place %s", s_fix_name);
         }
     }
+    flen = sizeof(fix) - 1;
+    if (settings_get_blob("wx_phone", fix, &flen)) {
+        fix[flen] = '\0';
+        char *f[3];
+        if (fields(fix, f, 3) == 3) {
+            s_phone_lat = strtof(f[0], NULL);
+            s_phone_lon = strtof(f[1], NULL);
+            strlcpy(s_phone_name, f[2], sizeof(s_phone_name));
+            s_phone_ok = true;
+        }
+    }
     char buf[MAX_PAYLOAD];
     size_t len = sizeof(buf);
     if (settings_get_blob("wx", buf, &len)) {
@@ -192,11 +208,100 @@ bool weather_location(float *lat, float *lon, char *place, size_t len)
         xSemaphoreGive(s_lock);
         return true;
     }
+    if (s_phone_ok) {
+        *lat = s_phone_lat;
+        *lon = s_phone_lon;
+        if (place) strlcpy(place, s_phone_name, len);
+        xSemaphoreGive(s_lock);
+        return true;
+    }
     bool ok = s_wx.has_loc;
     if (ok) {
         *lat = s_wx.lat;
         *lon = s_wx.lon;
         if (place) strlcpy(place, s_wx.place, len);
+    }
+    xSemaphoreGive(s_lock);
+    return ok;
+}
+
+/* Recent places: NVS blob "wx_recent", lines "lat|lon|name|region". */
+/* Static buffers: only the UI (LVGL task) reads and writes recents. */
+static char s_recent_buf[WEATHER_RECENT_MAX * 100 + 1];
+
+int weather_recent(weather_place_t *out, int max)
+{
+    char *buf = s_recent_buf;
+    size_t len = sizeof(s_recent_buf) - 1;
+    if (!settings_get_blob("wx_recent", buf, &len)) {
+        return 0;
+    }
+    buf[len] = '\0';
+    int n = 0;
+    char *save = NULL;
+    for (char *line = strtok_r(buf, "\n", &save); line && n < max; line = strtok_r(NULL, "\n", &save)) {
+        char *f[4];
+        int k = fields(line, f, 4);
+        if (k < 3) continue;
+        weather_place_t *p = &out[n++];
+        p->lat = strtof(f[0], NULL);
+        p->lon = strtof(f[1], NULL);
+        strlcpy(p->name, f[2], sizeof(p->name));
+        strlcpy(p->region, k > 3 ? f[3] : "", sizeof(p->region));
+    }
+    return n;
+}
+
+static void clean(char *s)
+{
+    for (; *s; s++) {
+        if (*s == '|' || *s == '\n') *s = ' ';
+    }
+}
+
+void weather_recent_add(const weather_place_t *p)
+{
+    static weather_place_t old[WEATHER_RECENT_MAX];
+    static char buf[WEATHER_RECENT_MAX * 100 + 1];
+    int n = weather_recent(old, WEATHER_RECENT_MAX);
+    weather_place_t first = *p;
+    clean(first.name);
+    clean(first.region);
+    int len = snprintf(buf, sizeof(buf), "%.4f|%.4f|%s|%s\n", first.lat, first.lon, first.name, first.region);
+    int kept = 1;
+    for (int i = 0; i < n && kept < WEATHER_RECENT_MAX; i++) {
+        if (fabsf(old[i].lat - p->lat) < 0.001f && fabsf(old[i].lon - p->lon) < 0.001f) continue;
+        int k = snprintf(buf + len, sizeof(buf) - len, "%.4f|%.4f|%s|%s\n", old[i].lat, old[i].lon,
+                         old[i].name, old[i].region);
+        if (k < 0 || len + k >= (int)sizeof(buf)) break;
+        len += k;
+        kept++;
+    }
+    settings_set_blob("wx_recent", buf, len);
+}
+
+void weather_set_phone_location(float lat, float lon, const char *name)
+{
+    char blob[64];
+    xSemaphoreTake(s_lock, portMAX_DELAY);
+    s_phone_lat = lat;
+    s_phone_lon = lon;
+    strlcpy(s_phone_name, name ? name : "", sizeof(s_phone_name));
+    clean(s_phone_name);
+    s_phone_ok = true;
+    snprintf(blob, sizeof(blob), "%.4f|%.4f|%s", lat, lon, s_phone_name);
+    xSemaphoreGive(s_lock);
+    settings_set_blob("wx_phone", blob, strlen(blob));
+}
+
+bool weather_phone_location(float *lat, float *lon, char *name, size_t len)
+{
+    xSemaphoreTake(s_lock, portMAX_DELAY);
+    bool ok = s_phone_ok;
+    if (ok) {
+        if (lat) *lat = s_phone_lat;
+        if (lon) *lon = s_phone_lon;
+        if (name) strlcpy(name, s_phone_name, len);
     }
     xSemaphoreGive(s_lock);
     return ok;

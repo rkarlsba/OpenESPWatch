@@ -46,6 +46,8 @@
     <string name="hidden_ssid">Netzwerkname (SSID)</string>
     <string name="hide">Verbergen</string>
     <string name="last_synced">Zuletzt synchronisiert: %1$s</string>
+    <string name="link_hint">Die Uhr kann Orte über das Telefon suchen, erhält Nachrichten sofort und weiß, wo das Telefon ist. Braucht etwas mehr Akku. Benötigt Zugriff auf Benachrichtigungen.</string>
+    <string name="link_keep">Mit der Uhr verbunden bleiben</string>
     <string name="need_bt_permission">Die App benötigt Bluetooth-Zugriff.</string>
     <string name="net_open">Offenes Netzwerk</string>
     <string name="net_secured">Passwortgeschützt</string>

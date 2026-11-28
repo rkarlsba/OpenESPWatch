@@ -46,6 +46,8 @@
     <string name="hidden_ssid">Název sítě (SSID)</string>
     <string name="hide">Skrýt</string>
     <string name="last_synced">Naposledy synchronizováno: %1$s</string>
+    <string name="link_hint">Hodinky mohou hledat místa přes telefon, dostávají zprávy hned a vědí, kde je telefon. Spotřebuje trochu víc baterie. Vyžaduje přístup k oznámením.</string>
+    <string name="link_keep">Zůstat připojen k hodinkám</string>
     <string name="need_bt_permission">Aplikace potřebuje přístup k Bluetooth.</string>
     <string name="net_open">Otevřená síť</string>
     <string name="net_secured">Chráněno heslem</string>

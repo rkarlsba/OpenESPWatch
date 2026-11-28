@@ -46,6 +46,8 @@
     <string name="hidden_ssid">Anv ar rouedad (SSID)</string>
     <string name="hide">Kuzhat</string>
     <string name="last_synced">Kempredet da ziwezhañ: %1$s</string>
+    <string name="link_hint">An horolaj a c\'hall klask lec\'hioù dre ar pellgomzer, resev ar c\'hemennadennoù diouzhtu ha gouzout pelec\'h emañ ar pellgomzer. Implijout a ra un tamm muioc\'h a dredan. Ezhomm en deus moned d\'ar c\'hemennoù.</string>
+    <string name="link_keep">Chom kevreet ouzh an horolaj</string>
     <string name="need_bt_permission">Ezhomm en deus an arload eus moned Bluetooth.</string>
     <string name="net_open">Rouedad digor</string>
     <string name="net_secured">Gwarezet gant ur ger-tremen</string>

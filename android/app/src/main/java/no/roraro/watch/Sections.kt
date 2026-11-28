@@ -213,6 +213,12 @@ fun NotificationsSection(ctx: Context) {
         Switch(enabled, { enabled = it; NotificationRelay.setEnabled(ctx, it) })
     }
     Text(stringResource(R.string.notify_hint), style = MaterialTheme.typography.bodySmall)
+    var linked by remember { mutableStateOf(NotificationRelay.keepLinked(ctx)) }
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Text(stringResource(R.string.link_keep), Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
+        Switch(linked, { linked = it; NotificationRelay.setKeepLinked(ctx, it) })
+    }
+    Text(stringResource(R.string.link_hint), style = MaterialTheme.typography.bodySmall)
     if (!enabled) return
     if (!access) {
         Text(stringResource(R.string.notify_need_access), style = MaterialTheme.typography.bodyMedium)

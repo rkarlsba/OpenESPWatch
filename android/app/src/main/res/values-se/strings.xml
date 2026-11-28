@@ -46,6 +46,8 @@
     <string name="hidden_ssid">Fierpmádatnamma (SSID)</string>
     <string name="hide">Čiega</string>
     <string name="last_synced">Maŋimuštá ovttastuvvon: %1$s</string>
+    <string name="link_hint">Diibmu sáhttá ohcat báikkiid telefovnna bokte, oažžu dieđuid dalán ja diehtá gos telefovdna lea. Geavaha veaháš eanet bátteriija. Dárbbaša beassama dieđáhusaide.</string>
+    <string name="link_keep">Bisut oktavuođas diimmuin</string>
     <string name="need_bt_permission">Prográmma dárbbaša Bluetooth-beassama.</string>
     <string name="net_open">Rabas fierpmádat</string>
     <string name="net_secured">Suddjejuvvon beassansániin</string>

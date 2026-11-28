@@ -46,6 +46,8 @@
     <string name="hidden_ssid">Hálózatnév (SSID)</string>
     <string name="hide">Elrejtés</string>
     <string name="last_synced">Utolsó szinkron: %1$s</string>
+    <string name="link_hint">Az óra a telefonon keresztül kereshet helyeket, azonnal megkapja az üzeneteket, és tudja, hol a telefon. Kicsit több akkumulátort használ. Értesítés-hozzáférés kell hozzá.</string>
+    <string name="link_keep">Kapcsolat fenntartása az órával</string>
     <string name="need_bt_permission">Az appnak Bluetooth-hozzáférés kell.</string>
     <string name="net_open">Nyílt hálózat</string>
     <string name="net_secured">Jelszóval védett</string>

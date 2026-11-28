@@ -46,6 +46,8 @@
     <string name="hidden_ssid">Nätverksnamn (SSID)</string>
     <string name="hide">Dölj</string>
     <string name="last_synced">Senast synkad: %1$s</string>
+    <string name="link_hint">Låter klockan söka platser via telefonen, ger meddelanden direkt och berättar för klockan var telefonen är. Drar lite mer batteri. Kräver aviseringsåtkomst.</string>
+    <string name="link_keep">Håll kontakt med klockan</string>
     <string name="need_bt_permission">Appen behöver Bluetooth-åtkomst.</string>
     <string name="net_open">Öppet nätverk</string>
     <string name="net_secured">Lösenordsskyddat</string>

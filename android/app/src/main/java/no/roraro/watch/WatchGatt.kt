@@ -34,6 +34,10 @@ class WatchGatt private constructor() : BluetoothGattCallback(), Closeable {
 
     private lateinit var gatt: BluetoothGatt
     private val ready = CompletableDeferred<Unit>()
+    /** Completes when the link drops. */
+    val disconnected = CompletableDeferred<Unit>()
+    /** Called (on a binder thread) for every notification from the watch. */
+    @Volatile var onNotify: ((UUID, ByteArray) -> Unit)? = null
     private val mutex = Mutex()
     @Volatile private var pending: CompletableDeferred<ByteArray>? = null
 
@@ -41,11 +45,15 @@ class WatchGatt private constructor() : BluetoothGattCallback(), Closeable {
         private const val CONNECT_TIMEOUT_MS = 20_000L
         private const val OP_TIMEOUT_MS = 60_000L
 
-        suspend fun connect(context: Context, device: BluetoothDevice): WatchGatt {
+        /**
+         * Connects to the watch. With [background] the system connects
+         * whenever the watch is in range (no timeout), for a long-lived link.
+         */
+        suspend fun connect(context: Context, device: BluetoothDevice, background: Boolean = false): WatchGatt {
             val w = WatchGatt()
-            w.gatt = device.connectGatt(context, false, w, BluetoothDevice.TRANSPORT_LE)
+            w.gatt = device.connectGatt(context, background, w, BluetoothDevice.TRANSPORT_LE)
             try {
-                withTimeout(CONNECT_TIMEOUT_MS) { w.ready.await() }
+                if (background) w.ready.await() else withTimeout(CONNECT_TIMEOUT_MS) { w.ready.await() }
             } catch (e: Exception) {
                 w.close()
                 throw e
@@ -63,6 +71,7 @@ class WatchGatt private constructor() : BluetoothGattCallback(), Closeable {
             val err = WatchException(R.string.error_disconnected, status)
             ready.completeExceptionally(err)
             pending?.completeExceptionally(err)
+            disconnected.complete(Unit)
             g.close()
         }
     }
@@ -97,6 +106,19 @@ class WatchGatt private constructor() : BluetoothGattCallback(), Closeable {
 
     override fun onCharacteristicWrite(g: BluetoothGatt, c: BluetoothGattCharacteristic, status: Int) =
         finish(status, ByteArray(0))
+
+    override fun onDescriptorWrite(g: BluetoothGatt, d: android.bluetooth.BluetoothGattDescriptor, status: Int) =
+        finish(status, ByteArray(0))
+
+    override fun onCharacteristicChanged(g: BluetoothGatt, c: BluetoothGattCharacteristic, value: ByteArray) {
+        onNotify?.invoke(c.uuid, value)
+    }
+
+    @Deprecated("Used on API 31-32")
+    @Suppress("DEPRECATION")
+    override fun onCharacteristicChanged(g: BluetoothGatt, c: BluetoothGattCharacteristic) {
+        if (Build.VERSION.SDK_INT < 33) onNotify?.invoke(c.uuid, c.value ?: ByteArray(0))
+    }
 
     private fun finish(status: Int, value: ByteArray) {
         val p = pending ?: return
@@ -139,9 +161,33 @@ class WatchGatt private constructor() : BluetoothGattCallback(), Closeable {
         }
     }
 
+    /** Turns on notifications for a characteristic (writes its CCCD). */
+    @Suppress("DEPRECATION")
+    suspend fun subscribe(service: UUID, chr: UUID) {
+        val c = characteristic(service, chr)
+        gatt.setCharacteristicNotification(c, true)
+        val cccd = c.getDescriptor(UUID.fromString("00002902-0000-1000-8000-00805f9b34fb"))
+            ?: throw WatchException(R.string.error_missing_characteristic, chr.toString())
+        val v = android.bluetooth.BluetoothGattDescriptor.ENABLE_NOTIFICATION_VALUE
+        op {
+            if (Build.VERSION.SDK_INT >= 33) {
+                gatt.writeDescriptor(cccd, v) == BluetoothStatusCodes.SUCCESS
+            } else {
+                cccd.value = v
+                gatt.writeDescriptor(cccd)
+            }
+        }
+    }
+
+    /** Asks for a slow connection interval: cheap for a link kept open. */
+    fun lowPower() {
+        runCatching { gatt.requestConnectionPriority(BluetoothGatt.CONNECTION_PRIORITY_LOW_POWER) }
+    }
+
     override fun close() {
         runCatching { gatt.disconnect() }
         runCatching { gatt.close() }
+        disconnected.complete(Unit)
     }
 
     // --- Watch operations ---
@@ -208,6 +254,7 @@ class WatchGatt private constructor() : BluetoothGattCallback(), Closeable {
                 refetch = true
             }
         }
+        if (s?.hasWxPlace == true) writePhoneLocation(ctx)
         val f = Weather.forecast(ctx, refetch) ?: return null
         writeWeather(f.payload)
         return f
@@ -216,6 +263,15 @@ class WatchGatt private constructor() : BluetoothGattCallback(), Closeable {
     private fun samePlace(a: Weather.Place?, b: Weather.Place?) =
         if (a == null || b == null) a == b
         else abs(a.lat - b.lat) < 0.01 && abs(a.lon - b.lon) < 0.01
+
+    /** Tells the watch where the phone is, for "use the phone's position". */
+    suspend fun writePhoneLocation(ctx: Context) {
+        val loc = Weather.location(ctx) ?: return
+        val name = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { Weather.placeName(ctx, loc) }
+        runCatching {
+            writeSetting("phone_loc", WatchProtocol.placeSetting(Weather.Place(name, "", loc.latitude, loc.longitude)))
+        }
+    }
 
     suspend fun writeNotification(payload: ByteArray) =
         write(WatchProtocol.WIFI_SERVICE, WatchProtocol.NOTIFICATION, payload)

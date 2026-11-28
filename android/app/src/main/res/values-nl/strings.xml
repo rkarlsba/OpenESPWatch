@@ -46,6 +46,8 @@
     <string name="hidden_ssid">Netwerknaam (SSID)</string>
     <string name="hide">Verbergen</string>
     <string name="last_synced">Laatst gesynchroniseerd: %1$s</string>
+    <string name="link_hint">Het horloge kan plaatsen zoeken via de telefoon, krijgt berichten meteen en weet waar de telefoon is. Kost iets meer batterij. Vereist toegang tot meldingen.</string>
+    <string name="link_keep">Verbonden blijven met het horloge</string>
     <string name="need_bt_permission">De app heeft Bluetooth-toegang nodig.</string>
     <string name="net_open">Open netwerk</string>
     <string name="net_secured">Beveiligd met wachtwoord</string>

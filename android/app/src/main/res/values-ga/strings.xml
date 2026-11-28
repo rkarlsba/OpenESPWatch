@@ -46,6 +46,8 @@
     <string name="hidden_ssid">Ainm an líonra (SSID)</string>
     <string name="hide">Folaigh</string>
     <string name="last_synced">Sioncronaithe go deireanach: %1$s</string>
+    <string name="link_hint">Is féidir leis an gclog áiteanna a chuardach tríd an nguthán, faigheann sé teachtaireachtaí láithreach agus tá a fhios aige cá bhfuil an guthán. Úsáideann sé beagán níos mó ceallra. Teastaíonn rochtain ar fhógraí.</string>
+    <string name="link_keep">Fan ceangailte leis an gclog</string>
     <string name="need_bt_permission">Teastaíonn rochtain Bluetooth ón aip.</string>
     <string name="net_open">Líonra oscailte</string>
     <string name="net_secured">Cosanta le pasfhocal</string>

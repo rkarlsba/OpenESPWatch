@@ -46,6 +46,8 @@
     <string name="hidden_ssid">Netwark name (SSID)</string>
     <string name="hide">Hide</string>
     <string name="last_synced">Last synced: %1$s</string>
+    <string name="link_hint">Lets the watch sairch places throu the phone, gets messages tae it richt awa an tells it whaur the phone is. Uises a wee bit mair battery. Needs notification access.</string>
+    <string name="link_keep">Bide connectit tae the watch</string>
     <string name="need_bt_permission">The app needs Bluetooth access.</string>
     <string name="net_open">Open netwark</string>
     <string name="net_secured">Passwird protectit</string>

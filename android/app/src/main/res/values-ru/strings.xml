@@ -46,6 +46,8 @@
     <string name="hidden_ssid">Имя сети (SSID)</string>
     <string name="hide">Скрыть</string>
     <string name="last_synced">Последняя синхронизация: %1$s</string>
+    <string name="link_hint">Часы могут искать места через телефон, сразу получают сообщения и знают, где телефон. Расходует чуть больше заряда. Нужен доступ к уведомлениям.</string>
+    <string name="link_keep">Оставаться на связи с часами</string>
     <string name="need_bt_permission">Приложению нужен доступ к Bluetooth.</string>
     <string name="net_open">Открытая сеть</string>
     <string name="net_secured">Защищена паролем</string>

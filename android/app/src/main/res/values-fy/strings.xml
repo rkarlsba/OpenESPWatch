@@ -46,6 +46,8 @@
     <string name="hidden_ssid">Netwurknamme (SSID)</string>
     <string name="hide">Ferbergje</string>
     <string name="last_synced">Lêst syngronisearre: %1$s</string>
+    <string name="link_hint">It horloazje kin plakken sykje fia de tillefoan, kriget berjochten fuortendaliks en wit wêr\'t de tillefoan is. Brûkt wat mear batterij. Hat tagong ta meldingen nedich.</string>
+    <string name="link_keep">Ferbûn bliuwe mei it horloazje</string>
     <string name="need_bt_permission">De app hat Bluetooth-tagong nedich.</string>
     <string name="net_open">Iepen netwurk</string>
     <string name="net_secured">Beskerme mei wachtwurd</string>

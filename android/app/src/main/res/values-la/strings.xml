@@ -46,6 +46,8 @@
     <string name="hidden_ssid">Nomen retis (SSID)</string>
     <string name="hide">Cela</string>
     <string name="last_synced">Ultimo congruit: %1$s</string>
+    <string name="link_hint">Horologium per telephonum loca quaerere potest, nuntios statim accipit et scit ubi telephonum sit. Paulo plus pilae consumit. Aditum ad nuntios requirit.</string>
+    <string name="link_keep">Coniunctum cum horologio mane</string>
     <string name="need_bt_permission">Applicatio aditum Bluetooth requirit.</string>
     <string name="net_open">Rete apertum</string>
     <string name="net_secured">Tessera munitum</string>

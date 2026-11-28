@@ -46,6 +46,8 @@
     <string name="hidden_ssid">Nome rete (SSID)</string>
     <string name="hide">Nascondi</string>
     <string name="last_synced">Ultima sincronizzazione: %1$s</string>
+    <string name="link_hint">L\'orologio può cercare luoghi tramite il telefono, riceve subito i messaggi e sa dove si trova il telefono. Consuma un po\' più di batteria. Richiede l\'accesso alle notifiche.</string>
+    <string name="link_keep">Resta connesso all\'orologio</string>
     <string name="need_bt_permission">L\'app ha bisogno dell\'accesso Bluetooth.</string>
     <string name="net_open">Rete aperta</string>
     <string name="net_secured">Protetta da password</string>

@@ -46,6 +46,8 @@
     <string name="hidden_ssid">Retnomo (SSID)</string>
     <string name="hide">Kaŝi</string>
     <string name="last_synced">Laste sinkronigita: %1$s</string>
+    <string name="link_hint">La horloĝo povas serĉi lokojn per la telefono, ricevas mesaĝojn tuj kaj scias, kie estas la telefono. Uzas iom pli da baterio. Bezonas aliron al sciigoj.</string>
+    <string name="link_keep">Resti konektita al la horloĝo</string>
     <string name="need_bt_permission">La aplikaĵo bezonas Bluetooth-aliron.</string>
     <string name="net_open">Malfermita reto</string>
     <string name="net_secured">Protektita per pasvorto</string>

@@ -15,11 +15,22 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
+import kotlinx.coroutines.cancelChildren
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.first
 
 /**
  * Forwards notifications from the chosen apps (Signal by default) to the
- * watch over the paired BLE link. The connection stays open for a little
- * while after the last message so a burst goes out quickly.
+ * watch over the paired BLE link.
+ *
+ * Unless turned off ("keep connected"), the service also holds a
+ * low-power connection to the watch whenever it is in range and answers
+ * its requests (phone_link.h in the firmware): place searches through the
+ * phone's internet, and fresh forecasts. It also keeps the watch told
+ * where the phone is. Without that link, each message opens a connection
+ * of its own, kept for a little while so a burst goes out quickly.
  */
 class NotificationRelay : NotificationListenerService() {
 
@@ -51,10 +62,100 @@ class NotificationRelay : NotificationListenerService() {
 
         fun setApps(ctx: Context, v: Set<String>) =
             ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putStringSet("apps", v).apply()
+
+        /** Keep a connection to the watch open (process-wide, watched by the service). */
+        val keepLinked = MutableStateFlow<Boolean?>(null)
+
+        fun keepLinked(ctx: Context): Boolean =
+            keepLinked.value ?: ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean("keep_link", true)
+                .also { keepLinked.value = it }
+
+        fun setKeepLinked(ctx: Context, v: Boolean) {
+            ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putBoolean("keep_link", v).apply()
+            keepLinked.value = v
+        }
+
+        /** The open link, if any; other code may write over it. */
+        @Volatile var link: WatchGatt? = null
+            private set
+
+        private const val ANSWER_MAX = 600
+        private const val REFRESH_MS = 30 * 60 * 1000L
     }
 
     override fun onListenerConnected() {
+        Log.i(TAG, "listener connected")
         scope.launch { sender() }
+        scope.launch { holdLink() }
+    }
+
+    /** Keeps the watch connected while allowed; reconnects when it comes back. */
+    private suspend fun holdLink() {
+        while (true) {
+            keepLinked(this)
+            keepLinked.first { it == true }
+            val device = WatchStore.device(this)
+            if (device == null || !WatchStore.hasBtPermission(this)) {
+                delay(60_000)
+                continue
+            }
+            var g: WatchGatt? = null
+            try {
+                Log.i(TAG, "waiting for the watch")
+                val gatt = WatchGatt.connect(this, device, background = true)
+                g = gatt
+                Log.i(TAG, "linked")
+                link = gatt
+                val requests = Channel<String>(capacity = 8)
+                gatt.onNotify = { uuid, v -> if (uuid == WatchProtocol.PHONE_REQUEST) requests.trySend(String(v, Charsets.UTF_8)) }
+                coroutineScope {
+                    launch { keepLinked.first { it == false }; gatt.close() }
+                    launch { gatt.disconnected.await(); requests.close() }
+                    gatt.lowPower()
+                    runCatching { gatt.subscribe(WatchProtocol.WIFI_SERVICE, WatchProtocol.PHONE_REQUEST) }
+                        .onFailure { Log.w(TAG, "watch firmware has no request channel", it) }
+                    runCatching { gatt.pushWeather(this@NotificationRelay) }
+                    val refresh = launch {
+                        while (true) {
+                            delay(REFRESH_MS)
+                            runCatching { gatt.pushWeather(this@NotificationRelay) }
+                        }
+                    }
+                    for (r in requests) runCatching { answer(gatt, r) }.onFailure { Log.w(TAG, "request $r failed", it) }
+                    refresh.cancel()
+                    coroutineContext.cancelChildren()
+                }
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.w(TAG, "link failed", e)
+            } finally {
+                // Also when cancelled, or the old client keeps the link busy.
+                g?.close()
+                link = null
+                Log.i(TAG, "link closed")
+            }
+            delay(5_000)
+        }
+    }
+
+    private suspend fun answer(g: WatchGatt, request: String) {
+        val p = request.split('\t')
+        when (p[0]) {
+            "search" -> if (p.size >= 3) {
+                val query = p[2]
+                val places = Weather.searchPlaces(query, p[1].ifBlank { null })
+                val sb = StringBuilder("places\n").append(query).append('\n')
+                for (pl in places.take(8)) {
+                    val line = "%s|%s|%.4f|%.4f\n".format(java.util.Locale.ROOT,
+                        pl.name.replace('|', ' '), pl.region.replace('|', ' '), pl.lat, pl.lon)
+                    if ((sb.toString() + line).toByteArray(Charsets.UTF_8).size > ANSWER_MAX) break
+                    sb.append(line)
+                }
+                g.write(WatchProtocol.WIFI_SERVICE, WatchProtocol.PHONE_ANSWER, sb.toString().toByteArray(Charsets.UTF_8))
+            }
+            "weather" -> g.pushWeather(this, force = true)
+        }
     }
 
     override fun onNotificationPosted(sbn: StatusBarNotification) {
@@ -91,6 +192,9 @@ class NotificationRelay : NotificationListenerService() {
     private suspend fun sender() {
         while (true) {
             val first = queue.receive()
+            // Over the open link; on failure fall through to a connection of our own.
+            val open = link
+            if (open != null && runCatching { open.writeNotification(first) }.isSuccess) continue
             val device = WatchStore.device(this) ?: continue
             if (!WatchStore.hasBtPermission(this)) continue
             try {

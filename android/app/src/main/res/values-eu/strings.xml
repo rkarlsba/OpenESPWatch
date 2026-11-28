@@ -46,6 +46,8 @@
     <string name="hidden_ssid">Sarearen izena (SSID)</string>
     <string name="hide">Ezkutatu</string>
     <string name="last_synced">Azken sinkronizazioa: %1$s</string>
+    <string name="link_hint">Erlojuak telefonoaren bidez bila ditzake lekuak, mezuak berehala jasotzen ditu eta badaki non dagoen telefonoa. Bateria pixka bat gehiago erabiltzen du. Jakinarazpenetarako sarbidea behar du.</string>
+    <string name="link_keep">Mantendu erlojuarekin konektatuta</string>
     <string name="need_bt_permission">Aplikazioak Bluetooth sarbidea behar du.</string>
     <string name="net_open">Sare irekia</string>
     <string name="net_secured">Pasahitzez babestua</string>

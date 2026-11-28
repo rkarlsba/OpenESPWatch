@@ -46,6 +46,8 @@
     <string name="hidden_ssid">Verkon nimi (SSID)</string>
     <string name="hide">Piilota</string>
     <string name="last_synced">Viimeksi synkronoitu: %1$s</string>
+    <string name="link_hint">Kello voi hakea paikkoja puhelimen kautta, saa viestit heti ja tietää, missä puhelin on. Kuluttaa hieman enemmän akkua. Vaatii ilmoitusten käyttöoikeuden.</string>
+    <string name="link_keep">Pidä yhteys kelloon</string>
     <string name="need_bt_permission">Sovellus tarvitsee Bluetooth-käyttöoikeuden.</string>
     <string name="net_open">Avoin verkko</string>
     <string name="net_secured">Salasanasuojattu</string>

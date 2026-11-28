@@ -46,6 +46,8 @@
     <string name="hidden_ssid">Ime omrežja (SSID)</string>
     <string name="hide">Skrij</string>
     <string name="last_synced">Zadnja uskladitev: %1$s</string>
+    <string name="link_hint">Ura lahko išče kraje prek telefona, sporočila dobi takoj in ve, kje je telefon. Porabi malo več baterije. Potrebuje dostop do obvestil.</string>
+    <string name="link_keep">Ostani povezan z uro</string>
     <string name="need_bt_permission">Aplikacija potrebuje dostop do Bluetootha.</string>
     <string name="net_open">Odprto omrežje</string>
     <string name="net_secured">Zaščiteno z geslom</string>

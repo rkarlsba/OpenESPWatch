@@ -46,6 +46,8 @@
     <string name="hidden_ssid">Anav la recako (SSID)</string>
     <string name="hide">Garav</string>
     <string name="last_synced">Palutno lačharipe: %1$s</string>
+    <string name="link_hint">E ora šaj te rodel thana pa o telefono, lel e vestura sigo thaj džanel kaj si o telefono. Labarel cikno maj but baterija. Mangel drom ka vestura.</string>
+    <string name="link_keep">Ačh phandlo la orasa</string>
     <string name="need_bt_permission">E aplikacija mangel Bluetooth drom.</string>
     <string name="net_open">Phundrardi reca</string>
     <string name="net_secured">Arakhli šifrasa</string>

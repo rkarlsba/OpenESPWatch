@@ -26,9 +26,14 @@ number is bumped automatically by every firmware build (see `README.md`).
   Esperanto, with flags. Three-letter codes (`sco`, `rmy`) use Android's
   `values-b+xxx` folders; Scots, Scottish Gaelic and Welsh default to
   British units.
-- Weather place search on the watch: long press in the Weather app, type
-  a name, pick from yr.no's place search (over Wi-Fi, joined for a moment
-  if off). The place is fixed on the watch and shared with the phone app
+- Weather place search on the watch: long press in the Weather app shows
+  the phone's position and recent places; typing searches yr.no's places
+  as you go, through the phone app when it is connected (new request
+  channel `7a3f000a`/`000b`), else over Wi-Fi (joined for a moment if
+  off). Rows are short: name · region.
+- Android: "Stay connected to the watch" keeps a low-power link open from
+  the notification service, answers the watch's requests and tells it the
+  phone's position (`phone_loc` setting). The place is fixed on the watch and shared with the phone app
   through the `wx_place` setting; the last choice on either side wins.
 - The watch returns to the face whenever the screen turns off.
 - Glance mode: a wrist raise lights the screen for 4 s

@@ -58,6 +58,22 @@ void weather_get(weather_t *out);
 /* Position of the last forecast (from the phone or IP lookup). */
 bool weather_location(float *lat, float *lon, char *place, size_t len);
 
+/* A place: name plus the region (or country) to tell namesakes apart. */
+typedef struct {
+    char name[40];
+    char region[40];
+    float lat, lon;
+} weather_place_t;
+
+/* Places picked before, newest first; returns the count. */
+#define WEATHER_RECENT_MAX 8
+int weather_recent(weather_place_t *out, int max);
+void weather_recent_add(const weather_place_t *p);
+
+/* The phone's last position (sent by the app as "phone_loc"). */
+void weather_set_phone_location(float lat, float lon, const char *name);
+bool weather_phone_location(float *lat, float *lon, char *name, size_t len);
+
 /* Place fixed on the watch, if any (false = follows the phone). */
 bool weather_fixed_place(char *name, size_t len, float *lat, float *lon);
 

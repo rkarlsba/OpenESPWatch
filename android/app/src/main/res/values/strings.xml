@@ -48,6 +48,8 @@
     <string name="hidden_ssid">Network name (SSID)</string>
     <string name="hide">Hide</string>
     <string name="last_synced">Last synced: %1$s</string>
+    <string name="link_hint">Lets the watch search places through the phone, gets messages to it at once and tells it where the phone is. Uses a little more battery. Needs notification access.</string>
+    <string name="link_keep">Stay connected to the watch</string>
     <string name="need_bt_permission">The app needs Bluetooth access.</string>
     <string name="net_open">Open network</string>
     <string name="net_secured">Password protected</string>

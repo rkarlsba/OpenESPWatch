@@ -46,6 +46,8 @@
     <string name="hidden_ssid">Nettverksnavn (SSID)</string>
     <string name="hide">Skjul</string>
     <string name="last_synced">Sist synket: %1$s</string>
+    <string name="link_hint">Lar klokka søke etter steder via telefonen, gir meldinger med en gang og forteller klokka hvor telefonen er. Bruker litt mer strøm. Krever varseltilgang.</string>
+    <string name="link_keep">Hold kontakt med klokka</string>
     <string name="need_bt_permission">Appen trenger Bluetooth-tilgang.</string>
     <string name="net_open">Åpent nettverk</string>
     <string name="net_secured">Passordbeskyttet</string>

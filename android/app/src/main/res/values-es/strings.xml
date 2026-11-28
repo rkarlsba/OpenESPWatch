@@ -46,6 +46,8 @@
     <string name="hidden_ssid">Nombre de red (SSID)</string>
     <string name="hide">Ocultar</string>
     <string name="last_synced">Última sincronización: %1$s</string>
+    <string name="link_hint">El reloj puede buscar lugares a través del móvil, recibe los mensajes al momento y sabe dónde está el móvil. Gasta algo más de batería. Requiere acceso a las notificaciones.</string>
+    <string name="link_keep">Mantener conexión con el reloj</string>
     <string name="need_bt_permission">La app necesita acceso a Bluetooth.</string>
     <string name="net_open">Red abierta</string>
     <string name="net_secured">Protegida con contraseña</string>

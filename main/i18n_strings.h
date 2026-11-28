@@ -85,7 +85,6 @@ typedef enum {
     S_WX_SOURCE,
     S_WX_TODAY,
     S_WX_HOLD_PLACE,
-    S_WX_SEARCH_TITLE,
     S_WX_SEARCH_PH,
     S_WX_SEARCHING,
     S_WX_NO_PLACES,
