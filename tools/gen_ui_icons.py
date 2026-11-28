@@ -177,6 +177,101 @@ def latvia(d, sx, sy):
     d.rectangle([0, 0.8 * sy, 3 * sx, 1.2 * sy], fill=WHITE)
 
 
+def saltire(d, sx, sy):
+    """Scotland (Scots and Scottish Gaelic)."""
+    d.rectangle([0, 0, 3 * sx, 2 * sy], fill=(0, 94, 184))
+    w = int(0.35 * sy)
+    d.line([(0, 0), (3 * sx, 2 * sy)], fill=WHITE, width=w)
+    d.line([(0, 2 * sy), (3 * sx, 0)], fill=WHITE, width=w)
+
+
+def star(d, cx, cy, r, fill):
+    import math
+    pts = []
+    for i in range(10):
+        a = math.radians(-90 + i * 36)
+        rr = r if i % 2 == 0 else r * 0.4
+        pts.append((cx + rr * math.cos(a), cy + rr * math.sin(a)))
+    d.polygon(pts, fill=fill)
+
+
+def romani(d, sx, sy):
+    import math
+    d.rectangle([0, 0, 3 * sx, sy], fill=(0, 102, 204))
+    d.rectangle([0, sy, 3 * sx, 2 * sy], fill=(0, 153, 51))
+    red, cx, cy, r = (230, 0, 0), 1.5 * sx, sy, 0.6 * sy
+    w = max(1, int(0.09 * sy))
+    d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=red, width=w)
+    for i in range(16):
+        a = math.radians(i * 22.5)
+        d.line([(cx, cy), (cx + r * math.cos(a), cy + r * math.sin(a))], fill=red, width=max(1, w // 2))
+
+
+def wales(d, sx, sy):
+    d.rectangle([0, 0, 3 * sx, sy], fill=WHITE)
+    d.rectangle([0, sy, 3 * sx, 2 * sy], fill=(0, 177, 64))
+    red = (212, 33, 61)
+    # A stylised dragon: body, neck and head, raised wing, tail.
+    d.ellipse([1.0 * sx, 0.85 * sy, 2.0 * sx, 1.35 * sy], fill=red)
+    d.polygon([(1.9 * sx, 1.0 * sy), (2.25 * sx, 0.45 * sy), (2.5 * sx, 0.5 * sy), (2.1 * sx, 1.1 * sy)], fill=red)
+    d.polygon([(1.3 * sx, 0.9 * sy), (1.5 * sx, 0.3 * sy), (1.75 * sx, 0.9 * sy)], fill=red)
+    d.polygon([(1.05 * sx, 1.1 * sy), (0.55 * sx, 0.8 * sy), (0.6 * sx, 1.0 * sy), (1.0 * sx, 1.3 * sy)], fill=red)
+    d.rectangle([1.2 * sx, 1.3 * sy, 1.3 * sx, 1.6 * sy], fill=red)
+    d.rectangle([1.7 * sx, 1.3 * sy, 1.8 * sx, 1.6 * sy], fill=red)
+
+
+def brittany(d, sx, sy):
+    for i in range(9):
+        y0, y1 = i * 2 / 9 * sy, (i + 1) * 2 / 9 * sy
+        d.rectangle([0, y0, 3 * sx, y1], fill=(0, 0, 0) if i % 2 == 0 else WHITE)
+    d.rectangle([0, 0, 1.3 * sx, 10 / 9 * sy], fill=WHITE)
+    for r in range(3):
+        for c in range(3):
+            x, y = (0.25 + c * 0.4) * sx, (0.2 + r * 0.33) * sy
+            d.polygon([(x, y - 0.1 * sy), (x + 0.07 * sx, y + 0.08 * sy), (x - 0.07 * sx, y + 0.08 * sy)], fill=(0, 0, 0))
+
+
+def albania(d, sx, sy):
+    d.rectangle([0, 0, 3 * sx, 2 * sy], fill=(228, 30, 32))
+    k = (0, 0, 0)
+    cx, cy = 1.5 * sx, sy
+    d.ellipse([cx - 0.18 * sx, cy - 0.35 * sy, cx + 0.18 * sx, cy + 0.45 * sy], fill=k)
+    for sgn in (-1, 1):
+        d.polygon([(cx, cy - 0.2 * sy), (cx + sgn * 0.85 * sx, cy - 0.65 * sy),
+                   (cx + sgn * 0.75 * sx, cy + 0.05 * sy), (cx, cy + 0.2 * sy)], fill=k)
+        d.ellipse([cx + sgn * 0.22 * sx - 0.12 * sx, cy - 0.75 * sy, cx + sgn * 0.22 * sx + 0.12 * sx,
+                   cy - 0.5 * sy], fill=k)
+    d.polygon([(cx - 0.25 * sx, cy + 0.4 * sy), (cx + 0.25 * sx, cy + 0.4 * sy), (cx, cy + 0.8 * sy)], fill=k)
+
+
+def frisian(d, sx, sy):
+    blue, red = (0, 88, 168), (220, 30, 40)
+    d.rectangle([0, 0, 3 * sx, 2 * sy], fill=WHITE)
+    for i in (0, 2, 4, 6):
+        a, b = i * 3 / 7, (i + 1) * 3 / 7
+        d.polygon([(a * sx, 0), (b * sx, 0), ((b - 1.2) * sx, 2 * sy), ((a - 1.2) * sx, 2 * sy)], fill=blue)
+    for x, y in ((0.9, 0.5), (1.75, 0.5), (1.3, 1.45), (2.2, 1.45)):
+        d.ellipse([(x - 0.1) * sx, (y - 0.12) * sy, (x + 0.1) * sx, (y + 0.12) * sy], fill=red)
+
+
+def sami(d, sx, sy):
+    red, blue, green, yellow = (213, 43, 30), (0, 56, 168), (0, 122, 61), (255, 206, 0)
+    d.rectangle([0, 0, 1.25 * sx, 2 * sy], fill=red)
+    d.rectangle([1.25 * sx, 0, 1.45 * sx, 2 * sy], fill=green)
+    d.rectangle([1.45 * sx, 0, 1.65 * sx, 2 * sy], fill=yellow)
+    d.rectangle([1.65 * sx, 0, 3 * sx, 2 * sy], fill=blue)
+    cx, cy, r, w = 1.45 * sx, sy, 0.6 * sy, max(1, int(0.12 * sy))
+    d.arc([cx - r, cy - r, cx + r, cy + r], 90, 270, fill=blue, width=w)
+    d.arc([cx - r, cy - r, cx + r, cy + r], 270, 90, fill=red, width=w)
+
+
+def esperanto(d, sx, sy):
+    green = (0, 153, 0)
+    d.rectangle([0, 0, 3 * sx, 2 * sy], fill=green)
+    d.rectangle([0, 0, sy, sy], fill=WHITE)
+    star(d, 0.5 * sy, 0.52 * sy, 0.38 * sy, green)
+
+
 TRI_SK = stripes([WHITE, (11, 78, 162), (238, 28, 37)])
 TRI_SI = stripes([WHITE, (0, 93, 164), (237, 28, 36)])
 TRI_HR = stripes([(255, 0, 0), WHITE, (23, 23, 150)])
@@ -213,6 +308,17 @@ FLAGS = {
     "uk": stripes([(0, 87, 183), (255, 215, 0)]),
     "be": (3, 2, belarus),
     "bg": stripes([WHITE, (0, 150, 110), (214, 38, 18)]),
+    "ga": stripes([(22, 155, 98), WHITE, (255, 136, 62)], vertical=True),
+    "gd": (3, 2, saltire),
+    "sco": (3, 2, saltire),
+    "fo": nordic(22, 16, WHITE, (0, 101, 189), 8, 4, (237, 41, 57), 2),
+    "rmy": (3, 2, romani),
+    "cy": (3, 2, wales),
+    "br": (3, 2, brittany),
+    "sq": (3, 2, albania),
+    "fy": (3, 2, frisian),
+    "se": (3, 2, sami),
+    "eo": (3, 2, esperanto),
 }
 
 

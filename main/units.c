@@ -51,7 +51,11 @@ units_t units_effective(void)
     }
     const char *lang = settings_lang();
     if (strcmp(lang, "en-US") == 0) return UNITS_US;
-    if (strcmp(lang, "en") == 0) return UNITS_UK;
+    /* Languages of Great Britain use miles per hour like British English. */
+    if (strcmp(lang, "en") == 0 || strcmp(lang, "sco") == 0 || strcmp(lang, "gd") == 0 ||
+        strcmp(lang, "cy") == 0) {
+        return UNITS_UK;
+    }
     return UNITS_METRIC;
 }
 

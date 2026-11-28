@@ -36,6 +36,17 @@ object Languages {
         "uk",
         "be",
         "bg",
+        "ga",
+        "gd",
+        "sco",
+        "cy",
+        "br",
+        "fo",
+        "fy",
+        "se",
+        "sq",
+        "rmy",
+        "eo",
     )
 
     val NAMES = mapOf(
@@ -70,6 +81,17 @@ object Languages {
         "uk" to "Українська",
         "be" to "Беларуская",
         "bg" to "Български",
+        "ga" to "Gaeilge",
+        "gd" to "Gàidhlig",
+        "sco" to "Scots",
+        "cy" to "Cymraeg",
+        "br" to "Brezhoneg",
+        "fo" to "Føroyskt",
+        "fy" to "Frysk",
+        "se" to "Davvisámegiella",
+        "sq" to "Shqip",
+        "rmy" to "Romani čhib",
+        "eo" to "Esperanto",
     )
 
     val FLAGS = mapOf(
@@ -104,5 +126,16 @@ object Languages {
         "uk" to "🇺🇦",
         "be" to "🇧🇾",
         "bg" to "🇧🇬",
+        "ga" to "🇮🇪",
+        "gd" to "🏴󠁧󠁢󠁳󠁣󠁴󠁿",
+        "sco" to "🏴󠁧󠁢󠁳󠁣󠁴󠁿",
+        "cy" to "🏴󠁧󠁢󠁷󠁬󠁳󠁿",
+        "br" to "",
+        "fo" to "🇫🇴",
+        "fy" to "",
+        "se" to "",
+        "sq" to "🇦🇱",
+        "rmy" to "",
+        "eo" to "",
     )
 }

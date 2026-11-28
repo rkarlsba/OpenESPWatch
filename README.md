@@ -15,18 +15,21 @@ companion app and a Web Bluetooth page.
 - Optional Wi-Fi: off, always on, or a short periodic sync (NTP time and
   weather) every few hours. The choice is remembered across reboots.
 - Weather from MET Norway (the data behind yr.no), pushed from the phone or
-  fetched by the watch itself over Wi-Fi.
+  fetched by the watch itself over Wi-Fi. Long press in the Weather app to
+  search for a place on the watch; the choice is shared with the phone.
 - Apps: Weather, Snake, Debug (live sensor and system readings) and
   Settings.
 - Wrist-raise wake (QMI8658): a glance lights the screen for 4 s unless
   touched, and turning the wrist away turns it off at once. Screen
-  timeout, buttons (BOOT = home, PWR = screen on/off).
-- 31 languages: English (UK, default), English (US), Norwegian Bokmål,
+  timeout, buttons (BOOT = home, PWR = screen on/off). When the screen
+  goes off the watch returns to the face.
+- 42 languages: English (UK, default), English (US), Norwegian Bokmål,
   Norwegian Nynorsk, Icelandic, German, Swedish, Danish, Polish, Dutch,
   Finnish, Spanish, Portuguese, Italian, Latin, Basque, Hungarian,
   Estonian, Latvian, Lithuanian, Czech, Slovak, Slovenian, Croatian,
-  Serbian, Bosnian, Macedonian, Russian, Ukrainian, Belarusian and
-  Bulgarian. All translations live in `i18n/<code>.json`. Units follow the
+  Serbian, Bosnian, Macedonian, Russian, Ukrainian, Belarusian, Bulgarian,
+  Irish, Scottish Gaelic, Scots, Welsh, Breton, Faroese, West Frisian,
+  Northern Sami, Albanian, Romani (Vlax) and Esperanto. All translations live in `i18n/<code>.json`. Units follow the
   language or can be set explicitly.
 
 Licence: **AGPL-3.0-or-later** (see `LICENSE`).
@@ -206,7 +209,7 @@ link.
 | `7a3f0003` | write / read | write starts a scan; read = 1 status byte (0 idle, 1 busy, 2 done, 3 failed) + lines `rssi\topen\tssid` |
 | `7a3f0004` | write | 1 byte: 0 Wi-Fi off, 1 always on, 2 forget network, 3 periodic sync |
 | `7a3f0005` | read | `state\tntp\tssid\tip\tmode` (mode: 0 off, 1 on, 2 periodic) |
-| `7a3f0006` | read / write | settings `key=value` lines: `face`, `palette`, `lang`, `units` (no pairing) |
+| `7a3f0006` | read / write | settings `key=value` lines: `face`, `palette`, `lang`, `units`, `wx_place` (`lat\|lon\|name`, empty = follow the phone) (no pairing) |
 | `7a3f0007` | read | diagnostics, `key=value` lines (see `main/diag.c`) |
 | `7a3f0008` | write | weather forecast from the phone (see `main/weather.c`) |
 | `7a3f0009` | write | notification `app\tsender\ttext`, UTF-8, ≤ 512 bytes (see `main/notify.c`) |

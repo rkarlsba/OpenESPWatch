@@ -21,6 +21,16 @@ number is bumped automatically by every firmware build (see `README.md`).
   from chosen apps (Signal by default) over the paired link to the new
   characteristic `7a3f0009`; the watch wakes and shows a card, closed with
   a tap. Message text is only kept in RAM.
+- 11 more languages: Irish, Scottish Gaelic, Scots, Welsh, Breton,
+  Faroese, West Frisian, Northern Sami, Albanian, Romani (Vlax) and
+  Esperanto, with flags. Three-letter codes (`sco`, `rmy`) use Android's
+  `values-b+xxx` folders; Scots, Scottish Gaelic and Welsh default to
+  British units.
+- Weather place search on the watch: long press in the Weather app, type
+  a name, pick from yr.no's place search (over Wi-Fi, joined for a moment
+  if off). The place is fixed on the watch and shared with the phone app
+  through the `wx_place` setting; the last choice on either side wins.
+- The watch returns to the face whenever the screen turns off.
 - Glance mode: a wrist raise lights the screen for 4 s
   (`WATCH_GLANCE_TIMEOUT_S`) unless it is touched, and turning the wrist
   away turns it off at once (`WATCH_WRIST_SLEEP`), except right after a

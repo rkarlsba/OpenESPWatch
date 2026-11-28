@@ -32,4 +32,15 @@
     <locale android:name="uk" />
     <locale android:name="be" />
     <locale android:name="bg" />
+    <locale android:name="ga" />
+    <locale android:name="gd" />
+    <locale android:name="sco" />
+    <locale android:name="cy" />
+    <locale android:name="br" />
+    <locale android:name="fo" />
+    <locale android:name="fy" />
+    <locale android:name="se" />
+    <locale android:name="sq" />
+    <locale android:name="rmy" />
+    <locale android:name="eo" />
 </locale-config>

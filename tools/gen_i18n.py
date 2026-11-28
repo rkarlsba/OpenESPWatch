@@ -159,6 +159,9 @@ def res_dir(code, first):
     if first:
         return "values"
     parts = code.split("-")
+    if len(parts[0]) == 3:
+        # Three-letter languages (sco, rmy) need the BCP 47 form.
+        return "values-b+" + "+".join(parts)
     return "values-" + parts[0] + ("-r" + parts[1] if len(parts) > 1 else "")
 
 
