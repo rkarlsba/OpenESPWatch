@@ -59,6 +59,7 @@
     <string name="notify_grant_access">Дозволи приступ обавештењима</string>
     <string name="notify_hint">Поруке изабраних апликација приказују се на сату. Путују упареном Bluetooth везом и чувају се само у меморији сата.</string>
     <string name="notify_need_access">Апликацији треба приступ обавештењима за прослеђивање порука.</string>
+    <string name="notify_replies">Брзи одговори на сату (одвојите са |)</string>
     <string name="other_network">Друга или скривена мрежа…</string>
     <string name="pairing_hint">Први пут телефон тражи упаривање: проверите да ли се код поклапа и додирните Да на сату.</string>
     <string name="palette_anthracite">Антрацит</string>

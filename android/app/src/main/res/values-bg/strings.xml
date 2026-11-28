@@ -59,6 +59,7 @@
     <string name="notify_grant_access">Разреши достъп до известията</string>
     <string name="notify_hint">Съобщенията от избраните приложения се показват на часовника. Те минават през сдвоената Bluetooth връзка и се пазят само в паметта на часовника.</string>
     <string name="notify_need_access">Приложението се нуждае от достъп до известията, за да препраща съобщения.</string>
+    <string name="notify_replies">Бързи отговори на часовника (разделяйте с |)</string>
     <string name="other_network">Друга или скрита мрежа…</string>
     <string name="pairing_hint">Първия път телефонът иска сдвояване: проверете дали кодът съвпада и докоснете „Да“ на часовника.</string>
     <string name="palette_anthracite">Антрацит</string>

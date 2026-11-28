@@ -108,7 +108,22 @@
   "S_WIFI_MODE_FMT": "Tila: %s",
   "S_WIFI_MODE_OFF": "Pois",
   "S_WIFI_MODE_ON": "Aina päällä",
-  "S_WIFI_MODE_PERIODIC": "Synkronoi muutaman tunnin välein"
+  "S_WIFI_MODE_PERIODIC": "Synkronoi muutaman tunnin välein",
+  "S_APP_MESSAGES": "Viestit",
+  "S_MSG_NONE": "Ei viestejä",
+  "S_MSG_REPLY": "Vastaa",
+  "S_MSG_MARK_READ": "Merkitse luetuksi",
+  "S_MSG_TYPE": "Kirjoita…",
+  "S_MSG_SENT": "Lähetetty",
+  "S_MSG_NO_PHONE": "Puhelin ei ole yhdistetty",
+  "S_APP_READER": "Lukija",
+  "S_RD_SEARCH": "Haku tai osoite",
+  "S_RD_SEARCH_PH": "Haku tai verkko-osoite",
+  "S_RD_LOADING": "Ladataan…",
+  "S_RD_LINKS": "Linkit",
+  "S_RD_MORE": "Lisää…",
+  "S_RD_NO_LINKS": "Sivulla ei ole linkkejä",
+  "S_RD_BOOKMARKED": "Kirjanmerkki tallennettu"
  },
  "android": {
   "auto_sync_hint": "Aika synkronoidaan automaattisesti, kun kello tulee kantaman sisälle.",
@@ -244,7 +259,8 @@
   "units_auto": "Automaattinen (kielen mukaan)",
   "units_metric": "Metrinen (°C, m/s, mm)",
   "units_uk": "Brittiläinen (°C, mph, mm)",
-  "units_us": "Amerikkalainen (°F, mph, in)"
+  "units_us": "Amerikkalainen (°F, mph, in)",
+  "notify_replies": "Pikavastaukset kellossa (erota |-merkillä)"
  },
  "android_plurals": {
   "status_found_networks": {

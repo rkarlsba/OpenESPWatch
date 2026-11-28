@@ -108,7 +108,22 @@
   "S_WIFI_MODE_FMT": "Režīms: %s",
   "S_WIFI_MODE_OFF": "Izslēgts",
   "S_WIFI_MODE_ON": "Vienmēr ieslēgts",
-  "S_WIFI_MODE_PERIODIC": "Sinhronizēt ik pēc dažām stundām"
+  "S_WIFI_MODE_PERIODIC": "Sinhronizēt ik pēc dažām stundām",
+  "S_APP_MESSAGES": "Ziņas",
+  "S_MSG_NONE": "Nav ziņu",
+  "S_MSG_REPLY": "Atbildēt",
+  "S_MSG_MARK_READ": "Atzīmēt kā izlasītu",
+  "S_MSG_TYPE": "Rakstīt…",
+  "S_MSG_SENT": "Nosūtīts",
+  "S_MSG_NO_PHONE": "Tālrunis nav savienots",
+  "S_APP_READER": "Lasītājs",
+  "S_RD_SEARCH": "Meklēt vai adrese",
+  "S_RD_SEARCH_PH": "Meklēt vai tīmekļa adrese",
+  "S_RD_LOADING": "Ielādē…",
+  "S_RD_LINKS": "Saites",
+  "S_RD_MORE": "Vēl…",
+  "S_RD_NO_LINKS": "Lapā nav saišu",
+  "S_RD_BOOKMARKED": "Grāmatzīme saglabāta"
  },
  "android": {
   "auto_sync_hint": "Laiks tiek sinhronizēts automātiski, kad pulkstenis ir sasniedzamības zonā.",
@@ -244,7 +259,8 @@
   "units_auto": "Automātiski (pēc valodas)",
   "units_metric": "Metriskās (°C, m/s, mm)",
   "units_uk": "Britu (°C, mph, mm)",
-  "units_us": "ASV (°F, mph, in)"
+  "units_us": "ASV (°F, mph, in)",
+  "notify_replies": "Ātrās atbildes pulkstenī (atdaliet ar |)"
  },
  "android_plurals": {
   "status_found_networks": {

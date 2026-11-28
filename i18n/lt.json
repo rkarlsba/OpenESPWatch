@@ -108,7 +108,22 @@
   "S_WIFI_MODE_FMT": "Režimas: %s",
   "S_WIFI_MODE_OFF": "Išjungta",
   "S_WIFI_MODE_ON": "Visada įjungta",
-  "S_WIFI_MODE_PERIODIC": "Sinchronizuoti kas kelias valandas"
+  "S_WIFI_MODE_PERIODIC": "Sinchronizuoti kas kelias valandas",
+  "S_APP_MESSAGES": "Žinutės",
+  "S_MSG_NONE": "Žinučių nėra",
+  "S_MSG_REPLY": "Atsakyti",
+  "S_MSG_MARK_READ": "Pažymėti kaip skaitytą",
+  "S_MSG_TYPE": "Rašyti…",
+  "S_MSG_SENT": "Išsiųsta",
+  "S_MSG_NO_PHONE": "Telefonas neprijungtas",
+  "S_APP_READER": "Skaitytuvas",
+  "S_RD_SEARCH": "Paieška arba adresas",
+  "S_RD_SEARCH_PH": "Paieška arba žiniatinklio adresas",
+  "S_RD_LOADING": "Įkeliama…",
+  "S_RD_LINKS": "Nuorodos",
+  "S_RD_MORE": "Daugiau…",
+  "S_RD_NO_LINKS": "Puslapyje nėra nuorodų",
+  "S_RD_BOOKMARKED": "Žymė išsaugota"
  },
  "android": {
   "auto_sync_hint": "Laikas sinchronizuojamas automatiškai, kai laikrodis yra ryšio zonoje.",
@@ -244,7 +259,8 @@
   "units_auto": "Automatiškai (pagal kalbą)",
   "units_metric": "Metriniai (°C, m/s, mm)",
   "units_uk": "Britų (°C, mph, mm)",
-  "units_us": "JAV (°F, mph, in)"
+  "units_us": "JAV (°F, mph, in)",
+  "notify_replies": "Greiti atsakymai laikrodyje (atskirkite |)"
  },
  "android_plurals": {
   "status_found_networks": {

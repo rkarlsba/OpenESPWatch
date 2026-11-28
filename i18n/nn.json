@@ -108,7 +108,22 @@
   "S_WIFI_MODE_FMT": "Modus: %s",
   "S_WIFI_MODE_OFF": "Av",
   "S_WIFI_MODE_ON": "Alltid på",
-  "S_WIFI_MODE_PERIODIC": "Synk med nokre timars mellomrom"
+  "S_WIFI_MODE_PERIODIC": "Synk med nokre timars mellomrom",
+  "S_APP_MESSAGES": "Meldingar",
+  "S_MSG_NONE": "Ingen meldingar",
+  "S_MSG_REPLY": "Svar",
+  "S_MSG_MARK_READ": "Merk som lesen",
+  "S_MSG_TYPE": "Skriv …",
+  "S_MSG_SENT": "Sendt",
+  "S_MSG_NO_PHONE": "Telefonen er ikkje tilkopla",
+  "S_APP_READER": "Lesar",
+  "S_RD_SEARCH": "Søk eller adresse",
+  "S_RD_SEARCH_PH": "Søk eller nettadresse",
+  "S_RD_LOADING": "Hentar …",
+  "S_RD_LINKS": "Lenkjer",
+  "S_RD_MORE": "Fleire …",
+  "S_RD_NO_LINKS": "Ingen lenkjer på denne sida",
+  "S_RD_BOOKMARKED": "Lagt til i bokmerke"
  },
  "android": {
   "auto_sync_hint": "Tida blir synkronisert automatisk når klokka kjem innan rekkjevidd.",
@@ -244,7 +259,8 @@
   "units_auto": "Automatisk (følgjer språket)",
   "units_metric": "Metrisk (°C, m/s, mm)",
   "units_uk": "Britisk (°C, mph, mm)",
-  "units_us": "Amerikansk (°F, mph, in)"
+  "units_us": "Amerikansk (°F, mph, in)",
+  "notify_replies": "Snøggsvar på klokka (skil med |)"
  },
  "android_plurals": {
   "status_found_networks": {

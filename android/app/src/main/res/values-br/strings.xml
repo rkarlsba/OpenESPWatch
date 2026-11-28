@@ -59,6 +59,7 @@
     <string name="notify_grant_access">Aotren ar moned d\'ar c\'hemennoù</string>
     <string name="notify_hint">Diskouezet e vez kemennadennoù an arloadoù dibabet war an horolaj. Kaset e vezont dre al liamm Bluetooth koublet ha miret e memor an horolaj hepken.</string>
     <string name="notify_need_access">Ezhomm en deus an arload eus moned d\'ar c\'hemennoù evit treuzkas kemennadennoù.</string>
+    <string name="notify_replies">Respontoù prim war an horolaj (dispartiañ gant |)</string>
     <string name="other_network">Rouedad all pe kuzh…</string>
     <string name="pairing_hint">Ar wech kentañ e c\'houlenn ar pellgomzer koublañ: gwiriit ez eo heñvel ar c\'hod ha stokit Ya war an horolaj.</string>
     <string name="palette_anthracite">Antrasit</string>

@@ -108,7 +108,22 @@
   "S_WIFI_MODE_FMT": "Modus: %s",
   "S_WIFI_MODE_OFF": "Exstinctum",
   "S_WIFI_MODE_ON": "Semper accensum",
-  "S_WIFI_MODE_PERIODIC": "Paucis horis congruere"
+  "S_WIFI_MODE_PERIODIC": "Paucis horis congruere",
+  "S_APP_MESSAGES": "Nuntii",
+  "S_MSG_NONE": "Nulli nuntii",
+  "S_MSG_REPLY": "Responde",
+  "S_MSG_MARK_READ": "Ut lectum nota",
+  "S_MSG_TYPE": "Scribe…",
+  "S_MSG_SENT": "Missum",
+  "S_MSG_NO_PHONE": "Telephonum non coniunctum est",
+  "S_APP_READER": "Lector",
+  "S_RD_SEARCH": "Quaere vel inscriptio",
+  "S_RD_SEARCH_PH": "Quaere vel inscriptio interretialis",
+  "S_RD_LOADING": "Oneratur…",
+  "S_RD_LINKS": "Nexus",
+  "S_RD_MORE": "Plura…",
+  "S_RD_NO_LINKS": "Nulli nexus in hac pagina",
+  "S_RD_BOOKMARKED": "Signaculum servatum"
  },
  "android": {
   "auto_sync_hint": "Hora sponte congruit cum horologium prope adest.",
@@ -244,7 +259,8 @@
   "units_auto": "Sponte (linguam sequitur)",
   "units_metric": "Metrica (°C, m/s, mm)",
   "units_uk": "Britannica (°C, mph, mm)",
-  "units_us": "Americana (°F, mph, in)"
+  "units_us": "Americana (°F, mph, in)",
+  "notify_replies": "Responsa celeria in horologio (| separa)"
  },
  "android_plurals": {
   "status_found_networks": {

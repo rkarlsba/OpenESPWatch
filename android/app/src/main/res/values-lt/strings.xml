@@ -59,6 +59,7 @@
     <string name="notify_grant_access">Leisti prieigą prie pranešimų</string>
     <string name="notify_hint">Pasirinktų programų žinutės rodomos laikrodyje. Jos keliauja susietu Bluetooth ryšiu ir laikomos tik laikrodžio atmintyje.</string>
     <string name="notify_need_access">Kad persiųstų žinutes, programai reikia prieigos prie pranešimų.</string>
+    <string name="notify_replies">Greiti atsakymai laikrodyje (atskirkite |)</string>
     <string name="other_network">Kitas ar paslėptas tinklas…</string>
     <string name="pairing_hint">Pirmą kartą telefonas prašo susieti: patikrinkite, ar kodas sutampa, ir laikrodyje palieskite Taip.</string>
     <string name="palette_anthracite">Antracitas</string>

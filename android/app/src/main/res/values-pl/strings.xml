@@ -59,6 +59,7 @@
     <string name="notify_grant_access">Zezwól na dostęp do powiadomień</string>
     <string name="notify_hint">Wiadomości z wybranych aplikacji pojawiają się na zegarku. Są przesyłane przez sparowane połączenie Bluetooth i przechowywane tylko w pamięci zegarka.</string>
     <string name="notify_need_access">Aplikacja potrzebuje dostępu do powiadomień, aby przekazywać wiadomości.</string>
+    <string name="notify_replies">Szybkie odpowiedzi na zegarku (oddziel |)</string>
     <string name="other_network">Inna lub ukryta sieć…</string>
     <string name="pairing_hint">Za pierwszym razem telefon poprosi o sparowanie: sprawdź, czy kod się zgadza, i dotknij Tak na zegarku.</string>
     <string name="palette_anthracite">Antracytowy</string>

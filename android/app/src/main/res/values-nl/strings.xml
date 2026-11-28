@@ -59,6 +59,7 @@
     <string name="notify_grant_access">Toegang tot meldingen toestaan</string>
     <string name="notify_hint">Berichten van de gekozen apps verschijnen op het horloge. Ze gaan via de gekoppelde Bluetooth-verbinding en blijven alleen in het geheugen van het horloge.</string>
     <string name="notify_need_access">De app heeft toegang tot meldingen nodig om berichten door te sturen.</string>
+    <string name="notify_replies">Snelle antwoorden op het horloge (scheiden met |)</string>
     <string name="other_network">Ander of verborgen netwerk…</string>
     <string name="pairing_hint">De eerste keer vraagt de telefoon om te koppelen: controleer of de code overeenkomt en tik op Ja op het horloge.</string>
     <string name="palette_anthracite">Antraciet</string>

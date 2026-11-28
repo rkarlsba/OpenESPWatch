@@ -108,7 +108,22 @@
   "S_WIFI_MODE_FMT": "Läge: %s",
   "S_WIFI_MODE_OFF": "Av",
   "S_WIFI_MODE_ON": "Alltid på",
-  "S_WIFI_MODE_PERIODIC": "Synka med några timmars mellanrum"
+  "S_WIFI_MODE_PERIODIC": "Synka med några timmars mellanrum",
+  "S_APP_MESSAGES": "Meddelanden",
+  "S_MSG_NONE": "Inga meddelanden",
+  "S_MSG_REPLY": "Svara",
+  "S_MSG_MARK_READ": "Markera som läst",
+  "S_MSG_TYPE": "Skriv …",
+  "S_MSG_SENT": "Skickat",
+  "S_MSG_NO_PHONE": "Telefonen är inte ansluten",
+  "S_APP_READER": "Läsare",
+  "S_RD_SEARCH": "Sök eller adress",
+  "S_RD_SEARCH_PH": "Sök eller webbadress",
+  "S_RD_LOADING": "Hämtar …",
+  "S_RD_LINKS": "Länkar",
+  "S_RD_MORE": "Fler …",
+  "S_RD_NO_LINKS": "Inga länkar på sidan",
+  "S_RD_BOOKMARKED": "Bokmärke sparat"
  },
  "android": {
   "auto_sync_hint": "Tiden synkas automatiskt när klockan kommer inom räckvidd.",
@@ -244,7 +259,8 @@
   "units_auto": "Automatiskt (följer språket)",
   "units_metric": "Metriskt (°C, m/s, mm)",
   "units_uk": "Brittiskt (°C, mph, mm)",
-  "units_us": "Amerikanskt (°F, mph, in)"
+  "units_us": "Amerikanskt (°F, mph, in)",
+  "notify_replies": "Snabbsvar på klockan (skilj med |)"
  },
  "android_plurals": {
   "status_found_networks": {

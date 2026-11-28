@@ -108,7 +108,22 @@
   "S_WIFI_MODE_FMT": "Mód: %s",
   "S_WIFI_MODE_OFF": "Ki",
   "S_WIFI_MODE_ON": "Mindig be",
-  "S_WIFI_MODE_PERIODIC": "Szinkron néhány óránként"
+  "S_WIFI_MODE_PERIODIC": "Szinkron néhány óránként",
+  "S_APP_MESSAGES": "Üzenetek",
+  "S_MSG_NONE": "Nincs üzenet",
+  "S_MSG_REPLY": "Válasz",
+  "S_MSG_MARK_READ": "Megjelölés olvasottként",
+  "S_MSG_TYPE": "Írás…",
+  "S_MSG_SENT": "Elküldve",
+  "S_MSG_NO_PHONE": "A telefon nincs csatlakoztatva",
+  "S_APP_READER": "Olvasó",
+  "S_RD_SEARCH": "Keresés vagy cím",
+  "S_RD_SEARCH_PH": "Keresés vagy webcím",
+  "S_RD_LOADING": "Betöltés…",
+  "S_RD_LINKS": "Hivatkozások",
+  "S_RD_MORE": "Továbbiak…",
+  "S_RD_NO_LINKS": "Nincs hivatkozás az oldalon",
+  "S_RD_BOOKMARKED": "Könyvjelző mentve"
  },
  "android": {
   "auto_sync_hint": "Az idő automatikusan szinkronizálódik, amikor az óra hatótávon belül van.",
@@ -244,7 +259,8 @@
   "units_auto": "Automatikus (nyelv szerint)",
   "units_metric": "Metrikus (°C, m/s, mm)",
   "units_uk": "Brit (°C, mph, mm)",
-  "units_us": "USA (°F, mph, in)"
+  "units_us": "USA (°F, mph, in)",
+  "notify_replies": "Gyorsválaszok az órán (| jellel elválasztva)"
  },
  "android_plurals": {
   "status_found_networks": {

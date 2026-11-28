@@ -108,7 +108,22 @@
   "S_WIFI_MODE_FMT": "Modus: %s",
   "S_WIFI_MODE_OFF": "Aus",
   "S_WIFI_MODE_ON": "Immer an",
-  "S_WIFI_MODE_PERIODIC": "Alle paar Stunden synchronisieren"
+  "S_WIFI_MODE_PERIODIC": "Alle paar Stunden synchronisieren",
+  "S_APP_MESSAGES": "Nachrichten",
+  "S_MSG_NONE": "Keine Nachrichten",
+  "S_MSG_REPLY": "Antworten",
+  "S_MSG_MARK_READ": "Als gelesen markieren",
+  "S_MSG_TYPE": "Schreiben …",
+  "S_MSG_SENT": "Gesendet",
+  "S_MSG_NO_PHONE": "Das Telefon ist nicht verbunden",
+  "S_APP_READER": "Leser",
+  "S_RD_SEARCH": "Suche oder Adresse",
+  "S_RD_SEARCH_PH": "Suche oder Webadresse",
+  "S_RD_LOADING": "Lädt …",
+  "S_RD_LINKS": "Links",
+  "S_RD_MORE": "Mehr …",
+  "S_RD_NO_LINKS": "Keine Links auf dieser Seite",
+  "S_RD_BOOKMARKED": "Lesezeichen gesetzt"
  },
  "android": {
   "auto_sync_hint": "Die Zeit wird automatisch synchronisiert, sobald die Uhr in Reichweite ist.",
@@ -244,7 +259,8 @@
   "units_auto": "Automatisch (nach Sprache)",
   "units_metric": "Metrisch (°C, m/s, mm)",
   "units_uk": "Britisch (°C, mph, mm)",
-  "units_us": "US-amerikanisch (°F, mph, in)"
+  "units_us": "US-amerikanisch (°F, mph, in)",
+  "notify_replies": "Schnellantworten auf der Uhr (mit | trennen)"
  },
  "android_plurals": {
   "status_found_networks": {

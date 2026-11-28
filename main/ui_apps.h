@@ -25,6 +25,10 @@ typedef struct {
 /* Create the (hidden) app list. Call with the display lock held. */
 void ui_apps_create(void);
 
+/* Open an app directly (e.g. Messages from a notification). */
+void ui_apps_open(const watch_app_t *app);
+extern const watch_app_t app_messages;
+
 /* Show the app list (swipe right from the watch face). */
 void ui_apps_show(void);
 

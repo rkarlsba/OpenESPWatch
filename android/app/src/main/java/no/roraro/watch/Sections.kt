@@ -228,6 +228,9 @@ fun NotificationsSection(ctx: Context) {
             ctx.startActivity(android.content.Intent(android.provider.Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS))
         }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.notify_grant_access)) }
     }
+    var replies by remember { mutableStateOf(NotificationRelay.replies(ctx)) }
+    OutlinedTextField(replies, { replies = it; NotificationRelay.setReplies(ctx, it) }, Modifier.fillMaxWidth(),
+        label = { Text(stringResource(R.string.notify_replies)) })
     val names = apps.map(::label).sorted().joinToString(", ").ifEmpty { "–" }
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Text(stringResource(R.string.notify_apps, names), Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)

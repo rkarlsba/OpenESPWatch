@@ -108,7 +108,22 @@
   "S_WIFI_MODE_FMT": "Reĝimo: %s",
   "S_WIFI_MODE_OFF": "Malŝaltita",
   "S_WIFI_MODE_ON": "Ĉiam ŝaltita",
-  "S_WIFI_MODE_PERIODIC": "Sinkronigi ĉiujn kelkajn horojn"
+  "S_WIFI_MODE_PERIODIC": "Sinkronigi ĉiujn kelkajn horojn",
+  "S_APP_MESSAGES": "Mesaĝoj",
+  "S_MSG_NONE": "Neniuj mesaĝoj",
+  "S_MSG_REPLY": "Respondi",
+  "S_MSG_MARK_READ": "Marki kiel legita",
+  "S_MSG_TYPE": "Skribi…",
+  "S_MSG_SENT": "Sendita",
+  "S_MSG_NO_PHONE": "La telefono ne estas konektita",
+  "S_APP_READER": "Legilo",
+  "S_RD_SEARCH": "Serĉo aŭ adreso",
+  "S_RD_SEARCH_PH": "Serĉo aŭ retadreso",
+  "S_RD_LOADING": "Ŝargas…",
+  "S_RD_LINKS": "Ligiloj",
+  "S_RD_MORE": "Pli…",
+  "S_RD_NO_LINKS": "Neniuj ligiloj en la paĝo",
+  "S_RD_BOOKMARKED": "Legosigno konservita"
  },
  "android": {
   "auto_sync_hint": "La horo sinkroniĝas aŭtomate kiam la horloĝo estas atingebla.",
@@ -244,7 +259,8 @@
   "units_auto": "Aŭtomate (laŭ lingvo)",
   "units_metric": "Metraj (°C, m/s, mm)",
   "units_uk": "Britaj (°C, mph, mm)",
-  "units_us": "Usonaj (°F, mph, in)"
+  "units_us": "Usonaj (°F, mph, in)",
+  "notify_replies": "Rapidaj respondoj en la horloĝo (apartigu per |)"
  },
  "android_plurals": {
   "status_found_networks": {

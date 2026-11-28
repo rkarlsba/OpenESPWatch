@@ -21,7 +21,8 @@
  *   ...0008 weather      write   forecast from the phone, see weather.c
  *   ...0009 notification write   "app\tsender\ttext" from the phone, see notify.c
  *   ...000a phone request notify requests to the phone app, see phone_link.h
- *   ...000b phone answer  write   answers from the phone app
+ *   ...000b phone answer  write   answers from the phone app (places, messages.h,
+ *                                apps/app_reader.h), at most 512 bytes
  *
  * Wi-Fi start/stop can block for a while, so writes are handed to a worker
  * task instead of running on the NimBLE host task.
@@ -51,6 +52,8 @@
 #include "notify.h"
 #include "phone_link.h"
 #include "wx_fetch.h"
+#include "messages.h"
+#include "apps/app_reader.h"
 #include "wifi_mgr.h"
 
 static const char *TAG = "ble_wifi";
@@ -182,7 +185,7 @@ static int settings_access(struct ble_gatt_access_ctxt *ctxt)
         return os_mbuf_append(ctxt->om, out, n) == 0 ? 0 : BLE_ATT_ERR_INSUFFICIENT_RES;
     }
 
-    char buf[112];
+    char buf[200];
     uint16_t len = 0;
     if (OS_MBUF_PKTLEN(ctxt->om) >= sizeof(buf) ||
         ble_hs_mbuf_to_flat(ctxt->om, buf, sizeof(buf) - 1, &len) != 0) {
@@ -211,6 +214,9 @@ static int settings_access(struct ble_gatt_access_ctxt *ctxt)
             weather_set_place(b + 1, strtof(val, NULL), strtof(a + 1, NULL));
             ok = true;
         }
+    } else if (strcmp(buf, "replies") == 0) {
+        messages_set_replies(val);
+        ok = true;
     } else if (strcmp(buf, "phone_loc") == 0) {
         /* "lat|lon|name": where the phone is, for "use the phone's position". */
         char *a = strchr(val, '|'), *b = a ? strchr(a + 1, '|') : NULL;
@@ -324,6 +330,10 @@ static int access_cb(uint16_t conn_handle, uint16_t attr_handle,
         }
         if (len > 7 && memcmp(buf, "places\n", 7) == 0) {
             wx_search_phone_result(buf + 7, len - 7);
+        } else if (len >= 5 && memcmp(buf, "conv", 4) == 0) {
+            messages_from_phone(buf, len);
+        } else {
+            reader_from_phone(buf, len);
         }
         return 0;
     }

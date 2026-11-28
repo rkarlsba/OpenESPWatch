@@ -59,6 +59,7 @@
     <string name="notify_grant_access">Ceadaich cothrom air brathan</string>
     <string name="notify_hint">Thèid teachdaireachdan bho na h-aplacaidean a thagh thu a shealltainn air an uaireadair. Thèid iad thar a\' cheangail Bluetooth phaidhrichte agus cha tèid an cumail ach ann an cuimhne an uaireadair.</string>
     <string name="notify_need_access">Feumaidh an aplacaid cothrom air brathan gus teachdaireachdan a shìneadh air adhart.</string>
+    <string name="notify_replies">Freagairtean luath air an uaireadair (dealaich le |)</string>
     <string name="other_network">Lìonra eile no falaichte…</string>
     <string name="pairing_hint">A\' chiad turas, iarraidh am fòn paidhreachadh: dèan cinnteach gu bheil an còd co-ionann agus thoir gnogag air Tha air an uaireadair.</string>
     <string name="palette_anthracite">Antrasait</string>

@@ -59,6 +59,7 @@
     <string name="notify_grant_access">Giv adgang til notifikationer</string>
     <string name="notify_hint">Beskeder fra de valgte apps vises på uret. De sendes over den parrede Bluetooth-forbindelse og gemmes kun i urets hukommelse.</string>
     <string name="notify_need_access">Appen skal have adgang til notifikationer for at videresende beskeder.</string>
+    <string name="notify_replies">Hurtigsvar på uret (adskil med |)</string>
     <string name="other_network">Andet eller skjult netværk …</string>
     <string name="pairing_hint">Første gang beder telefonen om parring: tjek, at koden er ens, og tryk Ja på uret.</string>
     <string name="palette_anthracite">Antracit</string>

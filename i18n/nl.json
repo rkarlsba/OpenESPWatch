@@ -108,7 +108,22 @@
   "S_WIFI_MODE_FMT": "Modus: %s",
   "S_WIFI_MODE_OFF": "Uit",
   "S_WIFI_MODE_ON": "Altijd aan",
-  "S_WIFI_MODE_PERIODIC": "Om de paar uur synchroniseren"
+  "S_WIFI_MODE_PERIODIC": "Om de paar uur synchroniseren",
+  "S_APP_MESSAGES": "Berichten",
+  "S_MSG_NONE": "Geen berichten",
+  "S_MSG_REPLY": "Antwoorden",
+  "S_MSG_MARK_READ": "Markeren als gelezen",
+  "S_MSG_TYPE": "Schrijven…",
+  "S_MSG_SENT": "Verzonden",
+  "S_MSG_NO_PHONE": "De telefoon is niet verbonden",
+  "S_APP_READER": "Lezer",
+  "S_RD_SEARCH": "Zoeken of adres",
+  "S_RD_SEARCH_PH": "Zoeken of webadres",
+  "S_RD_LOADING": "Laden…",
+  "S_RD_LINKS": "Links",
+  "S_RD_MORE": "Meer…",
+  "S_RD_NO_LINKS": "Geen links op deze pagina",
+  "S_RD_BOOKMARKED": "Bladwijzer toegevoegd"
  },
  "android": {
   "auto_sync_hint": "De tijd wordt automatisch gesynchroniseerd zodra het horloge binnen bereik is.",
@@ -244,7 +259,8 @@
   "units_auto": "Automatisch (volgt taal)",
   "units_metric": "Metrisch (°C, m/s, mm)",
   "units_uk": "Brits (°C, mph, mm)",
-  "units_us": "Amerikaans (°F, mph, in)"
+  "units_us": "Amerikaans (°F, mph, in)",
+  "notify_replies": "Snelle antwoorden op het horloge (scheiden met |)"
  },
  "android_plurals": {
   "status_found_networks": {

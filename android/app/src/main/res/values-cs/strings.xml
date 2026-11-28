@@ -59,6 +59,7 @@
     <string name="notify_grant_access">Povolit přístup k oznámením</string>
     <string name="notify_hint">Zprávy z vybraných aplikací se zobrazí na hodinkách. Putují spárovaným spojením Bluetooth a uchovávají se jen v paměti hodinek.</string>
     <string name="notify_need_access">Aplikace potřebuje přístup k oznámením, aby mohla přeposílat zprávy.</string>
+    <string name="notify_replies">Rychlé odpovědi na hodinkách (oddělte |)</string>
     <string name="other_network">Jiná nebo skrytá síť…</string>
     <string name="pairing_hint">Poprvé telefon požádá o spárování: zkontrolujte, že kód souhlasí, a na hodinkách klepněte na Ano.</string>
     <string name="palette_anthracite">Antracitová</string>

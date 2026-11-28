@@ -108,7 +108,22 @@
   "S_WIFI_MODE_FMT": "Hamur: %s",
   "S_WIFI_MODE_OFF": "Slökkt",
   "S_WIFI_MODE_ON": "Alltaf kveikt",
-  "S_WIFI_MODE_PERIODIC": "Samstilla á nokkurra tíma fresti"
+  "S_WIFI_MODE_PERIODIC": "Samstilla á nokkurra tíma fresti",
+  "S_APP_MESSAGES": "Skilaboð",
+  "S_MSG_NONE": "Engin skilaboð",
+  "S_MSG_REPLY": "Svara",
+  "S_MSG_MARK_READ": "Merkja sem lesið",
+  "S_MSG_TYPE": "Skrifa …",
+  "S_MSG_SENT": "Sent",
+  "S_MSG_NO_PHONE": "Síminn er ekki tengdur",
+  "S_APP_READER": "Lesari",
+  "S_RD_SEARCH": "Leit eða slóð",
+  "S_RD_SEARCH_PH": "Leit eða vefslóð",
+  "S_RD_LOADING": "Hleð …",
+  "S_RD_LINKS": "Tenglar",
+  "S_RD_MORE": "Meira …",
+  "S_RD_NO_LINKS": "Engir tenglar á síðunni",
+  "S_RD_BOOKMARKED": "Bókamerki vistað"
  },
  "android": {
   "auto_sync_hint": "Tíminn er samstilltur sjálfkrafa þegar úrið kemur innan seilingar.",
@@ -244,7 +259,8 @@
   "units_auto": "Sjálfvirkt (fylgir tungumáli)",
   "units_metric": "Metrakerfi (°C, m/s, mm)",
   "units_uk": "Breskt (°C, mph, mm)",
-  "units_us": "Bandarískt (°F, mph, in)"
+  "units_us": "Bandarískt (°F, mph, in)",
+  "notify_replies": "Hraðsvör á úrinu (aðskilin með |)"
  },
  "android_plurals": {
   "status_found_networks": {

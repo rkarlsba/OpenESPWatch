@@ -59,6 +59,7 @@
     <string name="notify_grant_access">Loyv atgongd til fráboðanir</string>
     <string name="notify_hint">Boð frá valdu appunum verða víst á klokkuni. Tey fara gjøgnum paraða Bluetooth-sambandið og verða bert goymd í minninum á klokkuni.</string>
     <string name="notify_need_access">Appin hevur brúk fyri atgongd til fráboðanir fyri at senda boð víðari.</string>
+    <string name="notify_replies">Skjótsvar á klokkuni (skil við |)</string>
     <string name="other_network">Annað ella fjalt net…</string>
     <string name="pairing_hint">Fyrstu ferð biður telefonin um at para: kanna at kotan er tann sama, og trýst Ja á klokkuni.</string>
     <string name="palette_anthracite">Antrasitt</string>

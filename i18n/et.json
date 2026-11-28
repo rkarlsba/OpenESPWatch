@@ -108,7 +108,22 @@
   "S_WIFI_MODE_FMT": "Režiim: %s",
   "S_WIFI_MODE_OFF": "Väljas",
   "S_WIFI_MODE_ON": "Alati sees",
-  "S_WIFI_MODE_PERIODIC": "Sünkrooni iga paari tunni järel"
+  "S_WIFI_MODE_PERIODIC": "Sünkrooni iga paari tunni järel",
+  "S_APP_MESSAGES": "Sõnumid",
+  "S_MSG_NONE": "Sõnumeid pole",
+  "S_MSG_REPLY": "Vasta",
+  "S_MSG_MARK_READ": "Märgi loetuks",
+  "S_MSG_TYPE": "Kirjuta…",
+  "S_MSG_SENT": "Saadetud",
+  "S_MSG_NO_PHONE": "Telefon pole ühendatud",
+  "S_APP_READER": "Lugeja",
+  "S_RD_SEARCH": "Otsing või aadress",
+  "S_RD_SEARCH_PH": "Otsing või veebiaadress",
+  "S_RD_LOADING": "Laadimine…",
+  "S_RD_LINKS": "Lingid",
+  "S_RD_MORE": "Veel…",
+  "S_RD_NO_LINKS": "Lehel pole linke",
+  "S_RD_BOOKMARKED": "Järjehoidja lisatud"
  },
  "android": {
   "auto_sync_hint": "Aeg sünkroonitakse automaatselt, kui kell on levialas.",
@@ -244,7 +259,8 @@
   "units_auto": "Automaatne (keele järgi)",
   "units_metric": "Meetriline (°C, m/s, mm)",
   "units_uk": "Briti (°C, mph, mm)",
-  "units_us": "USA (°F, mph, in)"
+  "units_us": "USA (°F, mph, in)",
+  "notify_replies": "Kiirvastused kellas (eralda märgiga |)"
  },
  "android_plurals": {
   "status_found_networks": {

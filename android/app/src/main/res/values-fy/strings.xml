@@ -59,6 +59,7 @@
     <string name="notify_grant_access">Tagong ta meldingen tastean</string>
     <string name="notify_hint">Berjochten fan de keazen apps wurde op it horloazje toand. Se geane oer de keppele Bluetooth-ferbining en wurde allinnich yn it ûnthâld fan it horloazje bewarre.</string>
     <string name="notify_need_access">De app hat tagong ta meldingen nedich om berjochten troch te stjoeren.</string>
+    <string name="notify_replies">Flugge antwurden op it horloazje (skied mei |)</string>
     <string name="other_network">Oar of ferburgen netwurk…</string>
     <string name="pairing_hint">De earste kear freget de tillefoan om te keppeljen: kontrolearje oft de koade oerienkomt en tik Ja op it horloazje.</string>
     <string name="palette_anthracite">Antrasyt</string>

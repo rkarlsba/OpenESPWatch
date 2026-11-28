@@ -59,6 +59,7 @@
     <string name="notify_grant_access">Leyfa aðgang að tilkynningum</string>
     <string name="notify_hint">Skilaboð frá völdum öppum birtast á úrinu. Þau fara um paraða Bluetooth-tengingu og eru aðeins geymd í minni úrsins.</string>
     <string name="notify_need_access">Appið þarf aðgang að tilkynningum til að áframsenda skilaboð.</string>
+    <string name="notify_replies">Hraðsvör á úrinu (aðskilin með |)</string>
     <string name="other_network">Annað eða falið net …</string>
     <string name="pairing_hint">Í fyrsta skipti biður síminn um pörun: athugaðu að kóðinn sé sá sami og ýttu á Já á úrinu.</string>
     <string name="palette_anthracite">Antrasít</string>

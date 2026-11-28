@@ -108,7 +108,22 @@
   "S_WIFI_MODE_FMT": "Način: %s",
   "S_WIFI_MODE_OFF": "Izklopljen",
   "S_WIFI_MODE_ON": "Vedno vklopljen",
-  "S_WIFI_MODE_PERIODIC": "Uskladi vsakih nekaj ur"
+  "S_WIFI_MODE_PERIODIC": "Uskladi vsakih nekaj ur",
+  "S_APP_MESSAGES": "Sporočila",
+  "S_MSG_NONE": "Ni sporočil",
+  "S_MSG_REPLY": "Odgovori",
+  "S_MSG_MARK_READ": "Označi kot prebrano",
+  "S_MSG_TYPE": "Piši…",
+  "S_MSG_SENT": "Poslano",
+  "S_MSG_NO_PHONE": "Telefon ni povezan",
+  "S_APP_READER": "Bralnik",
+  "S_RD_SEARCH": "Iskanje ali naslov",
+  "S_RD_SEARCH_PH": "Iskanje ali spletni naslov",
+  "S_RD_LOADING": "Nalaganje…",
+  "S_RD_LINKS": "Povezave",
+  "S_RD_MORE": "Več…",
+  "S_RD_NO_LINKS": "Na strani ni povezav",
+  "S_RD_BOOKMARKED": "Zaznamek shranjen"
  },
  "android": {
   "auto_sync_hint": "Čas se samodejno uskladi, ko je ura v dosegu.",
@@ -244,7 +259,8 @@
   "units_auto": "Samodejno (po jeziku)",
   "units_metric": "Metrične (°C, m/s, mm)",
   "units_uk": "Britanske (°C, mph, mm)",
-  "units_us": "ZDA (°F, mph, in)"
+  "units_us": "ZDA (°F, mph, in)",
+  "notify_replies": "Hitri odgovori na uri (ločite z |)"
  },
  "android_plurals": {
   "status_found_networks": {

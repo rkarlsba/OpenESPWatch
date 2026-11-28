@@ -59,6 +59,7 @@
     <string name="notify_grant_access">Muk o drom ka vestura</string>
     <string name="notify_hint">E vestura katar e alosarde aplikacije sikavdon pe ora. Džan pe phandli Bluetooth phandipe thaj ačhon numa ande memorija la orako.</string>
     <string name="notify_need_access">E aplikacija mangel drom ka vestura te bičhalel len maj dur.</string>
+    <string name="notify_replies">Sigo palpale vorbi pe ora (ulav le | sa)</string>
     <string name="other_network">Avri vaj garadi reca…</string>
     <string name="pairing_hint">O angluno drom o telefono mangel phandipe: dikh kaj o kodo si jekh thaj azbad Va pe ora.</string>
     <string name="palette_anthracite">Antracito</string>

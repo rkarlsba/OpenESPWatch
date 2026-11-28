@@ -108,7 +108,22 @@
   "S_WIFI_MODE_FMT": "Modd: %s",
   "S_WIFI_MODE_OFF": "I ffwrdd",
   "S_WIFI_MODE_ON": "Ymlaen bob amser",
-  "S_WIFI_MODE_PERIODIC": "Cysoni bob ychydig oriau"
+  "S_WIFI_MODE_PERIODIC": "Cysoni bob ychydig oriau",
+  "S_APP_MESSAGES": "Negeseuon",
+  "S_MSG_NONE": "Dim negeseuon",
+  "S_MSG_REPLY": "Ateb",
+  "S_MSG_MARK_READ": "Marcio fel wedi'i ddarllen",
+  "S_MSG_TYPE": "Ysgrifennu…",
+  "S_MSG_SENT": "Wedi anfon",
+  "S_MSG_NO_PHONE": "Dydy'r ffôn ddim wedi cysylltu",
+  "S_APP_READER": "Darllenydd",
+  "S_RD_SEARCH": "Chwilio neu gyfeiriad",
+  "S_RD_SEARCH_PH": "Chwilio neu gyfeiriad gwe",
+  "S_RD_LOADING": "Llwytho…",
+  "S_RD_LINKS": "Dolenni",
+  "S_RD_MORE": "Rhagor…",
+  "S_RD_NO_LINKS": "Dim dolenni ar y dudalen",
+  "S_RD_BOOKMARKED": "Nod tudalen wedi'i gadw"
  },
  "android": {
   "auto_sync_hint": "Mae'r amser yn cael ei gysoni'n awtomatig pan fydd yr oriawr o fewn cyrraedd.",
@@ -244,7 +259,8 @@
   "units_auto": "Awtomatig (yn ôl iaith)",
   "units_metric": "Metrig (°C, m/s, mm)",
   "units_uk": "Prydeinig (°C, mph, mm)",
-  "units_us": "UDA (°F, mph, in)"
+  "units_us": "UDA (°F, mph, in)",
+  "notify_replies": "Atebion cyflym ar yr oriawr (gwahanwch â |)"
  },
  "android_plurals": {
   "status_found_networks": {

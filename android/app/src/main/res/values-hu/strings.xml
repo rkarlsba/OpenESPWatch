@@ -59,6 +59,7 @@
     <string name="notify_grant_access">Értesítés-hozzáférés engedélyezése</string>
     <string name="notify_hint">A kiválasztott appok üzenetei megjelennek az órán. A párosított Bluetooth-kapcsolaton át érkeznek, és csak az óra memóriájában maradnak.</string>
     <string name="notify_need_access">Az appnak értesítés-hozzáférés kell az üzenetek továbbításához.</string>
+    <string name="notify_replies">Gyorsválaszok az órán (| jellel elválasztva)</string>
     <string name="other_network">Másik vagy rejtett hálózat…</string>
     <string name="pairing_hint">Először a telefon párosítást kér: ellenőrizd, hogy a kód egyezik, és koppints az Igen gombra az órán.</string>
     <string name="palette_anthracite">Antracit</string>

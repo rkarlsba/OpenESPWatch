@@ -108,7 +108,22 @@
   "S_WIFI_MODE_FMT": "Režim: %s",
   "S_WIFI_MODE_OFF": "Vypnuté",
   "S_WIFI_MODE_ON": "Vždy zapnuté",
-  "S_WIFI_MODE_PERIODIC": "Synchronizovať každých pár hodín"
+  "S_WIFI_MODE_PERIODIC": "Synchronizovať každých pár hodín",
+  "S_APP_MESSAGES": "Správy",
+  "S_MSG_NONE": "Žiadne správy",
+  "S_MSG_REPLY": "Odpovedať",
+  "S_MSG_MARK_READ": "Označiť ako prečítané",
+  "S_MSG_TYPE": "Napísať…",
+  "S_MSG_SENT": "Odoslané",
+  "S_MSG_NO_PHONE": "Telefón nie je pripojený",
+  "S_APP_READER": "Čítačka",
+  "S_RD_SEARCH": "Hľadať alebo adresa",
+  "S_RD_SEARCH_PH": "Hľadať alebo webová adresa",
+  "S_RD_LOADING": "Načítava sa…",
+  "S_RD_LINKS": "Odkazy",
+  "S_RD_MORE": "Ďalšie…",
+  "S_RD_NO_LINKS": "Na stránke nie sú odkazy",
+  "S_RD_BOOKMARKED": "Záložka uložená"
  },
  "android": {
   "auto_sync_hint": "Čas sa synchronizuje automaticky, keď sú hodinky v dosahu.",
@@ -244,7 +259,8 @@
   "units_auto": "Automaticky (podľa jazyka)",
   "units_metric": "Metrické (°C, m/s, mm)",
   "units_uk": "Britské (°C, mph, mm)",
-  "units_us": "USA (°F, mph, in)"
+  "units_us": "USA (°F, mph, in)",
+  "notify_replies": "Rýchle odpovede na hodinkách (oddeľte |)"
  },
  "android_plurals": {
   "status_found_networks": {

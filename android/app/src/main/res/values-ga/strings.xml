@@ -59,6 +59,7 @@
     <string name="notify_grant_access">Ceadaigh rochtain ar fhógraí</string>
     <string name="notify_hint">Taispeántar teachtaireachtaí ó na haipeanna roghnaithe ar an gclog. Téann siad thar an nasc péireáilte Bluetooth agus ní choinnítear iad ach i gcuimhne an chloig.</string>
     <string name="notify_need_access">Teastaíonn rochtain ar fhógraí ón aip chun teachtaireachtaí a sheoladh ar aghaidh.</string>
+    <string name="notify_replies">Freagraí tapa ar an gclog (scar le |)</string>
     <string name="other_network">Líonra eile nó folaithe…</string>
     <string name="pairing_hint">An chéad uair, iarrann an guthán péireáil: deimhnigh go bhfuil an cód céanna agus tapáil Tá ar an gclog.</string>
     <string name="palette_anthracite">Antraicít</string>

@@ -108,7 +108,22 @@
   "S_WIFI_MODE_FMT": "Mod: %s",
   "S_WIFI_MODE_OFF": "Lazhet",
   "S_WIFI_MODE_ON": "Enaouet atav",
-  "S_WIFI_MODE_PERIODIC": "Kemprenañ bep un nebeud eurioù"
+  "S_WIFI_MODE_PERIODIC": "Kemprenañ bep un nebeud eurioù",
+  "S_APP_MESSAGES": "Kemennadennoù",
+  "S_MSG_NONE": "Kemennadenn ebet",
+  "S_MSG_REPLY": "Respont",
+  "S_MSG_MARK_READ": "Merkañ evel lennet",
+  "S_MSG_TYPE": "Skrivañ…",
+  "S_MSG_SENT": "Kaset",
+  "S_MSG_NO_PHONE": "N'eo ket kevreet ar pellgomzer",
+  "S_APP_READER": "Lenner",
+  "S_RD_SEARCH": "Klask pe chomlec'h",
+  "S_RD_SEARCH_PH": "Klask pe chomlec'h web",
+  "S_RD_LOADING": "O kargañ…",
+  "S_RD_LINKS": "Liammoù",
+  "S_RD_MORE": "Muioc'h…",
+  "S_RD_NO_LINKS": "Liamm ebet war ar bajenn",
+  "S_RD_BOOKMARKED": "Sined enrollet"
  },
  "android": {
   "auto_sync_hint": "Kempredet e vez an eur ent emgefreek pa vez an horolaj e-tal.",
@@ -244,7 +259,8 @@
   "units_auto": "Emgefreek (hervez ar yezh)",
   "units_metric": "Metrek (°C, m/s, mm)",
   "units_uk": "Breizhveurat (°C, mph, mm)",
-  "units_us": "SUA (°F, mph, in)"
+  "units_us": "SUA (°F, mph, in)",
+  "notify_replies": "Respontoù prim war an horolaj (dispartiañ gant |)"
  },
  "android_plurals": {
   "status_found_networks": {

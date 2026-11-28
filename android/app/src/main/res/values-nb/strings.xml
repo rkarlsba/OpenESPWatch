@@ -59,6 +59,7 @@
     <string name="notify_grant_access">Gi varseltilgang</string>
     <string name="notify_hint">Meldinger fra de valgte appene vises på klokka. De sendes over den parede Bluetooth-forbindelsen og lagres bare i minnet på klokka.</string>
     <string name="notify_need_access">Appen trenger varseltilgang for å sende videre meldinger.</string>
+    <string name="notify_replies">Hurtigsvar på klokka (skill med |)</string>
     <string name="other_network">Annet eller skjult nettverk …</string>
     <string name="pairing_hint">Første gang ber telefonen om paring: sjekk at koden er lik, og trykk Ja på klokka.</string>
     <string name="palette_anthracite">Antrasitt</string>

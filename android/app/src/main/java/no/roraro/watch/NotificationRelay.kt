@@ -35,7 +35,10 @@ import kotlinx.coroutines.flow.first
 class NotificationRelay : NotificationListenerService() {
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
-    private val queue = Channel<ByteArray>(capacity = 16)
+    /** What to write to the watch, and where (notification card or answer channel). */
+    private val queue = Channel<Pair<java.util.UUID, ByteArray>>(capacity = 32)
+    /** Conversations the watch knows, by their short id. */
+    private val convs = java.util.concurrent.ConcurrentHashMap<String, StatusBarNotification>()
     /** Last text sent per notification key; apps re-post on every update. */
     private val lastText = LinkedHashMap<String, String>()
 
@@ -79,7 +82,16 @@ class NotificationRelay : NotificationListenerService() {
         @Volatile var link: WatchGatt? = null
             private set
 
-        private const val ANSWER_MAX = 600
+        private const val ANSWER_MAX = 500
+        private const val DEFAULT_REPLIES = "Ok 👍|Kommer snart|Kan ikke nå|Ring deg senere|Ja|Nei"
+
+        fun replies(ctx: Context): String =
+            ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString("replies", null) ?: DEFAULT_REPLIES
+
+        fun setReplies(ctx: Context, v: String) {
+            ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString("replies", v).apply()
+            link?.let { g -> kotlinx.coroutines.GlobalScope.launch { runCatching { g.writeSetting("replies", v.take(180)) } } }
+        }
         private const val REFRESH_MS = 30 * 60 * 1000L
     }
 
@@ -115,6 +127,8 @@ class NotificationRelay : NotificationListenerService() {
                     runCatching { gatt.subscribe(WatchProtocol.WIFI_SERVICE, WatchProtocol.PHONE_REQUEST) }
                         .onFailure { Log.w(TAG, "watch firmware has no request channel", it) }
                     runCatching { gatt.pushWeather(this@NotificationRelay) }
+                    runCatching { gatt.writeSetting("replies", replies(this@NotificationRelay).take(180)) }
+                    runCatching { syncConversations(gatt) }
                     val refresh = launch {
                         while (true) {
                             delay(REFRESH_MS)
@@ -159,27 +173,129 @@ class NotificationRelay : NotificationListenerService() {
                 g.write(WatchProtocol.WIFI_SERVICE, WatchProtocol.PHONE_ANSWER, sb.toString().toByteArray(Charsets.UTF_8))
             }
             "weather" -> g.pushWeather(this, force = true)
+            "msg" -> when (p.getOrNull(1)) {
+                "reply" -> if (p.size >= 4) reply(p[2], p.subList(3, p.size).joinToString("\t"))
+                "read" -> if (p.size >= 3) markRead(p[2])
+                "sync" -> syncConversations(g)
+            }
+            "web" -> {
+                val out = try {
+                    when (p.getOrNull(1)) {
+                        "url" -> { WebReader.open(p[2]); WebReader.pageAnswer(0) }
+                        "search" -> { WebReader.search(p[2]); WebReader.pageAnswer(0) }
+                        "page" -> WebReader.pageAnswer(p[2].toInt())
+                        "links" -> WebReader.linksAnswer(p[2].toInt())
+                        "link" -> { WebReader.link(p[2].toInt()); WebReader.pageAnswer(0) }
+                        "back" -> { WebReader.back(); WebReader.pageAnswer(0) }
+                        else -> null
+                    }
+                } catch (e: kotlinx.coroutines.CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    "weberr\n" + WebReader.fit(getString(R.string.error_prefix, e.describe(this)), 200)
+                }
+                out?.let { g.write(WatchProtocol.WIFI_SERVICE, WatchProtocol.PHONE_ANSWER, it.toByteArray(Charsets.UTF_8)) }
+            }
         }
     }
 
-    override fun onNotificationPosted(sbn: StatusBarNotification) {
-        if (!enabled(this) || sbn.packageName !in apps(this)) return
+    /* ---------- Conversations (the watch's Messages app) ---------- */
+
+    private fun convId(sbn: StatusBarNotification) = Integer.toHexString(sbn.key.hashCode())
+
+    private fun appLabel(pkg: String) = runCatching {
+        packageManager.getApplicationLabel(packageManager.getApplicationInfo(pkg, 0)).toString()
+    }.getOrDefault(pkg)
+
+    private fun replyAction(n: Notification) =
+        n.actions?.firstOrNull { a -> a.remoteInputs?.any { it.allowFreeFormInput } == true }
+
+    /** "conv" answer for a notification, newest lines kept within the size limit. */
+    private fun convPayload(id: String, sbn: StatusBarNotification): ByteArray {
         val n = sbn.notification
-        if (sbn.isOngoing || n.flags and Notification.FLAG_GROUP_SUMMARY != 0) return
+        val style = androidx.core.app.NotificationCompat.MessagingStyle.extractMessagingStyleFromNotification(n)
+        val app = appLabel(sbn.packageName)
+        val title = style?.conversationTitle?.toString()
+            ?: n.extras.getCharSequence(Notification.EXTRA_TITLE)?.toString() ?: app
+        data class Line(val sender: String, val me: Boolean, val text: String)
+        val lines = style?.messages?.takeLast(8)?.map { m ->
+            val me = m.person == null || m.person?.key?.let { it == style.user.key } == true ||
+                m.person?.name?.toString() == style.user.name?.toString()
+            Line(if (me) "" else m.person?.name?.toString().orEmpty(), me, m.text?.toString().orEmpty())
+        } ?: listOf(Line(title, false, n.extras.getCharSequence(Notification.EXTRA_TEXT)?.toString().orEmpty()))
+        val flags = (if (replyAction(n) != null) "r" else "") + (if (lines.lastOrNull()?.me != true) "u" else "")
+        val head = "conv\n$id\t${WebReader.fit(app, 15)}\t${WebReader.fit(title, 39)}\t$flags\n"
+        var size = head.toByteArray(Charsets.UTF_8).size
+        val kept = ArrayDeque<String>()
+        for (l in lines.asReversed()) {
+            if (kept.size == 5) break
+            val s = "${WebReader.fit(l.sender, 23)}\t${if (l.me) 1 else 0}\t${WebReader.fit(l.text, 100)}\n"
+            val b = s.toByteArray(Charsets.UTF_8).size
+            if (size + b > ANSWER_MAX) break
+            kept.addFirst(s)
+            size += b
+        }
+        return (head + kept.joinToString("")).toByteArray(Charsets.UTF_8)
+    }
+
+    private fun watched(sbn: StatusBarNotification) =
+        enabled(this) && sbn.packageName in apps(this) && !sbn.isOngoing &&
+            sbn.notification.flags and Notification.FLAG_GROUP_SUMMARY == 0
+
+    /** Everything the watch should know, after (re)connecting. */
+    private suspend fun syncConversations(g: WatchGatt) {
+        g.write(WatchProtocol.WIFI_SERVICE, WatchProtocol.PHONE_ANSWER, "convs\n".toByteArray())
+        convs.clear()
+        val active = runCatching { activeNotifications }.getOrNull().orEmpty().filter(::watched)
+        for (sbn in active.sortedBy { it.postTime }) {
+            val id = convId(sbn)
+            convs[id] = sbn
+            g.write(WatchProtocol.WIFI_SERVICE, WatchProtocol.PHONE_ANSWER, convPayload(id, sbn))
+        }
+    }
+
+    private fun reply(id: String, text: String) {
+        val sbn = convs[id] ?: return
+        val action = replyAction(sbn.notification) ?: return
+        val inputs = action.remoteInputs
+        val results = android.os.Bundle().apply { inputs.forEach { putCharSequence(it.resultKey, text) } }
+        val intent = android.content.Intent()
+        android.app.RemoteInput.addResultsToIntent(inputs, intent, results)
+        action.actionIntent.send(this, 0, intent)
+    }
+
+    private fun markRead(id: String) {
+        val sbn = convs[id] ?: return
+        val read = sbn.notification.actions?.firstOrNull {
+            it.semanticAction == Notification.Action.SEMANTIC_ACTION_MARK_AS_READ
+        }
+        if (read != null) read.actionIntent.send() else cancelNotification(sbn.key)
+    }
+
+    override fun onNotificationPosted(sbn: StatusBarNotification) {
+        if (!watched(sbn)) return
+        val n = sbn.notification
+        val id = convId(sbn)
+        convs[id] = sbn
+        queue.trySend(WatchProtocol.PHONE_ANSWER to convPayload(id, sbn))
+        // The user's own reply updates the notification too; no card for that.
+        val style = androidx.core.app.NotificationCompat.MessagingStyle.extractMessagingStyleFromNotification(n)
+        val last = style?.messages?.lastOrNull()
+        if (style != null && last != null && (last.person == null ||
+                last.person?.name?.toString() == style.user.name?.toString())) return
         val title = n.extras.getCharSequence(Notification.EXTRA_TITLE)?.toString().orEmpty()
         val text = lastMessage(n) ?: n.extras.getCharSequence(Notification.EXTRA_TEXT)?.toString().orEmpty()
         if (title.isEmpty() && text.isEmpty()) return
         if (lastText[sbn.key] == text) return
         lastText[sbn.key] = text
         if (lastText.size > 50) lastText.remove(lastText.keys.first())
-        val app = runCatching {
-            packageManager.getApplicationLabel(packageManager.getApplicationInfo(sbn.packageName, 0)).toString()
-        }.getOrDefault(sbn.packageName)
-        queue.trySend(WatchProtocol.notificationPayload(app, title, text))
+        queue.trySend(WatchProtocol.NOTIFICATION to WatchProtocol.notificationPayload(appLabel(sbn.packageName), title, text))
     }
 
     override fun onNotificationRemoved(sbn: StatusBarNotification) {
         lastText.remove(sbn.key)
+        val id = convId(sbn)
+        if (convs.remove(id) != null) queue.trySend(WatchProtocol.PHONE_ANSWER to "convdel\n$id".toByteArray())
     }
 
     /** The newest message of a MessagingStyle notification, with its sender in group chats. */
@@ -198,15 +314,15 @@ class NotificationRelay : NotificationListenerService() {
             val first = queue.receive()
             // Over the open link; on failure fall through to a connection of our own.
             val open = link
-            if (open != null && runCatching { open.writeNotification(first) }.isSuccess) continue
+            if (open != null && runCatching { open.write(WatchProtocol.WIFI_SERVICE, first.first, first.second) }.isSuccess) continue
             val device = WatchStore.device(this) ?: continue
             if (!WatchStore.hasBtPermission(this)) continue
             try {
                 WatchGatt.connect(this, device).use { g ->
-                    g.writeNotification(first)
+                    g.write(WatchProtocol.WIFI_SERVICE, first.first, first.second)
                     while (true) {
                         val next = withTimeoutOrNull(IDLE_MS) { queue.receive() } ?: break
-                        g.writeNotification(next)
+                        g.write(WatchProtocol.WIFI_SERVICE, next.first, next.second)
                     }
                 }
             } catch (e: kotlinx.coroutines.CancellationException) {

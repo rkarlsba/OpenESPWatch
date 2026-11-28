@@ -59,6 +59,7 @@
     <string name="notify_grant_access">Consenti accesso alle notifiche</string>
     <string name="notify_hint">I messaggi delle app scelte appaiono sull\'orologio. Viaggiano sul collegamento Bluetooth associato e restano solo nella memoria dell\'orologio.</string>
     <string name="notify_need_access">L\'app ha bisogno dell\'accesso alle notifiche per inoltrare i messaggi.</string>
+    <string name="notify_replies">Risposte rapide sull\'orologio (separate da |)</string>
     <string name="other_network">Altra rete o nascosta…</string>
     <string name="pairing_hint">La prima volta il telefono chiede l\'associazione: controlla che il codice corrisponda e tocca Sì sull\'orologio.</string>
     <string name="palette_anthracite">Antracite</string>

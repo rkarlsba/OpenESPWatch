@@ -59,6 +59,7 @@
     <string name="notify_grant_access">Дозволи пристап до известувања</string>
     <string name="notify_hint">Пораките од избраните апликации се прикажуваат на часовникот. Патуваат по спарената Bluetooth врска и се чуваат само во меморијата на часовникот.</string>
     <string name="notify_need_access">На апликацијата ѝ треба пристап до известувања за да препраќа пораки.</string>
+    <string name="notify_replies">Брзи одговори на часовникот (одделете со |)</string>
     <string name="other_network">Друга или скриена мрежа…</string>
     <string name="pairing_hint">Првиот пат телефонот бара спарување: проверете дали кодот се совпаѓа и допрете Да на часовникот.</string>
     <string name="palette_anthracite">Антрацит</string>

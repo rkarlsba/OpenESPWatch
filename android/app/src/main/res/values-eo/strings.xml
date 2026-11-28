@@ -59,6 +59,7 @@
     <string name="notify_grant_access">Permesi aliron al sciigoj</string>
     <string name="notify_hint">Mesaĝoj de la elektitaj aplikaĵoj aperas sur la horloĝo. Ili trairas la parigitan Bluetooth-konekton kaj restas nur en la memoro de la horloĝo.</string>
     <string name="notify_need_access">La aplikaĵo bezonas aliron al sciigoj por plusendi mesaĝojn.</string>
+    <string name="notify_replies">Rapidaj respondoj en la horloĝo (apartigu per |)</string>
     <string name="other_network">Alia aŭ kaŝita reto…</string>
     <string name="pairing_hint">La unuan fojon la telefono petas parigon: kontrolu, ke la kodo kongruas, kaj tuŝetu Jes sur la horloĝo.</string>
     <string name="palette_anthracite">Antracito</string>

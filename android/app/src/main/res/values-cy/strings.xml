@@ -59,6 +59,7 @@
     <string name="notify_grant_access">Caniatáu mynediad at hysbysiadau</string>
     <string name="notify_hint">Mae negeseuon o\'r apiau a ddewiswyd yn cael eu dangos ar yr oriawr. Maen nhw\'n teithio dros y cysylltiad Bluetooth wedi\'i baru ac yn cael eu cadw yng nghof yr oriawr yn unig.</string>
     <string name="notify_need_access">Mae angen mynediad at hysbysiadau ar yr ap i anfon negeseuon ymlaen.</string>
+    <string name="notify_replies">Atebion cyflym ar yr oriawr (gwahanwch â |)</string>
     <string name="other_network">Rhwydwaith arall neu gudd…</string>
     <string name="pairing_hint">Y tro cyntaf, mae\'r ffôn yn gofyn am baru: gwiriwch fod y cod yr un fath a thapiwch Iawn ar yr oriawr.</string>
     <string name="palette_anthracite">Glo caled</string>

@@ -108,7 +108,22 @@
   "S_WIFI_MODE_FMT": "Støða: %s",
   "S_WIFI_MODE_OFF": "Sløkt",
   "S_WIFI_MODE_ON": "Altíð tendrað",
-  "S_WIFI_MODE_PERIODIC": "Samstilla hvørjar fáar tímar"
+  "S_WIFI_MODE_PERIODIC": "Samstilla hvørjar fáar tímar",
+  "S_APP_MESSAGES": "Boð",
+  "S_MSG_NONE": "Eingi boð",
+  "S_MSG_REPLY": "Svara",
+  "S_MSG_MARK_READ": "Merk sum lisið",
+  "S_MSG_TYPE": "Skriva…",
+  "S_MSG_SENT": "Sent",
+  "S_MSG_NO_PHONE": "Telefonin er ikki bundin",
+  "S_APP_READER": "Lesari",
+  "S_RD_SEARCH": "Leita ella adressa",
+  "S_RD_SEARCH_PH": "Leita ella vevadressa",
+  "S_RD_LOADING": "Heintar…",
+  "S_RD_LINKS": "Leinkjur",
+  "S_RD_MORE": "Fleiri…",
+  "S_RD_NO_LINKS": "Eingi leinkjur á síðuni",
+  "S_RD_BOOKMARKED": "Bókamerki goymt"
  },
  "android": {
   "auto_sync_hint": "Tíðin verður samstillað sjálvvirkandi, tá ið klokkan er innan rækkivídd.",
@@ -244,7 +259,8 @@
   "units_auto": "Sjálvvirkið (eftir máli)",
   "units_metric": "Metrisk (°C, m/s, mm)",
   "units_uk": "Bretsk (°C, mph, mm)",
-  "units_us": "USA (°F, mph, in)"
+  "units_us": "USA (°F, mph, in)",
+  "notify_replies": "Skjótsvar á klokkuni (skil við |)"
  },
  "android_plurals": {
   "status_found_networks": {

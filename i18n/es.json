@@ -108,7 +108,22 @@
   "S_WIFI_MODE_FMT": "Modo: %s",
   "S_WIFI_MODE_OFF": "Apagado",
   "S_WIFI_MODE_ON": "Siempre activo",
-  "S_WIFI_MODE_PERIODIC": "Sincronizar cada pocas horas"
+  "S_WIFI_MODE_PERIODIC": "Sincronizar cada pocas horas",
+  "S_APP_MESSAGES": "Mensajes",
+  "S_MSG_NONE": "No hay mensajes",
+  "S_MSG_REPLY": "Responder",
+  "S_MSG_MARK_READ": "Marcar como leído",
+  "S_MSG_TYPE": "Escribir…",
+  "S_MSG_SENT": "Enviado",
+  "S_MSG_NO_PHONE": "El móvil no está conectado",
+  "S_APP_READER": "Lector",
+  "S_RD_SEARCH": "Buscar o dirección",
+  "S_RD_SEARCH_PH": "Buscar o dirección web",
+  "S_RD_LOADING": "Cargando…",
+  "S_RD_LINKS": "Enlaces",
+  "S_RD_MORE": "Más…",
+  "S_RD_NO_LINKS": "No hay enlaces en esta página",
+  "S_RD_BOOKMARKED": "Marcador guardado"
  },
  "android": {
   "auto_sync_hint": "La hora se sincroniza automáticamente cuando el reloj está al alcance.",
@@ -244,7 +259,8 @@
   "units_auto": "Automático (según idioma)",
   "units_metric": "Métrico (°C, m/s, mm)",
   "units_uk": "Británico (°C, mph, mm)",
-  "units_us": "EE. UU. (°F, mph, in)"
+  "units_us": "EE. UU. (°F, mph, in)",
+  "notify_replies": "Respuestas rápidas en el reloj (separadas con |)"
  },
  "android_plurals": {
   "status_found_networks": {

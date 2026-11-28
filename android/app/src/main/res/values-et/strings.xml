@@ -59,6 +59,7 @@
     <string name="notify_grant_access">Luba juurdepääs teavitustele</string>
     <string name="notify_hint">Valitud rakenduste sõnumid kuvatakse kellas. Need liiguvad seotud Bluetoothi ühenduse kaudu ja hoitakse ainult kella mälus.</string>
     <string name="notify_need_access">Sõnumite edastamiseks vajab rakendus juurdepääsu teavitustele.</string>
+    <string name="notify_replies">Kiirvastused kellas (eralda märgiga |)</string>
     <string name="other_network">Muu või peidetud võrk…</string>
     <string name="pairing_hint">Esimesel korral palub telefon siduda: kontrolli, et kood ühtib, ja puuduta kellas Jah.</string>
     <string name="palette_anthracite">Antratsiit</string>

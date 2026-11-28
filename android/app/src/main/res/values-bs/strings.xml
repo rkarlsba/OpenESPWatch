@@ -59,6 +59,7 @@
     <string name="notify_grant_access">Dozvoli pristup obavještenjima</string>
     <string name="notify_hint">Poruke odabranih aplikacija prikazuju se na satu. Putuju uparenom Bluetooth vezom i čuvaju se samo u memoriji sata.</string>
     <string name="notify_need_access">Aplikacija treba pristup obavještenjima za prosljeđivanje poruka.</string>
+    <string name="notify_replies">Brzi odgovori na satu (odvojite sa |)</string>
     <string name="other_network">Druga ili skrivena mreža…</string>
     <string name="pairing_hint">Prvi put telefon traži uparivanje: provjerite da li se kod podudara i dodirnite Da na satu.</string>
     <string name="palette_anthracite">Antracit</string>

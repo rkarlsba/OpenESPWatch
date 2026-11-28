@@ -503,6 +503,27 @@ def app_settings():
     return img.resize((64, 64), Image.LANCZOS)
 
 
+def app_messages():
+    img = tile((58, 118, 240), (31, 69, 170))   # Signal-ish blue
+    d = ImageDraw.Draw(img)
+    k = SS
+    d.rounded_rectangle([12 * k, 14 * k, 52 * k, 44 * k], radius=10 * k, fill=(255, 255, 255, 255))
+    d.polygon([(20 * k, 42 * k), (16 * k, 54 * k), (30 * k, 43 * k)], fill=(255, 255, 255, 255))
+    for x in (22, 32, 42):
+        d.ellipse([(x - 3) * k, (29 - 3) * k, (x + 3) * k, (29 + 3) * k], fill=(58, 118, 240, 255))
+    return img.resize((64, 64), Image.LANCZOS)
+
+
+def app_reader():
+    img = tile((255, 167, 38), (230, 100, 20))
+    d = ImageDraw.Draw(img)
+    k = SS
+    d.rounded_rectangle([14 * k, 10 * k, 50 * k, 54 * k], radius=4 * k, fill=(255, 255, 255, 255))
+    for i, y in enumerate((18, 25, 32, 39, 46)):
+        d.line([(20 * k, y * k), ((44 if i < 4 else 34) * k, y * k)], fill=(150, 80, 20, 255), width=2 * k)
+    return img.resize((64, 64), Image.LANCZOS)
+
+
 def save(img, name):
     a = np.asarray(img.convert("RGBA"), dtype=np.uint8)
     with open(os.path.join(OUT, name + ".bin"), "wb") as f:
@@ -517,6 +538,8 @@ def main():
     save(app_weather(), "app_weather")
     save(app_snake(), "app_snake")
     save(app_settings(), "app_settings")
+    save(app_messages(), "app_messages")
+    save(app_reader(), "app_reader")
     for cat in WX_CATS:
         for size in (96, 40):
             save(weather_icon(cat, size), f"wx_{cat}_{size}")

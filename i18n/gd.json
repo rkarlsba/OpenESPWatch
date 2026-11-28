@@ -108,7 +108,22 @@
   "S_WIFI_MODE_FMT": "Modh: %s",
   "S_WIFI_MODE_OFF": "Dheth",
   "S_WIFI_MODE_ON": "Air an-còmhnaidh",
-  "S_WIFI_MODE_PERIODIC": "Co-thìmich gach beagan uairean"
+  "S_WIFI_MODE_PERIODIC": "Co-thìmich gach beagan uairean",
+  "S_APP_MESSAGES": "Teachdaireachdan",
+  "S_MSG_NONE": "Gun teachdaireachd",
+  "S_MSG_REPLY": "Freagair",
+  "S_MSG_MARK_READ": "Comharraich gun deach a leughadh",
+  "S_MSG_TYPE": "Sgrìobh…",
+  "S_MSG_SENT": "Air a chur",
+  "S_MSG_NO_PHONE": "Chan eil am fòn ceangailte",
+  "S_APP_READER": "Leughadair",
+  "S_RD_SEARCH": "Lorg no seòladh",
+  "S_RD_SEARCH_PH": "Lorg no seòladh-lìn",
+  "S_RD_LOADING": "Ga luchdadh…",
+  "S_RD_LINKS": "Ceanglaichean",
+  "S_RD_MORE": "Barrachd…",
+  "S_RD_NO_LINKS": "Chan eil ceangal air an duilleag",
+  "S_RD_BOOKMARKED": "Comharra-lìn air a shàbhaladh"
  },
  "android": {
   "auto_sync_hint": "Thèid an t-àm a cho-thìmeachadh gu fèin-obrachail nuair a bhios an t-uaireadair faisg.",
@@ -244,7 +259,8 @@
   "units_auto": "Fèin-obrachail (a rèir a' chànain)",
   "units_metric": "Meatrach (°C, m/s, mm)",
   "units_uk": "Breatannach (°C, mph, mm)",
-  "units_us": "SA (°F, mph, in)"
+  "units_us": "SA (°F, mph, in)",
+  "notify_replies": "Freagairtean luath air an uaireadair (dealaich le |)"
  },
  "android_plurals": {
   "status_found_networks": {

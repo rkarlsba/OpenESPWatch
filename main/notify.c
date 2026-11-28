@@ -4,7 +4,7 @@
  * over the paired BLE link (ble_wifi.c, characteristic ...0009).
  *
  * The newest message is shown as a full-screen card on top of everything;
- * a tap closes it. Messages that arrive while the card is open replace its
+ * a tap opens the Messages app. Messages that arrive while the card is open replace its
  * content and bump a counter. Nothing is stored beyond the open card, so
  * message text never outlives a reboot or a dismissal.
  */
@@ -18,6 +18,7 @@
 #include "lvgl.h"
 
 #include "screen_power.h"
+#include "ui_apps.h"
 #include "watch_fonts.h"
 
 static const char *TAG = "notify";
@@ -90,6 +91,7 @@ static void card_click_cb(lv_event_t *e)
 {
     (void)e;
     close_card();
+    ui_apps_open(&app_messages);
 }
 
 static lv_obj_t *make_label(lv_obj_t *parent, const lv_font_t *font, uint32_t color)

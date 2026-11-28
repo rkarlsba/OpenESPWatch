@@ -108,7 +108,22 @@
   "S_WIFI_MODE_FMT": "Режим: %s",
   "S_WIFI_MODE_OFF": "Исклучен",
   "S_WIFI_MODE_ON": "Секогаш вклучен",
-  "S_WIFI_MODE_PERIODIC": "Усогласи на секои неколку часа"
+  "S_WIFI_MODE_PERIODIC": "Усогласи на секои неколку часа",
+  "S_APP_MESSAGES": "Пораки",
+  "S_MSG_NONE": "Нема пораки",
+  "S_MSG_REPLY": "Одговори",
+  "S_MSG_MARK_READ": "Означи како прочитано",
+  "S_MSG_TYPE": "Пиши…",
+  "S_MSG_SENT": "Испратено",
+  "S_MSG_NO_PHONE": "Телефонот не е поврзан",
+  "S_APP_READER": "Читач",
+  "S_RD_SEARCH": "Пребарај или адреса",
+  "S_RD_SEARCH_PH": "Пребарај или веб-адреса",
+  "S_RD_LOADING": "Се вчитува…",
+  "S_RD_LINKS": "Врски",
+  "S_RD_MORE": "Повеќе…",
+  "S_RD_NO_LINKS": "Нема врски на страницата",
+  "S_RD_BOOKMARKED": "Обележувачот е зачуван"
  },
  "android": {
   "auto_sync_hint": "Времето се усогласува автоматски кога часовникот е во опсег.",
@@ -244,7 +259,8 @@
   "units_auto": "Автоматски (според јазикот)",
   "units_metric": "Метрички (°C, m/s, mm)",
   "units_uk": "Британски (°C, mph, mm)",
-  "units_us": "САД (°F, mph, in)"
+  "units_us": "САД (°F, mph, in)",
+  "notify_replies": "Брзи одговори на часовникот (одделете со |)"
  },
  "android_plurals": {
   "status_found_networks": {

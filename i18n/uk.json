@@ -108,7 +108,22 @@
   "S_WIFI_MODE_FMT": "Режим: %s",
   "S_WIFI_MODE_OFF": "Вимк.",
   "S_WIFI_MODE_ON": "Завжди увімк.",
-  "S_WIFI_MODE_PERIODIC": "Синхр. раз на кілька годин"
+  "S_WIFI_MODE_PERIODIC": "Синхр. раз на кілька годин",
+  "S_APP_MESSAGES": "Повідомлення",
+  "S_MSG_NONE": "Немає повідомлень",
+  "S_MSG_REPLY": "Відповісти",
+  "S_MSG_MARK_READ": "Позначити прочитаним",
+  "S_MSG_TYPE": "Написати…",
+  "S_MSG_SENT": "Надіслано",
+  "S_MSG_NO_PHONE": "Телефон не під’єднано",
+  "S_APP_READER": "Читалка",
+  "S_RD_SEARCH": "Пошук або адреса",
+  "S_RD_SEARCH_PH": "Пошук або вебадреса",
+  "S_RD_LOADING": "Завантаження…",
+  "S_RD_LINKS": "Посилання",
+  "S_RD_MORE": "Ще…",
+  "S_RD_NO_LINKS": "На сторінці немає посилань",
+  "S_RD_BOOKMARKED": "Закладку збережено"
  },
  "android": {
   "auto_sync_hint": "Час синхронізується автоматично, коли годинник у зоні дії.",
@@ -244,7 +259,8 @@
   "units_auto": "Автоматично (за мовою)",
   "units_metric": "Метричні (°C, m/s, mm)",
   "units_uk": "Британські (°C, mph, mm)",
-  "units_us": "США (°F, mph, in)"
+  "units_us": "США (°F, mph, in)",
+  "notify_replies": "Швидкі відповіді на годиннику (розділяйте |)"
  },
  "android_plurals": {
   "status_found_networks": {

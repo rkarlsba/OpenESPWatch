@@ -59,6 +59,7 @@
     <string name="notify_grant_access">Tillåt aviseringsåtkomst</string>
     <string name="notify_hint">Meddelanden från de valda apparna visas på klockan. De skickas över den parkopplade Bluetooth-länken och sparas bara i klockans minne.</string>
     <string name="notify_need_access">Appen behöver aviseringsåtkomst för att vidarebefordra meddelanden.</string>
+    <string name="notify_replies">Snabbsvar på klockan (skilj med |)</string>
     <string name="other_network">Annat eller dolt nätverk …</string>
     <string name="pairing_hint">Första gången ber telefonen om parkoppling: kontrollera att koden stämmer och tryck Ja på klockan.</string>
     <string name="palette_anthracite">Antracit</string>

@@ -59,6 +59,7 @@
     <string name="notify_grant_access">Lejo qasjen te njoftimet</string>
     <string name="notify_hint">Mesazhet nga aplikacionet e zgjedhura shfaqen në orë. Ato kalojnë përmes lidhjes Bluetooth të çiftuar dhe ruhen vetëm në memorien e orës.</string>
     <string name="notify_need_access">Aplikacioni ka nevojë për qasje te njoftimet që të përcjellë mesazhe.</string>
+    <string name="notify_replies">Përgjigje të shpejta në orë (ndaji me |)</string>
     <string name="other_network">Rrjet tjetër ose i fshehur…</string>
     <string name="pairing_hint">Herën e parë telefoni kërkon çiftim: kontrollo që kodi përputhet dhe prek Po në orë.</string>
     <string name="palette_anthracite">Antracit</string>

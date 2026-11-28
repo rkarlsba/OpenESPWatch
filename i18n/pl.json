@@ -108,7 +108,22 @@
   "S_WIFI_MODE_FMT": "Tryb: %s",
   "S_WIFI_MODE_OFF": "Wyłączone",
   "S_WIFI_MODE_ON": "Zawsze włączone",
-  "S_WIFI_MODE_PERIODIC": "Synchronizuj co kilka godzin"
+  "S_WIFI_MODE_PERIODIC": "Synchronizuj co kilka godzin",
+  "S_APP_MESSAGES": "Wiadomości",
+  "S_MSG_NONE": "Brak wiadomości",
+  "S_MSG_REPLY": "Odpowiedz",
+  "S_MSG_MARK_READ": "Oznacz jako przeczytane",
+  "S_MSG_TYPE": "Napisz…",
+  "S_MSG_SENT": "Wysłano",
+  "S_MSG_NO_PHONE": "Telefon nie jest połączony",
+  "S_APP_READER": "Czytnik",
+  "S_RD_SEARCH": "Szukaj lub adres",
+  "S_RD_SEARCH_PH": "Szukaj lub adres strony",
+  "S_RD_LOADING": "Wczytywanie…",
+  "S_RD_LINKS": "Linki",
+  "S_RD_MORE": "Więcej…",
+  "S_RD_NO_LINKS": "Brak linków na stronie",
+  "S_RD_BOOKMARKED": "Dodano zakładkę"
  },
  "android": {
   "auto_sync_hint": "Czas synchronizuje się automatycznie, gdy zegarek jest w zasięgu.",
@@ -244,7 +259,8 @@
   "units_auto": "Automatycznie (wg języka)",
   "units_metric": "Metryczne (°C, m/s, mm)",
   "units_uk": "Brytyjskie (°C, mph, mm)",
-  "units_us": "Amerykańskie (°F, mph, in)"
+  "units_us": "Amerykańskie (°F, mph, in)",
+  "notify_replies": "Szybkie odpowiedzi na zegarku (oddziel |)"
  },
  "android_plurals": {
   "status_found_networks": {

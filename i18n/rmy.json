@@ -108,7 +108,22 @@
   "S_WIFI_MODE_FMT": "Modo: %s",
   "S_WIFI_MODE_OFF": "Mudardo",
   "S_WIFI_MODE_ON": "Sagda phabardo",
-  "S_WIFI_MODE_PERIODIC": "Lačhar sako kecavre ore"
+  "S_WIFI_MODE_PERIODIC": "Lačhar sako kecavre ore",
+  "S_APP_MESSAGES": "Vestura",
+  "S_MSG_NONE": "Nai vestura",
+  "S_MSG_REPLY": "Phen palpale",
+  "S_MSG_MARK_READ": "Sikav sar ginado",
+  "S_MSG_TYPE": "Čhin…",
+  "S_MSG_SENT": "Bičhaldo",
+  "S_MSG_NO_PHONE": "O telefono nai phandlo",
+  "S_APP_READER": "Ginavno",
+  "S_RD_SEARCH": "Rode vaj adresa",
+  "S_RD_SEARCH_PH": "Rode vaj web adresa",
+  "S_RD_LOADING": "Anel…",
+  "S_RD_LINKS": "Phandipena",
+  "S_RD_MORE": "Maj but…",
+  "S_RD_NO_LINKS": "Nai phandipena pe kadi rig",
+  "S_RD_BOOKMARKED": "Semno garado"
  },
  "android": {
   "auto_sync_hint": "O ćiro lačhardol automatikane kana e ora si pašal.",
@@ -244,7 +259,8 @@
   "units_auto": "Automatikano (palal e čhib)",
   "units_metric": "Metrikane (°C, m/s, mm)",
   "units_uk": "Britanikane (°C, mph, mm)",
-  "units_us": "SUA (°F, mph, in)"
+  "units_us": "SUA (°F, mph, in)",
+  "notify_replies": "Sigo palpale vorbi pe ora (ulav le | sa)"
  },
  "android_plurals": {
   "status_found_networks": {

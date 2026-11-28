@@ -59,6 +59,7 @@
     <string name="notify_grant_access">Permitir acceso a notificaciones</string>
     <string name="notify_hint">Los mensajes de las apps elegidas se muestran en el reloj. Viajan por el enlace Bluetooth emparejado y solo se guardan en la memoria del reloj.</string>
     <string name="notify_need_access">La app necesita acceso a las notificaciones para reenviar mensajes.</string>
+    <string name="notify_replies">Respuestas rápidas en el reloj (separadas con |)</string>
     <string name="other_network">Otra red u oculta…</string>
     <string name="pairing_hint">La primera vez, el móvil pide emparejar: comprueba que el código coincide y toca Sí en el reloj.</string>
     <string name="palette_anthracite">Antracita</string>

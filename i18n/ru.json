@@ -108,7 +108,22 @@
   "S_WIFI_MODE_FMT": "Режим: %s",
   "S_WIFI_MODE_OFF": "Выкл.",
   "S_WIFI_MODE_ON": "Всегда вкл.",
-  "S_WIFI_MODE_PERIODIC": "Синхр. раз в несколько часов"
+  "S_WIFI_MODE_PERIODIC": "Синхр. раз в несколько часов",
+  "S_APP_MESSAGES": "Сообщения",
+  "S_MSG_NONE": "Нет сообщений",
+  "S_MSG_REPLY": "Ответить",
+  "S_MSG_MARK_READ": "Отметить прочитанным",
+  "S_MSG_TYPE": "Написать…",
+  "S_MSG_SENT": "Отправлено",
+  "S_MSG_NO_PHONE": "Телефон не подключён",
+  "S_APP_READER": "Читалка",
+  "S_RD_SEARCH": "Поиск или адрес",
+  "S_RD_SEARCH_PH": "Поиск или веб-адрес",
+  "S_RD_LOADING": "Загрузка…",
+  "S_RD_LINKS": "Ссылки",
+  "S_RD_MORE": "Ещё…",
+  "S_RD_NO_LINKS": "На странице нет ссылок",
+  "S_RD_BOOKMARKED": "Закладка сохранена"
  },
  "android": {
   "auto_sync_hint": "Время синхронизируется автоматически, когда часы в зоне действия.",
@@ -244,7 +259,8 @@
   "units_auto": "Автоматически (по языку)",
   "units_metric": "Метрические (°C, m/s, mm)",
   "units_uk": "Британские (°C, mph, mm)",
-  "units_us": "США (°F, mph, in)"
+  "units_us": "США (°F, mph, in)",
+  "notify_replies": "Быстрые ответы на часах (разделяйте |)"
  },
  "android_plurals": {
   "status_found_networks": {

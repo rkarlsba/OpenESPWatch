@@ -10,6 +10,14 @@ number is bumped automatically by every firmware build (see `README.md`).
 
 ### Added
 
+- *Messages* app: conversations from the forwarded apps (Signal), kept in
+  RAM on the watch. Reply with a quick reply (editable in the Android app)
+  or a typed text, or mark as read; the phone uses the notification's own
+  reply/read actions. Tapping a notification card opens it.
+- *Reader* app: text-only web browsing through the phone (search,
+  address, bookmarks, pages, links). The phone fetches the page, strips it
+  to text and sends it a page at a time.
+
 - *Sunburst* watch face (id `sunburst`): fine zigzag rings whose kinks
   line up into soft, uneven rays from the centre, over broad sectors of
   light and shade.

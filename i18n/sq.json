@@ -108,7 +108,22 @@
   "S_WIFI_MODE_FMT": "Modaliteti: %s",
   "S_WIFI_MODE_OFF": "I fikur",
   "S_WIFI_MODE_ON": "Gjithmonë ndezur",
-  "S_WIFI_MODE_PERIODIC": "Sinkronizo çdo disa orë"
+  "S_WIFI_MODE_PERIODIC": "Sinkronizo çdo disa orë",
+  "S_APP_MESSAGES": "Mesazhet",
+  "S_MSG_NONE": "Asnjë mesazh",
+  "S_MSG_REPLY": "Përgjigju",
+  "S_MSG_MARK_READ": "Shëno si të lexuar",
+  "S_MSG_TYPE": "Shkruaj…",
+  "S_MSG_SENT": "U dërgua",
+  "S_MSG_NO_PHONE": "Telefoni nuk është i lidhur",
+  "S_APP_READER": "Lexuesi",
+  "S_RD_SEARCH": "Kërko ose adresë",
+  "S_RD_SEARCH_PH": "Kërko ose adresë uebi",
+  "S_RD_LOADING": "Po ngarkohet…",
+  "S_RD_LINKS": "Lidhjet",
+  "S_RD_MORE": "Më shumë…",
+  "S_RD_NO_LINKS": "Asnjë lidhje në faqe",
+  "S_RD_BOOKMARKED": "Faqeshënuesi u ruajt"
  },
  "android": {
   "auto_sync_hint": "Ora sinkronizohet automatikisht kur ora e dorës është në rreze.",
@@ -244,7 +259,8 @@
   "units_auto": "Automatike (sipas gjuhës)",
   "units_metric": "Metrike (°C, m/s, mm)",
   "units_uk": "Britanike (°C, mph, mm)",
-  "units_us": "SHBA (°F, mph, in)"
+  "units_us": "SHBA (°F, mph, in)",
+  "notify_replies": "Përgjigje të shpejta në orë (ndaji me |)"
  },
  "android_plurals": {
   "status_found_networks": {

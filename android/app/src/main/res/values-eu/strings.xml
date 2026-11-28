@@ -59,6 +59,7 @@
     <string name="notify_grant_access">Baimendu jakinarazpenetarako sarbidea</string>
     <string name="notify_hint">Aukeratutako aplikazioen mezuak erlojuan agertzen dira. Parekatutako Bluetooth loturatik bidaltzen dira eta erlojuaren memorian bakarrik gordetzen dira.</string>
     <string name="notify_need_access">Aplikazioak jakinarazpenetarako sarbidea behar du mezuak birbidaltzeko.</string>
+    <string name="notify_replies">Erantzun azkarrak erlojuan (bereizi | bidez)</string>
     <string name="other_network">Beste sare bat edo ezkutukoa…</string>
     <string name="pairing_hint">Lehen aldian telefonoak parekatzeko eskatzen du: egiaztatu kodea berdina dela eta sakatu Bai erlojuan.</string>
     <string name="palette_anthracite">Antrazita</string>

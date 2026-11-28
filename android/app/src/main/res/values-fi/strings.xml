@@ -59,6 +59,7 @@
     <string name="notify_grant_access">Salli ilmoitusten käyttö</string>
     <string name="notify_hint">Valittujen sovellusten viestit näkyvät kellossa. Ne kulkevat paritetun Bluetooth-yhteyden kautta ja säilyvät vain kellon muistissa.</string>
     <string name="notify_need_access">Sovellus tarvitsee ilmoitusten käyttöoikeuden viestien välittämiseen.</string>
+    <string name="notify_replies">Pikavastaukset kellossa (erota |-merkillä)</string>
     <string name="other_network">Muu tai piilotettu verkko…</string>
     <string name="pairing_hint">Ensimmäisellä kerralla puhelin pyytää pariliitosta: tarkista, että koodi täsmää, ja napauta kellosta Kyllä.</string>
     <string name="palette_anthracite">Antrasiitti</string>

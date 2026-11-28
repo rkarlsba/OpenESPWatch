@@ -59,6 +59,7 @@
     <string name="notify_grant_access">Дозволити доступ до сповіщень</string>
     <string name="notify_hint">Повідомлення з вибраних застосунків показуються на годиннику. Вони передаються спареним з’єднанням Bluetooth і зберігаються лише в пам’яті годинника.</string>
     <string name="notify_need_access">Застосунку потрібен доступ до сповіщень, щоб пересилати повідомлення.</string>
+    <string name="notify_replies">Швидкі відповіді на годиннику (розділяйте |)</string>
     <string name="other_network">Інша або прихована мережа…</string>
     <string name="pairing_hint">Першого разу телефон запропонує створити пару: перевірте, що коди збігаються, і торкніться «Так» на годиннику.</string>
     <string name="palette_anthracite">Антрацит</string>

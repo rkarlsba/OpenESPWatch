@@ -59,6 +59,7 @@
     <string name="notify_grant_access">Allou notification access</string>
     <string name="notify_hint">Messages frae the waled apps is shawn on the watch. They gang ower the paired Bluetooth link an is keepit anly in the watch\'s memory.</string>
     <string name="notify_need_access">The app needs notification access tae forrit messages.</string>
+    <string name="notify_replies">Quick answers on the watch (pairt wi |)</string>
     <string name="other_network">Ither or hidden netwark…</string>
     <string name="pairing_hint">The first time, the phone asks tae pair: check the code matches an chap Aye on the watch.</string>
     <string name="palette_anthracite">Anthracite</string>

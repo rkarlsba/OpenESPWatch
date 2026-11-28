@@ -59,6 +59,7 @@
     <string name="notify_grant_access">Zugriff auf Benachrichtigungen erlauben</string>
     <string name="notify_hint">Nachrichten der gewählten Apps erscheinen auf der Uhr. Sie werden über die gekoppelte Bluetooth-Verbindung übertragen und nur im Speicher der Uhr gehalten.</string>
     <string name="notify_need_access">Die App benötigt Zugriff auf Benachrichtigungen, um Nachrichten weiterzuleiten.</string>
+    <string name="notify_replies">Schnellantworten auf der Uhr (mit | trennen)</string>
     <string name="other_network">Anderes oder verstecktes Netzwerk …</string>
     <string name="pairing_hint">Beim ersten Mal fragt das Telefon nach einer Kopplung: Prüfe, ob der Code übereinstimmt, und tippe auf der Uhr auf Ja.</string>
     <string name="palette_anthracite">Anthrazit</string>

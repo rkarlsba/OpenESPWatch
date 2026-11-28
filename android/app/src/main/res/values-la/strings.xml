@@ -59,6 +59,7 @@
     <string name="notify_grant_access">Aditum ad nuntios permitte</string>
     <string name="notify_hint">Nuntii ex applicationibus electis in horologio monstrantur. Per vinculum Bluetooth coniunctum feruntur et tantum in memoria horologii servantur.</string>
     <string name="notify_need_access">Applicatio aditum ad nuntios requirit ut eos transmittat.</string>
+    <string name="notify_replies">Responsa celeria in horologio (| separa)</string>
     <string name="other_network">Aliud vel occultum rete…</string>
     <string name="pairing_hint">Primum telephonum coniunctionem rogat: inspice notam congruere et tange Ita in horologio.</string>
     <string name="palette_anthracite">Anthracinus</string>

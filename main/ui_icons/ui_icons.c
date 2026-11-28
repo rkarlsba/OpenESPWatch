@@ -78,6 +78,16 @@ const lv_image_dsc_t *ui_icon_app_settings(void)
     return argb("app_settings", UI_APP_ICON_SIZE, UI_APP_ICON_SIZE);
 }
 
+const lv_image_dsc_t *ui_icon_app_messages(void)
+{
+    return argb("app_messages", UI_APP_ICON_SIZE, UI_APP_ICON_SIZE);
+}
+
+const lv_image_dsc_t *ui_icon_app_reader(void)
+{
+    return argb("app_reader", UI_APP_ICON_SIZE, UI_APP_ICON_SIZE);
+}
+
 const lv_image_dsc_t *ui_icon_weather(wx_icon_t icon, bool big)
 {
     static const char *const cats[WX_ICON_COUNT] = {

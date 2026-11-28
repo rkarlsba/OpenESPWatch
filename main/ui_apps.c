@@ -20,9 +20,13 @@ extern const watch_app_t app_debug;
 extern const watch_app_t app_weather;
 extern const watch_app_t app_snake;
 extern const watch_app_t app_settings;
+extern const watch_app_t app_messages;
+extern const watch_app_t app_reader;
 
 static const watch_app_t *const s_apps[] = {
+    &app_messages,
     &app_weather,
+    &app_reader,
     &app_snake,
     &app_debug,
     &app_settings,
@@ -49,7 +53,11 @@ static void close_app(void)
 
 static void app_click_cb(lv_event_t *e)
 {
-    const watch_app_t *app = lv_event_get_user_data(e);
+    ui_apps_open(lv_event_get_user_data(e));
+}
+
+void ui_apps_open(const watch_app_t *app)
+{
     close_app();
     s_app_root = lv_obj_create(lv_screen_active());
     lv_obj_remove_style_all(s_app_root);

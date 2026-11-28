@@ -108,7 +108,22 @@
   "S_WIFI_MODE_FMT": "Modus: %s",
   "S_WIFI_MODE_OFF": "Út",
   "S_WIFI_MODE_ON": "Altyd oan",
-  "S_WIFI_MODE_PERIODIC": "Elke pear oeren syngronisearje"
+  "S_WIFI_MODE_PERIODIC": "Elke pear oeren syngronisearje",
+  "S_APP_MESSAGES": "Berjochten",
+  "S_MSG_NONE": "Gjin berjochten",
+  "S_MSG_REPLY": "Antwurdzje",
+  "S_MSG_MARK_READ": "Markearje as lêzen",
+  "S_MSG_TYPE": "Skriuwe…",
+  "S_MSG_SENT": "Stjoerd",
+  "S_MSG_NO_PHONE": "De tillefoan is net ferbûn",
+  "S_APP_READER": "Lêzer",
+  "S_RD_SEARCH": "Sykje of adres",
+  "S_RD_SEARCH_PH": "Sykje of webadres",
+  "S_RD_LOADING": "Lade…",
+  "S_RD_LINKS": "Keppelings",
+  "S_RD_MORE": "Mear…",
+  "S_RD_NO_LINKS": "Gjin keppelings op dizze side",
+  "S_RD_BOOKMARKED": "Blêdwizer bewarre"
  },
  "android": {
   "auto_sync_hint": "De tiid wurdt automatysk syngronisearre as it horloazje binnen berik is.",
@@ -244,7 +259,8 @@
   "units_auto": "Automatysk (folget taal)",
   "units_metric": "Metrysk (°C, m/s, mm)",
   "units_uk": "Britsk (°C, mph, mm)",
-  "units_us": "FS (°F, mph, in)"
+  "units_us": "FS (°F, mph, in)",
+  "notify_replies": "Flugge antwurden op it horloazje (skied mei |)"
  },
  "android_plurals": {
   "status_found_networks": {

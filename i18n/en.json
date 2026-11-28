@@ -109,7 +109,22 @@
   "S_WIFI_MODE_FMT": "Mode: %s",
   "S_WIFI_MODE_OFF": "Off",
   "S_WIFI_MODE_ON": "Always on",
-  "S_WIFI_MODE_PERIODIC": "Sync every few hours"
+  "S_WIFI_MODE_PERIODIC": "Sync every few hours",
+  "S_APP_MESSAGES": "Messages",
+  "S_MSG_NONE": "No messages",
+  "S_MSG_REPLY": "Reply",
+  "S_MSG_MARK_READ": "Mark as read",
+  "S_MSG_TYPE": "Write…",
+  "S_MSG_SENT": "Sent",
+  "S_MSG_NO_PHONE": "The phone is not connected",
+  "S_APP_READER": "Reader",
+  "S_RD_SEARCH": "Search or address",
+  "S_RD_SEARCH_PH": "Search or web address",
+  "S_RD_LOADING": "Loading…",
+  "S_RD_LINKS": "Links",
+  "S_RD_MORE": "More…",
+  "S_RD_NO_LINKS": "No links on this page",
+  "S_RD_BOOKMARKED": "Bookmarked"
  },
  "android": {
   "auto_sync_hint": "The time is synced automatically when the watch comes into range.",
@@ -245,7 +260,8 @@
   "units_auto": "Automatic (follows language)",
   "units_metric": "Metric (°C, m/s, mm)",
   "units_uk": "British (°C, mph, mm)",
-  "units_us": "US (°F, mph, in)"
+  "units_us": "US (°F, mph, in)",
+  "notify_replies": "Quick replies on the watch (separate with |)"
  },
  "android_plurals": {
   "status_found_networks": {

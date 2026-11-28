@@ -108,7 +108,22 @@
   "S_WIFI_MODE_FMT": "Mode: %s",
   "S_WIFI_MODE_OFF": "Aff",
   "S_WIFI_MODE_ON": "Aye on",
-  "S_WIFI_MODE_PERIODIC": "Sync ilka twa-three oors"
+  "S_WIFI_MODE_PERIODIC": "Sync ilka twa-three oors",
+  "S_APP_MESSAGES": "Messages",
+  "S_MSG_NONE": "Nae messages",
+  "S_MSG_REPLY": "Answer",
+  "S_MSG_MARK_READ": "Mark as read",
+  "S_MSG_TYPE": "Write…",
+  "S_MSG_SENT": "Sent",
+  "S_MSG_NO_PHONE": "The phone isnae connectit",
+  "S_APP_READER": "Reader",
+  "S_RD_SEARCH": "Sairch or address",
+  "S_RD_SEARCH_PH": "Sairch or wab address",
+  "S_RD_LOADING": "Loadin…",
+  "S_RD_LINKS": "Links",
+  "S_RD_MORE": "Mair…",
+  "S_RD_NO_LINKS": "Nae links on this page",
+  "S_RD_BOOKMARKED": "Bookmairked"
  },
  "android": {
   "auto_sync_hint": "The time is synced on its ain whan the watch comes in range.",
@@ -244,7 +259,8 @@
   "units_auto": "Automatic (follaes leid)",
   "units_metric": "Metric (°C, m/s, mm)",
   "units_uk": "British (°C, mph, mm)",
-  "units_us": "US (°F, mph, in)"
+  "units_us": "US (°F, mph, in)",
+  "notify_replies": "Quick answers on the watch (pairt wi |)"
  },
  "android_plurals": {
   "status_found_networks": {

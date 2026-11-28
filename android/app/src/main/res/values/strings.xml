@@ -61,6 +61,7 @@
     <string name="notify_grant_access">Allow notification access</string>
     <string name="notify_hint">Messages from the chosen apps are shown on the watch. They travel over the paired Bluetooth link and are kept only in the watch\'s memory.</string>
     <string name="notify_need_access">The app needs notification access to forward messages.</string>
+    <string name="notify_replies">Quick replies on the watch (separate with |)</string>
     <string name="other_network">Other or hidden network…</string>
     <string name="pairing_hint">The first time, the phone asks to pair: check that the code matches and tap Yes on the watch.</string>
     <string name="palette_anthracite">Anthracite</string>

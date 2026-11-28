@@ -108,7 +108,22 @@
   "S_WIFI_MODE_FMT": "Режим: %s",
   "S_WIFI_MODE_OFF": "Искључен",
   "S_WIFI_MODE_ON": "Увек укључен",
-  "S_WIFI_MODE_PERIODIC": "Усклади на сваких неколико сати"
+  "S_WIFI_MODE_PERIODIC": "Усклади на сваких неколико сати",
+  "S_APP_MESSAGES": "Поруке",
+  "S_MSG_NONE": "Нема порука",
+  "S_MSG_REPLY": "Одговори",
+  "S_MSG_MARK_READ": "Означи као прочитано",
+  "S_MSG_TYPE": "Пиши…",
+  "S_MSG_SENT": "Послато",
+  "S_MSG_NO_PHONE": "Телефон није повезан",
+  "S_APP_READER": "Читач",
+  "S_RD_SEARCH": "Претрага или адреса",
+  "S_RD_SEARCH_PH": "Претрага или веб-адреса",
+  "S_RD_LOADING": "Учитавање…",
+  "S_RD_LINKS": "Везе",
+  "S_RD_MORE": "Још…",
+  "S_RD_NO_LINKS": "Нема веза на страници",
+  "S_RD_BOOKMARKED": "Обележивач сачуван"
  },
  "android": {
   "auto_sync_hint": "Време се аутоматски усклађује кад је сат у домету.",
@@ -244,7 +259,8 @@
   "units_auto": "Аутоматски (према језику)",
   "units_metric": "Метричке (°C, m/s, mm)",
   "units_uk": "Британске (°C, mph, mm)",
-  "units_us": "САД (°F, mph, in)"
+  "units_us": "САД (°F, mph, in)",
+  "notify_replies": "Брзи одговори на сату (одвојите са |)"
  },
  "android_plurals": {
   "status_found_networks": {

@@ -59,6 +59,7 @@
     <string name="notify_grant_access">Разрешить доступ к уведомлениям</string>
     <string name="notify_hint">Сообщения из выбранных приложений показываются на часах. Они передаются по сопряжённому Bluetooth-соединению и хранятся только в памяти часов.</string>
     <string name="notify_need_access">Приложению нужен доступ к уведомлениям, чтобы пересылать сообщения.</string>
+    <string name="notify_replies">Быстрые ответы на часах (разделяйте |)</string>
     <string name="other_network">Другая или скрытая сеть…</string>
     <string name="pairing_hint">В первый раз телефон предложит создать пару: проверьте, что коды совпадают, и нажмите «Да» на часах.</string>
     <string name="palette_anthracite">Антрацит</string>

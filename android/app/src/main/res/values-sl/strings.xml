@@ -59,6 +59,7 @@
     <string name="notify_grant_access">Dovoli dostop do obvestil</string>
     <string name="notify_hint">Sporočila izbranih aplikacij se prikažejo na uri. Potujejo po seznanjeni povezavi Bluetooth in se hranijo le v pomnilniku ure.</string>
     <string name="notify_need_access">Aplikacija za posredovanje sporočil potrebuje dostop do obvestil.</string>
+    <string name="notify_replies">Hitri odgovori na uri (ločite z |)</string>
     <string name="other_network">Drugo ali skrito omrežje…</string>
     <string name="pairing_hint">Prvič telefon zahteva seznanitev: preverite, ali se koda ujema, in na uri tapnite Da.</string>
     <string name="palette_anthracite">Antracitna</string>

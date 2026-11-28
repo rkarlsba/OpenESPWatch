@@ -108,7 +108,22 @@
   "S_WIFI_MODE_FMT": "Mód: %s",
   "S_WIFI_MODE_OFF": "Múchta",
   "S_WIFI_MODE_ON": "Ar siúl i gcónaí",
-  "S_WIFI_MODE_PERIODIC": "Sioncronaigh gach cúpla uair"
+  "S_WIFI_MODE_PERIODIC": "Sioncronaigh gach cúpla uair",
+  "S_APP_MESSAGES": "Teachtaireachtaí",
+  "S_MSG_NONE": "Gan teachtaireachtaí",
+  "S_MSG_REPLY": "Freagair",
+  "S_MSG_MARK_READ": "Marcáil mar léite",
+  "S_MSG_TYPE": "Scríobh…",
+  "S_MSG_SENT": "Seolta",
+  "S_MSG_NO_PHONE": "Níl an guthán ceangailte",
+  "S_APP_READER": "Léitheoir",
+  "S_RD_SEARCH": "Cuardach nó seoladh",
+  "S_RD_SEARCH_PH": "Cuardach nó seoladh gréasáin",
+  "S_RD_LOADING": "Á lódáil…",
+  "S_RD_LINKS": "Naisc",
+  "S_RD_MORE": "Tuilleadh…",
+  "S_RD_NO_LINKS": "Níl naisc ar an leathanach",
+  "S_RD_BOOKMARKED": "Leabharmharc sábháilte"
  },
  "android": {
   "auto_sync_hint": "Sioncronaítear an t-am go huathoibríoch nuair a bhíonn an clog i raon.",
@@ -244,7 +259,8 @@
   "units_auto": "Uathoibríoch (de réir teanga)",
   "units_metric": "Méadrach (°C, m/s, mm)",
   "units_uk": "Briotanach (°C, mph, mm)",
-  "units_us": "SAM (°F, mph, in)"
+  "units_us": "SAM (°F, mph, in)",
+  "notify_replies": "Freagraí tapa ar an gclog (scar le |)"
  },
  "android_plurals": {
   "status_found_networks": {
