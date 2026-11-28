@@ -9,14 +9,19 @@
 extern "C" {
 #endif
 
-/* Memory-map the asset image in the "storage" partition (see
- * tools/pack_assets.py). Reads go through the flash cache exactly like
- * code and constants in the app partition, so there is no speed penalty. */
+/* Memory-map the asset image's header and UI icons in the "storage"
+ * partition (see tools/pack_assets.py). Reads go through the flash cache
+ * exactly like code and constants in the app partition, so there is no
+ * speed penalty. */
 void assets_init(void);
 
 /* Pointer to an asset by name (file name without .bin), or NULL if the
  * storage partition has not been flashed or lacks it. */
 const uint8_t *assets_get(const char *name, size_t *size);
+
+/* Unmap the watch face assets mapped on demand by assets_get(); their
+ * pointers become invalid. Called by the face manager between faces. */
+void assets_release(void);
 
 #ifdef __cplusplus
 }

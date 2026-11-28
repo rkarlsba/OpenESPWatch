@@ -38,8 +38,15 @@
     <string name="error_ssid_length">La retnomo devas havi 1–32 bajtojn</string>
     <string name="error_timeout">La horloĝo ne respondis ĝustatempe</string>
     <string name="error_unknown">nekonata eraro</string>
+    <string name="face_bauhaus">Bauhaus</string>
     <string name="face_classic">Klasika</string>
+    <string name="face_diver">Plonĝisto</string>
     <string name="face_guilloche">Guilloché</string>
+    <string name="face_lcd">LCD</string>
+    <string name="face_led">LED</string>
+    <string name="face_modern">Moderna</string>
+    <string name="face_nixie">Nixie</string>
+    <string name="face_pilot">Piloto</string>
     <string name="face_sunburst">Sunradioj</string>
     <string name="find_watch">Trovi kaj konekti la horloĝon</string>
     <string name="grant_permission">Doni aliron</string>

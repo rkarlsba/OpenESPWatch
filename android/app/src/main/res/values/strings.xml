@@ -40,8 +40,15 @@
     <string name="error_ssid_length">The network name must be 1–32 bytes</string>
     <string name="error_timeout">The watch did not respond in time</string>
     <string name="error_unknown">unknown error</string>
+    <string name="face_bauhaus">Bauhaus</string>
     <string name="face_classic">Classic</string>
+    <string name="face_diver">Diver</string>
     <string name="face_guilloche">Guilloché</string>
+    <string name="face_lcd">LCD</string>
+    <string name="face_led">LED</string>
+    <string name="face_modern">Modern</string>
+    <string name="face_nixie">Nixie</string>
+    <string name="face_pilot">Pilot</string>
     <string name="face_sunburst">Sunburst</string>
     <string name="find_watch">Find and connect the watch</string>
     <string name="grant_permission">Grant access</string>

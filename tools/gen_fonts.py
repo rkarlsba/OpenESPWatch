@@ -20,6 +20,7 @@ outside the set render as blanks.
 import json
 import os
 import subprocess
+import sys
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 SRC = os.path.join(ROOT, "managed_components", "lvgl__lvgl", "scripts", "built_in_font")
@@ -55,7 +56,36 @@ def i18n_chars():
     return chars
 
 
+# Large digit fonts for the digital faces, all SIL OFL (tools/fonts/):
+# name, file, size, characters. DSEG segment fonts: "8" (DSEG7) and "~"
+# (DSEG14) light every segment, "!" is a blank digit. Montserrat Bold and
+# ExtraLight for the modern face.
+SEGMENT_FONTS = [
+    ("watch_seg7i_88", "DSEG7Classic-BoldItalic.ttf", 88, "0123456789:!-"),
+    ("watch_seg7i_44", "DSEG7Classic-BoldItalic.ttf", 44, "0123456789:!-"),
+    ("watch_seg14i_40", "DSEG14Classic-Bold.ttf", 40, "ABCDEFGHIJKLMNOPQRSTUVWXYZ~!"),
+    ("watch_seg7_80", "DSEG7Classic-Bold.ttf", 80, "0123456789:!- "),
+    ("watch_seg7_40", "DSEG7Classic-Bold.ttf", 40, "0123456789:!-"),
+    ("watch_big_bold_130", "Montserrat-Bold.ttf", 130, "0123456789"),
+    ("watch_big_light_130", "Montserrat-ExtraLight.ttf", 130, "0123456789"),
+]
+
+
+def segment_fonts():
+    for name, file, size, chars in SEGMENT_FONTS:
+        subprocess.run([
+            "npx", "--yes", "lv_font_conv@1.5.3",
+            "--bpp", "4", "--no-compress", "--size", str(size), "--format", "lvgl", "--lv-include", "lvgl.h",
+            "--font", os.path.join(ROOT, "tools", "fonts", file), "--symbols", chars,
+            "--lv-font-name", name, "-o", os.path.join(OUT, f"{name}.c"),
+        ], check=True)
+
+
 def main():
+    if sys.argv[1:] == ["--segments"]:
+        segment_fonts()
+        return
+    segment_fonts()
     chars = set(TYPOGRAPHY) | i18n_chars()
     for lo, hi in BLOCKS:
         chars.update(chr(c) for c in range(lo, hi + 1))

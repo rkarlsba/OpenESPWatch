@@ -38,8 +38,15 @@
     <string name="error_ssid_length">Ime omrežja mora imeti 1–32 bajtov</string>
     <string name="error_timeout">Ura ni pravočasno odgovorila</string>
     <string name="error_unknown">neznana napaka</string>
+    <string name="face_bauhaus">Bauhaus</string>
     <string name="face_classic">Klasična</string>
+    <string name="face_diver">Potapljaška</string>
     <string name="face_guilloche">Guilloché</string>
+    <string name="face_lcd">LCD</string>
+    <string name="face_led">LED</string>
+    <string name="face_modern">Moderna</string>
+    <string name="face_nixie">Nixie</string>
+    <string name="face_pilot">Pilotska</string>
     <string name="face_sunburst">Sončni žarki</string>
     <string name="find_watch">Poišči in poveži uro</string>
     <string name="grant_permission">Dovoli dostop</string>

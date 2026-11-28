@@ -38,8 +38,15 @@
     <string name="error_ssid_length">Nazwa sieci musi mieć 1–32 bajty</string>
     <string name="error_timeout">Zegarek nie odpowiedział na czas</string>
     <string name="error_unknown">nieznany błąd</string>
+    <string name="face_bauhaus">Bauhaus</string>
     <string name="face_classic">Klasyczna</string>
+    <string name="face_diver">Nurek</string>
     <string name="face_guilloche">Guilloché</string>
+    <string name="face_lcd">LCD</string>
+    <string name="face_led">LED</string>
+    <string name="face_modern">Nowoczesna</string>
+    <string name="face_nixie">Nixie</string>
+    <string name="face_pilot">Pilot</string>
     <string name="face_sunburst">Promienista</string>
     <string name="find_watch">Znajdź i połącz zegarek</string>
     <string name="grant_permission">Zezwól na dostęp</string>

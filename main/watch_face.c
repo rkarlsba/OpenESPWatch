@@ -14,6 +14,7 @@
 #include "esp_log.h"
 
 #include "faces/face.h"
+#include "assets.h"
 #include "settings.h"
 
 static const char *TAG = "watch_face";
@@ -21,7 +22,14 @@ static const char *TAG = "watch_face";
 static const face_def_t *const s_faces[] = {
     &face_guilloche,
     &face_sunburst,
+    &face_diver,
+    &face_pilot,
+    &face_bauhaus,
     &face_classic,
+    &face_modern,
+    &face_nixie,
+    &face_lcd,
+    &face_led,
 };
 #define NFACES (int)(sizeof(s_faces) / sizeof(s_faces[0]))
 
@@ -70,6 +78,8 @@ static void show(const char *id)
         s_cur->destroy();
     }
     lv_obj_clean(s_root);
+    /* The old face's bitmaps go; the new face maps its own in create(). */
+    assets_release();
     lv_obj_set_style_bg_color(s_root, lv_color_black(), 0);
     s_cur = f;
     f->create(s_root);

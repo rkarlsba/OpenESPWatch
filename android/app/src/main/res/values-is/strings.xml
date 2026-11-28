@@ -38,8 +38,15 @@
     <string name="error_ssid_length">Heiti netsins verður að vera 1–32 bæti</string>
     <string name="error_timeout">Úrið svaraði ekki í tæka tíð</string>
     <string name="error_unknown">óþekkt villa</string>
+    <string name="face_bauhaus">Bauhaus</string>
     <string name="face_classic">Klassísk</string>
+    <string name="face_diver">Kafari</string>
     <string name="face_guilloche">Guilloché</string>
+    <string name="face_lcd">LCD</string>
+    <string name="face_led">LED</string>
+    <string name="face_modern">Nútímalegt</string>
+    <string name="face_nixie">Nixie</string>
+    <string name="face_pilot">Flugmaður</string>
     <string name="face_sunburst">Sólargeislar</string>
     <string name="find_watch">Finna og tengja úrið</string>
     <string name="grant_permission">Veita aðgang</string>

@@ -10,6 +10,17 @@ number is bumped automatically by every firmware build (see `README.md`).
 
 ### Added
 
+- Seven watch faces: *Diver* (60-minute bezel, lume plots, "Mercedes"
+  hour hand, lollipop seconds, date under a cyclops; follows the dial
+  colour), *Pilot* (observer's watch), *Bauhaus* (plain cream dial),
+  *Modern* (bold hours over thin minutes in the accent colour, seconds
+  ring, date, weather and battery), *Nixie* (four glowing tubes with the
+  unlit cathodes behind), *LCD* (early-eighties LCD watch: grey-green
+  panel, italic segments with the unlit ones faintly visible, day, date and
+  seconds) and *LED* (seventies red LED watch with a blinking colon).
+- Fonts: DSEG segment fonts and Montserrat Bold/ExtraLight (SIL OFL) in
+  `tools/fonts/` for the digital faces.
+
 - *Messages* app: conversations from the forwarded apps (Signal), kept in
   RAM on the watch. Reply with a quick reply (editable in the Android app)
   or a typed text, or mark as read; the phone uses the notification's own
@@ -63,6 +74,10 @@ number is bumped automatically by every firmware build (see `README.md`).
   scrolled to the current language.
 
 ### Changed
+
+- Watch face bitmaps are mapped from flash only while their face is shown
+  (asset image format `RWA2`); all of them no longer fit the address space
+  at once.
 
 - Translations for the watch, the Android app and the web page now come
   from one place, `i18n/<code>.json`; `tools/gen_i18n.py` generates

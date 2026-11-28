@@ -38,8 +38,15 @@
     <string name="error_ssid_length">The netwark name maun be 1–32 bytes</string>
     <string name="error_timeout">The watch didnae answer in time</string>
     <string name="error_unknown">unkent error</string>
+    <string name="face_bauhaus">Bauhaus</string>
     <string name="face_classic">Clessic</string>
+    <string name="face_diver">Diver</string>
     <string name="face_guilloche">Guilloché</string>
+    <string name="face_lcd">LCD</string>
+    <string name="face_led">LED</string>
+    <string name="face_modern">Modren</string>
+    <string name="face_nixie">Nixie</string>
+    <string name="face_pilot">Pilot</string>
     <string name="face_sunburst">Sunburst</string>
     <string name="find_watch">Find an connect the watch</string>
     <string name="grant_permission">Gie access</string>

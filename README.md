@@ -5,9 +5,14 @@ Open firmware for the
 smartwatch, written in plain ESP-IDF with LVGL 9, plus a small Android
 companion app and a Web Bluetooth page.
 
-- Analog watch faces: *Guilloché* (wavy rings), *Sunburst* (fine rays
-  from the centre) and *Classic*, all in six dial colours. Date; tap it for a
-  calendar.
+- Watch faces, twelve of them. Analog: *Guilloché* (wavy rings),
+  *Sunburst* (fine rays from the centre), *Diver* (bezel, lume, date with
+  cyclops), *Pilot* (observer's watch), *Bauhaus* (plain cream) and
+  *Classic*. Digital: *Modern* (bold hours over thin minutes, seconds
+  ring, date, weather, battery), *Nixie* (glowing tubes), *LCD* (an
+  early-eighties LCD watch with faint unlit segments) and *LED* (seventies
+  red LED). The dial colour (six choices) tints Guilloché, Sunburst,
+  Diver, Classic and Modern. Tap the date for a calendar.
 - Phone notifications on the watch: Signal by default, other apps can be
   chosen in the Android app.
 - *Messages*: the open conversations from those apps; read them and reply
@@ -151,11 +156,12 @@ uses whatever version is in the file when it is built.
 | Script | Purpose |
 |---|---|
 | `tools/gen_i18n.py` | Generates the watch, Android and web translation tables from `i18n/<lang>.json`. |
-| `tools/gen_fonts.py` | Builds `main/fonts/` with exactly the characters the languages need (`lv_font_conv --no-compress`). Rerun after adding strings. |
+| `tools/gen_fonts.py` | Builds `main/fonts/` with exactly the characters the languages need (`lv_font_conv --no-compress`), plus the large digit fonts of the digital faces (DSEG and Montserrat in `tools/fonts/`, SIL OFL); `--segments` rebuilds only those. Rerun after adding strings. |
 | `tools/gen_faces.py` | Renders the dials and hands of the textured faces in every dial colour; `--preview TEXTURE PALETTE` writes a PNG. |
+| `tools/gen_vintage.py` | Renders the *Diver*, *Pilot*, *Bauhaus* and *Nixie* bitmaps; `--preview FACE [PALETTE]` writes a PNG. |
 | `tools/gen_ui_icons.py` | Flags, app icons and weather icons for the watch. |
 | `tools/gen_icon.py` | The Android launcher icon. |
-| `tools/pack_assets.py` | Packs bitmaps into `build/assets.bin` (run by CMake). |
+| `tools/pack_assets.py` | Packs bitmaps into `build/assets.bin` (run by CMake). The UI icons are mapped at boot; watch face bitmaps only while their face is shown, as all of them would not fit the flash cache's address space. |
 | `tools/build_info.cmake` | Version bump and `build_info.h` (run by CMake). |
 | `tools/ble_sync.py` | Sets the watch time from a computer over BLE. |
 

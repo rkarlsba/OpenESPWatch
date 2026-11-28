@@ -38,8 +38,15 @@
     <string name="error_ssid_length">Feumaidh ainm an lìonraidh a bhith 1–32 baidht</string>
     <string name="error_timeout">Cha do fhreagair an t-uaireadair ann an àm</string>
     <string name="error_unknown">mearachd neo-aithnichte</string>
+    <string name="face_bauhaus">Bauhaus</string>
     <string name="face_classic">Clasaigeach</string>
+    <string name="face_diver">Dàibhear</string>
     <string name="face_guilloche">Guilloché</string>
+    <string name="face_lcd">LCD</string>
+    <string name="face_led">LED</string>
+    <string name="face_modern">Ùr-nodha</string>
+    <string name="face_nixie">Nixie</string>
+    <string name="face_pilot">Pìleat</string>
     <string name="face_sunburst">Gathan grèine</string>
     <string name="find_watch">Lorg is ceangail an t-uaireadair</string>
     <string name="grant_permission">Thoir cothrom</string>

@@ -38,8 +38,15 @@
     <string name="error_ssid_length">Názov siete musí mať 1–32 bajtov</string>
     <string name="error_timeout">Hodinky neodpovedali včas</string>
     <string name="error_unknown">neznáma chyba</string>
+    <string name="face_bauhaus">Bauhaus</string>
     <string name="face_classic">Klasický</string>
+    <string name="face_diver">Potápačské</string>
     <string name="face_guilloche">Guilloché</string>
+    <string name="face_lcd">LCD</string>
+    <string name="face_led">LED</string>
+    <string name="face_modern">Moderné</string>
+    <string name="face_nixie">Nixie</string>
+    <string name="face_pilot">Letecké</string>
     <string name="face_sunburst">Slnečné lúče</string>
     <string name="find_watch">Nájsť a pripojiť hodinky</string>
     <string name="grant_permission">Udeliť prístup</string>

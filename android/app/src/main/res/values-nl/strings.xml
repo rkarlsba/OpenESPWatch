@@ -38,8 +38,15 @@
     <string name="error_ssid_length">De netwerknaam moet 1–32 bytes zijn</string>
     <string name="error_timeout">Het horloge reageerde niet op tijd</string>
     <string name="error_unknown">onbekende fout</string>
+    <string name="face_bauhaus">Bauhaus</string>
     <string name="face_classic">Klassiek</string>
+    <string name="face_diver">Duiker</string>
     <string name="face_guilloche">Guilloché</string>
+    <string name="face_lcd">LCD</string>
+    <string name="face_led">LED</string>
+    <string name="face_modern">Modern</string>
+    <string name="face_nixie">Nixie</string>
+    <string name="face_pilot">Piloot</string>
     <string name="face_sunburst">Zonnestraal</string>
     <string name="find_watch">Horloge zoeken en verbinden</string>
     <string name="grant_permission">Toegang verlenen</string>

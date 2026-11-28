@@ -128,6 +128,13 @@ object WatchProtocol {
         FACE_CLASSIC -> R.string.face_classic
         FACE_GUILLOCHE -> R.string.face_guilloche
         FACE_SUNBURST -> R.string.face_sunburst
+        "diver" -> R.string.face_diver
+        "pilot" -> R.string.face_pilot
+        "bauhaus" -> R.string.face_bauhaus
+        "modern" -> R.string.face_modern
+        "nixie" -> R.string.face_nixie
+        "lcd" -> R.string.face_lcd
+        "led" -> R.string.face_led
         else -> null
     }
 

@@ -38,8 +38,15 @@
     <string name="error_ssid_length">Rhaid i enw\'r rhwydwaith fod yn 1–32 beit</string>
     <string name="error_timeout">Wnaeth yr oriawr ddim ateb mewn pryd</string>
     <string name="error_unknown">gwall anhysbys</string>
+    <string name="face_bauhaus">Bauhaus</string>
     <string name="face_classic">Clasurol</string>
+    <string name="face_diver">Deifiwr</string>
     <string name="face_guilloche">Guilloché</string>
+    <string name="face_lcd">LCD</string>
+    <string name="face_led">LED</string>
+    <string name="face_modern">Modern</string>
+    <string name="face_nixie">Nixie</string>
+    <string name="face_pilot">Peilot</string>
     <string name="face_sunburst">Pelydrau haul</string>
     <string name="find_watch">Dod o hyd i\'r oriawr a\'i chysylltu</string>
     <string name="grant_permission">Rhoi mynediad</string>

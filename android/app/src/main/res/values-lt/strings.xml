@@ -38,8 +38,15 @@
     <string name="error_ssid_length">Tinklo pavadinimas turi būti 1–32 baitų</string>
     <string name="error_timeout">Laikrodis laiku neatsakė</string>
     <string name="error_unknown">nežinoma klaida</string>
+    <string name="face_bauhaus">Bauhaus</string>
     <string name="face_classic">Klasikinis</string>
+    <string name="face_diver">Naras</string>
     <string name="face_guilloche">Guilloché</string>
+    <string name="face_lcd">LCD</string>
+    <string name="face_led">LED</string>
+    <string name="face_modern">Modernus</string>
+    <string name="face_nixie">Nixie</string>
+    <string name="face_pilot">Pilotas</string>
     <string name="face_sunburst">Saulės spinduliai</string>
     <string name="find_watch">Rasti ir prijungti laikrodį</string>
     <string name="grant_permission">Suteikti prieigą</string>

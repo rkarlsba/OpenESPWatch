@@ -24,6 +24,13 @@ typedef struct {
 extern const face_def_t face_classic;
 extern const face_def_t face_guilloche;
 extern const face_def_t face_sunburst;
+extern const face_def_t face_diver;
+extern const face_def_t face_pilot;
+extern const face_def_t face_bauhaus;
+extern const face_def_t face_lcd;
+extern const face_def_t face_led;
+extern const face_def_t face_modern;
+extern const face_def_t face_nixie;
 
 /* Dial colours of the textured faces (face_textured.c). */
 int face_palette_count(void);

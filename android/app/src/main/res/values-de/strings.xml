@@ -38,8 +38,15 @@
     <string name="error_ssid_length">Der Netzwerkname muss 1–32 Byte lang sein</string>
     <string name="error_timeout">Die Uhr hat nicht rechtzeitig geantwortet</string>
     <string name="error_unknown">unbekannter Fehler</string>
+    <string name="face_bauhaus">Bauhaus</string>
     <string name="face_classic">Klassisch</string>
+    <string name="face_diver">Taucher</string>
     <string name="face_guilloche">Guilloché</string>
+    <string name="face_lcd">LCD</string>
+    <string name="face_led">LED</string>
+    <string name="face_modern">Modern</string>
+    <string name="face_nixie">Nixie</string>
+    <string name="face_pilot">Flieger</string>
     <string name="face_sunburst">Sonnenschliff</string>
     <string name="find_watch">Uhr suchen und verbinden</string>
     <string name="grant_permission">Zugriff erlauben</string>

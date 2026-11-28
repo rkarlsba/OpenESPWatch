@@ -38,8 +38,15 @@
     <string name="error_ssid_length">Nomen retis 1–32 octetos habere debet</string>
     <string name="error_timeout">Horologium in tempore non respondit</string>
     <string name="error_unknown">error ignotus</string>
+    <string name="face_bauhaus">Bauhaus</string>
     <string name="face_classic">Classica</string>
+    <string name="face_diver">Urinator</string>
     <string name="face_guilloche">Guilloché</string>
+    <string name="face_lcd">LCD</string>
+    <string name="face_led">LED</string>
+    <string name="face_modern">Modernus</string>
+    <string name="face_nixie">Nixie</string>
+    <string name="face_pilot">Aviator</string>
     <string name="face_sunburst">Radii solis</string>
     <string name="find_watch">Horologium inveni et coniunge</string>
     <string name="grant_permission">Aditum concede</string>

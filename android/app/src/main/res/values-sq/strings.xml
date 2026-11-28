@@ -38,8 +38,15 @@
     <string name="error_ssid_length">Emri i rrjetit duhet të ketë 1–32 bajte</string>
     <string name="error_timeout">Ora nuk u përgjigj në kohë</string>
     <string name="error_unknown">gabim i panjohur</string>
+    <string name="face_bauhaus">Bauhaus</string>
     <string name="face_classic">Klasike</string>
+    <string name="face_diver">Zhytës</string>
     <string name="face_guilloche">Guilloché</string>
+    <string name="face_lcd">LCD</string>
+    <string name="face_led">LED</string>
+    <string name="face_modern">Modern</string>
+    <string name="face_nixie">Nixie</string>
+    <string name="face_pilot">Pilot</string>
     <string name="face_sunburst">Rrezet e diellit</string>
     <string name="find_watch">Gjej dhe lidh orën</string>
     <string name="grant_permission">Jep qasje</string>

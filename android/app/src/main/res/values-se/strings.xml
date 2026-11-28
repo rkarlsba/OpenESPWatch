@@ -38,8 +38,15 @@
     <string name="error_ssid_length">Fierpmádatnamas galgá leat 1–32 byte</string>
     <string name="error_timeout">Diibmu ii vástidan áiggis</string>
     <string name="error_unknown">amas meattáhus</string>
+    <string name="face_bauhaus">Bauhaus</string>
     <string name="face_classic">Klassihkalaš</string>
+    <string name="face_diver">Sukki</string>
     <string name="face_guilloche">Guilloché</string>
+    <string name="face_lcd">LCD</string>
+    <string name="face_led">LED</string>
+    <string name="face_modern">Ođđaáigásaš</string>
+    <string name="face_nixie">Nixie</string>
+    <string name="face_pilot">Pilohtta</string>
     <string name="face_sunburst">Beaivvášsuonat</string>
     <string name="find_watch">Gávnna ja čatna diimmu</string>
     <string name="grant_permission">Atte beassama</string>

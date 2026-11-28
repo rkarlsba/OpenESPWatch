@@ -38,8 +38,15 @@
     <string name="error_ssid_length">O anav la recako trebul te avel 1–32 bajtura</string>
     <string name="error_timeout">E ora na phenda palpale ando ćiro</string>
     <string name="error_unknown">bijangardo dosh</string>
+    <string name="face_bauhaus">Bauhaus</string>
     <string name="face_classic">Klasikano</string>
+    <string name="face_diver">Dajveri</string>
     <string name="face_guilloche">Guilloché</string>
+    <string name="face_lcd">LCD</string>
+    <string name="face_led">LED</string>
+    <string name="face_modern">Moderno</string>
+    <string name="face_nixie">Nixie</string>
+    <string name="face_pilot">Piloto</string>
     <string name="face_sunburst">Kham-zrake</string>
     <string name="find_watch">Arakh thaj phandav e ora</string>
     <string name="grant_permission">De drom</string>

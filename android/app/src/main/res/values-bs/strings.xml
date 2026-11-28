@@ -38,8 +38,15 @@
     <string name="error_ssid_length">Naziv mreže mora imati 1–32 bajta</string>
     <string name="error_timeout">Sat nije odgovorio na vrijeme</string>
     <string name="error_unknown">nepoznata greška</string>
+    <string name="face_bauhaus">Bauhaus</string>
     <string name="face_classic">Klasični</string>
+    <string name="face_diver">Ronilački</string>
     <string name="face_guilloche">Guilloché</string>
+    <string name="face_lcd">LCD</string>
+    <string name="face_led">LED</string>
+    <string name="face_modern">Moderni</string>
+    <string name="face_nixie">Nixie</string>
+    <string name="face_pilot">Pilotski</string>
     <string name="face_sunburst">Sunčeve zrake</string>
     <string name="find_watch">Pronađi i poveži sat</string>
     <string name="grant_permission">Dodijeli pristup</string>

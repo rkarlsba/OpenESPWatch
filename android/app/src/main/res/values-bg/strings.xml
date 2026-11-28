@@ -38,8 +38,15 @@
     <string name="error_ssid_length">Името на мрежата трябва да е 1–32 байта</string>
     <string name="error_timeout">Часовникът не отговори навреме</string>
     <string name="error_unknown">неизвестна грешка</string>
+    <string name="face_bauhaus">Баухаус</string>
     <string name="face_classic">Класически</string>
+    <string name="face_diver">Водолазен</string>
     <string name="face_guilloche">Guilloché</string>
+    <string name="face_lcd">LCD</string>
+    <string name="face_led">LED</string>
+    <string name="face_modern">Модерен</string>
+    <string name="face_nixie">Никси</string>
+    <string name="face_pilot">Пилотски</string>
     <string name="face_sunburst">Слънчеви лъчи</string>
     <string name="find_watch">Намери и свържи часовника</string>
     <string name="grant_permission">Дай достъп</string>

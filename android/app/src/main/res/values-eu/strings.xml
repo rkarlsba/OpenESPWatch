@@ -38,8 +38,15 @@
     <string name="error_ssid_length">Sarearen izenak 1–32 byte izan behar ditu</string>
     <string name="error_timeout">Erlojuak ez du garaiz erantzun</string>
     <string name="error_unknown">errore ezezaguna</string>
+    <string name="face_bauhaus">Bauhaus</string>
     <string name="face_classic">Klasikoa</string>
+    <string name="face_diver">Urpekaria</string>
     <string name="face_guilloche">Guilloché</string>
+    <string name="face_lcd">LCD</string>
+    <string name="face_led">LED</string>
+    <string name="face_modern">Modernoa</string>
+    <string name="face_nixie">Nixie</string>
+    <string name="face_pilot">Pilotua</string>
     <string name="face_sunburst">Eguzki-izpiak</string>
     <string name="find_watch">Bilatu eta konektatu erlojua</string>
     <string name="grant_permission">Eman sarbidea</string>

@@ -38,8 +38,15 @@
     <string name="error_ssid_length">Назив мреже мора имати 1–32 бајта</string>
     <string name="error_timeout">Сат није одговорио на време</string>
     <string name="error_unknown">непозната грешка</string>
+    <string name="face_bauhaus">Баухаус</string>
     <string name="face_classic">Класични</string>
+    <string name="face_diver">Ронилачки</string>
     <string name="face_guilloche">Guilloché</string>
+    <string name="face_lcd">LCD</string>
+    <string name="face_led">LED</string>
+    <string name="face_modern">Модерни</string>
+    <string name="face_nixie">Никси</string>
+    <string name="face_pilot">Пилотски</string>
     <string name="face_sunburst">Сунчеви зраци</string>
     <string name="find_watch">Пронађи и повежи сат</string>
     <string name="grant_permission">Дај приступ</string>

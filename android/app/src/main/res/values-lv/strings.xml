@@ -38,8 +38,15 @@
     <string name="error_ssid_length">Tīkla nosaukumam jābūt 1–32 baitiem</string>
     <string name="error_timeout">Pulkstenis neatbildēja laikā</string>
     <string name="error_unknown">nezināma kļūda</string>
+    <string name="face_bauhaus">Bauhaus</string>
     <string name="face_classic">Klasiskā</string>
+    <string name="face_diver">Nirējs</string>
     <string name="face_guilloche">Guilloché</string>
+    <string name="face_lcd">LCD</string>
+    <string name="face_led">LED</string>
+    <string name="face_modern">Moderns</string>
+    <string name="face_nixie">Nixie</string>
+    <string name="face_pilot">Pilots</string>
     <string name="face_sunburst">Saules stari</string>
     <string name="find_watch">Atrast un savienot pulksteni</string>
     <string name="grant_permission">Piešķirt piekļuvi</string>

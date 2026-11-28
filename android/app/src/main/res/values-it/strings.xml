@@ -38,8 +38,15 @@
     <string name="error_ssid_length">Il nome della rete deve avere 1–32 byte</string>
     <string name="error_timeout">L\'orologio non ha risposto in tempo</string>
     <string name="error_unknown">errore sconosciuto</string>
+    <string name="face_bauhaus">Bauhaus</string>
     <string name="face_classic">Classico</string>
+    <string name="face_diver">Subacqueo</string>
     <string name="face_guilloche">Guilloché</string>
+    <string name="face_lcd">LCD</string>
+    <string name="face_led">LED</string>
+    <string name="face_modern">Moderno</string>
+    <string name="face_nixie">Nixie</string>
+    <string name="face_pilot">Aviatore</string>
     <string name="face_sunburst">Raggi di sole</string>
     <string name="find_watch">Trova e collega l\'orologio</string>
     <string name="grant_permission">Concedi accesso</string>

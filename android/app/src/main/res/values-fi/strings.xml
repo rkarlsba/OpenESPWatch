@@ -38,8 +38,15 @@
     <string name="error_ssid_length">Verkon nimen on oltava 1–32 tavua</string>
     <string name="error_timeout">Kello ei vastannut ajoissa</string>
     <string name="error_unknown">tuntematon virhe</string>
+    <string name="face_bauhaus">Bauhaus</string>
     <string name="face_classic">Klassinen</string>
+    <string name="face_diver">Sukeltaja</string>
     <string name="face_guilloche">Guilloché</string>
+    <string name="face_lcd">LCD</string>
+    <string name="face_led">LED</string>
+    <string name="face_modern">Moderni</string>
+    <string name="face_nixie">Nixie</string>
+    <string name="face_pilot">Lentäjä</string>
     <string name="face_sunburst">Aurinkokuvio</string>
     <string name="find_watch">Etsi ja yhdistä kello</string>
     <string name="grant_permission">Salli käyttö</string>

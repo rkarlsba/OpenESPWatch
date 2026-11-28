@@ -38,8 +38,15 @@
     <string name="error_ssid_length">Nätverksnamnet måste vara 1–32 byte</string>
     <string name="error_timeout">Klockan svarade inte i tid</string>
     <string name="error_unknown">okänt fel</string>
+    <string name="face_bauhaus">Bauhaus</string>
     <string name="face_classic">Klassisk</string>
+    <string name="face_diver">Dykare</string>
     <string name="face_guilloche">Guilloché</string>
+    <string name="face_lcd">LCD</string>
+    <string name="face_led">LED</string>
+    <string name="face_modern">Modern</string>
+    <string name="face_nixie">Nixie</string>
+    <string name="face_pilot">Pilot</string>
     <string name="face_sunburst">Solstråle</string>
     <string name="find_watch">Hitta och anslut klockan</string>
     <string name="grant_permission">Ge åtkomst</string>

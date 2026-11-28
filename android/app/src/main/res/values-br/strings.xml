@@ -38,8 +38,15 @@
     <string name="error_ssid_length">Etre 1 ha 32 bit e rank bezañ anv ar rouedad</string>
     <string name="error_timeout">N\'en deus ket respontet an horolaj en amzer</string>
     <string name="error_unknown">fazi dianav</string>
+    <string name="face_bauhaus">Bauhaus</string>
     <string name="face_classic">Klasel</string>
+    <string name="face_diver">Plomer</string>
     <string name="face_guilloche">Guilloché</string>
+    <string name="face_lcd">LCD</string>
+    <string name="face_led">LED</string>
+    <string name="face_modern">Modern</string>
+    <string name="face_nixie">Nixie</string>
+    <string name="face_pilot">Loman</string>
     <string name="face_sunburst">Bannoù heol</string>
     <string name="find_watch">Kavout ha kevreañ an horolaj</string>
     <string name="grant_permission">Reiñ moned</string>

@@ -38,8 +38,15 @@
     <string name="error_ssid_length">El nombre de la red debe tener 1–32 bytes</string>
     <string name="error_timeout">El reloj no respondió a tiempo</string>
     <string name="error_unknown">error desconocido</string>
+    <string name="face_bauhaus">Bauhaus</string>
     <string name="face_classic">Clásica</string>
+    <string name="face_diver">Buceo</string>
     <string name="face_guilloche">Guilloché</string>
+    <string name="face_lcd">LCD</string>
+    <string name="face_led">LED</string>
+    <string name="face_modern">Moderna</string>
+    <string name="face_nixie">Nixie</string>
+    <string name="face_pilot">Piloto</string>
     <string name="face_sunburst">Rayos de sol</string>
     <string name="find_watch">Buscar y conectar el reloj</string>
     <string name="grant_permission">Conceder acceso</string>

@@ -38,8 +38,15 @@
     <string name="error_ssid_length">Назва сеткі павінна мець 1–32 байты</string>
     <string name="error_timeout">Гадзіннік не адказаў своечасова</string>
     <string name="error_unknown">невядомая памылка</string>
+    <string name="face_bauhaus">Баухаус</string>
     <string name="face_classic">Класічны</string>
+    <string name="face_diver">Дайвер</string>
     <string name="face_guilloche">Guilloché</string>
+    <string name="face_lcd">LCD</string>
+    <string name="face_led">LED</string>
+    <string name="face_modern">Мадэрн</string>
+    <string name="face_nixie">Ніксі</string>
+    <string name="face_pilot">Пілот</string>
     <string name="face_sunburst">Сонечныя прамяні</string>
     <string name="find_watch">Знайсці і падключыць гадзіннік</string>
     <string name="grant_permission">Даць доступ</string>

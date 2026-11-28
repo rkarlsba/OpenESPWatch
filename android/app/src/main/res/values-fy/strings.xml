@@ -38,8 +38,15 @@
     <string name="error_ssid_length">De netwurknamme moat 1–32 bytes wêze</string>
     <string name="error_timeout">It horloazje antwurde net op tiid</string>
     <string name="error_unknown">ûnbekende flater</string>
+    <string name="face_bauhaus">Bauhaus</string>
     <string name="face_classic">Klassyk</string>
+    <string name="face_diver">Dûker</string>
     <string name="face_guilloche">Guilloché</string>
+    <string name="face_lcd">LCD</string>
+    <string name="face_led">LED</string>
+    <string name="face_modern">Modern</string>
+    <string name="face_nixie">Nixie</string>
+    <string name="face_pilot">Piloat</string>
     <string name="face_sunburst">Sinnestrielen</string>
     <string name="find_watch">Horloazje fine en ferbine</string>
     <string name="grant_permission">Tagong jaan</string>

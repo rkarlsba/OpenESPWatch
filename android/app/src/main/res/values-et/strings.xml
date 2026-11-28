@@ -38,8 +38,15 @@
     <string name="error_ssid_length">Võrgu nimi peab olema 1–32 baiti</string>
     <string name="error_timeout">Kell ei vastanud õigel ajal</string>
     <string name="error_unknown">tundmatu viga</string>
+    <string name="face_bauhaus">Bauhaus</string>
     <string name="face_classic">Klassikaline</string>
+    <string name="face_diver">Sukelduja</string>
     <string name="face_guilloche">Guilloché</string>
+    <string name="face_lcd">LCD</string>
+    <string name="face_led">LED</string>
+    <string name="face_modern">Moodne</string>
+    <string name="face_nixie">Nixie</string>
+    <string name="face_pilot">Piloot</string>
     <string name="face_sunburst">Päikesekiired</string>
     <string name="find_watch">Leia ja ühenda kell</string>
     <string name="grant_permission">Anna juurdepääs</string>

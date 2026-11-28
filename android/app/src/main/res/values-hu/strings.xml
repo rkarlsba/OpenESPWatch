@@ -38,8 +38,15 @@
     <string name="error_ssid_length">A hálózatnév 1–32 bájt legyen</string>
     <string name="error_timeout">Az óra nem válaszolt időben</string>
     <string name="error_unknown">ismeretlen hiba</string>
+    <string name="face_bauhaus">Bauhaus</string>
     <string name="face_classic">Klasszikus</string>
+    <string name="face_diver">Búvár</string>
     <string name="face_guilloche">Guilloché</string>
+    <string name="face_lcd">LCD</string>
+    <string name="face_led">LED</string>
+    <string name="face_modern">Modern</string>
+    <string name="face_nixie">Nixie</string>
+    <string name="face_pilot">Pilóta</string>
     <string name="face_sunburst">Napsugár</string>
     <string name="find_watch">Óra keresése és csatlakoztatása</string>
     <string name="grant_permission">Hozzáférés megadása</string>

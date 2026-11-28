@@ -38,8 +38,15 @@
     <string name="error_ssid_length">Netnavnið má vera 1–32 bý</string>
     <string name="error_timeout">Klokkan svaraði ikki í tíð</string>
     <string name="error_unknown">ókendur feilur</string>
+    <string name="face_bauhaus">Bauhaus</string>
     <string name="face_classic">Klassisk</string>
+    <string name="face_diver">Kavari</string>
     <string name="face_guilloche">Guilloché</string>
+    <string name="face_lcd">LCD</string>
+    <string name="face_led">LED</string>
+    <string name="face_modern">Nútímans</string>
+    <string name="face_nixie">Nixie</string>
+    <string name="face_pilot">Flogskipari</string>
     <string name="face_sunburst">Sólgeislar</string>
     <string name="find_watch">Finn og bind klokkuna</string>
     <string name="grant_permission">Gev atgongd</string>

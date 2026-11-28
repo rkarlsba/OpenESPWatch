@@ -38,8 +38,15 @@
     <string name="error_ssid_length">Caithfidh ainm an líonra a bheith 1–32 beart</string>
     <string name="error_timeout">Níor fhreagair an clog in am</string>
     <string name="error_unknown">earráid anaithnid</string>
+    <string name="face_bauhaus">Bauhaus</string>
     <string name="face_classic">Clasaiceach</string>
+    <string name="face_diver">Tumadóir</string>
     <string name="face_guilloche">Guilloché</string>
+    <string name="face_lcd">LCD</string>
+    <string name="face_led">LED</string>
+    <string name="face_modern">Nua-aimseartha</string>
+    <string name="face_nixie">Nixie</string>
+    <string name="face_pilot">Píolóta</string>
     <string name="face_sunburst">Gathanna gréine</string>
     <string name="find_watch">Aimsigh agus ceangail an clog</string>
     <string name="grant_permission">Tabhair rochtain</string>

@@ -38,8 +38,15 @@
     <string name="error_ssid_length">Имя сети должно быть 1–32 байта</string>
     <string name="error_timeout">Часы не ответили вовремя</string>
     <string name="error_unknown">неизвестная ошибка</string>
+    <string name="face_bauhaus">Баухаус</string>
     <string name="face_classic">Классический</string>
+    <string name="face_diver">Дайвер</string>
     <string name="face_guilloche">Guilloché</string>
+    <string name="face_lcd">LCD</string>
+    <string name="face_led">LED</string>
+    <string name="face_modern">Модерн</string>
+    <string name="face_nixie">Никси</string>
+    <string name="face_pilot">Пилот</string>
     <string name="face_sunburst">Солнечные лучи</string>
     <string name="find_watch">Найти и подключить часы</string>
     <string name="grant_permission">Предоставить доступ</string>

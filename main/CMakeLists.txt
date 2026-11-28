@@ -4,8 +4,10 @@ idf_component_register(
          "ble_wifi.c" "notify.c" "messages.c" "apps/app_messages.c" "apps/app_reader.c" "wifi_setup_ui.c" "i18n.c" "i18n_table.c" "settings.c" "power.c" "ui_apps.c"
          "diag.c" "weather.c" "assets.c" "buttons.c" "calendar.c" "units.c" "ui_anim.c" "wx_fetch.c" "ui_icons/ui_icons.c"
          "apps/app_debug.c" "apps/app_weather.c" "apps/app_snake.c" "apps/app_settings.c"
-         "faces/face_classic.c" "faces/face_textured.c"
+         "faces/face_classic.c" "faces/face_textured.c" "faces/face_vintage.c" "faces/face_digital.c" "faces/face_modern.c"
          "fonts/watch_font_20.c" "fonts/watch_font_24.c" "fonts/watch_font_32.c"
+         "fonts/watch_seg7i_88.c" "fonts/watch_seg7i_44.c" "fonts/watch_seg14i_40.c"
+         "fonts/watch_seg7_80.c" "fonts/watch_seg7_40.c" "fonts/watch_big_bold_130.c" "fonts/watch_big_light_130.c"
     INCLUDE_DIRS "." "faces" "fonts" "ui_icons"
     REQUIRES esp_http_client mbedtls esp_timer esp_partition esp_driver_i2c esp_app_format nvs_flash bt esp_wifi esp_netif esp_event
 )
