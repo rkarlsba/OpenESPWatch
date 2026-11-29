@@ -141,7 +141,14 @@
   "S_ALARM_WEEKDAYS": "Monday–Friday",
   "S_ALARM_CHIME": "Beep every hour",
   "S_ALARM_TEST": "Test sound",
-  "S_SCREEN_TIMEOUT": "Screen timeout"
+  "S_SCREEN_TIMEOUT": "Screen timeout",
+  "S_ALARM_WEEKEND": "Weekend",
+  "S_LOG": "Logging",
+  "S_LOG_OFF": "Off",
+  "S_LOG_SERIAL": "Serial",
+  "S_LOG_SYSLOG": "Syslog",
+  "S_LOG_BOTH": "Serial + syslog",
+  "S_LOG_SERVER": "Syslog server (host:port)"
  },
  "android": {
   "auto_sync_hint": "The time is synced automatically when the watch comes into range.",

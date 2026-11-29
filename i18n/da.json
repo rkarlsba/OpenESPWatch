@@ -140,7 +140,14 @@
   "S_ALARM_WEEKDAYS": "Mandag–fredag",
   "S_ALARM_CHIME": "Bip hver hele time",
   "S_ALARM_TEST": "Test lyd",
-  "S_SCREEN_TIMEOUT": "Skærmtid"
+  "S_SCREEN_TIMEOUT": "Skærmtid",
+  "S_ALARM_WEEKEND": "Weekend",
+  "S_LOG": "Logning",
+  "S_LOG_OFF": "Fra",
+  "S_LOG_SERIAL": "Seriel",
+  "S_LOG_SYSLOG": "Syslog",
+  "S_LOG_BOTH": "Seriel + syslog",
+  "S_LOG_SERVER": "Syslog-server (vært:port)"
  },
  "android": {
   "auto_sync_hint": "Tiden synkroniseres automatisk, når uret kommer inden for rækkevidde.",

@@ -10,6 +10,17 @@ number is bumped automatically by every firmware build (see `README.md`).
 
 ### Added
 
+- Power saving: automatic light sleep (40–160 MHz, BLE controller sleep),
+  the display panel sleeps while the screen is dark, the watch face isn't
+  redrawn then, and LVGL's tick no longer comes from a 5 ms timer. Not
+  while USB is connected. The speaker uses its own transmit-only I²S
+  channel, enabled only while beeping.
+- Alarms: up to twelve, each on any weekdays (none = once); add with +,
+  delete in the editor.
+- Logging to the serial console, syslog (UDP, RFC 3164; queued while
+  Wi-Fi is down), both or neither: Settings → Logging, hold for the server;
+  BLE settings keys `log` and `syslog`.
+
 - *Alarm* and *Stopwatch* apps. Three alarms (once, daily,
   Monday–Friday) with snooze and an hourly chime; the stopwatch (laps) and
   a kitchen timer (+10 s / +1 min / +5 min, +1 min while running) share

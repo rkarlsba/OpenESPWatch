@@ -140,7 +140,14 @@
   "S_ALARM_WEEKDAYS": "Mánudag–föstudag",
   "S_ALARM_CHIME": "Píp á heila tímanum",
   "S_ALARM_TEST": "Prófa hljóð",
-  "S_SCREEN_TIMEOUT": "Skjátími"
+  "S_SCREEN_TIMEOUT": "Skjátími",
+  "S_ALARM_WEEKEND": "Helgi",
+  "S_LOG": "Skráning",
+  "S_LOG_OFF": "Slökkt",
+  "S_LOG_SERIAL": "Raðtengi",
+  "S_LOG_SYSLOG": "Syslog",
+  "S_LOG_BOTH": "Raðtengi + syslog",
+  "S_LOG_SERVER": "Syslog-þjónn (vél:gátt)"
  },
  "android": {
   "auto_sync_hint": "Tíminn er samstilltur sjálfkrafa þegar úrið kemur innan seilingar.",

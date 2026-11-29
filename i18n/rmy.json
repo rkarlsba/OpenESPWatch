@@ -140,7 +140,14 @@
   "S_ALARM_WEEKDAYS": "Luja–Paraštuj",
   "S_ALARM_CHIME": "Bip sako ora",
   "S_ALARM_TEST": "Zumav o glaso",
-  "S_SCREEN_TIMEOUT": "Vriama e ekranosqi"
+  "S_SCREEN_TIMEOUT": "Vriama e ekranosqi",
+  "S_ALARM_WEEKEND": "Kurko",
+  "S_LOG": "Logujipe",
+  "S_LOG_OFF": "Mudardo",
+  "S_LOG_SERIAL": "Serialo",
+  "S_LOG_SYSLOG": "Syslog",
+  "S_LOG_BOTH": "Serialo + syslog",
+  "S_LOG_SERVER": "Serveri syslog (host:port)"
  },
  "android": {
   "auto_sync_hint": "O ćiro lačhardol automatikane kana e ora si pašal.",

@@ -140,7 +140,14 @@
   "S_ALARM_WEEKDAYS": "Lundo–vendredo",
   "S_ALARM_CHIME": "Pepo ĉiun horon",
   "S_ALARM_TEST": "Provi sonon",
-  "S_SCREEN_TIMEOUT": "Ekrana tempolimo"
+  "S_SCREEN_TIMEOUT": "Ekrana tempolimo",
+  "S_ALARM_WEEKEND": "Semajnfino",
+  "S_LOG": "Protokolado",
+  "S_LOG_OFF": "Malŝaltita",
+  "S_LOG_SERIAL": "Seria",
+  "S_LOG_SYSLOG": "Syslog",
+  "S_LOG_BOTH": "Seria + syslog",
+  "S_LOG_SERVER": "Syslog-servilo (gastiganto:pordo)"
  },
  "android": {
   "auto_sync_hint": "La horo sinkroniĝas aŭtomate kiam la horloĝo estas atingebla.",

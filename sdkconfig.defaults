@@ -33,3 +33,12 @@ CONFIG_LV_CALENDAR_WEEK_STARTS_MONDAY=y
 
 # TLS buffers only while a connection is open (weather over Wi-Fi).
 CONFIG_MBEDTLS_DYNAMIC_BUFFER=y
+
+# Power: automatic light sleep (CPU 40-160 MHz), BLE controller sleep so
+# the phone link survives it; no light sleep while USB is connected, so
+# the serial console and flashing keep working.
+CONFIG_PM_ENABLE=y
+CONFIG_FREERTOS_USE_TICKLESS_IDLE=y
+CONFIG_BT_LE_SLEEP_ENABLE=y
+CONFIG_USJ_NO_AUTO_LS_ON_CONNECTION=y
+CONFIG_ESP_PHY_MAC_BB_PD=y

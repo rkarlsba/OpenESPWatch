@@ -140,7 +140,14 @@
   "S_ALARM_WEEKDAYS": "Ponedjeljak–petak",
   "S_ALARM_CHIME": "Zvučni signal svaki sat",
   "S_ALARM_TEST": "Testiraj zvuk",
-  "S_SCREEN_TIMEOUT": "Vrijeme ekrana"
+  "S_SCREEN_TIMEOUT": "Vrijeme ekrana",
+  "S_ALARM_WEEKEND": "Vikend",
+  "S_LOG": "Zapisivanje",
+  "S_LOG_OFF": "Isključeno",
+  "S_LOG_SERIAL": "Serijski",
+  "S_LOG_SYSLOG": "Syslog",
+  "S_LOG_BOTH": "Serijski + syslog",
+  "S_LOG_SERVER": "Syslog server (host:port)"
  },
  "android": {
   "auto_sync_hint": "Vrijeme se automatski usklađuje kad je sat u dometu.",

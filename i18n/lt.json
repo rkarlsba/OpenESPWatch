@@ -140,7 +140,14 @@
   "S_ALARM_WEEKDAYS": "Pirmadienis–penktadienis",
   "S_ALARM_CHIME": "Pyptelėjimas kas valandą",
   "S_ALARM_TEST": "Išbandyti garsą",
-  "S_SCREEN_TIMEOUT": "Ekrano laikas"
+  "S_SCREEN_TIMEOUT": "Ekrano laikas",
+  "S_ALARM_WEEKEND": "Savaitgalis",
+  "S_LOG": "Registravimas",
+  "S_LOG_OFF": "Išjungta",
+  "S_LOG_SERIAL": "Nuoseklusis",
+  "S_LOG_SYSLOG": "Syslog",
+  "S_LOG_BOTH": "Nuoseklusis + syslog",
+  "S_LOG_SERVER": "Syslog serveris (host:prievadas)"
  },
  "android": {
   "auto_sync_hint": "Laikas sinchronizuojamas automatiškai, kai laikrodis yra ryšio zonoje.",

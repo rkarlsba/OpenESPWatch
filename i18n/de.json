@@ -140,7 +140,14 @@
   "S_ALARM_WEEKDAYS": "Montag–Freitag",
   "S_ALARM_CHIME": "Stündlich piepen",
   "S_ALARM_TEST": "Ton testen",
-  "S_SCREEN_TIMEOUT": "Bildschirmzeit"
+  "S_SCREEN_TIMEOUT": "Bildschirmzeit",
+  "S_ALARM_WEEKEND": "Wochenende",
+  "S_LOG": "Protokoll",
+  "S_LOG_OFF": "Aus",
+  "S_LOG_SERIAL": "Seriell",
+  "S_LOG_SYSLOG": "Syslog",
+  "S_LOG_BOTH": "Seriell + Syslog",
+  "S_LOG_SERVER": "Syslog-Server (Host:Port)"
  },
  "android": {
   "auto_sync_hint": "Die Zeit wird automatisch synchronisiert, sobald die Uhr in Reichweite ist.",

@@ -140,7 +140,14 @@
   "S_ALARM_WEEKDAYS": "Панядзелак–пятніца",
   "S_ALARM_CHIME": "Сігнал штогадзіны",
   "S_ALARM_TEST": "Праверыць гук",
-  "S_SCREEN_TIMEOUT": "Тайм-аўт экрана"
+  "S_SCREEN_TIMEOUT": "Тайм-аўт экрана",
+  "S_ALARM_WEEKEND": "Выхадныя",
+  "S_LOG": "Журнал",
+  "S_LOG_OFF": "Выкл.",
+  "S_LOG_SERIAL": "Паслядоўны",
+  "S_LOG_SYSLOG": "Syslog",
+  "S_LOG_BOTH": "Паслядоўны + syslog",
+  "S_LOG_SERVER": "Сервер syslog (хост:порт)"
  },
  "android": {
   "auto_sync_hint": "Час сінхранізуецца аўтаматычна, калі гадзіннік у зоне дзеяння.",

@@ -140,7 +140,14 @@
   "S_ALARM_WEEKDAYS": "Hétfő–péntek",
   "S_ALARM_CHIME": "Óránként sípol",
   "S_ALARM_TEST": "Hang tesztelése",
-  "S_SCREEN_TIMEOUT": "Képernyőidő"
+  "S_SCREEN_TIMEOUT": "Képernyőidő",
+  "S_ALARM_WEEKEND": "Hétvége",
+  "S_LOG": "Naplózás",
+  "S_LOG_OFF": "Ki",
+  "S_LOG_SERIAL": "Soros",
+  "S_LOG_SYSLOG": "Syslog",
+  "S_LOG_BOTH": "Soros + syslog",
+  "S_LOG_SERVER": "Syslog-szerver (gép:port)"
  },
  "android": {
   "auto_sync_hint": "Az idő automatikusan szinkronizálódik, amikor az óra hatótávon belül van.",

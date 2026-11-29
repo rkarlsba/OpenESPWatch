@@ -23,13 +23,15 @@ static const char *TAG = "chrono";
 #define RING_MS 60000
 
 typedef struct {
-    alarm_t alarms[CHRONO_ALARMS];
+    uint8_t n;
     bool chime;
     uint32_t timer_last;
+    alarm_t alarms[CHRONO_MAX_ALARMS];
 } saved_t;
 
 static saved_t s_cfg = {
-    .alarms = { { 7, 0, ALARM_WEEKDAYS, false }, { 8, 30, ALARM_DAILY, false }, { 12, 0, ALARM_ONCE, false } },
+    .n = 1,
+    .alarms = { { 7, 0, ALARM_MON_FRI, false } },
     .timer_last = 5 * 60,
 };
 
@@ -45,20 +47,39 @@ static bool s_ring_snoozable;
 
 static void save(void)
 {
-    settings_set_blob("chrono", &s_cfg, sizeof(s_cfg));
+    settings_set_blob("chrono2", &s_cfg, sizeof(s_cfg));
 }
+
+int chrono_alarm_count(void) { return s_cfg.n; }
 
 alarm_t chrono_alarm(int i) { return s_cfg.alarms[i]; }
 
 void chrono_set_alarm(int i, alarm_t a)
 {
+    if (i < 0 || i >= s_cfg.n) return;
     s_cfg.alarms[i] = a;
+    save();
+}
+
+int chrono_add_alarm(alarm_t a)
+{
+    if (s_cfg.n >= CHRONO_MAX_ALARMS) return -1;
+    s_cfg.alarms[s_cfg.n] = a;
+    save();
+    return s_cfg.n++;
+}
+
+void chrono_delete_alarm(int i)
+{
+    if (i < 0 || i >= s_cfg.n) return;
+    memmove(&s_cfg.alarms[i], &s_cfg.alarms[i + 1], (s_cfg.n - i - 1) * sizeof(alarm_t));
+    s_cfg.n--;
     save();
 }
 
 bool chrono_any_alarm(void)
 {
-    for (int i = 0; i < CHRONO_ALARMS; i++) {
+    for (int i = 0; i < s_cfg.n; i++) {
         if (s_cfg.alarms[i].on) return true;
     }
     return s_snooze_at != 0;
@@ -236,11 +257,11 @@ static void tick(lv_timer_t *t)
     bool first = s_last_minute < 0;
     s_last_minute = minute;
     if (first) return;      /* not for the minute we booted in */
-    for (int i = 0; i < CHRONO_ALARMS; i++) {
+    for (int i = 0; i < s_cfg.n; i++) {
         alarm_t *a = &s_cfg.alarms[i];
         if (!a->on || a->hour != tm.tm_hour || a->min != tm.tm_min) continue;
-        if (a->repeat == ALARM_WEEKDAYS && (tm.tm_wday == 0 || tm.tm_wday == 6)) continue;
-        if (a->repeat == ALARM_ONCE) {
+        if (a->days && !(a->days & (1 << tm.tm_wday))) continue;
+        if (!a->days) {
             a->on = false;
             save();
         }
@@ -256,7 +277,7 @@ void chrono_init(void)
 {
     saved_t c;
     size_t len = sizeof(c);
-    if (settings_get_blob("chrono", &c, &len) && len == sizeof(c)) {
+    if (settings_get_blob("chrono2", &c, &len) && len == sizeof(c) && c.n <= CHRONO_MAX_ALARMS) {
         s_cfg = c;
     }
     lv_timer_create(tick, 250, NULL);

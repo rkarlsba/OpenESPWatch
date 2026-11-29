@@ -140,7 +140,14 @@
   "S_ALARM_WEEKDAYS": "Poniedziałek–piątek",
   "S_ALARM_CHIME": "Sygnał co godzinę",
   "S_ALARM_TEST": "Test dźwięku",
-  "S_SCREEN_TIMEOUT": "Wygaszanie ekranu"
+  "S_SCREEN_TIMEOUT": "Wygaszanie ekranu",
+  "S_ALARM_WEEKEND": "Weekend",
+  "S_LOG": "Logowanie",
+  "S_LOG_OFF": "Wył.",
+  "S_LOG_SERIAL": "Port szeregowy",
+  "S_LOG_SYSLOG": "Syslog",
+  "S_LOG_BOTH": "Szeregowy + syslog",
+  "S_LOG_SERVER": "Serwer syslog (host:port)"
  },
  "android": {
   "auto_sync_hint": "Czas synchronizuje się automatycznie, gdy zegarek jest w zasięgu.",

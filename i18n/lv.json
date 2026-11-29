@@ -140,7 +140,14 @@
   "S_ALARM_WEEKDAYS": "Pirmdiena–piektdiena",
   "S_ALARM_CHIME": "Pīkstiens ik stundu",
   "S_ALARM_TEST": "Pārbaudīt skaņu",
-  "S_SCREEN_TIMEOUT": "Ekrāna noildze"
+  "S_SCREEN_TIMEOUT": "Ekrāna noildze",
+  "S_ALARM_WEEKEND": "Nedēļas nogale",
+  "S_LOG": "Žurnalēšana",
+  "S_LOG_OFF": "Izslēgts",
+  "S_LOG_SERIAL": "Seriālais",
+  "S_LOG_SYSLOG": "Syslog",
+  "S_LOG_BOTH": "Seriālais + syslog",
+  "S_LOG_SERVER": "Syslog serveris (resursdators:ports)"
  },
  "android": {
   "auto_sync_hint": "Laiks tiek sinhronizēts automātiski, kad pulkstenis ir sasniedzamības zonā.",

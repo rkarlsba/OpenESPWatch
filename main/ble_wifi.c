@@ -53,6 +53,7 @@
 #include "phone_link.h"
 #include "wx_fetch.h"
 #include "messages.h"
+#include "logsink.h"
 #include "apps/app_reader.h"
 #include "wifi_mgr.h"
 
@@ -224,6 +225,15 @@ static int settings_access(struct ble_gatt_access_ctxt *ctxt)
             weather_set_phone_location(strtof(val, NULL), strtof(a + 1, NULL), b + 1);
             ok = true;
         }
+    } else if (strcmp(buf, "log") == 0) {
+        int m = atoi(val);
+        if (val[0] >= '0' && val[0] <= '3' && !val[1]) {
+            logsink_set_mode(m);
+            ok = true;
+        }
+    } else if (strcmp(buf, "syslog") == 0) {
+        logsink_set_server(val);
+        ok = true;
     } else if (strcmp(buf, "units") == 0) {
         int u = units_find(val);
         if (u >= 0) {

@@ -140,7 +140,14 @@
   "S_ALARM_WEEKDAYS": "Maanantai–perjantai",
   "S_ALARM_CHIME": "Piippaus tasatunnein",
   "S_ALARM_TEST": "Testaa ääni",
-  "S_SCREEN_TIMEOUT": "Näytön aikakatkaisu"
+  "S_SCREEN_TIMEOUT": "Näytön aikakatkaisu",
+  "S_ALARM_WEEKEND": "Viikonloppu",
+  "S_LOG": "Lokitus",
+  "S_LOG_OFF": "Pois",
+  "S_LOG_SERIAL": "Sarja",
+  "S_LOG_SYSLOG": "Syslog",
+  "S_LOG_BOTH": "Sarja + syslog",
+  "S_LOG_SERVER": "Syslog-palvelin (isäntä:portti)"
  },
  "android": {
   "auto_sync_hint": "Aika synkronoidaan automaattisesti, kun kello tulee kantaman sisälle.",

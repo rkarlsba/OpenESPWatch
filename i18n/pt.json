@@ -140,7 +140,14 @@
   "S_ALARM_WEEKDAYS": "Segunda–sexta",
   "S_ALARM_CHIME": "Bip a cada hora",
   "S_ALARM_TEST": "Testar som",
-  "S_SCREEN_TIMEOUT": "Tempo do ecrã"
+  "S_SCREEN_TIMEOUT": "Tempo do ecrã",
+  "S_ALARM_WEEKEND": "Fim de semana",
+  "S_LOG": "Registo",
+  "S_LOG_OFF": "Desligado",
+  "S_LOG_SERIAL": "Série",
+  "S_LOG_SYSLOG": "Syslog",
+  "S_LOG_BOTH": "Série + syslog",
+  "S_LOG_SERVER": "Servidor syslog (host:porta)"
  },
  "android": {
   "auto_sync_hint": "A hora é sincronizada automaticamente quando o relógio está ao alcance.",

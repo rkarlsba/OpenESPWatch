@@ -140,7 +140,14 @@
   "S_ALARM_WEEKDAYS": "Maandag–vrijdag",
   "S_ALARM_CHIME": "Elk uur piepen",
   "S_ALARM_TEST": "Geluid testen",
-  "S_SCREEN_TIMEOUT": "Schermtime-out"
+  "S_SCREEN_TIMEOUT": "Schermtime-out",
+  "S_ALARM_WEEKEND": "Weekend",
+  "S_LOG": "Logging",
+  "S_LOG_OFF": "Uit",
+  "S_LOG_SERIAL": "Serieel",
+  "S_LOG_SYSLOG": "Syslog",
+  "S_LOG_BOTH": "Serieel + syslog",
+  "S_LOG_SERVER": "Syslog-server (host:poort)"
  },
  "android": {
   "auto_sync_hint": "De tijd wordt automatisch gesynchroniseerd zodra het horloge binnen bereik is.",

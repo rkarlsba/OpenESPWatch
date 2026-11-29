@@ -140,7 +140,14 @@
   "S_ALARM_WEEKDAYS": "Moandei–freed",
   "S_ALARM_CHIME": "Elk oere piipje",
   "S_ALARM_TEST": "Lûd teste",
-  "S_SCREEN_TIMEOUT": "Skermtiid"
+  "S_SCREEN_TIMEOUT": "Skermtiid",
+  "S_ALARM_WEEKEND": "Wykein",
+  "S_LOG": "Loggen",
+  "S_LOG_OFF": "Ut",
+  "S_LOG_SERIAL": "Serieel",
+  "S_LOG_SYSLOG": "Syslog",
+  "S_LOG_BOTH": "Serieel + syslog",
+  "S_LOG_SERVER": "Syslog-tsjinner (host:poarte)"
  },
  "android": {
   "auto_sync_hint": "De tiid wurdt automatysk syngronisearre as it horloazje binnen berik is.",

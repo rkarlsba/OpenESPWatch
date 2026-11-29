@@ -140,7 +140,14 @@
   "S_ALARM_WEEKDAYS": "Esmaspäev–reede",
   "S_ALARM_CHIME": "Piiks iga täistund",
   "S_ALARM_TEST": "Testi heli",
-  "S_SCREEN_TIMEOUT": "Ekraani aeg"
+  "S_SCREEN_TIMEOUT": "Ekraani aeg",
+  "S_ALARM_WEEKEND": "Nädalavahetus",
+  "S_LOG": "Logimine",
+  "S_LOG_OFF": "Väljas",
+  "S_LOG_SERIAL": "Jadaport",
+  "S_LOG_SYSLOG": "Syslog",
+  "S_LOG_BOTH": "Jadaport + syslog",
+  "S_LOG_SERVER": "Syslogi server (host:port)"
  },
  "android": {
   "auto_sync_hint": "Aeg sünkroonitakse automaatselt, kui kell on levialas.",

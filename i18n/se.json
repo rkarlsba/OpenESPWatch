@@ -140,7 +140,14 @@
   "S_ALARM_WEEKDAYS": "Mánnodat–bearjadat",
   "S_ALARM_CHIME": "Biipa juohke diimmu",
   "S_ALARM_TEST": "Geahččal jiena",
-  "S_SCREEN_TIMEOUT": "Šearbmaáigi"
+  "S_SCREEN_TIMEOUT": "Šearbmaáigi",
+  "S_ALARM_WEEKEND": "Vahkkoloahppa",
+  "S_LOG": "Loggen",
+  "S_LOG_OFF": "Eret",
+  "S_LOG_SERIAL": "Seriála",
+  "S_LOG_SYSLOG": "Syslog",
+  "S_LOG_BOTH": "Seriála + syslog",
+  "S_LOG_SERVER": "Syslog-bálvá (host:port)"
  },
  "android": {
   "auto_sync_hint": "Áigi ovttastuvvo automáhtalaččat go diibmu lea olámuttus.",

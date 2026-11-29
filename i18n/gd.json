@@ -140,7 +140,14 @@
   "S_ALARM_WEEKDAYS": "Diluain–Dihaoine",
   "S_ALARM_CHIME": "Bìog gach uair",
   "S_ALARM_TEST": "Feuch an fhuaim",
-  "S_SCREEN_TIMEOUT": "Ùine na sgrìn"
+  "S_SCREEN_TIMEOUT": "Ùine na sgrìn",
+  "S_ALARM_WEEKEND": "Deireadh-seachdain",
+  "S_LOG": "Logadh",
+  "S_LOG_OFF": "Dheth",
+  "S_LOG_SERIAL": "Sreathach",
+  "S_LOG_SYSLOG": "Syslog",
+  "S_LOG_BOTH": "Sreathach + syslog",
+  "S_LOG_SERVER": "Frithealaiche syslog (òstair:port)"
  },
  "android": {
   "auto_sync_hint": "Thèid an t-àm a cho-thìmeachadh gu fèin-obrachail nuair a bhios an t-uaireadair faisg.",

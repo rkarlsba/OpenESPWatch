@@ -143,6 +143,13 @@ typedef enum {
     S_ALARM_CHIME,
     S_ALARM_TEST,
     S_SCREEN_TIMEOUT,
+    S_ALARM_WEEKEND,
+    S_LOG,
+    S_LOG_OFF,
+    S_LOG_SERIAL,
+    S_LOG_SYSLOG,
+    S_LOG_BOTH,
+    S_LOG_SERVER,
     S_COUNT
 } i18n_str_t;
 

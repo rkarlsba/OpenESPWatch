@@ -140,7 +140,14 @@
   "S_ALARM_WEEKDAYS": "Monanday–Friday",
   "S_ALARM_CHIME": "Beep ilka oor",
   "S_ALARM_TEST": "Test soond",
-  "S_SCREEN_TIMEOUT": "Screen time-oot"
+  "S_SCREEN_TIMEOUT": "Screen time-oot",
+  "S_ALARM_WEEKEND": "Weekend",
+  "S_LOG": "Loggin",
+  "S_LOG_OFF": "Aff",
+  "S_LOG_SERIAL": "Serial",
+  "S_LOG_SYSLOG": "Syslog",
+  "S_LOG_BOTH": "Serial + syslog",
+  "S_LOG_SERVER": "Syslog server (host:port)"
  },
  "android": {
   "auto_sync_hint": "The time is synced on its ain whan the watch comes in range.",

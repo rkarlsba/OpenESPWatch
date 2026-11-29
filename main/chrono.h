@@ -12,20 +12,23 @@
  * Call from the LVGL task.
  */
 
-#define CHRONO_ALARMS 3
-
-typedef enum { ALARM_ONCE, ALARM_DAILY, ALARM_WEEKDAYS, ALARM_REPEAT_COUNT } alarm_repeat_t;
+#define CHRONO_MAX_ALARMS 12
+#define ALARM_EVERY_DAY 0x7F
+#define ALARM_MON_FRI 0x3E
 
 typedef struct {
     uint8_t hour, min;
-    uint8_t repeat;      /* alarm_repeat_t */
+    uint8_t days;        /* bit n = weekday n (0 = Sunday, as tm_wday); 0 = once */
     bool on;
 } alarm_t;
 
 void chrono_init(void);
 
+int chrono_alarm_count(void);
 alarm_t chrono_alarm(int i);
 void chrono_set_alarm(int i, alarm_t a);
+int chrono_add_alarm(alarm_t a);        /* index, or -1 when full */
+void chrono_delete_alarm(int i);
 bool chrono_any_alarm(void);
 bool chrono_chime(void);
 void chrono_set_chime(bool on);

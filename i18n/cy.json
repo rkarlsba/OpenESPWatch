@@ -140,7 +140,14 @@
   "S_ALARM_WEEKDAYS": "Llun–Gwener",
   "S_ALARM_CHIME": "Bîp bob awr",
   "S_ALARM_TEST": "Profi sain",
-  "S_SCREEN_TIMEOUT": "Amser y sgrin"
+  "S_SCREEN_TIMEOUT": "Amser y sgrin",
+  "S_ALARM_WEEKEND": "Penwythnos",
+  "S_LOG": "Cofnodi",
+  "S_LOG_OFF": "I ffwrdd",
+  "S_LOG_SERIAL": "Cyfresol",
+  "S_LOG_SYSLOG": "Syslog",
+  "S_LOG_BOTH": "Cyfresol + syslog",
+  "S_LOG_SERVER": "Gweinydd syslog (gwesteiwr:porth)"
  },
  "android": {
   "auto_sync_hint": "Mae'r amser yn cael ei gysoni'n awtomatig pan fydd yr oriawr o fewn cyrraedd.",

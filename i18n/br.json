@@ -140,7 +140,14 @@
   "S_ALARM_WEEKDAYS": "Lun–Gwener",
   "S_ALARM_CHIME": "Bip bep eur",
   "S_ALARM_TEST": "Esaeañ ar son",
-  "S_SCREEN_TIMEOUT": "Amzer ar skramm"
+  "S_SCREEN_TIMEOUT": "Amzer ar skramm",
+  "S_ALARM_WEEKEND": "Dibenn-sizhun",
+  "S_LOG": "Enrollañ",
+  "S_LOG_OFF": "Lazhet",
+  "S_LOG_SERIAL": "Steudad",
+  "S_LOG_SYSLOG": "Syslog",
+  "S_LOG_BOTH": "Steudad + syslog",
+  "S_LOG_SERVER": "Servijer syslog (ostiz:porzh)"
  },
  "android": {
   "auto_sync_hint": "Kempredet e vez an eur ent emgefreek pa vez an horolaj e-tal.",

@@ -15,6 +15,7 @@
 
 #include "faces/face.h"
 #include "assets.h"
+#include "screen_power.h"
 #include "settings.h"
 #include "ui_apps.h"
 #include "ui_chooser.h"
@@ -92,6 +93,11 @@ static void show(const char *id)
 static void tick_cb(lv_timer_t *timer)
 {
     LV_UNUSED(timer);
+    /* Nothing to draw while the screen is dark; catch up when it wakes. */
+    if (!screen_power_is_on()) {
+        s_last_second = -1;
+        return;
+    }
     uint32_t gen = settings_generation();
     if (gen != s_gen) {
         s_gen = gen;

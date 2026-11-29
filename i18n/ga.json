@@ -140,7 +140,14 @@
   "S_ALARM_WEEKDAYS": "Luan–Aoine",
   "S_ALARM_CHIME": "Bíp gach uair",
   "S_ALARM_TEST": "Tástáil fuaim",
-  "S_SCREEN_TIMEOUT": "Am scáileáin"
+  "S_SCREEN_TIMEOUT": "Am scáileáin",
+  "S_ALARM_WEEKEND": "Deireadh seachtaine",
+  "S_LOG": "Logáil",
+  "S_LOG_OFF": "As",
+  "S_LOG_SERIAL": "Sraitheach",
+  "S_LOG_SYSLOG": "Syslog",
+  "S_LOG_BOTH": "Sraitheach + syslog",
+  "S_LOG_SERVER": "Freastalaí syslog (óstach:port)"
  },
  "android": {
   "auto_sync_hint": "Sioncronaítear an t-am go huathoibríoch nuair a bhíonn an clog i raon.",

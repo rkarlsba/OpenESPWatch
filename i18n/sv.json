@@ -140,7 +140,14 @@
   "S_ALARM_WEEKDAYS": "Måndag–fredag",
   "S_ALARM_CHIME": "Pip varje hel timme",
   "S_ALARM_TEST": "Testa ljud",
-  "S_SCREEN_TIMEOUT": "Skärmtid"
+  "S_SCREEN_TIMEOUT": "Skärmtid",
+  "S_ALARM_WEEKEND": "Helg",
+  "S_LOG": "Loggning",
+  "S_LOG_OFF": "Av",
+  "S_LOG_SERIAL": "Seriell",
+  "S_LOG_SYSLOG": "Syslog",
+  "S_LOG_BOTH": "Seriell + syslog",
+  "S_LOG_SERVER": "Syslog-server (värd:port)"
  },
  "android": {
   "auto_sync_hint": "Tiden synkas automatiskt när klockan kommer inom räckvidd.",

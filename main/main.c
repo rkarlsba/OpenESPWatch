@@ -5,12 +5,16 @@
 #include "esp_heap_caps.h"
 
 #include "lvgl.h"
+#include "esp_lvgl_port.h"
+#include "esp_pm.h"
+#include "esp_timer.h"
 #include "bsp/esp-bsp.h"
 #include "bsp/display.h"
 
 #include "watch_face.h"
 #include "screen_power.h"
 #include "chrono.h"
+#include "logsink.h"
 #include "ble_time.h"
 #include "ui_nav.h"
 #include "clock.h"
@@ -29,6 +33,31 @@
 
 static const char *TAG = "app_main";
 
+/* LVGL's tick from esp_timer instead of the port's 5 ms periodic timer,
+ * which would wake the CPU 200 times a second. */
+static uint32_t lv_tick_ms(void)
+{
+    return (uint32_t)(esp_timer_get_time() / 1000);
+}
+
+/* Automatic light sleep between events: the CPU clocks down to 40 MHz and
+ * sleeps whenever nothing is due (BLE keeps its connection; Wi-Fi uses
+ * modem sleep). Drivers hold locks while they need the clock. */
+static void power_save_init(void)
+{
+    if (bsp_display_lock(0)) {
+        lvgl_port_stop();            /* stops the tick timer, and LVGL's timers... */
+        lv_tick_set_cb(lv_tick_ms);
+        lv_timer_enable(true);       /* ...which we want back */
+        bsp_display_unlock();
+    }
+#if CONFIG_PM_ENABLE
+    esp_pm_config_t pm = { .max_freq_mhz = 160, .min_freq_mhz = 40, .light_sleep_enable = true };
+    esp_err_t err = esp_pm_configure(&pm);
+    ESP_LOGI(TAG, "power management: %s", esp_err_to_name(err));
+#endif
+}
+
 void app_main(void)
 {
     ESP_LOGI(TAG, WATCH_NAME " " WATCH_VERSION_FULL);
@@ -40,6 +69,7 @@ void app_main(void)
     ESP_ERROR_CHECK(err);
     assets_init();
     settings_init();
+    logsink_init();
     weather_init();
     units_init();
 
@@ -48,6 +78,7 @@ void app_main(void)
         ESP_LOGE(TAG, "bsp_display_start failed");
         return;
     }
+    power_save_init();
     /* After the BSP has brought up the shared I2C bus. */
     power_init();
     clock_init();

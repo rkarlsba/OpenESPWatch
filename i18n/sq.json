@@ -140,7 +140,14 @@
   "S_ALARM_WEEKDAYS": "E hënë–e premte",
   "S_ALARM_CHIME": "Bip çdo orë",
   "S_ALARM_TEST": "Testo tingullin",
-  "S_SCREEN_TIMEOUT": "Koha e ekranit"
+  "S_SCREEN_TIMEOUT": "Koha e ekranit",
+  "S_ALARM_WEEKEND": "Fundjavë",
+  "S_LOG": "Regjistrimi",
+  "S_LOG_OFF": "Fikur",
+  "S_LOG_SERIAL": "Serial",
+  "S_LOG_SYSLOG": "Syslog",
+  "S_LOG_BOTH": "Serial + syslog",
+  "S_LOG_SERVER": "Serveri syslog (host:port)"
  },
  "android": {
   "auto_sync_hint": "Ora sinkronizohet automatikisht kur ora e dorës është në rreze.",

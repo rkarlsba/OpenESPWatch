@@ -16,8 +16,11 @@
 
 #include <stdatomic.h>
 
+#include "esp_lcd_panel_io.h"
 #include "esp_log.h"
 #include "bsp/esp-bsp.h"
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
 
 #include "power.h"
 
@@ -39,13 +42,48 @@ static screen_off_mode_t s_mode = SCREEN_OFF_ALWAYS;
 static bool s_on_usb = false;
 static uint32_t s_usb_tick = 0;
 
+/* The panel IO handle, from esp_lvgl_port's display context (the BSP
+ * keeps its own copy private). Mirrors the head of lvgl_port_display_ctx_t
+ * in esp_lvgl_port 2.x. */
+typedef struct {
+    int disp_type;
+    esp_lcd_panel_io_handle_t io_handle;
+} port_disp_head_t;
+
+static void panel_cmd(uint8_t cmd)
+{
+    lv_display_t *disp = lv_display_get_default();
+    const port_disp_head_t *ctx = disp ? lv_display_get_driver_data(disp) : NULL;
+    if (!ctx || !ctx->io_handle) return;
+    /* SH8601/CO5300 QSPI command framing, as in the BSP. */
+    esp_lcd_panel_io_tx_param(ctx->io_handle, (0x02 << 24) | (cmd << 8), NULL, 0);
+}
+
+/* While dark: the panel controller sleeps (SLPIN keeps its frame memory),
+ * and LVGL polls touch and redraws less often, so the CPU can sleep. */
+#define OFF_REFR_MS 1000
+#define OFF_TOUCH_MS 80
+
 static void set_on(bool on)
 {
+    lv_display_t *disp = lv_display_get_default();
+    lv_timer_t *refr = disp ? lv_display_get_refr_timer(disp) : NULL;
+    lv_indev_t *indev = bsp_display_get_input_dev();
+    lv_timer_t *read = indev ? lv_indev_get_read_timer(indev) : NULL;
     if (on) {
+        panel_cmd(0x11);                 /* sleep out */
+        vTaskDelay(pdMS_TO_TICKS(120));  /* as in the BSP's init sequence */
+        panel_cmd(0x29);                 /* display on */
         bsp_display_backlight_on();
+        if (refr) lv_timer_set_period(refr, LV_DEF_REFR_PERIOD);
+        if (read) lv_timer_set_period(read, LV_DEF_REFR_PERIOD);
         ESP_LOGI(TAG, "screen on");
     } else {
         bsp_display_backlight_off();
+        panel_cmd(0x28);                 /* display off */
+        panel_cmd(0x10);                 /* sleep in */
+        if (refr) lv_timer_set_period(refr, OFF_REFR_MS);
+        if (read) lv_timer_set_period(read, OFF_TOUCH_MS);
         ESP_LOGI(TAG, "screen off");
     }
     atomic_store(&s_screen_on, on);

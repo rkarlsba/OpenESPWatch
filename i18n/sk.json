@@ -140,7 +140,14 @@
   "S_ALARM_WEEKDAYS": "Pondelok–piatok",
   "S_ALARM_CHIME": "Pípnutie každú hodinu",
   "S_ALARM_TEST": "Vyskúšať zvuk",
-  "S_SCREEN_TIMEOUT": "Zhasnutie displeja"
+  "S_SCREEN_TIMEOUT": "Zhasnutie displeja",
+  "S_ALARM_WEEKEND": "Víkend",
+  "S_LOG": "Protokolovanie",
+  "S_LOG_OFF": "Vypnuté",
+  "S_LOG_SERIAL": "Sériový port",
+  "S_LOG_SYSLOG": "Syslog",
+  "S_LOG_BOTH": "Sériový + syslog",
+  "S_LOG_SERVER": "Server syslog (hostiteľ:port)"
  },
  "android": {
   "auto_sync_hint": "Čas sa synchronizuje automaticky, keď sú hodinky v dosahu.",

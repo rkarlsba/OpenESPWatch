@@ -13,6 +13,7 @@
 #include "ble_time.h"
 #include "faces/face.h"
 #include "i18n.h"
+#include "logsink.h"
 #include "screen_power.h"
 #include "settings.h"
 #include "ui_apps.h"
@@ -27,6 +28,8 @@
 static lv_obj_t *s_root = NULL;
 static lv_obj_t *s_title, *s_lbl_ble, *s_lbl_wifi, *s_lbl_wifi_hint;
 static lv_obj_t *s_lbl_face, *s_lbl_palette, *s_lbl_lang, *s_lbl_scr, *s_lbl_units, *s_lbl_scr_to;
+static lv_obj_t *s_lbl_log, *s_kb_box, *s_kb_ta;
+static const i18n_str_t s_log_modes[LOG_TO_COUNT] = { S_LOG_OFF, S_LOG_SERIAL, S_LOG_SYSLOG, S_LOG_BOTH };
 static const int s_timeouts[] = SCREEN_TIMEOUTS;
 #define NTIMEOUTS (int)(sizeof(s_timeouts) / sizeof(s_timeouts[0]))
 static lv_timer_t *s_timer = NULL;
@@ -72,6 +75,12 @@ static void refresh(void)
     set_text(s_lbl_scr, tr(S_SCREEN_OFF_FMT), tr(s_scr_modes[screen_power_mode()]));
     set_text(s_lbl_units, tr(S_UNITS_FMT), units_summary());
     set_text(s_lbl_scr_to, "%s: %d s", tr(S_SCREEN_TIMEOUT), screen_power_timeout());
+    if (logsink_mode() & LOG_TO_SYSLOG) {
+        set_text(s_lbl_log, "%s: %s → %s", tr(S_LOG), tr(s_log_modes[logsink_mode()]),
+                 logsink_server()[0] ? logsink_server() : "?");
+    } else {
+        set_text(s_lbl_log, "%s: %s", tr(S_LOG), tr(s_log_modes[logsink_mode()]));
+    }
     int li = i18n_lang_find(settings_lang());
     if (li == 0) {
         set_text(s_lbl_lang, "%s: %s", tr(S_LANGUAGE), i18n_lang_native_name(li));
@@ -143,6 +152,59 @@ static void scr_click_cb(lv_event_t *e)
 {
     (void)e;
     ui_chooser_show(tr(S_SCREEN_OFF), SCREEN_OFF_MODE_COUNT, scr_label, NULL, screen_power_mode(), scr_pick);
+}
+
+/* Logging: tap for where, hold for the syslog server. */
+static const char *log_label(int i) { return tr(s_log_modes[i]); }
+
+static void log_pick(int i)
+{
+    logsink_set_mode(i);
+    refresh();
+}
+
+static void log_click_cb(lv_event_t *e)
+{
+    (void)e;
+    ui_chooser_show(tr(S_LOG), LOG_TO_COUNT, log_label, NULL, logsink_mode(), log_pick);
+}
+
+static void kb_cb(lv_event_t *e)
+{
+    if (lv_event_get_code(e) == LV_EVENT_READY) {
+        logsink_set_server(lv_textarea_get_text(s_kb_ta));
+    }
+    lv_obj_delete_async(s_kb_box);
+    s_kb_box = NULL;
+    refresh();
+}
+
+static void log_hold_cb(lv_event_t *e)
+{
+    (void)e;
+    s_kb_box = lv_obj_create(lv_layer_top());
+    lv_obj_set_size(s_kb_box, LV_PCT(100), LV_PCT(100));
+    lv_obj_set_style_bg_color(s_kb_box, lv_color_black(), 0);
+    lv_obj_set_style_border_width(s_kb_box, 0, 0);
+    lv_obj_set_style_radius(s_kb_box, 0, 0);
+    lv_obj_set_style_pad_all(s_kb_box, 14, 0);
+    lv_obj_set_style_pad_top(s_kb_box, 50, 0);
+    lv_obj_set_flex_flow(s_kb_box, LV_FLEX_FLOW_COLUMN);
+    lv_obj_remove_flag(s_kb_box, LV_OBJ_FLAG_SCROLLABLE);
+    lv_obj_t *t = lv_label_create(s_kb_box);
+    lv_obj_set_style_text_color(t, lv_color_hex(0x9090A0), 0);
+    lv_label_set_text(t, tr(S_LOG_SERVER));
+    s_kb_ta = lv_textarea_create(s_kb_box);
+    lv_textarea_set_one_line(s_kb_ta, true);
+    lv_textarea_set_text(s_kb_ta, logsink_server());
+    lv_textarea_set_placeholder_text(s_kb_ta, "192.168.1.10:514");
+    lv_obj_set_width(s_kb_ta, LV_PCT(100));
+    lv_obj_add_state(s_kb_ta, LV_STATE_FOCUSED);
+    lv_obj_t *kb = lv_keyboard_create(s_kb_box);
+    lv_obj_set_size(kb, LV_PCT(100), 240);
+    lv_keyboard_set_textarea(kb, s_kb_ta);
+    lv_obj_add_event_cb(kb, kb_cb, LV_EVENT_READY, NULL);
+    lv_obj_add_event_cb(kb, kb_cb, LV_EVENT_CANCEL, NULL);
 }
 
 /* Screen timeout */
@@ -245,6 +307,8 @@ static void settings_open(lv_obj_t *root)
     s_lbl_lang = make_button(s_root, lang_click_cb);
     s_lbl_scr = make_button(s_root, scr_click_cb);
     s_lbl_scr_to = make_button(s_root, to_click_cb);
+    s_lbl_log = make_button(s_root, log_click_cb);
+    lv_obj_add_event_cb(lv_obj_get_parent(s_lbl_log), log_hold_cb, LV_EVENT_LONG_PRESSED, NULL);
     s_lbl_units = make_button(s_root, units_click_cb);
 
     refresh();
@@ -257,6 +321,10 @@ static void settings_close(void)
     if (s_timer) {
         lv_timer_delete(s_timer);
         s_timer = NULL;
+    }
+    if (s_kb_box) {
+        lv_obj_delete(s_kb_box);
+        s_kb_box = NULL;
     }
     s_root = NULL;   /* deleted with the app container */
     wifi_setup_ui_close();

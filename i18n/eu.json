@@ -140,7 +140,14 @@
   "S_ALARM_WEEKDAYS": "Astelehena–ostirala",
   "S_ALARM_CHIME": "Bip ordu oro",
   "S_ALARM_TEST": "Probatu soinua",
-  "S_SCREEN_TIMEOUT": "Pantailaren denbora"
+  "S_SCREEN_TIMEOUT": "Pantailaren denbora",
+  "S_ALARM_WEEKEND": "Asteburua",
+  "S_LOG": "Erregistroa",
+  "S_LOG_OFF": "Itzalita",
+  "S_LOG_SERIAL": "Seriea",
+  "S_LOG_SYSLOG": "Syslog",
+  "S_LOG_BOTH": "Seriea + syslog",
+  "S_LOG_SERVER": "Syslog zerbitzaria (ostalaria:ataka)"
  },
  "android": {
   "auto_sync_hint": "Ordua automatikoki sinkronizatzen da erlojua irismenean dagoenean.",

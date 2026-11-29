@@ -140,7 +140,14 @@
   "S_ALARM_WEEKDAYS": "Ponedeljek–petek",
   "S_ALARM_CHIME": "Pisk vsako uro",
   "S_ALARM_TEST": "Preizkusi zvok",
-  "S_SCREEN_TIMEOUT": "Čas zaslona"
+  "S_SCREEN_TIMEOUT": "Čas zaslona",
+  "S_ALARM_WEEKEND": "Vikend",
+  "S_LOG": "Beleženje",
+  "S_LOG_OFF": "Izklopljeno",
+  "S_LOG_SERIAL": "Serijsko",
+  "S_LOG_SYSLOG": "Syslog",
+  "S_LOG_BOTH": "Serijsko + syslog",
+  "S_LOG_SERVER": "Strežnik syslog (gostitelj:vrata)"
  },
  "android": {
   "auto_sync_hint": "Čas se samodejno uskladi, ko je ura v dosegu.",

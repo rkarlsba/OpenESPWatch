@@ -140,7 +140,14 @@
   "S_ALARM_WEEKDAYS": "Понеделник–петок",
   "S_ALARM_CHIME": "Звучен сигнал секој час",
   "S_ALARM_TEST": "Тестирај звук",
-  "S_SCREEN_TIMEOUT": "Време на екранот"
+  "S_SCREEN_TIMEOUT": "Време на екранот",
+  "S_ALARM_WEEKEND": "Викенд",
+  "S_LOG": "Запишување",
+  "S_LOG_OFF": "Исклучено",
+  "S_LOG_SERIAL": "Сериски",
+  "S_LOG_SYSLOG": "Syslog",
+  "S_LOG_BOTH": "Сериски + syslog",
+  "S_LOG_SERVER": "Syslog сервер (host:port)"
  },
  "android": {
   "auto_sync_hint": "Времето се усогласува автоматски кога часовникот е во опсег.",

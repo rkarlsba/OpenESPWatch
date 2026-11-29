@@ -15,8 +15,8 @@ companion app and a Web Bluetooth page.
   Diver, Classic and Modern. Tap the date for a calendar.
 - Phone notifications on the watch: Signal by default, other apps can be
   chosen in the Android app.
-- *Alarm* (three alarms: once, every day or Monday–Friday; hourly chime;
-  snooze 5 min) and *Stopwatch* with a kitchen timer in the same app (two
+- *Alarm* (up to twelve alarms, each on chosen weekdays or once; hourly
+  chime; snooze 5 min) and *Stopwatch* with a kitchen timer in the same app (two
   tabs, each showing its time live; laps; +10 s / +1 min / +5 min). They beep
   through the speaker and ring with the app closed and the screen dark.
 - *Messages*: the open conversations from those apps; read them and reply
@@ -67,6 +67,15 @@ Licence: **AGPL-3.0-or-later** (see `LICENSE`).
 | IMU | QMI8658 |
 | RTC | PCF85063 |
 
+**Power.** The ESP32-C6 can only wake from deep sleep on LP GPIO 0–7,
+which on this board drive the display, the amplifier and I²C; touch
+(GPIO 15), BOOT (9), the PMU, RTC and IMU can't wake it. So the watch
+uses automatic light sleep instead: the CPU runs at 40–160 MHz and sleeps
+between events, the BLE link stays up (controller sleep), and while the
+screen is dark the panel is in sleep mode, nothing is redrawn and touch is
+polled less often. Light sleep is skipped while USB is connected, so the
+console and flashing work as before.
+
 A full 16-bit frame is ~411 KB, so LVGL draws through a small partial
 buffer. Memory is tight: Wi-Fi, TLS (dynamic buffers) and NimBLE all have
 to fit in the ~330 KB heap; see `sdkconfig.defaults`.
@@ -91,7 +100,7 @@ to fit in the ~330 KB heap; see `sdkconfig.defaults`.
 
 - *Wi-Fi*: tap to choose the mode (off / always on / sync every few hours);
   press and hold to choose a network and type the password on the watch.
-- *Watch face*, *Dial colour*, *Language*, *Screen off* (always / on battery only / never), *Screen timeout* (5–30 s)
+- *Watch face*, *Dial colour*, *Language*, *Screen off* (always / on battery only / never), *Screen timeout* (5–30 s), *Logging* (off / serial / syslog / both; hold to set the syslog server `host[:port]`, UDP 514 by default)
   and *Units* (automatic / metric / UK / US) open a chooser.
 
 **Wi-Fi modes**
@@ -242,7 +251,7 @@ link.
 | `7a3f0003` | write / read | write starts a scan; read = 1 status byte (0 idle, 1 busy, 2 done, 3 failed) + lines `rssi\topen\tssid` |
 | `7a3f0004` | write | 1 byte: 0 Wi-Fi off, 1 always on, 2 forget network, 3 periodic sync |
 | `7a3f0005` | read | `state\tntp\tssid\tip\tmode` (mode: 0 off, 1 on, 2 periodic) |
-| `7a3f0006` | read / write | settings `key=value` lines: `face`, `palette`, `lang`, `units`, `wx_place` (`lat\|lon\|name`, empty = follow the phone), `phone_loc` (where the phone is), `replies` (quick replies, `|`-separated) (no pairing) |
+| `7a3f0006` | read / write | settings `key=value` lines: `face`, `palette`, `lang`, `units`, `wx_place` (`lat\|lon\|name`, empty = follow the phone), `phone_loc` (where the phone is), `replies` (quick replies, `|`-separated), `log` (0 off, 1 serial, 2 syslog, 3 both), `syslog` (`host[:port]`) (no pairing) |
 | `7a3f0007` | read | diagnostics, `key=value` lines (see `main/diag.c`) |
 | `7a3f0008` | write | weather forecast from the phone (see `main/weather.c`) |
 | `7a3f0009` | write | notification `app\tsender\ttext`, UTF-8, ≤ 512 bytes (see `main/notify.c`) |
