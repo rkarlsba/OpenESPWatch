@@ -13,6 +13,9 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.async
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.cancelChildren
@@ -47,6 +50,7 @@ class NotificationRelay : NotificationListenerService() {
         private const val IDLE_MS = 30_000L
         private const val PREFS = "notify"
         const val SIGNAL = "org.thoughtcrime.securesms"
+        const val MESSENGER = "com.facebook.orca"
 
         fun accessGranted(ctx: Context): Boolean {
             val me = ComponentName(ctx, NotificationRelay::class.java).flattenToString()
@@ -61,7 +65,7 @@ class NotificationRelay : NotificationListenerService() {
             ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putBoolean("enabled", v).apply()
 
         fun apps(ctx: Context): Set<String> =
-            ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getStringSet("apps", null) ?: setOf(SIGNAL)
+            ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getStringSet("apps", null) ?: setOf(SIGNAL, MESSENGER)
 
         fun setApps(ctx: Context, v: Set<String>) =
             ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putStringSet("apps", v).apply()
@@ -113,8 +117,23 @@ class NotificationRelay : NotificationListenerService() {
             }
             var g: WatchGatt? = null
             try {
+                if (!bluetoothOn()) continue
                 Log.i(TAG, "waiting for the watch")
-                val gatt = WatchGatt.connect(this, device, background = true)
+                // A background connect started while Bluetooth goes off never
+                // completes: give it up then, and start over once it's back.
+                val gatt = coroutineScope {
+                    val conn = async { WatchGatt.connect(this@NotificationRelay, device, background = true) }
+                    launch {
+                        while (conn.isActive && bluetoothOn()) delay(3_000)
+                        conn.cancel()
+                    }
+                    try {
+                        conn.await()
+                    } catch (e: kotlinx.coroutines.CancellationException) {
+                        if (!currentCoroutineContext().isActive) throw e
+                        null
+                    }
+                } ?: continue
                 g = gatt
                 Log.i(TAG, "linked")
                 link = gatt
@@ -153,7 +172,14 @@ class NotificationRelay : NotificationListenerService() {
         }
     }
 
+    private fun bluetoothOn(): Boolean =
+        getSystemService(android.bluetooth.BluetoothManager::class.java)?.adapter?.isEnabled == true
+
     private suspend fun answer(g: WatchGatt, request: String) {
+        if (request.startsWith("log\t")) {
+            SyslogRelay.relay(request)
+            return
+        }
         val p = request.split('\t')
         when (p[0]) {
             "search" -> if (p.size >= 3) {

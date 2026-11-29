@@ -27,6 +27,11 @@ void ui_apps_create(void);
 
 /* Open an app directly (e.g. Messages from a notification). */
 void ui_apps_open(const watch_app_t *app);
+
+/* Open an app sliding in from the left (side -1, the messages panel) or
+ * the right (+1, like the app list); back is a swipe the other way. */
+void ui_apps_open_side(const watch_app_t *app, int side);
+int ui_apps_side(void);
 extern const watch_app_t app_messages;
 extern const watch_app_t app_alarm;
 

@@ -78,6 +78,9 @@ bool notify_post(const char *data, size_t len)
     return true;
 }
 
+#define CARD_MS 2000
+static uint32_t s_card_tick;
+
 static void close_card(void)
 {
     if (s_card) {
@@ -91,7 +94,8 @@ static void card_click_cb(lv_event_t *e)
 {
     (void)e;
     close_card();
-    ui_apps_open(&app_messages);
+    ui_apps_close_all();
+    ui_apps_open_side(&app_messages, -1);
 }
 
 static lv_obj_t *make_label(lv_obj_t *parent, const lv_font_t *font, uint32_t color)
@@ -140,11 +144,14 @@ static void timer_cb(lv_timer_t *t)
     taskEXIT_CRITICAL(&s_mux);
 
     if (!has) {
-        /* The card is for the moment; it goes when the screen does. The
-         * wake is asynchronous, so wait until the screen has been on. */
+        /* A glimpse only: CARD_MS after the screen has come on (the wake
+         * is asynchronous), or sooner if it goes dark. Tap it for the
+         * messages panel; otherwise it's under swipe right. */
         if (s_card) {
             if (screen_power_is_on()) {
+                if (!s_seen_on) s_card_tick = lv_tick_get();
                 s_seen_on = true;
+                if (lv_tick_elaps(s_card_tick) > CARD_MS) close_card();
             } else if (s_seen_on) {
                 close_card();
             }
@@ -155,6 +162,7 @@ static void timer_cb(lv_timer_t *t)
         open_card();
         s_seen_on = false;
     }
+    s_card_tick = lv_tick_get();   /* a new message restarts the glimpse */
     s_count++;
     if (s_count > 1) {
         lv_label_set_text_fmt(s_lbl_app, "%s  (%d)", n.app, s_count);

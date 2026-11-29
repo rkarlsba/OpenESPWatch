@@ -6,9 +6,10 @@
 /*
  * Where ESP log output goes: the serial console (USB), a syslog server
  * (UDP, RFC 3164), both or nowhere. Syslog lines are queued in a 4 KB
- * buffer and sent while Wi-Fi is connected, so a periodic sync also
- * delivers what was logged since the last one (the oldest is dropped when
- * the buffer is full). Settings in NVS: "log_to", "syslog" ("host[:port]").
+ * buffer and sent straight to the server while Wi-Fi is connected, else
+ * through the phone app over the BLE link (phone_link.h: "log"), which
+ * sends them on; with neither they wait (the oldest is dropped when the
+ * buffer is full). Settings in NVS: "log_to", "syslog" ("host[:port]").
  */
 
 enum { LOG_TO_SERIAL = 1, LOG_TO_SYSLOG = 2 };

@@ -16,6 +16,7 @@
 #include "lwip/netdb.h"
 #include "lwip/sockets.h"
 
+#include "phone_link.h"
 #include "settings.h"
 #include "wifi_mgr.h"
 
@@ -116,19 +117,87 @@ static int open_socket(struct sockaddr_in *to)
     return socket(AF_INET, SOCK_DGRAM, IPPROTO_UDP);
 }
 
+static const char *const MON[] = { "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+                                   "Jul", "Aug", "Sep", "Oct", "Nov", "Dec" };
+
+/* Straight to the server over Wi-Fi. */
+static void send_udp(int sock, const struct sockaddr_in *to, const char *line)
+{
+    /* RFC 3164: "<PRI>Mmm dd hh:mm:ss host tag: msg", facility user. */
+    char level = line[0];
+    const char *msg = line;
+    const char *paren = strstr(line, ") ");
+    if (paren && line[1] == ' ' && line[2] == '(') msg = paren + 2;
+    time_t now = time(NULL);
+    struct tm tm;
+    localtime_r(&now, &tm);
+    char pkt[LOG_LINE_MAX + 48];
+    int n = snprintf(pkt, sizeof(pkt), "<%d>%s %2d %02d:%02d:%02d rorawatch %s", 8 + severity(level),
+                     MON[tm.tm_mon], tm.tm_mday, tm.tm_hour, tm.tm_min, tm.tm_sec, msg);
+    if (n > (int)sizeof(pkt)) n = sizeof(pkt);
+    /* A backlog goes out after a connect: pace it so lwIP keeps up. */
+    for (int tries = 0; tries < 4; tries++) {
+        if (sendto(sock, pkt, n, 0, (const struct sockaddr *)to, sizeof(*to)) >= 0) break;
+        vTaskDelay(pdMS_TO_TICKS(50));
+    }
+    vTaskDelay(pdMS_TO_TICKS(5));
+}
+
+/* Through the phone app: "log\t<server>\n<line>\n<line>..." in one BLE
+ * notification (MTU 247), gathered for up to BLE_GATHER_MS so the radio
+ * wakes seldom. The app adds the syslog header and sends it on. */
+#define BLE_PKT 236
+#define BLE_GATHER_MS 3000
+
+static void send_ble(void)
+{
+    char pkt[BLE_PKT + 1];
+    int n = snprintf(pkt, sizeof(pkt), "log\t%s\n", s_server);
+    int head = n;
+    TickType_t until = xTaskGetTickCount() + pdMS_TO_TICKS(BLE_GATHER_MS);
+    for (;;) {
+        TickType_t now = xTaskGetTickCount();
+        size_t sz;
+        char *line = xRingbufferReceive(s_queue, &sz, until > now ? until - now : 0);
+        if (!line) break;
+        size_t len = strlen(line);
+        if (n + (int)len + 1 > BLE_PKT) {
+            if (n > head) {
+                /* Full: send what we have, keep this line for the next. */
+                pkt[n] = '\0';
+                phone_link_request(pkt);
+                n = head;
+            }
+            if (len > (size_t)(BLE_PKT - head - 1)) len = BLE_PKT - head - 1;
+        }
+        memcpy(pkt + n, line, len);
+        n += len;
+        pkt[n++] = '\n';
+        vRingbufferReturnItem(s_queue, line);
+    }
+    if (n > head) {
+        pkt[n] = '\0';
+        phone_link_request(pkt);
+    }
+}
+
 static void sender(void *arg)
 {
     (void)arg;
     int sock = -1;
     struct sockaddr_in to;
-    static const char *MON[] = { "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec" };
     for (;;) {
-        if (!(s_mode & LOG_TO_SYSLOG) || !s_server[0] || wifi_mgr_state() != WIFI_MGR_CONNECTED) {
-            if (sock >= 0) {
-                close(sock);
-                sock = -1;
-            }
+        bool wifi = wifi_mgr_state() == WIFI_MGR_CONNECTED;
+        if (!wifi && sock >= 0) {
+            close(sock);
+            sock = -1;
+        }
+        if (!(s_mode & LOG_TO_SYSLOG) || !s_server[0] || (!wifi && !phone_link_up())) {
             vTaskDelay(pdMS_TO_TICKS(2000));
+            continue;
+        }
+        if (!wifi) {
+            send_ble();
             continue;
         }
         if (s_server_changed && sock >= 0) {
@@ -143,25 +212,8 @@ static void sender(void *arg)
         size_t sz;
         char *line = xRingbufferReceive(s_queue, &sz, pdMS_TO_TICKS(1000));
         if (!line) continue;
-        /* RFC 3164: "<PRI>Mmm dd hh:mm:ss host tag: msg", facility user. */
-        char level = line[0];
-        const char *msg = line;
-        const char *paren = strstr(line, ") ");
-        if (paren && line[1] == ' ' && line[2] == '(') msg = paren + 2;
-        time_t now = time(NULL);
-        struct tm tm;
-        localtime_r(&now, &tm);
-        char pkt[LOG_LINE_MAX + 48];
-        int n = snprintf(pkt, sizeof(pkt), "<%d>%s %2d %02d:%02d:%02d rorawatch %s", 8 + severity(level),
-                         MON[tm.tm_mon], tm.tm_mday, tm.tm_hour, tm.tm_min, tm.tm_sec, msg);
+        send_udp(sock, &to, line);
         vRingbufferReturnItem(s_queue, line);
-        if (n > (int)sizeof(pkt)) n = sizeof(pkt);
-        /* A backlog goes out after a connect: pace it so lwIP keeps up. */
-        for (int tries = 0; tries < 4; tries++) {
-            if (sendto(sock, pkt, n, 0, (struct sockaddr *)&to, sizeof(to)) >= 0) break;
-            vTaskDelay(pdMS_TO_TICKS(50));
-        }
-        vTaskDelay(pdMS_TO_TICKS(5));
     }
 }
 

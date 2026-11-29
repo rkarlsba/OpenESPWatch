@@ -13,7 +13,7 @@ companion app and a Web Bluetooth page.
   early-eighties LCD watch with faint unlit segments and ALM/SIG marks) and *LED* (seventies
   red LED). The dial colour (six choices) tints Guilloché, Sunburst,
   Diver, Classic and Modern. Tap the date for a calendar.
-- Phone notifications on the watch: Signal by default, other apps can be
+- Phone notifications on the watch: Signal and Messenger by default, other apps can be
   chosen in the Android app.
 - *Alarm* (up to twelve alarms, each on chosen weekdays or once; hourly
   chime; snooze 5 min) and *Stopwatch* with a kitchen timer in the same app (two
@@ -86,8 +86,11 @@ to fit in the ~330 KB heap; see `sdkconfig.defaults`.
 
 **Navigation**
 
-- Swipe **right** on the watch face: the app list slides in from the left.
-- Tap an app to open it. Swipe **left** to go back (app → list → face).
+- Swipe **right** on the watch face: the messages slide in from the left.
+  Swipe **left**: the apps and settings slide in from the right. Swipe the
+  other way to go back (app → list → face).
+- A new message shows for 2 seconds over whatever is on screen (tap it to
+  open the messages), then waits under swipe right.
 - **BOOT** returns to the watch face from anywhere; **PWR** turns the
   screen off/on (a long press is still the PMU's power switch).
 - Tap the watch face for the alarms; press and hold it to choose another
@@ -100,7 +103,7 @@ to fit in the ~330 KB heap; see `sdkconfig.defaults`.
 
 - *Wi-Fi*: tap to choose the mode (off / always on / sync every few hours);
   press and hold to choose a network and type the password on the watch.
-- *Watch face*, *Dial colour*, *Language*, *Screen off* (always / on battery only / never), *Screen timeout* (5–30 s), *Logging* (off / serial / syslog / both; hold to set the syslog server `host[:port]`, UDP 514 by default)
+- *Watch face*, *Dial colour*, *Language*, *Screen off* (always / on battery only / never), *Screen timeout* (5–30 s), *Logging* (off / serial / syslog / both; hold to set the syslog server `host[:port]`, UDP 514 by default; without Wi-Fi the phone app sends it on)
   and *Units* (automatic / metric / UK / US) open a chooser.
 
 **Wi-Fi modes**
@@ -204,7 +207,7 @@ Kotlin + Jetpack Compose, Android 12+, package `no.roraro.watch`.
   if it is off by more than 2 s.
 - Sets watch face, dial colour, language and units; shows live
   diagnostics.
-- Forwards notifications from chosen apps (Signal by default) to the
+- Forwards notifications from chosen apps (Signal and Messenger by default) to the
   watch. Needs notification access (the app asks) and a paired watch.
 - "Stay connected to the watch" (on by default) keeps a low-power link
   open while the watch is in range: messages arrive at once, the watch can
@@ -255,7 +258,7 @@ link.
 | `7a3f0007` | read | diagnostics, `key=value` lines (see `main/diag.c`) |
 | `7a3f0008` | write | weather forecast from the phone (see `main/weather.c`) |
 | `7a3f0009` | write | notification `app\tsender\ttext`, UTF-8, ≤ 512 bytes (see `main/notify.c`) |
-| `7a3f000a` | notify | requests from the watch to the app: `search\t<lang>\t<query>`, `weather`, `msg\treply\t<id>\t<text>`, `msg\tread\t<id>`, `feed\t<list\|items\|item>\t<args>`, `web\t<page\|links\|link\|back>\t<arg>` (see `main/phone_link.h`) |
+| `7a3f000a` | notify | requests from the watch to the app: `search\t<lang>\t<query>`, `weather`, `log\t<host[:port]>\n<lines>` (the app relays them to syslog), `msg\treply\t<id>\t<text>`, `msg\tread\t<id>`, `feed\t<list\|items\|item>\t<args>`, `web\t<page\|links\|link\|back>\t<arg>` (see `main/phone_link.h`) |
 | `7a3f000b` | write | the app's answers (≤ 500 bytes): `places\n<query>\n<name>\|<region>\|<lat>\|<lon>…`; `conv\n<id>\t<app>\t<title>\t<flags>\n<sender>\t<text>…`, `convdel\n<id>`, `convs\n` (start of a full sync) (see `main/messages.c`); `feeds\n…`, `items\n…`, `page\n<n>\t<pages>\t<title>\t<url>\n<text>` (title and URL only in piece 0), `links\n<from>\t<total>\n<i>\t<title>…`, `weberr\n<msg>` (see `main/apps/app_reader.c`) |
 
 ---

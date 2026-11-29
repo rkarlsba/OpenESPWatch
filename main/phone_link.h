@@ -17,6 +17,9 @@ extern "C" {
  *                              -> "places\n<query>\n<name>|<region>|<lat>|<lon>\n...",
  *                                 nearest to <lat>|<lon> first
  *   "weather"                  -> the app pushes a fresh forecast (...0008)
+ *   "log\t<host[:port]>\n<log line>\n..."
+ *                              no answer; the app sends each line to the
+ *                              syslog server (UDP, RFC 3164)
  */
 
 /* True while the phone app is connected and listening. Any task. */

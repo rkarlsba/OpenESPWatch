@@ -10,6 +10,19 @@ number is bumped automatically by every firmware build (see `README.md`).
 
 ### Added
 
+- Syslog without Wi-Fi: the watch sends its log lines over the BLE link
+  and the Android app relays them to the server (UDP, RFC 3164).
+- Navigation: swipe right on the face for the messages (in from the left),
+  left for the apps and settings (in from the right); back is the other
+  way. A new message shows for only 2 s and no longer stays on screen.
+- Messenger is forwarded by default along with Signal.
+
+### Fixed
+
+- The Android app reconnects to the watch after Bluetooth has been
+  turned off and on (a background connect started meanwhile never
+  completed).
+
 - Power saving: automatic light sleep (40–160 MHz, BLE controller sleep),
   the display panel sleeps while the screen is dark, the watch face isn't
   redrawn then, and LVGL's tick no longer comes from a 5 ms timer. Not

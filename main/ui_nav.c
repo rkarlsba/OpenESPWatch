@@ -47,9 +47,12 @@ static void gesture_cb(lv_event_t *e)
     if (ui_apps_is_open() && ui_apps_gesture(dir)) {
         return;
     }
-    if (dir == LV_DIR_RIGHT && !ui_apps_is_open()) {
-        ui_apps_show();
-    } else if (dir == LV_DIR_LEFT && ui_apps_is_open()) {
+    /* Face: swipe right for messages (in from the left), left for the
+     * apps and settings (in from the right). Back is the other way. */
+    if (!ui_apps_is_open()) {
+        if (dir == LV_DIR_RIGHT) ui_apps_open_side(&app_messages, -1);
+        else if (dir == LV_DIR_LEFT) ui_apps_show();
+    } else if ((dir == LV_DIR_RIGHT && ui_apps_side() > 0) || (dir == LV_DIR_LEFT && ui_apps_side() < 0)) {
         ui_apps_back();
     }
 }

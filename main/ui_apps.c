@@ -42,6 +42,9 @@ static lv_obj_t *s_title = NULL;
 static lv_obj_t *s_list = NULL;
 static lv_obj_t *s_app_root = NULL;
 static const watch_app_t *s_running = NULL;
+/* Which side the open view came in from: +1 the right (the app list and
+ * apps), -1 the left (the messages panel). Back is a swipe the other way. */
+static int s_side = 1;
 static uint32_t s_lang_gen = (uint32_t)-1;
 
 static void close_app(void)
@@ -62,6 +65,12 @@ static void app_click_cb(lv_event_t *e)
 
 void ui_apps_open(const watch_app_t *app)
 {
+    ui_apps_open_side(app, s_running || ui_apps_is_open() ? s_side : 1);
+}
+
+void ui_apps_open_side(const watch_app_t *app, int side)
+{
+    s_side = side;
     close_app();
     s_app_root = lv_obj_create(lv_screen_active());
     lv_obj_remove_style_all(s_app_root);
@@ -73,7 +82,7 @@ void ui_apps_open(const watch_app_t *app)
     lv_obj_remove_flag(s_app_root, LV_OBJ_FLAG_SCROLLABLE);
     s_running = app;
     app->open(s_app_root);
-    ui_slide_in(s_app_root, -LV_HOR_RES);
+    ui_slide_in(s_app_root, s_side * LV_HOR_RES);
     ESP_LOGI(TAG, "opened %s", tr(app->name));
 }
 
@@ -131,7 +140,8 @@ void ui_apps_show(void)
     }
     lv_obj_remove_flag(s_list_root, LV_OBJ_FLAG_HIDDEN);
     lv_obj_move_foreground(s_list_root);
-    ui_slide_in(s_list_root, -LV_HOR_RES);   /* in from the left */
+    s_side = 1;
+    ui_slide_in(s_list_root, LV_HOR_RES);    /* in from the right */
 }
 
 bool ui_apps_is_open(void)
@@ -158,9 +168,14 @@ void ui_apps_back(void)
         /* Stop the app now, let its last frame slide away. */
         s_running->close();
         s_running = NULL;
-        ui_slide_out(s_app_root, -LV_HOR_RES, ui_slide_done_delete);
+        ui_slide_out(s_app_root, s_side * LV_HOR_RES, ui_slide_done_delete);
         s_app_root = NULL;
     } else if (s_list_root) {
-        ui_slide_out(s_list_root, -LV_HOR_RES, ui_slide_done_hide);
+        ui_slide_out(s_list_root, LV_HOR_RES, ui_slide_done_hide);
     }
+}
+
+int ui_apps_side(void)
+{
+    return s_side;
 }
