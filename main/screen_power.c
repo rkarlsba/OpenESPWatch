@@ -102,6 +102,7 @@ static void power_timer_cb(lv_timer_t *t)
     }
 
     if (atomic_exchange(&s_wake_req, false)) {
+        if (!on) ESP_LOGI(TAG, "woken by request");
         lv_display_trigger_activity(NULL);
         s_wake_tick = lv_tick_get();
         s_glance = false;
@@ -113,6 +114,7 @@ static void power_timer_cb(lv_timer_t *t)
 
     if (atomic_exchange(&s_glance_req, false)) {
         if (!on) {
+            ESP_LOGI(TAG, "woken by wrist raise");
             lv_display_trigger_activity(NULL);
             s_wake_tick = lv_tick_get();
             s_glance = true;
@@ -165,8 +167,10 @@ static void indev_cb(lv_event_t *e)
         lv_indev_t *indev = (lv_indev_t *)lv_event_get_current_target(e);
         lv_indev_stop_processing(indev);
         lv_indev_wait_release(indev);
+        lv_display_trigger_activity(NULL);   /* else it goes dark again in a second */
         s_wake_tick = lv_tick_get();
         s_glance = false;
+        ESP_LOGI(TAG, "woken by touch");
         set_on(true);
     }
 }

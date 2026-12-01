@@ -55,6 +55,11 @@
     <string name="last_synced">Ultima sincronizzazione: %1$s</string>
     <string name="link_hint">L\'orologio può cercare luoghi tramite il telefono, riceve subito i messaggi e sa dove si trova il telefono. Consuma un po\' più di batteria. Richiede l\'accesso alle notifiche.</string>
     <string name="link_keep">Resta connesso all\'orologio</string>
+    <string name="log_both">Seriale + syslog</string>
+    <string name="log_off">Spento</string>
+    <string name="log_serial">Seriale</string>
+    <string name="log_server">Server syslog (host:porta)</string>
+    <string name="log_syslog">Syslog</string>
     <string name="need_bt_permission">L\'app ha bisogno dell\'accesso Bluetooth.</string>
     <string name="net_open">Rete aperta</string>
     <string name="net_secured">Protetta da password</string>
@@ -117,6 +122,7 @@
     <string name="watch_address">Orologio: %1$s</string>
     <string name="watch_face">Quadrante</string>
     <string name="watch_language">Lingua dell\'orologio</string>
+    <string name="watch_log">Log</string>
     <string name="watch_palette">Colore quadrante</string>
     <string name="watch_units">Unità</string>
     <string name="weather_grant_location">Consenti posizione</string>

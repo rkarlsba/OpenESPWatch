@@ -292,7 +292,13 @@
   "units_uk": "Brytyjskie (°C, mph, mm)",
   "units_us": "Amerykańskie (°F, mph, in)",
   "notify_replies": "Szybkie odpowiedzi na zegarku (oddziel |)",
-  "reader_feeds": "Kanały dla Czytnika na zegarku (RSS/Atom lub adres strony, jeden w linii)"
+  "reader_feeds": "Kanały dla Czytnika na zegarku (RSS/Atom lub adres strony, jeden w linii)",
+  "watch_log": "Logowanie",
+  "log_off": "Wył.",
+  "log_serial": "Port szeregowy",
+  "log_syslog": "Syslog",
+  "log_both": "Szeregowy + syslog",
+  "log_server": "Serwer syslog (host:port)"
  },
  "android_plurals": {
   "status_found_networks": {

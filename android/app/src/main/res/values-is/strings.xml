@@ -55,6 +55,11 @@
     <string name="last_synced">Síðast samstillt: %1$s</string>
     <string name="link_hint">Leyfir úrinu að leita að stöðum í gegnum símann, skilar skilaboðum strax og segir úrinu hvar síminn er. Notar aðeins meiri rafhlöðu. Krefst aðgangs að tilkynningum.</string>
     <string name="link_keep">Halda tengingu við úrið</string>
+    <string name="log_both">Raðtengi + syslog</string>
+    <string name="log_off">Slökkt</string>
+    <string name="log_serial">Raðtengi</string>
+    <string name="log_server">Syslog-þjónn (vél:gátt)</string>
+    <string name="log_syslog">Syslog</string>
     <string name="need_bt_permission">Appið þarf aðgang að Bluetooth.</string>
     <string name="net_open">Opið net</string>
     <string name="net_secured">Varið með lykilorði</string>
@@ -117,6 +122,7 @@
     <string name="watch_address">Úr: %1$s</string>
     <string name="watch_face">Úrskífa</string>
     <string name="watch_language">Tungumál á úrinu</string>
+    <string name="watch_log">Skráning</string>
     <string name="watch_palette">Litur skífu</string>
     <string name="watch_units">Einingar</string>
     <string name="weather_grant_location">Leyfa staðsetningu</string>

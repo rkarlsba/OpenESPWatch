@@ -292,7 +292,13 @@
   "units_uk": "Britské (°C, mph, mm)",
   "units_us": "USA (°F, mph, in)",
   "notify_replies": "Rychlé odpovědi na hodinkách (oddělte |)",
-  "reader_feeds": "Kanály pro Čtečku v hodinkách (RSS/Atom nebo adresa webu, jedna na řádek)"
+  "reader_feeds": "Kanály pro Čtečku v hodinkách (RSS/Atom nebo adresa webu, jedna na řádek)",
+  "watch_log": "Protokolování",
+  "log_off": "Vypnuto",
+  "log_serial": "Sériový port",
+  "log_syslog": "Syslog",
+  "log_both": "Sériový + syslog",
+  "log_server": "Server syslog (hostitel:port)"
  },
  "android_plurals": {
   "status_found_networks": {

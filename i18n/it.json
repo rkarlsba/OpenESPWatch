@@ -292,7 +292,13 @@
   "units_uk": "Britannico (°C, mph, mm)",
   "units_us": "USA (°F, mph, in)",
   "notify_replies": "Risposte rapide sull'orologio (separate da |)",
-  "reader_feeds": "Feed per il Lettore dell'orologio (RSS/Atom o indirizzo del sito, uno per riga)"
+  "reader_feeds": "Feed per il Lettore dell'orologio (RSS/Atom o indirizzo del sito, uno per riga)",
+  "watch_log": "Log",
+  "log_off": "Spento",
+  "log_serial": "Seriale",
+  "log_syslog": "Syslog",
+  "log_both": "Seriale + syslog",
+  "log_server": "Server syslog (host:porta)"
  },
  "android_plurals": {
   "status_found_networks": {

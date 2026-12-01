@@ -73,7 +73,9 @@ which on this board drive the display, the amplifier and I²C; touch
 uses automatic light sleep instead: the CPU runs at 40–160 MHz and sleeps
 between events, the BLE link stays up (controller sleep), and while the
 screen is dark the panel is in sleep mode, nothing is redrawn and touch is
-polled less often. Light sleep is skipped while USB is connected, so the
+polled less often. The pins the board uses keep their configuration in
+light sleep (isolating them floats the display and touch reset lines).
+Light sleep is skipped while USB is connected, so the
 console and flashing work as before.
 
 A full 16-bit frame is ~411 KB, so LVGL draws through a small partial
@@ -89,8 +91,9 @@ to fit in the ~330 KB heap; see `sdkconfig.defaults`.
 - Swipe **right** on the watch face: the messages slide in from the left.
   Swipe **left**: the apps and settings slide in from the right. Swipe the
   other way to go back (app → list → face).
-- A new message shows for 2 seconds over whatever is on screen (tap it to
-  open the messages), then waits under swipe right.
+- New messages don't light the screen: a small envelope with the count
+  sits at the top of the watch face until the messages are opened.
+- Hold **BOOT** and **PWR** together for 3 seconds to restart the watch.
 - **BOOT** returns to the watch face from anywhere; **PWR** turns the
   screen off/on (a long press is still the PMU's power switch).
 - Tap the watch face for the alarms; press and hold it to choose another
@@ -103,7 +106,7 @@ to fit in the ~330 KB heap; see `sdkconfig.defaults`.
 
 - *Wi-Fi*: tap to choose the mode (off / always on / sync every few hours);
   press and hold to choose a network and type the password on the watch.
-- *Watch face*, *Dial colour*, *Language*, *Screen off* (always / on battery only / never), *Screen timeout* (5–30 s), *Logging* (off / serial / syslog / both; hold to set the syslog server `host[:port]`, UDP 514 by default; without Wi-Fi the phone app sends it on)
+- *Watch face*, *Dial colour*, *Language*, *Screen off* (always / on battery only / never), *Screen timeout* (5–30 s), *Logging* (off / serial / syslog / both; hold to set the syslog server `host[:port]`, UDP 514 by default, also in the Android app; without Wi-Fi the phone app sends it on)
   and *Units* (automatic / metric / UK / US) open a chooser.
 
 **Wi-Fi modes**

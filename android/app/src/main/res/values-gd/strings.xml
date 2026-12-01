@@ -55,6 +55,11 @@
     <string name="last_synced">Co-thìmichte mu dheireadh: %1$s</string>
     <string name="link_hint">Faodaidh an t-uaireadair àiteachan a lorg tron fhòn, gheibh e teachdaireachdan sa bhad agus bidh fios aige càit a bheil am fòn. Cleachdaidh e beagan a bharrachd bataraidh. Feumaidh e cothrom air brathan.</string>
     <string name="link_keep">Cùm ceangailte ris an uaireadair</string>
+    <string name="log_both">Sreathach + syslog</string>
+    <string name="log_off">Dheth</string>
+    <string name="log_serial">Sreathach</string>
+    <string name="log_server">Frithealaiche syslog (òstair:port)</string>
+    <string name="log_syslog">Syslog</string>
     <string name="need_bt_permission">Feumaidh an aplacaid cothrom air Bluetooth.</string>
     <string name="net_open">Lìonra fosgailte</string>
     <string name="net_secured">Dìonta le facal-faire</string>
@@ -117,6 +122,7 @@
     <string name="watch_address">Uaireadair: %1$s</string>
     <string name="watch_face">Aghaidh an uaireadair</string>
     <string name="watch_language">Cànan an uaireadair</string>
+    <string name="watch_log">Logadh</string>
     <string name="watch_palette">Dath na h-aghaidh</string>
     <string name="watch_units">Aonadan</string>
     <string name="weather_grant_location">Ceadaich ionad</string>

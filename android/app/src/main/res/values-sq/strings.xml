@@ -55,6 +55,11 @@
     <string name="last_synced">Sinkronizimi i fundit: %1$s</string>
     <string name="link_hint">Ora mund të kërkojë vende përmes telefonit, i merr mesazhet menjëherë dhe e di ku është telefoni. Harxhon pak më shumë bateri. Kërkon qasje te njoftimet.</string>
     <string name="link_keep">Qëndro i lidhur me orën</string>
+    <string name="log_both">Serial + syslog</string>
+    <string name="log_off">Fikur</string>
+    <string name="log_serial">Serial</string>
+    <string name="log_server">Serveri syslog (host:port)</string>
+    <string name="log_syslog">Syslog</string>
     <string name="need_bt_permission">Aplikacioni ka nevojë për qasje Bluetooth.</string>
     <string name="net_open">Rrjet i hapur</string>
     <string name="net_secured">I mbrojtur me fjalëkalim</string>
@@ -117,6 +122,7 @@
     <string name="watch_address">Ora: %1$s</string>
     <string name="watch_face">Fusha e orës</string>
     <string name="watch_language">Gjuha e orës</string>
+    <string name="watch_log">Regjistrimi</string>
     <string name="watch_palette">Ngjyra e fushës</string>
     <string name="watch_units">Njësitë</string>
     <string name="weather_grant_location">Lejo vendndodhjen</string>

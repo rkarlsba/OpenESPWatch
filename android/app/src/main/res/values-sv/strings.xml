@@ -55,6 +55,11 @@
     <string name="last_synced">Senast synkad: %1$s</string>
     <string name="link_hint">Låter klockan söka platser via telefonen, ger meddelanden direkt och berättar för klockan var telefonen är. Drar lite mer batteri. Kräver aviseringsåtkomst.</string>
     <string name="link_keep">Håll kontakt med klockan</string>
+    <string name="log_both">Seriell + syslog</string>
+    <string name="log_off">Av</string>
+    <string name="log_serial">Seriell</string>
+    <string name="log_server">Syslog-server (värd:port)</string>
+    <string name="log_syslog">Syslog</string>
     <string name="need_bt_permission">Appen behöver Bluetooth-åtkomst.</string>
     <string name="net_open">Öppet nätverk</string>
     <string name="net_secured">Lösenordsskyddat</string>
@@ -117,6 +122,7 @@
     <string name="watch_address">Klocka: %1$s</string>
     <string name="watch_face">Urtavla</string>
     <string name="watch_language">Språk på klockan</string>
+    <string name="watch_log">Loggning</string>
     <string name="watch_palette">Urtavlans färg</string>
     <string name="watch_units">Enheter</string>
     <string name="weather_grant_location">Tillåt plats</string>

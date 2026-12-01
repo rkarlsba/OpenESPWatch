@@ -32,8 +32,9 @@ void power_init(void);
 /* Read the current power status. Safe from any task (I2C is locked). */
 void power_read(power_status_t *out);
 
-/* True once per short press of the PWR key since the last call. */
-bool power_key_pressed(void);
+/* PWR key: true after a short press (released within the PMU's long-press
+ * time); *held tells whether it is down right now. Clears what it read. */
+bool power_key_poll(bool *held);
 
 #ifdef __cplusplus
 }

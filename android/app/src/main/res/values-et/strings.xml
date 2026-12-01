@@ -55,6 +55,11 @@
     <string name="last_synced">Viimati sünkroonitud: %1$s</string>
     <string name="link_hint">Kell saab telefoni kaudu kohti otsida, saab sõnumid kohe kätte ja teab, kus telefon on. Kulutab veidi rohkem akut. Vajab juurdepääsu teavitustele.</string>
     <string name="link_keep">Hoia kellaga ühendust</string>
+    <string name="log_both">Jadaport + syslog</string>
+    <string name="log_off">Väljas</string>
+    <string name="log_serial">Jadaport</string>
+    <string name="log_server">Syslogi server (host:port)</string>
+    <string name="log_syslog">Syslog</string>
     <string name="need_bt_permission">Rakendus vajab Bluetoothi juurdepääsu.</string>
     <string name="net_open">Avatud võrk</string>
     <string name="net_secured">Parooliga kaitstud</string>
@@ -117,6 +122,7 @@
     <string name="watch_address">Kell: %1$s</string>
     <string name="watch_face">Sihverplaat</string>
     <string name="watch_language">Kella keel</string>
+    <string name="watch_log">Logimine</string>
     <string name="watch_palette">Sihverplaadi värv</string>
     <string name="watch_units">Ühikud</string>
     <string name="weather_grant_location">Luba asukoht</string>

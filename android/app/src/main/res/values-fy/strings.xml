@@ -55,6 +55,11 @@
     <string name="last_synced">Lêst syngronisearre: %1$s</string>
     <string name="link_hint">It horloazje kin plakken sykje fia de tillefoan, kriget berjochten fuortendaliks en wit wêr\'t de tillefoan is. Brûkt wat mear batterij. Hat tagong ta meldingen nedich.</string>
     <string name="link_keep">Ferbûn bliuwe mei it horloazje</string>
+    <string name="log_both">Serieel + syslog</string>
+    <string name="log_off">Ut</string>
+    <string name="log_serial">Serieel</string>
+    <string name="log_server">Syslog-tsjinner (host:poarte)</string>
+    <string name="log_syslog">Syslog</string>
     <string name="need_bt_permission">De app hat Bluetooth-tagong nedich.</string>
     <string name="net_open">Iepen netwurk</string>
     <string name="net_secured">Beskerme mei wachtwurd</string>
@@ -117,6 +122,7 @@
     <string name="watch_address">Horloazje: %1$s</string>
     <string name="watch_face">Wizerplaat</string>
     <string name="watch_language">Taal op it horloazje</string>
+    <string name="watch_log">Loggen</string>
     <string name="watch_palette">Kleur wizerplaat</string>
     <string name="watch_units">Ienheden</string>
     <string name="weather_grant_location">Lokaasje tastean</string>

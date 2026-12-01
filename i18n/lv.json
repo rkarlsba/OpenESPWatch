@@ -292,7 +292,13 @@
   "units_uk": "Britu (°C, mph, mm)",
   "units_us": "ASV (°F, mph, in)",
   "notify_replies": "Ātrās atbildes pulkstenī (atdaliet ar |)",
-  "reader_feeds": "Plūsmas pulksteņa lasītājam (RSS/Atom vai vietnes adrese, viena katrā rindā)"
+  "reader_feeds": "Plūsmas pulksteņa lasītājam (RSS/Atom vai vietnes adrese, viena katrā rindā)",
+  "watch_log": "Žurnalēšana",
+  "log_off": "Izslēgts",
+  "log_serial": "Seriālais",
+  "log_syslog": "Syslog",
+  "log_both": "Seriālais + syslog",
+  "log_server": "Syslog serveris (resursdators:ports)"
  },
  "android_plurals": {
   "status_found_networks": {

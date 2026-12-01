@@ -55,6 +55,11 @@
     <string name="last_synced">Seinast samstillað: %1$s</string>
     <string name="link_hint">Klokkan kann leita eftir støðum gjøgnum telefonina, fær boð beinanvegin og veit, hvar telefonin er. Brúkar eitt sindur meira streym. Krevur atgongd til fráboðanir.</string>
     <string name="link_keep">Hald samband við klokkuna</string>
+    <string name="log_both">Rað + syslog</string>
+    <string name="log_off">Sløkt</string>
+    <string name="log_serial">Rað</string>
+    <string name="log_server">Syslog-ambætari (vertur:portur)</string>
+    <string name="log_syslog">Syslog</string>
     <string name="need_bt_permission">Appin hevur brúk fyri Bluetooth-atgongd.</string>
     <string name="net_open">Opið net</string>
     <string name="net_secured">Vart við loyniorði</string>
@@ -117,6 +122,7 @@
     <string name="watch_address">Klokka: %1$s</string>
     <string name="watch_face">Úrskívi</string>
     <string name="watch_language">Mál á klokkuni</string>
+    <string name="watch_log">Loggføring</string>
     <string name="watch_palette">Litur á skívuni</string>
     <string name="watch_units">Eindir</string>
     <string name="weather_grant_location">Loyv staðseting</string>

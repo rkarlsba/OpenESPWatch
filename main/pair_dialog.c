@@ -25,10 +25,18 @@ typedef struct {
 } pair_ctx_t;
 
 static pair_ctx_t *s_ctx = NULL;
+static lv_timer_t *s_timeout;
+
+#define ANSWER_MS 30000   /* no answer: reject, so the prompt never sticks */
 
 static void answer(bool accept)
 {
     pair_ctx_t *ctx = s_ctx;
+    if (s_timeout) {
+        lv_timer_delete(s_timeout);
+        s_timeout = NULL;
+    }
+    screen_power_hold(false);
     if (ctx) {
         if (ctx->mbox) {
             lv_msgbox_close_async(ctx->mbox);
@@ -41,6 +49,19 @@ static void answer(bool accept)
             cb(accept, arg);
         }
     }
+}
+
+static void timeout_cb(lv_timer_t *t)
+{
+    (void)t;
+    ESP_LOGI(TAG, "no answer, rejected");
+    s_timeout = NULL;   /* one-shot: deleted by LVGL after this call */
+    answer(false);
+}
+
+void pair_dialog_cancel(void)
+{
+    if (s_ctx) answer(false);
 }
 
 static void yes_cb(lv_event_t *e) { (void)e; answer(true); }
@@ -78,6 +99,10 @@ static void show_locked(const char *peer)
     }
 
     s_ctx->mbox = mbox;
+    if (s_timeout) lv_timer_delete(s_timeout);
+    s_timeout = lv_timer_create(timeout_cb, ANSWER_MS, NULL);
+    screen_power_hold(true);   /* lit until answered or timed out */
+    lv_timer_set_repeat_count(s_timeout, 1);
     ESP_LOGI(TAG, "prompt shown for %s", peer);
 }
 

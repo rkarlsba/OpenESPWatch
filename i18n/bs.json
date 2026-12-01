@@ -292,7 +292,13 @@
   "units_uk": "Britanske (°C, mph, mm)",
   "units_us": "SAD (°F, mph, in)",
   "notify_replies": "Brzi odgovori na satu (odvojite sa |)",
-  "reader_feeds": "Feedovi za Čitač na satu (RSS/Atom ili adresa stranice, jedan po redu)"
+  "reader_feeds": "Feedovi za Čitač na satu (RSS/Atom ili adresa stranice, jedan po redu)",
+  "watch_log": "Zapisivanje",
+  "log_off": "Isključeno",
+  "log_serial": "Serijski",
+  "log_syslog": "Syslog",
+  "log_both": "Serijski + syslog",
+  "log_server": "Syslog server (host:port)"
  },
  "android_plurals": {
   "status_found_networks": {

@@ -8,6 +8,7 @@
 #include "esp_lvgl_port.h"
 #include "esp_pm.h"
 #include "esp_timer.h"
+#include "driver/gpio.h"
 #include "bsp/esp-bsp.h"
 #include "bsp/display.h"
 
@@ -50,6 +51,14 @@ static void power_save_init(void)
         lv_tick_set_cb(lv_tick_ms);
         lv_timer_enable(true);       /* ...which we want back */
         bsp_display_unlock();
+    }
+    /* Light sleep must leave every pin the board uses as it is: isolated,
+     * the display and touch reset lines (10, 11), QSPI chip select and I2C
+     * float, the panel and touch controller glitch or reset, and phantom
+     * touches wake the screen over and over. */
+    static const gpio_num_t pins[] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 15, 19, 20, 21, 22, 23 };
+    for (size_t i = 0; i < sizeof(pins) / sizeof(pins[0]); i++) {
+        gpio_sleep_sel_dis(pins[i]);
     }
 #if CONFIG_PM_ENABLE
     esp_pm_config_t pm = { .max_freq_mhz = 160, .min_freq_mhz = 40, .light_sleep_enable = true };

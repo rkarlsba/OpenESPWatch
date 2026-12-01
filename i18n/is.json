@@ -292,7 +292,13 @@
   "units_uk": "Breskt (°C, mph, mm)",
   "units_us": "Bandarískt (°F, mph, in)",
   "notify_replies": "Hraðsvör á úrinu (aðskilin með |)",
-  "reader_feeds": "Fréttaveitur fyrir lesarann á úrinu (RSS/Atom eða vefslóð, ein í línu)"
+  "reader_feeds": "Fréttaveitur fyrir lesarann á úrinu (RSS/Atom eða vefslóð, ein í línu)",
+  "watch_log": "Skráning",
+  "log_off": "Slökkt",
+  "log_serial": "Raðtengi",
+  "log_syslog": "Syslog",
+  "log_both": "Raðtengi + syslog",
+  "log_server": "Syslog-þjónn (vél:gátt)"
  },
  "android_plurals": {
   "status_found_networks": {

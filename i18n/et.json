@@ -292,7 +292,13 @@
   "units_uk": "Briti (°C, mph, mm)",
   "units_us": "USA (°F, mph, in)",
   "notify_replies": "Kiirvastused kellas (eralda märgiga |)",
-  "reader_feeds": "Kella lugeja vood (RSS/Atom või saidi aadress, üks rea kohta)"
+  "reader_feeds": "Kella lugeja vood (RSS/Atom või saidi aadress, üks rea kohta)",
+  "watch_log": "Logimine",
+  "log_off": "Väljas",
+  "log_serial": "Jadaport",
+  "log_syslog": "Syslog",
+  "log_both": "Jadaport + syslog",
+  "log_server": "Syslogi server (host:port)"
  },
  "android_plurals": {
   "status_found_networks": {

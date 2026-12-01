@@ -55,6 +55,11 @@
     <string name="last_synced">Последње усклађивање: %1$s</string>
     <string name="link_hint">Сат може да тражи места преко телефона, одмах добија поруке и зна где је телефон. Троши мало више батерије. Захтева приступ обавештењима.</string>
     <string name="link_keep">Остани повезан са сатом</string>
+    <string name="log_both">Серијски + syslog</string>
+    <string name="log_off">Искључено</string>
+    <string name="log_serial">Серијски</string>
+    <string name="log_server">Syslog сервер (host:port)</string>
+    <string name="log_syslog">Syslog</string>
     <string name="need_bt_permission">Апликацији треба приступ Bluetooth-у.</string>
     <string name="net_open">Отворена мрежа</string>
     <string name="net_secured">Заштићено лозинком</string>
@@ -117,6 +122,7 @@
     <string name="watch_address">Сат: %1$s</string>
     <string name="watch_face">Бројчаник</string>
     <string name="watch_language">Језик сата</string>
+    <string name="watch_log">Евидентирање</string>
     <string name="watch_palette">Боја бројчаника</string>
     <string name="watch_units">Јединице</string>
     <string name="weather_grant_location">Дозволи локацију</string>

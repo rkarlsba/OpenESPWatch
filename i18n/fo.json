@@ -292,7 +292,13 @@
   "units_uk": "Bretsk (°C, mph, mm)",
   "units_us": "USA (°F, mph, in)",
   "notify_replies": "Skjótsvar á klokkuni (skil við |)",
-  "reader_feeds": "Rásir til Lesaran á urinum (RSS/Atom ella heimasíðubústaður, ein á hvørja reglu)"
+  "reader_feeds": "Rásir til Lesaran á urinum (RSS/Atom ella heimasíðubústaður, ein á hvørja reglu)",
+  "watch_log": "Loggføring",
+  "log_off": "Sløkt",
+  "log_serial": "Rað",
+  "log_syslog": "Syslog",
+  "log_both": "Rað + syslog",
+  "log_server": "Syslog-ambætari (vertur:portur)"
  },
  "android_plurals": {
   "status_found_networks": {

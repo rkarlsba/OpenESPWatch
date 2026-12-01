@@ -292,7 +292,13 @@
   "units_uk": "Brits (°C, mph, mm)",
   "units_us": "Amerikaans (°F, mph, in)",
   "notify_replies": "Snelle antwoorden op het horloge (scheiden met |)",
-  "reader_feeds": "Feeds voor de Lezer op het horloge (RSS/Atom of websiteadres, één per regel)"
+  "reader_feeds": "Feeds voor de Lezer op het horloge (RSS/Atom of websiteadres, één per regel)",
+  "watch_log": "Logging",
+  "log_off": "Uit",
+  "log_serial": "Serieel",
+  "log_syslog": "Syslog",
+  "log_both": "Serieel + syslog",
+  "log_server": "Syslog-server (host:poort)"
  },
  "android_plurals": {
   "status_found_networks": {

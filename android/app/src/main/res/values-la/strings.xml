@@ -55,6 +55,11 @@
     <string name="last_synced">Ultimo congruit: %1$s</string>
     <string name="link_hint">Horologium per telephonum loca quaerere potest, nuntios statim accipit et scit ubi telephonum sit. Paulo plus pilae consumit. Aditum ad nuntios requirit.</string>
     <string name="link_keep">Coniunctum cum horologio mane</string>
+    <string name="log_both">Serialis + syslog</string>
+    <string name="log_off">Exstinctum</string>
+    <string name="log_serial">Serialis</string>
+    <string name="log_server">Minister syslog (hospes:porta)</string>
+    <string name="log_syslog">Syslog</string>
     <string name="need_bt_permission">Applicatio aditum Bluetooth requirit.</string>
     <string name="net_open">Rete apertum</string>
     <string name="net_secured">Tessera munitum</string>
@@ -117,6 +122,7 @@
     <string name="watch_address">Horologium: %1$s</string>
     <string name="watch_face">Facies horologii</string>
     <string name="watch_language">Lingua horologii</string>
+    <string name="watch_log">Acta</string>
     <string name="watch_palette">Color faciei</string>
     <string name="watch_units">Mensurae</string>
     <string name="weather_grant_location">Locum permitte</string>

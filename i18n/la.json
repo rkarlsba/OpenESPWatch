@@ -292,7 +292,13 @@
   "units_uk": "Britannica (°C, mph, mm)",
   "units_us": "Americana (°F, mph, in)",
   "notify_replies": "Responsa celeria in horologio (| separa)",
-  "reader_feeds": "Fontes nuntiorum Lectoris in horologio (RSS/Atom vel inscriptio situs, una per versum)"
+  "reader_feeds": "Fontes nuntiorum Lectoris in horologio (RSS/Atom vel inscriptio situs, una per versum)",
+  "watch_log": "Acta",
+  "log_off": "Exstinctum",
+  "log_serial": "Serialis",
+  "log_syslog": "Syslog",
+  "log_both": "Serialis + syslog",
+  "log_server": "Minister syslog (hospes:porta)"
  },
  "android_plurals": {
   "status_found_networks": {

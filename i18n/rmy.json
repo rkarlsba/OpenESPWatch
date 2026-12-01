@@ -292,7 +292,13 @@
   "units_uk": "Britanikane (°C, mph, mm)",
   "units_us": "SUA (°F, mph, in)",
   "notify_replies": "Sigo palpale vorbi pe ora (ulav le | sa)",
-  "reader_feeds": "Feeduria vash o Ginavno pe ceaso (RSS/Atom vai adresa le sitosqi, jekh pe rând)"
+  "reader_feeds": "Feeduria vash o Ginavno pe ceaso (RSS/Atom vai adresa le sitosqi, jekh pe rând)",
+  "watch_log": "Logujipe",
+  "log_off": "Mudardo",
+  "log_serial": "Serialo",
+  "log_syslog": "Syslog",
+  "log_both": "Serialo + syslog",
+  "log_server": "Serveri syslog (host:port)"
  },
  "android_plurals": {
   "status_found_networks": {

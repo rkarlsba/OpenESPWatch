@@ -55,6 +55,11 @@
     <string name="last_synced">Viimeksi synkronoitu: %1$s</string>
     <string name="link_hint">Kello voi hakea paikkoja puhelimen kautta, saa viestit heti ja tietää, missä puhelin on. Kuluttaa hieman enemmän akkua. Vaatii ilmoitusten käyttöoikeuden.</string>
     <string name="link_keep">Pidä yhteys kelloon</string>
+    <string name="log_both">Sarja + syslog</string>
+    <string name="log_off">Pois</string>
+    <string name="log_serial">Sarja</string>
+    <string name="log_server">Syslog-palvelin (isäntä:portti)</string>
+    <string name="log_syslog">Syslog</string>
     <string name="need_bt_permission">Sovellus tarvitsee Bluetooth-käyttöoikeuden.</string>
     <string name="net_open">Avoin verkko</string>
     <string name="net_secured">Salasanasuojattu</string>
@@ -117,6 +122,7 @@
     <string name="watch_address">Kello: %1$s</string>
     <string name="watch_face">Kellotaulu</string>
     <string name="watch_language">Kellon kieli</string>
+    <string name="watch_log">Lokitus</string>
     <string name="watch_palette">Kellotaulun väri</string>
     <string name="watch_units">Yksiköt</string>
     <string name="weather_grant_location">Salli sijainti</string>

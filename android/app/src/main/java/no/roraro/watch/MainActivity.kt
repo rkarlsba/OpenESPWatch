@@ -314,6 +314,33 @@ private fun WatchScreen(activity: ComponentActivity) {
                     }
                 }
             }
+            s.log?.let { log ->
+                val logNames = listOf(R.string.log_off, R.string.log_serial, R.string.log_syslog, R.string.log_both)
+                SettingPicker(
+                    label = stringResource(R.string.watch_log),
+                    current = log,
+                    options = listOf("0", "1", "2", "3"),
+                    name = { id -> id.toIntOrNull()?.let { logNames.getOrNull(it) }?.let { stringResource(it) } ?: id },
+                    enabled = !busy,
+                ) { id ->
+                    withWatch(activity.getString(R.string.status_saving)) { g ->
+                        g.writeSetting("log", id); loadSettings(g)
+                        activity.getString(R.string.status_saved)
+                    }
+                }
+                var server by remember(s.syslog) { mutableStateOf(s.syslog) }
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    OutlinedTextField(server, { server = it.trim() }, Modifier.weight(1f), singleLine = true,
+                        label = { Text(stringResource(R.string.log_server)) },
+                        placeholder = { Text("192.168.1.10:514") })
+                    TextButton({
+                        withWatch(activity.getString(R.string.status_saving)) { g ->
+                            g.writeSetting("syslog", server); loadSettings(g)
+                            activity.getString(R.string.status_saved)
+                        }
+                    }, enabled = !busy && server != s.syslog) { Text("OK") }
+                }
+            }
         }
 
         // --- Weather ---

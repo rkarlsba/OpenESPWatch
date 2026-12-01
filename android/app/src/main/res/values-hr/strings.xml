@@ -55,6 +55,11 @@
     <string name="last_synced">Zadnje usklađivanje: %1$s</string>
     <string name="link_hint">Sat može tražiti mjesta preko telefona, odmah dobiva poruke i zna gdje je telefon. Troši malo više baterije. Zahtijeva pristup obavijestima.</string>
     <string name="link_keep">Ostani povezan sa satom</string>
+    <string name="log_both">Serijski + syslog</string>
+    <string name="log_off">Isključeno</string>
+    <string name="log_serial">Serijski</string>
+    <string name="log_server">Syslog poslužitelj (host:port)</string>
+    <string name="log_syslog">Syslog</string>
     <string name="need_bt_permission">Aplikacija treba pristup Bluetoothu.</string>
     <string name="net_open">Otvorena mreža</string>
     <string name="net_secured">Zaštićeno lozinkom</string>
@@ -117,6 +122,7 @@
     <string name="watch_address">Sat: %1$s</string>
     <string name="watch_face">Brojčanik</string>
     <string name="watch_language">Jezik sata</string>
+    <string name="watch_log">Zapisivanje</string>
     <string name="watch_palette">Boja brojčanika</string>
     <string name="watch_units">Jedinice</string>
     <string name="weather_grant_location">Dopusti lokaciju</string>

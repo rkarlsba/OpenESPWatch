@@ -55,6 +55,11 @@
     <string name="last_synced">Последняя синхронизация: %1$s</string>
     <string name="link_hint">Часы могут искать места через телефон, сразу получают сообщения и знают, где телефон. Расходует чуть больше заряда. Нужен доступ к уведомлениям.</string>
     <string name="link_keep">Оставаться на связи с часами</string>
+    <string name="log_both">Последовательный + syslog</string>
+    <string name="log_off">Выкл.</string>
+    <string name="log_serial">Последовательный</string>
+    <string name="log_server">Сервер syslog (хост:порт)</string>
+    <string name="log_syslog">Syslog</string>
     <string name="need_bt_permission">Приложению нужен доступ к Bluetooth.</string>
     <string name="net_open">Открытая сеть</string>
     <string name="net_secured">Защищена паролем</string>
@@ -117,6 +122,7 @@
     <string name="watch_address">Часы: %1$s</string>
     <string name="watch_face">Циферблат</string>
     <string name="watch_language">Язык часов</string>
+    <string name="watch_log">Журнал</string>
     <string name="watch_palette">Цвет циферблата</string>
     <string name="watch_units">Единицы</string>
     <string name="weather_grant_location">Разрешить геолокацию</string>

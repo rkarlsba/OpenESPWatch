@@ -292,7 +292,13 @@
   "units_uk": "Briotanach (°C, mph, mm)",
   "units_us": "SAM (°F, mph, in)",
   "notify_replies": "Freagraí tapa ar an gclog (scar le |)",
-  "reader_feeds": "Fothaí don Léitheoir ar an uaireadóir (RSS/Atom nó seoladh suímh, ceann in aghaidh an líne)"
+  "reader_feeds": "Fothaí don Léitheoir ar an uaireadóir (RSS/Atom nó seoladh suímh, ceann in aghaidh an líne)",
+  "watch_log": "Logáil",
+  "log_off": "As",
+  "log_serial": "Sraitheach",
+  "log_syslog": "Syslog",
+  "log_both": "Sraitheach + syslog",
+  "log_server": "Freastalaí syslog (óstach:port)"
  },
  "android_plurals": {
   "status_found_networks": {

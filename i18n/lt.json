@@ -292,7 +292,13 @@
   "units_uk": "Britų (°C, mph, mm)",
   "units_us": "JAV (°F, mph, in)",
   "notify_replies": "Greiti atsakymai laikrodyje (atskirkite |)",
-  "reader_feeds": "Laikrodžio skaityklės srautai (RSS/Atom arba svetainės adresas, po vieną eilutėje)"
+  "reader_feeds": "Laikrodžio skaityklės srautai (RSS/Atom arba svetainės adresas, po vieną eilutėje)",
+  "watch_log": "Registravimas",
+  "log_off": "Išjungta",
+  "log_serial": "Nuoseklusis",
+  "log_syslog": "Syslog",
+  "log_both": "Nuoseklusis + syslog",
+  "log_server": "Syslog serveris (host:prievadas)"
  },
  "android_plurals": {
   "status_found_networks": {

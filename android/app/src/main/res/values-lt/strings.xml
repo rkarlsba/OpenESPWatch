@@ -55,6 +55,11 @@
     <string name="last_synced">Paskutinė sinchronizacija: %1$s</string>
     <string name="link_hint">Laikrodis gali ieškoti vietų per telefoną, iškart gauna žinutes ir žino, kur yra telefonas. Naudoja šiek tiek daugiau baterijos. Reikia prieigos prie pranešimų.</string>
     <string name="link_keep">Palaikyti ryšį su laikrodžiu</string>
+    <string name="log_both">Nuoseklusis + syslog</string>
+    <string name="log_off">Išjungta</string>
+    <string name="log_serial">Nuoseklusis</string>
+    <string name="log_server">Syslog serveris (host:prievadas)</string>
+    <string name="log_syslog">Syslog</string>
     <string name="need_bt_permission">Programai reikia Bluetooth prieigos.</string>
     <string name="net_open">Atviras tinklas</string>
     <string name="net_secured">Apsaugotas slaptažodžiu</string>
@@ -117,6 +122,7 @@
     <string name="watch_address">Laikrodis: %1$s</string>
     <string name="watch_face">Ciferblatas</string>
     <string name="watch_language">Laikrodžio kalba</string>
+    <string name="watch_log">Registravimas</string>
     <string name="watch_palette">Ciferblato spalva</string>
     <string name="watch_units">Vienetai</string>
     <string name="weather_grant_location">Leisti vietą</string>

@@ -22,6 +22,7 @@
 #include "calendar.h"
 #include "screen_power.h"
 #include "settings.h"
+#include "pair_dialog.h"
 #include "ui_apps.h"
 #include "ui_chooser.h"
 #include "wifi_setup_ui.h"
@@ -97,10 +98,13 @@ static void buttons_timer_cb(lv_timer_t *t)
     was_on = on;
 
     if (buttons_take_boot()) {
+        ESP_LOGI(TAG, "BOOT pressed");
+        pair_dialog_cancel();
         go_home();
         screen_power_wake();
     }
     if (buttons_take_power()) {
+        ESP_LOGI(TAG, "PWR pressed");
         if (screen_power_is_on()) {
             screen_power_sleep();
         } else {

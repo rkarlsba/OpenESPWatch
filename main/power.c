@@ -26,6 +26,9 @@ static const char *TAG = "pmu";
 #define REG_INTEN2        0x41  /* bit3 PWR short press, bit2 long press */
 #define REG_INTSTS2       0x49  /* same bits; write 1 to clear */
 #define PKEY_SHORT        0x08
+#define PKEY_RELEASED     0x01  /* PWRON rising edge */
+#define PKEY_DOWN         0x02  /* PWRON falling edge */
+#define PKEY_ALL          (PKEY_SHORT | PKEY_RELEASED | PKEY_DOWN)
 
 static i2c_master_dev_handle_t s_pmu = NULL;
 
@@ -65,10 +68,10 @@ void power_init(void)
     /* Report short presses of the PWR key (polled, the IRQ line is not wired
      * to a GPIO we use). Clear anything pending from before boot. */
     if (rd(REG_INTEN2, &en, 1)) {
-        uint8_t buf[2] = { REG_INTEN2, en | PKEY_SHORT };
+        uint8_t buf[2] = { REG_INTEN2, en | PKEY_ALL };
         i2c_master_transmit(s_pmu, buf, 2, 50);
     }
-    uint8_t clr[2] = { REG_INTSTS2, PKEY_SHORT };
+    uint8_t clr[2] = { REG_INTSTS2, PKEY_ALL };
     i2c_master_transmit(s_pmu, clr, 2, 50);
 }
 
@@ -97,13 +100,22 @@ void power_read(power_status_t *out)
     out->die_temp_c = t >= 0 ? 22.0f + (7274 - t) / 20.0f : 0;
 }
 
-bool power_key_pressed(void)
+bool power_key_poll(bool *held)
 {
+    static bool down;
     uint8_t st = 0;
-    if (!rd(REG_INTSTS2, &st, 1) || !(st & PKEY_SHORT)) {
+    if (!rd(REG_INTSTS2, &st, 1)) {
+        *held = down;
         return false;
     }
-    uint8_t clr[2] = { REG_INTSTS2, PKEY_SHORT };
-    i2c_master_transmit(s_pmu, clr, 2, 50);
-    return true;
+    st &= PKEY_ALL;
+    if (st) {
+        uint8_t clr[2] = { REG_INTSTS2, st };
+        i2c_master_transmit(s_pmu, clr, 2, 50);
+    }
+    /* Both edges in one poll: a quick tap, not held. */
+    if (st & PKEY_RELEASED) down = false;
+    else if (st & PKEY_DOWN) down = true;
+    *held = down;
+    return st & PKEY_SHORT;
 }

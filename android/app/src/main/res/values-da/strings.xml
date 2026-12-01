@@ -55,6 +55,11 @@
     <string name="last_synced">Sidst synkroniseret: %1$s</string>
     <string name="link_hint">Lader uret søge efter steder via telefonen, giver beskeder med det samme og fortæller uret, hvor telefonen er. Bruger lidt mere strøm. Kræver adgang til notifikationer.</string>
     <string name="link_keep">Hold forbindelse til uret</string>
+    <string name="log_both">Seriel + syslog</string>
+    <string name="log_off">Fra</string>
+    <string name="log_serial">Seriel</string>
+    <string name="log_server">Syslog-server (vært:port)</string>
+    <string name="log_syslog">Syslog</string>
     <string name="need_bt_permission">Appen skal have adgang til Bluetooth.</string>
     <string name="net_open">Åbent netværk</string>
     <string name="net_secured">Beskyttet med adgangskode</string>
@@ -117,6 +122,7 @@
     <string name="watch_address">Ur: %1$s</string>
     <string name="watch_face">Urskive</string>
     <string name="watch_language">Sprog på uret</string>
+    <string name="watch_log">Logning</string>
     <string name="watch_palette">Urskivefarve</string>
     <string name="watch_units">Enheder</string>
     <string name="weather_grant_location">Tillad placering</string>

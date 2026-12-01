@@ -292,7 +292,13 @@
   "units_uk": "Британские (°C, mph, mm)",
   "units_us": "США (°F, mph, in)",
   "notify_replies": "Быстрые ответы на часах (разделяйте |)",
-  "reader_feeds": "Ленты для Читалки на часах (RSS/Atom или адрес сайта, по одной в строке)"
+  "reader_feeds": "Ленты для Читалки на часах (RSS/Atom или адрес сайта, по одной в строке)",
+  "watch_log": "Журнал",
+  "log_off": "Выкл.",
+  "log_serial": "Последовательный",
+  "log_syslog": "Syslog",
+  "log_both": "Последовательный + syslog",
+  "log_server": "Сервер syslog (хост:порт)"
  },
  "android_plurals": {
   "status_found_networks": {

@@ -292,7 +292,13 @@
   "units_uk": "Britisk (°C, mph, mm)",
   "units_us": "Amerikansk (°F, mph, in)",
   "notify_replies": "Snøggsvar på klokka (skil med |)",
-  "reader_feeds": "Nyheitsstraumar for Lesar på klokka (RSS/Atom eller nettadresse, éi per linje)"
+  "reader_feeds": "Nyheitsstraumar for Lesar på klokka (RSS/Atom eller nettadresse, éi per linje)",
+  "watch_log": "Logging",
+  "log_off": "Av",
+  "log_serial": "Seriell",
+  "log_syslog": "Syslog",
+  "log_both": "Seriell + syslog",
+  "log_server": "Syslog-tenar (vert:port)"
  },
  "android_plurals": {
   "status_found_networks": {

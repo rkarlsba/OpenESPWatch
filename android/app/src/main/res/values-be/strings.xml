@@ -55,6 +55,11 @@
     <string name="last_synced">Апошняя сінхранізацыя: %1$s</string>
     <string name="link_hint">Гадзіннік можа шукаць месцы праз тэлефон, адразу атрымлівае паведамленні і ведае, дзе тэлефон. Траціць крыху больш зараду. Патрэбны доступ да апавяшчэнняў.</string>
     <string name="link_keep">Заставацца на сувязі з гадзіннікам</string>
+    <string name="log_both">Паслядоўны + syslog</string>
+    <string name="log_off">Выкл.</string>
+    <string name="log_serial">Паслядоўны</string>
+    <string name="log_server">Сервер syslog (хост:порт)</string>
+    <string name="log_syslog">Syslog</string>
     <string name="need_bt_permission">Праграме патрэбны доступ да Bluetooth.</string>
     <string name="net_open">Адкрытая сетка</string>
     <string name="net_secured">Абаронена паролем</string>
@@ -117,6 +122,7 @@
     <string name="watch_address">Гадзіннік: %1$s</string>
     <string name="watch_face">Цыферблат</string>
     <string name="watch_language">Мова гадзінніка</string>
+    <string name="watch_log">Журнал</string>
     <string name="watch_palette">Колер цыферблата</string>
     <string name="watch_units">Адзінкі</string>
     <string name="weather_grant_location">Дазволіць геалакацыю</string>

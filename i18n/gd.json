@@ -292,7 +292,13 @@
   "units_uk": "Breatannach (°C, mph, mm)",
   "units_us": "SA (°F, mph, in)",
   "notify_replies": "Freagairtean luath air an uaireadair (dealaich le |)",
-  "reader_feeds": "Inbhirean airson an Leughadair air an uaireadair (RSS/Atom no seòladh làraich, fear air gach loidhne)"
+  "reader_feeds": "Inbhirean airson an Leughadair air an uaireadair (RSS/Atom no seòladh làraich, fear air gach loidhne)",
+  "watch_log": "Logadh",
+  "log_off": "Dheth",
+  "log_serial": "Sreathach",
+  "log_syslog": "Syslog",
+  "log_both": "Sreathach + syslog",
+  "log_server": "Frithealaiche syslog (òstair:port)"
  },
  "android_plurals": {
   "status_found_networks": {

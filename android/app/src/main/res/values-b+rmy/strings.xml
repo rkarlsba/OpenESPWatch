@@ -55,6 +55,11 @@
     <string name="last_synced">Palutno lačharipe: %1$s</string>
     <string name="link_hint">E ora šaj te rodel thana pa o telefono, lel e vestura sigo thaj džanel kaj si o telefono. Labarel cikno maj but baterija. Mangel drom ka vestura.</string>
     <string name="link_keep">Ačh phandlo la orasa</string>
+    <string name="log_both">Serialo + syslog</string>
+    <string name="log_off">Mudardo</string>
+    <string name="log_serial">Serialo</string>
+    <string name="log_server">Serveri syslog (host:port)</string>
+    <string name="log_syslog">Syslog</string>
     <string name="need_bt_permission">E aplikacija mangel Bluetooth drom.</string>
     <string name="net_open">Phundrardi reca</string>
     <string name="net_secured">Arakhli šifrasa</string>
@@ -117,6 +122,7 @@
     <string name="watch_address">Ora: %1$s</string>
     <string name="watch_face">Muj la orako</string>
     <string name="watch_language">Čhib la orako</string>
+    <string name="watch_log">Logujipe</string>
     <string name="watch_palette">Rang le mujesko</string>
     <string name="watch_units">Unitetura</string>
     <string name="weather_grant_location">Muk o than</string>

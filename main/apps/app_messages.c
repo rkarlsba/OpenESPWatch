@@ -12,6 +12,7 @@
 
 #include "i18n.h"
 #include "messages.h"
+#include "notify.h"
 #include "phone_link.h"
 #include "ui_apps.h"
 #include "ui_chooser.h"
@@ -234,6 +235,7 @@ static void tick(lv_timer_t *t)
 
 static void msg_open(lv_obj_t *root)
 {
+    notify_seen();
     S = calloc(1, sizeof(*S));
     s_root = root;
     lv_obj_add_flag(root, LV_OBJ_FLAG_SCROLLABLE);
@@ -251,6 +253,7 @@ static void msg_open(lv_obj_t *root)
 
 static void msg_close(void)
 {
+    notify_seen();
     ui_chooser_close();
     if (s_kb_box) {
         lv_obj_delete(s_kb_box);

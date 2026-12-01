@@ -55,6 +55,11 @@
     <string name="last_synced">Zuletzt synchronisiert: %1$s</string>
     <string name="link_hint">Die Uhr kann Orte über das Telefon suchen, erhält Nachrichten sofort und weiß, wo das Telefon ist. Braucht etwas mehr Akku. Benötigt Zugriff auf Benachrichtigungen.</string>
     <string name="link_keep">Mit der Uhr verbunden bleiben</string>
+    <string name="log_both">Seriell + Syslog</string>
+    <string name="log_off">Aus</string>
+    <string name="log_serial">Seriell</string>
+    <string name="log_server">Syslog-Server (Host:Port)</string>
+    <string name="log_syslog">Syslog</string>
     <string name="need_bt_permission">Die App benötigt Bluetooth-Zugriff.</string>
     <string name="net_open">Offenes Netzwerk</string>
     <string name="net_secured">Passwortgeschützt</string>
@@ -117,6 +122,7 @@
     <string name="watch_address">Uhr: %1$s</string>
     <string name="watch_face">Zifferblatt</string>
     <string name="watch_language">Sprache der Uhr</string>
+    <string name="watch_log">Protokoll</string>
     <string name="watch_palette">Zifferblattfarbe</string>
     <string name="watch_units">Einheiten</string>
     <string name="weather_grant_location">Standort erlauben</string>

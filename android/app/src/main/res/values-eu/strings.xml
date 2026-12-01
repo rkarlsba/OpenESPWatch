@@ -55,6 +55,11 @@
     <string name="last_synced">Azken sinkronizazioa: %1$s</string>
     <string name="link_hint">Erlojuak telefonoaren bidez bila ditzake lekuak, mezuak berehala jasotzen ditu eta badaki non dagoen telefonoa. Bateria pixka bat gehiago erabiltzen du. Jakinarazpenetarako sarbidea behar du.</string>
     <string name="link_keep">Mantendu erlojuarekin konektatuta</string>
+    <string name="log_both">Seriea + syslog</string>
+    <string name="log_off">Itzalita</string>
+    <string name="log_serial">Seriea</string>
+    <string name="log_server">Syslog zerbitzaria (ostalaria:ataka)</string>
+    <string name="log_syslog">Syslog</string>
     <string name="need_bt_permission">Aplikazioak Bluetooth sarbidea behar du.</string>
     <string name="net_open">Sare irekia</string>
     <string name="net_secured">Pasahitzez babestua</string>
@@ -117,6 +122,7 @@
     <string name="watch_address">Erlojua: %1$s</string>
     <string name="watch_face">Esfera</string>
     <string name="watch_language">Erlojuaren hizkuntza</string>
+    <string name="watch_log">Erregistroa</string>
     <string name="watch_palette">Esferaren kolorea</string>
     <string name="watch_units">Unitateak</string>
     <string name="weather_grant_location">Baimendu kokapena</string>

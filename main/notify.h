@@ -8,14 +8,17 @@
 extern "C" {
 #endif
 
-/* Create the LVGL timer that shows incoming notifications. Call once with
- * the display lock held, after the rest of the UI. */
+/* Create the new-messages badge on the watch face. Call once with the
+ * display lock held, after the face and the app list. */
 void notify_ui_init(void);
 
-/* A notification from the phone: UTF-8 "app\tsender\ttext". Copies the
- * data, wakes the screen and shows it. Safe from any task. False if the
+/* A notification from the phone: UTF-8 "app\tsender\ttext". Only counted
+ * (the badge); the screen stays as it is. Safe from any task. False if the
  * payload is malformed. */
 bool notify_post(const char *data, size_t len);
+
+/* The messages panel has been opened: hide the badge. */
+void notify_seen(void);
 
 #ifdef __cplusplus
 }

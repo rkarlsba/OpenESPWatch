@@ -292,7 +292,13 @@
   "units_uk": "Британски (°C, mph, mm)",
   "units_us": "САД (°F, mph, in)",
   "notify_replies": "Брзи одговори на часовникот (одделете со |)",
-  "reader_feeds": "Извори за Читачот на часовникот (RSS/Atom или адреса на страница, по една во ред)"
+  "reader_feeds": "Извори за Читачот на часовникот (RSS/Atom или адреса на страница, по една во ред)",
+  "watch_log": "Запишување",
+  "log_off": "Исклучено",
+  "log_serial": "Сериски",
+  "log_syslog": "Syslog",
+  "log_both": "Сериски + syslog",
+  "log_server": "Syslog сервер (host:port)"
  },
  "android_plurals": {
   "status_found_networks": {

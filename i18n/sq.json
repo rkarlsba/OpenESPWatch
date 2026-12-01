@@ -292,7 +292,13 @@
   "units_uk": "Britanike (°C, mph, mm)",
   "units_us": "SHBA (°F, mph, in)",
   "notify_replies": "Përgjigje të shpejta në orë (ndaji me |)",
-  "reader_feeds": "Burime për Lexuesin në orë (RSS/Atom ose adresë faqeje, një për rresht)"
+  "reader_feeds": "Burime për Lexuesin në orë (RSS/Atom ose adresë faqeje, një për rresht)",
+  "watch_log": "Regjistrimi",
+  "log_off": "Fikur",
+  "log_serial": "Serial",
+  "log_syslog": "Syslog",
+  "log_both": "Serial + syslog",
+  "log_server": "Serveri syslog (host:port)"
  },
  "android_plurals": {
   "status_found_networks": {

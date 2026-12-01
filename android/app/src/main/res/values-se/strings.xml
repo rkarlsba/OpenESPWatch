@@ -55,6 +55,11 @@
     <string name="last_synced">Maŋimuštá ovttastuvvon: %1$s</string>
     <string name="link_hint">Diibmu sáhttá ohcat báikkiid telefovnna bokte, oažžu dieđuid dalán ja diehtá gos telefovdna lea. Geavaha veaháš eanet bátteriija. Dárbbaša beassama dieđáhusaide.</string>
     <string name="link_keep">Bisut oktavuođas diimmuin</string>
+    <string name="log_both">Seriála + syslog</string>
+    <string name="log_off">Eret</string>
+    <string name="log_serial">Seriála</string>
+    <string name="log_server">Syslog-bálvá (host:port)</string>
+    <string name="log_syslog">Syslog</string>
     <string name="need_bt_permission">Prográmma dárbbaša Bluetooth-beassama.</string>
     <string name="net_open">Rabas fierpmádat</string>
     <string name="net_secured">Suddjejuvvon beassansániin</string>
@@ -117,6 +122,7 @@
     <string name="watch_address">Diibmu: %1$s</string>
     <string name="watch_face">Diibmolávdi</string>
     <string name="watch_language">Diimmu giella</string>
+    <string name="watch_log">Loggen</string>
     <string name="watch_palette">Diibmolávddi ivdni</string>
     <string name="watch_units">Ovttadagat</string>
     <string name="weather_grant_location">Suova saji</string>

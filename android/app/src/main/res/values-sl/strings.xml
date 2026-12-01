@@ -55,6 +55,11 @@
     <string name="last_synced">Zadnja uskladitev: %1$s</string>
     <string name="link_hint">Ura lahko išče kraje prek telefona, sporočila dobi takoj in ve, kje je telefon. Porabi malo več baterije. Potrebuje dostop do obvestil.</string>
     <string name="link_keep">Ostani povezan z uro</string>
+    <string name="log_both">Serijsko + syslog</string>
+    <string name="log_off">Izklopljeno</string>
+    <string name="log_serial">Serijsko</string>
+    <string name="log_server">Strežnik syslog (gostitelj:vrata)</string>
+    <string name="log_syslog">Syslog</string>
     <string name="need_bt_permission">Aplikacija potrebuje dostop do Bluetootha.</string>
     <string name="net_open">Odprto omrežje</string>
     <string name="net_secured">Zaščiteno z geslom</string>
@@ -117,6 +122,7 @@
     <string name="watch_address">Ura: %1$s</string>
     <string name="watch_face">Številčnica</string>
     <string name="watch_language">Jezik ure</string>
+    <string name="watch_log">Beleženje</string>
     <string name="watch_palette">Barva številčnice</string>
     <string name="watch_units">Enote</string>
     <string name="weather_grant_location">Dovoli lokacijo</string>

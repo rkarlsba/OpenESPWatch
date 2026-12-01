@@ -292,7 +292,13 @@
   "units_uk": "Brihttalaš (°C, mph, mm)",
   "units_us": "USA (°F, mph, in)",
   "notify_replies": "Jođánis vástádusat diimmus (earut |:in)",
-  "reader_feeds": "Ođasrávdnjit diimmu Lohkki várás (RSS/Atom dahje neahttačujuhus, okta juohke linnjás)"
+  "reader_feeds": "Ođasrávdnjit diimmu Lohkki várás (RSS/Atom dahje neahttačujuhus, okta juohke linnjás)",
+  "watch_log": "Loggen",
+  "log_off": "Eret",
+  "log_serial": "Seriála",
+  "log_syslog": "Syslog",
+  "log_both": "Seriála + syslog",
+  "log_server": "Syslog-bálvá (host:port)"
  },
  "android_plurals": {
   "status_found_networks": {

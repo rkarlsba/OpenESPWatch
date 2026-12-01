@@ -292,7 +292,13 @@
   "units_uk": "Prydeinig (°C, mph, mm)",
   "units_us": "UDA (°F, mph, in)",
   "notify_replies": "Atebion cyflym ar yr oriawr (gwahanwch â |)",
-  "reader_feeds": "Ffrydiau i'r Darllenydd ar yr oriawr (RSS/Atom neu gyfeiriad gwefan, un i bob llinell)"
+  "reader_feeds": "Ffrydiau i'r Darllenydd ar yr oriawr (RSS/Atom neu gyfeiriad gwefan, un i bob llinell)",
+  "watch_log": "Cofnodi",
+  "log_off": "I ffwrdd",
+  "log_serial": "Cyfresol",
+  "log_syslog": "Syslog",
+  "log_both": "Cyfresol + syslog",
+  "log_server": "Gweinydd syslog (gwesteiwr:porth)"
  },
  "android_plurals": {
   "status_found_networks": {

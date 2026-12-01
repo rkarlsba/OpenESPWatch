@@ -55,6 +55,11 @@
     <string name="last_synced">Última sincronización: %1$s</string>
     <string name="link_hint">El reloj puede buscar lugares a través del móvil, recibe los mensajes al momento y sabe dónde está el móvil. Gasta algo más de batería. Requiere acceso a las notificaciones.</string>
     <string name="link_keep">Mantener conexión con el reloj</string>
+    <string name="log_both">Serie + syslog</string>
+    <string name="log_off">Apagado</string>
+    <string name="log_serial">Serie</string>
+    <string name="log_server">Servidor syslog (host:puerto)</string>
+    <string name="log_syslog">Syslog</string>
     <string name="need_bt_permission">La app necesita acceso a Bluetooth.</string>
     <string name="net_open">Red abierta</string>
     <string name="net_secured">Protegida con contraseña</string>
@@ -117,6 +122,7 @@
     <string name="watch_address">Reloj: %1$s</string>
     <string name="watch_face">Esfera</string>
     <string name="watch_language">Idioma del reloj</string>
+    <string name="watch_log">Registro</string>
     <string name="watch_palette">Color de esfera</string>
     <string name="watch_units">Unidades</string>
     <string name="weather_grant_location">Permitir ubicación</string>

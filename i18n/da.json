@@ -292,7 +292,13 @@
   "units_uk": "Britisk (°C, mph, mm)",
   "units_us": "Amerikansk (°F, mph, in)",
   "notify_replies": "Hurtigsvar på uret (adskil med |)",
-  "reader_feeds": "Feeds til Læseren på uret (RSS/Atom eller webadresse, én pr. linje)"
+  "reader_feeds": "Feeds til Læseren på uret (RSS/Atom eller webadresse, én pr. linje)",
+  "watch_log": "Logning",
+  "log_off": "Fra",
+  "log_serial": "Seriel",
+  "log_syslog": "Syslog",
+  "log_both": "Seriel + syslog",
+  "log_server": "Syslog-server (vært:port)"
  },
  "android_plurals": {
   "status_found_networks": {

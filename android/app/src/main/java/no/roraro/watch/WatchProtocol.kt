@@ -186,6 +186,9 @@ object WatchProtocol {
         /** Place fixed on the watch, or null when it follows the phone. */
         val wxPlace: Weather.Place? = null,
         val unitsList: List<String> = emptyList(),
+        /** Log output 0 off, 1 serial, 2 syslog, 3 both; null if the firmware can't. */
+        val log: String? = null,
+        val syslog: String = "",
     )
 
     /** Parses the settings characteristic: "key=value" lines, unknown keys ignored. */
@@ -207,6 +210,8 @@ object WatchProtocol {
             unitsList = list("units_list"),
             palette = kv["palette"].orEmpty(),
             palettes = list("palettes"),
+            log = kv["log"],
+            syslog = kv["syslog"].orEmpty(),
             hasWxPlace = kv.containsKey("wx_place"),
             wxPlace = kv["wx_place"]?.split('|', limit = 3)?.takeIf { it.size == 3 }?.let { (lat, lon, name) ->
                 val la = lat.toDoubleOrNull()

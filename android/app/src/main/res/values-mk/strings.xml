@@ -55,6 +55,11 @@
     <string name="last_synced">Последно усогласување: %1$s</string>
     <string name="link_hint">Часовникот може да бара места преку телефонот, веднаш добива пораки и знае каде е телефонот. Троши малку повеќе батерија. Бара пристап до известувања.</string>
     <string name="link_keep">Остани поврзан со часовникот</string>
+    <string name="log_both">Сериски + syslog</string>
+    <string name="log_off">Исклучено</string>
+    <string name="log_serial">Сериски</string>
+    <string name="log_server">Syslog сервер (host:port)</string>
+    <string name="log_syslog">Syslog</string>
     <string name="need_bt_permission">На апликацијата ѝ треба пристап до Bluetooth.</string>
     <string name="net_open">Отворена мрежа</string>
     <string name="net_secured">Заштитено со лозинка</string>
@@ -117,6 +122,7 @@
     <string name="watch_address">Часовник: %1$s</string>
     <string name="watch_face">Бројчаник</string>
     <string name="watch_language">Јазик на часовникот</string>
+    <string name="watch_log">Запишување</string>
     <string name="watch_palette">Боја на бројчаник</string>
     <string name="watch_units">Единици</string>
     <string name="weather_grant_location">Дозволи локација</string>

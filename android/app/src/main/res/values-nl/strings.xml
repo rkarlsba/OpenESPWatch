@@ -55,6 +55,11 @@
     <string name="last_synced">Laatst gesynchroniseerd: %1$s</string>
     <string name="link_hint">Het horloge kan plaatsen zoeken via de telefoon, krijgt berichten meteen en weet waar de telefoon is. Kost iets meer batterij. Vereist toegang tot meldingen.</string>
     <string name="link_keep">Verbonden blijven met het horloge</string>
+    <string name="log_both">Serieel + syslog</string>
+    <string name="log_off">Uit</string>
+    <string name="log_serial">Serieel</string>
+    <string name="log_server">Syslog-server (host:poort)</string>
+    <string name="log_syslog">Syslog</string>
     <string name="need_bt_permission">De app heeft Bluetooth-toegang nodig.</string>
     <string name="net_open">Open netwerk</string>
     <string name="net_secured">Beveiligd met wachtwoord</string>
@@ -117,6 +122,7 @@
     <string name="watch_address">Horloge: %1$s</string>
     <string name="watch_face">Wijzerplaat</string>
     <string name="watch_language">Taal op het horloge</string>
+    <string name="watch_log">Logging</string>
     <string name="watch_palette">Kleur wijzerplaat</string>
     <string name="watch_units">Eenheden</string>
     <string name="weather_grant_location">Locatie toestaan</string>

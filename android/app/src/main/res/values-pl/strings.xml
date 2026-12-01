@@ -55,6 +55,11 @@
     <string name="last_synced">Ostatnia synchronizacja: %1$s</string>
     <string name="link_hint">Zegarek może szukać miejsc przez telefon, dostaje wiadomości od razu i wie, gdzie jest telefon. Zużywa nieco więcej baterii. Wymaga dostępu do powiadomień.</string>
     <string name="link_keep">Utrzymuj połączenie z zegarkiem</string>
+    <string name="log_both">Szeregowy + syslog</string>
+    <string name="log_off">Wył.</string>
+    <string name="log_serial">Port szeregowy</string>
+    <string name="log_server">Serwer syslog (host:port)</string>
+    <string name="log_syslog">Syslog</string>
     <string name="need_bt_permission">Aplikacja potrzebuje dostępu do Bluetooth.</string>
     <string name="net_open">Sieć otwarta</string>
     <string name="net_secured">Chroniona hasłem</string>
@@ -117,6 +122,7 @@
     <string name="watch_address">Zegarek: %1$s</string>
     <string name="watch_face">Tarcza</string>
     <string name="watch_language">Język zegarka</string>
+    <string name="watch_log">Logowanie</string>
     <string name="watch_palette">Kolor tarczy</string>
     <string name="watch_units">Jednostki</string>
     <string name="weather_grant_location">Zezwól na lokalizację</string>

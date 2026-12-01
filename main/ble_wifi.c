@@ -180,6 +180,9 @@ static int settings_access(struct ble_gatt_access_ctxt *ctxt)
             n += fixed ? snprintf(out + n, sizeof(out) - n, "\nwx_place=%.4f|%.4f|%s", plat, plon, pname)
                        : snprintf(out + n, sizeof(out) - n, "\nwx_place=");
         }
+        if (n < (int)sizeof(out)) {
+            n += snprintf(out + n, sizeof(out) - n, "\nlog=%d\nsyslog=%s", logsink_mode(), logsink_server());
+        }
         if (n >= (int)sizeof(out)) {
             return BLE_ATT_ERR_INSUFFICIENT_RES;
         }

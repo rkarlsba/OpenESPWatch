@@ -292,7 +292,13 @@
   "units_uk": "Brit (°C, mph, mm)",
   "units_us": "USA (°F, mph, in)",
   "notify_replies": "Gyorsválaszok az órán (| jellel elválasztva)",
-  "reader_feeds": "Hírcsatornák az óra Olvasójához (RSS/Atom vagy webcím, soronként egy)"
+  "reader_feeds": "Hírcsatornák az óra Olvasójához (RSS/Atom vagy webcím, soronként egy)",
+  "watch_log": "Naplózás",
+  "log_off": "Ki",
+  "log_serial": "Soros",
+  "log_syslog": "Syslog",
+  "log_both": "Soros + syslog",
+  "log_server": "Syslog-szerver (gép:port)"
  },
  "android_plurals": {
   "status_found_networks": {

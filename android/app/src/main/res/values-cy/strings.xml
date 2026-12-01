@@ -55,6 +55,11 @@
     <string name="last_synced">Cysonwyd ddiwethaf: %1$s</string>
     <string name="link_hint">Mae\'r oriawr yn gallu chwilio am leoedd drwy\'r ffôn, cael negeseuon ar unwaith a gwybod ble mae\'r ffôn. Mae\'n defnyddio ychydig mwy o fatri. Angen mynediad at hysbysiadau.</string>
     <string name="link_keep">Aros mewn cysylltiad â\'r oriawr</string>
+    <string name="log_both">Cyfresol + syslog</string>
+    <string name="log_off">I ffwrdd</string>
+    <string name="log_serial">Cyfresol</string>
+    <string name="log_server">Gweinydd syslog (gwesteiwr:porth)</string>
+    <string name="log_syslog">Syslog</string>
     <string name="need_bt_permission">Mae angen mynediad Bluetooth ar yr ap.</string>
     <string name="net_open">Rhwydwaith agored</string>
     <string name="net_secured">Wedi\'i ddiogelu â chyfrinair</string>
@@ -117,6 +122,7 @@
     <string name="watch_address">Oriawr: %1$s</string>
     <string name="watch_face">Wyneb oriawr</string>
     <string name="watch_language">Iaith yr oriawr</string>
+    <string name="watch_log">Cofnodi</string>
     <string name="watch_palette">Lliw\'r wyneb</string>
     <string name="watch_units">Unedau</string>
     <string name="weather_grant_location">Caniatáu lleoliad</string>

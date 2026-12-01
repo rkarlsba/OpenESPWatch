@@ -292,7 +292,13 @@
   "units_uk": "Britaj (°C, mph, mm)",
   "units_us": "Usonaj (°F, mph, in)",
   "notify_replies": "Rapidaj respondoj en la horloĝo (apartigu per |)",
-  "reader_feeds": "Fluoj por la Legilo sur la horloĝo (RSS/Atom aŭ retadreso, po unu por linio)"
+  "reader_feeds": "Fluoj por la Legilo sur la horloĝo (RSS/Atom aŭ retadreso, po unu por linio)",
+  "watch_log": "Protokolado",
+  "log_off": "Malŝaltita",
+  "log_serial": "Seria",
+  "log_syslog": "Syslog",
+  "log_both": "Seria + syslog",
+  "log_server": "Syslog-servilo (gastiganto:pordo)"
  },
  "android_plurals": {
   "status_found_networks": {

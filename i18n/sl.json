@@ -292,7 +292,13 @@
   "units_uk": "Britanske (°C, mph, mm)",
   "units_us": "ZDA (°F, mph, in)",
   "notify_replies": "Hitri odgovori na uri (ločite z |)",
-  "reader_feeds": "Viri za Bralnik na uri (RSS/Atom ali naslov strani, en na vrstico)"
+  "reader_feeds": "Viri za Bralnik na uri (RSS/Atom ali naslov strani, en na vrstico)",
+  "watch_log": "Beleženje",
+  "log_off": "Izklopljeno",
+  "log_serial": "Serijsko",
+  "log_syslog": "Syslog",
+  "log_both": "Serijsko + syslog",
+  "log_server": "Strežnik syslog (gostitelj:vrata)"
  },
  "android_plurals": {
   "status_found_networks": {

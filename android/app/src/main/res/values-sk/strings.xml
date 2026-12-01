@@ -55,6 +55,11 @@
     <string name="last_synced">Naposledy synchronizované: %1$s</string>
     <string name="link_hint">Hodinky môžu hľadať miesta cez telefón, dostávajú správy hneď a vedia, kde je telefón. Spotrebuje trochu viac batérie. Vyžaduje prístup k upozorneniam.</string>
     <string name="link_keep">Zostať pripojený k hodinkám</string>
+    <string name="log_both">Sériový + syslog</string>
+    <string name="log_off">Vypnuté</string>
+    <string name="log_serial">Sériový port</string>
+    <string name="log_server">Server syslog (hostiteľ:port)</string>
+    <string name="log_syslog">Syslog</string>
     <string name="need_bt_permission">Aplikácia potrebuje prístup k Bluetooth.</string>
     <string name="net_open">Otvorená sieť</string>
     <string name="net_secured">Chránená heslom</string>
@@ -117,6 +122,7 @@
     <string name="watch_address">Hodinky: %1$s</string>
     <string name="watch_face">Ciferník</string>
     <string name="watch_language">Jazyk hodiniek</string>
+    <string name="watch_log">Protokolovanie</string>
     <string name="watch_palette">Farba ciferníka</string>
     <string name="watch_units">Jednotky</string>
     <string name="weather_grant_location">Povoliť polohu</string>

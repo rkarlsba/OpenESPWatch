@@ -57,6 +57,11 @@
     <string name="last_synced">Last synced: %1$s</string>
     <string name="link_hint">Lets the watch search places through the phone, gets messages to it at once and tells it where the phone is. Uses a little more battery. Needs notification access.</string>
     <string name="link_keep">Stay connected to the watch</string>
+    <string name="log_both">Serial + syslog</string>
+    <string name="log_off">Off</string>
+    <string name="log_serial">Serial</string>
+    <string name="log_server">Syslog server (host:port)</string>
+    <string name="log_syslog">Syslog</string>
     <string name="need_bt_permission">The app needs Bluetooth access.</string>
     <string name="net_open">Open network</string>
     <string name="net_secured">Password protected</string>
@@ -119,6 +124,7 @@
     <string name="watch_address">Watch: %1$s</string>
     <string name="watch_face">Watch face</string>
     <string name="watch_language">Language on the watch</string>
+    <string name="watch_log">Logging</string>
     <string name="watch_palette">Dial colour</string>
     <string name="watch_units">Units</string>
     <string name="weather_grant_location">Allow location</string>

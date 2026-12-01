@@ -292,7 +292,13 @@
   "units_uk": "Britainiarra (°C, mph, mm)",
   "units_us": "AEB (°F, mph, in)",
   "notify_replies": "Erantzun azkarrak erlojuan (bereizi | bidez)",
-  "reader_feeds": "Erlojuko irakurgailurako jarioak (RSS/Atom edo webgunearen helbidea, bat lerroko)"
+  "reader_feeds": "Erlojuko irakurgailurako jarioak (RSS/Atom edo webgunearen helbidea, bat lerroko)",
+  "watch_log": "Erregistroa",
+  "log_off": "Itzalita",
+  "log_serial": "Seriea",
+  "log_syslog": "Syslog",
+  "log_both": "Seriea + syslog",
+  "log_server": "Syslog zerbitzaria (ostalaria:ataka)"
  },
  "android_plurals": {
   "status_found_networks": {

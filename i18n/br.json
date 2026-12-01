@@ -292,7 +292,13 @@
   "units_uk": "Breizhveurat (°C, mph, mm)",
   "units_us": "SUA (°F, mph, in)",
   "notify_replies": "Respontoù prim war an horolaj (dispartiañ gant |)",
-  "reader_feeds": "Lanvioù evit al Lenner war an eurier (RSS/Atom pe chomlec'h al lec'hienn, unan dre linenn)"
+  "reader_feeds": "Lanvioù evit al Lenner war an eurier (RSS/Atom pe chomlec'h al lec'hienn, unan dre linenn)",
+  "watch_log": "Enrollañ",
+  "log_off": "Lazhet",
+  "log_serial": "Steudad",
+  "log_syslog": "Syslog",
+  "log_both": "Steudad + syslog",
+  "log_server": "Servijer syslog (ostiz:porzh)"
  },
  "android_plurals": {
   "status_found_networks": {

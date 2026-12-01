@@ -55,6 +55,11 @@
     <string name="last_synced">Laste sinkronigita: %1$s</string>
     <string name="link_hint">La horloĝo povas serĉi lokojn per la telefono, ricevas mesaĝojn tuj kaj scias, kie estas la telefono. Uzas iom pli da baterio. Bezonas aliron al sciigoj.</string>
     <string name="link_keep">Resti konektita al la horloĝo</string>
+    <string name="log_both">Seria + syslog</string>
+    <string name="log_off">Malŝaltita</string>
+    <string name="log_serial">Seria</string>
+    <string name="log_server">Syslog-servilo (gastiganto:pordo)</string>
+    <string name="log_syslog">Syslog</string>
     <string name="need_bt_permission">La aplikaĵo bezonas Bluetooth-aliron.</string>
     <string name="net_open">Malfermita reto</string>
     <string name="net_secured">Protektita per pasvorto</string>
@@ -117,6 +122,7 @@
     <string name="watch_address">Horloĝo: %1$s</string>
     <string name="watch_face">Horloĝfaco</string>
     <string name="watch_language">Lingvo de la horloĝo</string>
+    <string name="watch_log">Protokolado</string>
     <string name="watch_palette">Koloro de faco</string>
     <string name="watch_units">Unuoj</string>
     <string name="weather_grant_location">Permesi lokon</string>

@@ -292,7 +292,13 @@
   "units_uk": "Британські (°C, mph, mm)",
   "units_us": "США (°F, mph, in)",
   "notify_replies": "Швидкі відповіді на годиннику (розділяйте |)",
-  "reader_feeds": "Стрічки для Читанки на годиннику (RSS/Atom або адреса сайту, по одній у рядку)"
+  "reader_feeds": "Стрічки для Читанки на годиннику (RSS/Atom або адреса сайту, по одній у рядку)",
+  "watch_log": "Журнал",
+  "log_off": "Вимк.",
+  "log_serial": "Послідовний",
+  "log_syslog": "Syslog",
+  "log_both": "Послідовний + syslog",
+  "log_server": "Сервер syslog (хост:порт)"
  },
  "android_plurals": {
   "status_found_networks": {

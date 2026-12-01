@@ -55,6 +55,11 @@
     <string name="last_synced">Pēdējā sinhronizācija: %1$s</string>
     <string name="link_hint">Pulkstenis var meklēt vietas caur tālruni, uzreiz saņem ziņas un zina, kur ir tālrunis. Patērē nedaudz vairāk akumulatora. Vajag piekļuvi paziņojumiem.</string>
     <string name="link_keep">Uzturēt savienojumu ar pulksteni</string>
+    <string name="log_both">Seriālais + syslog</string>
+    <string name="log_off">Izslēgts</string>
+    <string name="log_serial">Seriālais</string>
+    <string name="log_server">Syslog serveris (resursdators:ports)</string>
+    <string name="log_syslog">Syslog</string>
     <string name="need_bt_permission">Lietotnei vajag Bluetooth piekļuvi.</string>
     <string name="net_open">Atvērts tīkls</string>
     <string name="net_secured">Aizsargāts ar paroli</string>
@@ -117,6 +122,7 @@
     <string name="watch_address">Pulkstenis: %1$s</string>
     <string name="watch_face">Ciparnīca</string>
     <string name="watch_language">Pulksteņa valoda</string>
+    <string name="watch_log">Žurnalēšana</string>
     <string name="watch_palette">Ciparnīcas krāsa</string>
     <string name="watch_units">Mērvienības</string>
     <string name="weather_grant_location">Atļaut atrašanās vietu</string>

@@ -4,7 +4,8 @@
  * PWR goes to the AXP2101, which latches short presses in an IRQ status
  * register. Both are polled from a small task; the UI picks presses up in
  * the LVGL task (ui_nav.c): BOOT = back to the watch face, PWR = screen
- * on/off. A long PWR press is still the AXP2101's hardware power-off.
+ * on/off. Both held for 3 s restart the watch. A long PWR press alone is
+ * still the AXP2101's hardware power-off.
  */
 
 #include "buttons.h"
@@ -15,6 +16,7 @@
 #include "freertos/task.h"
 #include "driver/gpio.h"
 #include "esp_log.h"
+#include "esp_system.h"
 
 #include "power.h"
 
@@ -22,6 +24,7 @@ static const char *TAG = "buttons";
 
 #define BOOT_GPIO GPIO_NUM_9
 #define POLL_MS   40
+#define RESET_MS  3000   /* BOOT and PWR held together: restart */
 
 static atomic_bool s_boot = false;
 static atomic_bool s_power = false;
@@ -29,7 +32,8 @@ static atomic_bool s_power = false;
 static void task(void *arg)
 {
     (void)arg;
-    int stable = 1, count = 0, div = 0;
+    int stable = 1, count = 0, div = 0, both_ms = 0;
+    bool pwr_held = false;
     while (1) {
         vTaskDelay(pdMS_TO_TICKS(POLL_MS));
         /* Debounce: the level must hold for two polls before it counts. */
@@ -47,9 +51,20 @@ static void task(void *arg)
         }
         if (++div >= 3) {   /* PWR via I2C every ~120 ms */
             div = 0;
-            if (power_key_pressed()) {
+            if (power_key_poll(&pwr_held)) {
                 atomic_store(&s_power, true);
             }
+        }
+        /* The way out of anything: hold both buttons. */
+        if (stable == 0 && pwr_held) {
+            both_ms += POLL_MS;
+            if (both_ms >= RESET_MS) {
+                ESP_LOGW(TAG, "BOOT + PWR held: restarting");
+                vTaskDelay(pdMS_TO_TICKS(100));
+                esp_restart();
+            }
+        } else {
+            both_ms = 0;
         }
     }
 }

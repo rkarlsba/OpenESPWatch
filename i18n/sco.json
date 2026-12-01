@@ -292,7 +292,13 @@
   "units_uk": "British (°C, mph, mm)",
   "units_us": "US (°F, mph, in)",
   "notify_replies": "Quick answers on the watch (pairt wi |)",
-  "reader_feeds": "Feeds fur the Reader on the watch (RSS/Atom or site address, ane per line)"
+  "reader_feeds": "Feeds fur the Reader on the watch (RSS/Atom or site address, ane per line)",
+  "watch_log": "Loggin",
+  "log_off": "Aff",
+  "log_serial": "Serial",
+  "log_syslog": "Syslog",
+  "log_both": "Serial + syslog",
+  "log_server": "Syslog server (host:port)"
  },
  "android_plurals": {
   "status_found_networks": {

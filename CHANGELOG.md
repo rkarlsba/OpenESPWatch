@@ -10,6 +10,13 @@ number is bumped automatically by every firmware build (see `README.md`).
 
 ### Added
 
+- Hold BOOT and PWR for 3 s to restart the watch.
+- New messages no longer light the screen or show a popup; an envelope
+  badge with the count sits at the top of the watch face until the
+  messages are opened.
+- Logging mode and syslog server can be set from the Android app (and are
+  reported in the settings characteristic).
+
 - Syslog without Wi-Fi: the watch sends its log lines over the BLE link
   and the Android app relays them to the server (UDP, RFC 3164).
 - Navigation: swipe right on the face for the messages (in from the left),
@@ -18,6 +25,13 @@ number is bumped automatically by every firmware build (see `README.md`).
 - Messenger is forwarded by default along with Signal.
 
 ### Fixed
+
+- On battery the screen turned on again right after going dark, over and
+  over: light sleep isolated every GPIO, floating the display and touch
+  reset lines. The board's pins now keep their configuration in sleep.
+- The Bluetooth pairing prompt could not be left: it now rejects after
+  30 s, BOOT dismisses it, and it keeps the screen on meanwhile instead of
+  waking it again and again.
 
 - The Android app reconnects to the watch after Bluetooth has been
   turned off and on (a background connect started meanwhile never

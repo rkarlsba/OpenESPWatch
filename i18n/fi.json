@@ -292,7 +292,13 @@
   "units_uk": "Brittiläinen (°C, mph, mm)",
   "units_us": "Amerikkalainen (°F, mph, in)",
   "notify_replies": "Pikavastaukset kellossa (erota |-merkillä)",
-  "reader_feeds": "Syötteet kellon lukijalle (RSS/Atom tai sivuston osoite, yksi per rivi)"
+  "reader_feeds": "Syötteet kellon lukijalle (RSS/Atom tai sivuston osoite, yksi per rivi)",
+  "watch_log": "Lokitus",
+  "log_off": "Pois",
+  "log_serial": "Sarja",
+  "log_syslog": "Syslog",
+  "log_both": "Sarja + syslog",
+  "log_server": "Syslog-palvelin (isäntä:portti)"
  },
  "android_plurals": {
   "status_found_networks": {

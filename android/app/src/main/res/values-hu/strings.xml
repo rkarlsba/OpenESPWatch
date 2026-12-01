@@ -55,6 +55,11 @@
     <string name="last_synced">Utolsó szinkron: %1$s</string>
     <string name="link_hint">Az óra a telefonon keresztül kereshet helyeket, azonnal megkapja az üzeneteket, és tudja, hol a telefon. Kicsit több akkumulátort használ. Értesítés-hozzáférés kell hozzá.</string>
     <string name="link_keep">Kapcsolat fenntartása az órával</string>
+    <string name="log_both">Soros + syslog</string>
+    <string name="log_off">Ki</string>
+    <string name="log_serial">Soros</string>
+    <string name="log_server">Syslog-szerver (gép:port)</string>
+    <string name="log_syslog">Syslog</string>
     <string name="need_bt_permission">Az appnak Bluetooth-hozzáférés kell.</string>
     <string name="net_open">Nyílt hálózat</string>
     <string name="net_secured">Jelszóval védett</string>
@@ -117,6 +122,7 @@
     <string name="watch_address">Óra: %1$s</string>
     <string name="watch_face">Számlap</string>
     <string name="watch_language">Az óra nyelve</string>
+    <string name="watch_log">Naplózás</string>
     <string name="watch_palette">Számlap színe</string>
     <string name="watch_units">Mértékegységek</string>
     <string name="weather_grant_location">Helyhozzáférés engedélyezése</string>
