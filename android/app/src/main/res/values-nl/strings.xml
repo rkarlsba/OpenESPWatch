@@ -120,6 +120,7 @@
     <string name="units_us">Amerikaans (°F, mph, in)</string>
     <string name="versions">App %1$s · horloge %2$s</string>
     <string name="watch_address">Horloge: %1$s</string>
+    <string name="watch_brightness">Helderheid</string>
     <string name="watch_face">Wijzerplaat</string>
     <string name="watch_language">Taal op het horloge</string>
     <string name="watch_log">Logging</string>

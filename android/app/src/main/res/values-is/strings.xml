@@ -120,6 +120,7 @@
     <string name="units_us">Bandarískt (°F, mph, in)</string>
     <string name="versions">App %1$s · úr %2$s</string>
     <string name="watch_address">Úr: %1$s</string>
+    <string name="watch_brightness">Birta</string>
     <string name="watch_face">Úrskífa</string>
     <string name="watch_language">Tungumál á úrinu</string>
     <string name="watch_log">Skráning</string>

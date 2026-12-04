@@ -120,6 +120,7 @@
     <string name="units_us">UDA (°F, mph, in)</string>
     <string name="versions">Ap %1$s · oriawr %2$s</string>
     <string name="watch_address">Oriawr: %1$s</string>
+    <string name="watch_brightness">Disgleirdeb</string>
     <string name="watch_face">Wyneb oriawr</string>
     <string name="watch_language">Iaith yr oriawr</string>
     <string name="watch_log">Cofnodi</string>

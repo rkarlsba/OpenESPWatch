@@ -147,7 +147,8 @@
   "S_LOG_SERIAL": "Serial",
   "S_LOG_SYSLOG": "Syslog",
   "S_LOG_BOTH": "Serial + syslog",
-  "S_LOG_SERVER": "Syslog server (host:port)"
+  "S_LOG_SERVER": "Syslog server (host:port)",
+  "S_BRIGHTNESS": "Brichtness"
  },
  "android": {
   "auto_sync_hint": "The time is synced on its ain whan the watch comes in range.",
@@ -298,7 +299,8 @@
   "log_serial": "Serial",
   "log_syslog": "Syslog",
   "log_both": "Serial + syslog",
-  "log_server": "Syslog server (host:port)"
+  "log_server": "Syslog server (host:port)",
+  "watch_brightness": "Brichtness"
  },
  "android_plurals": {
   "status_found_networks": {

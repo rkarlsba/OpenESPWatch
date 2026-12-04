@@ -147,7 +147,8 @@
   "S_LOG_SERIAL": "Сериски",
   "S_LOG_SYSLOG": "Syslog",
   "S_LOG_BOTH": "Сериски + syslog",
-  "S_LOG_SERVER": "Syslog сервер (host:port)"
+  "S_LOG_SERVER": "Syslog сервер (host:port)",
+  "S_BRIGHTNESS": "Осветленост"
  },
  "android": {
   "auto_sync_hint": "Времето се усогласува автоматски кога часовникот е во опсег.",
@@ -298,7 +299,8 @@
   "log_serial": "Сериски",
   "log_syslog": "Syslog",
   "log_both": "Сериски + syslog",
-  "log_server": "Syslog сервер (host:port)"
+  "log_server": "Syslog сервер (host:port)",
+  "watch_brightness": "Осветленост"
  },
  "android_plurals": {
   "status_found_networks": {

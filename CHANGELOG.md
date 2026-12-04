@@ -10,6 +10,12 @@ number is bumped automatically by every firmware build (see `README.md`).
 
 ### Added
 
+- Brightness setting (10–100 %; watch, app, BLE key `brightness`).
+- Apps and menus keep the screen on for at least 10 s and ignore turning
+  the wrist away; a game in play keeps it on (`watch_app_t.keep_awake`).
+- Fewer wakeups while dark: the wrist sensor reads four times a second
+  when the watch lies still, the buttons are polled less often.
+
 - Hold BOOT and PWR for 3 s to restart the watch.
 - New messages no longer light the screen or show a popup; an envelope
   badge with the count sits at the top of the watch face until the
@@ -25,6 +31,11 @@ number is bumped automatically by every firmware build (see `README.md`).
 - Messenger is forwarded by default along with Signal.
 
 ### Fixed
+
+- After sleeping, the screen came back as a mix of the old and the new
+  picture: LVGL drew while the panel slept and those pixels were lost.
+  Nothing is drawn while dark now, and the whole screen is redrawn
+  before the panel is switched on again.
 
 - On battery the screen turned on again right after going dark, over and
   over: light sleep isolated every GPIO, floating the display and touch

@@ -120,6 +120,7 @@
     <string name="units_us">USA (°F, mph, in)</string>
     <string name="versions">Aplikace %1$s · hodinky %2$s</string>
     <string name="watch_address">Hodinky: %1$s</string>
+    <string name="watch_brightness">Jas</string>
     <string name="watch_face">Ciferník</string>
     <string name="watch_language">Jazyk hodinek</string>
     <string name="watch_log">Protokolování</string>

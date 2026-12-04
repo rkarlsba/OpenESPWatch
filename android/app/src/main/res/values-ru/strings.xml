@@ -120,6 +120,7 @@
     <string name="units_us">США (°F, mph, in)</string>
     <string name="versions">Приложение %1$s · часы %2$s</string>
     <string name="watch_address">Часы: %1$s</string>
+    <string name="watch_brightness">Яркость</string>
     <string name="watch_face">Циферблат</string>
     <string name="watch_language">Язык часов</string>
     <string name="watch_log">Журнал</string>

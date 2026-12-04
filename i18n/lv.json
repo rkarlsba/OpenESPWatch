@@ -147,7 +147,8 @@
   "S_LOG_SERIAL": "Seriālais",
   "S_LOG_SYSLOG": "Syslog",
   "S_LOG_BOTH": "Seriālais + syslog",
-  "S_LOG_SERVER": "Syslog serveris (resursdators:ports)"
+  "S_LOG_SERVER": "Syslog serveris (resursdators:ports)",
+  "S_BRIGHTNESS": "Spilgtums"
  },
  "android": {
   "auto_sync_hint": "Laiks tiek sinhronizēts automātiski, kad pulkstenis ir sasniedzamības zonā.",
@@ -298,7 +299,8 @@
   "log_serial": "Seriālais",
   "log_syslog": "Syslog",
   "log_both": "Seriālais + syslog",
-  "log_server": "Syslog serveris (resursdators:ports)"
+  "log_server": "Syslog serveris (resursdators:ports)",
+  "watch_brightness": "Spilgtums"
  },
  "android_plurals": {
   "status_found_networks": {

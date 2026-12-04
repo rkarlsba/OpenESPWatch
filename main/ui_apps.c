@@ -175,6 +175,11 @@ void ui_apps_back(void)
     }
 }
 
+bool ui_apps_keep_awake(void)
+{
+    return s_running && s_running->keep_awake && s_running->keep_awake();
+}
+
 int ui_apps_side(void)
 {
     return s_side;

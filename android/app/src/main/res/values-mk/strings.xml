@@ -120,6 +120,7 @@
     <string name="units_us">САД (°F, mph, in)</string>
     <string name="versions">Апликација %1$s · часовник %2$s</string>
     <string name="watch_address">Часовник: %1$s</string>
+    <string name="watch_brightness">Осветленост</string>
     <string name="watch_face">Бројчаник</string>
     <string name="watch_language">Јазик на часовникот</string>
     <string name="watch_log">Запишување</string>

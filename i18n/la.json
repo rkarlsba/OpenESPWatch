@@ -147,7 +147,8 @@
   "S_LOG_SERIAL": "Serialis",
   "S_LOG_SYSLOG": "Syslog",
   "S_LOG_BOTH": "Serialis + syslog",
-  "S_LOG_SERVER": "Minister syslog (hospes:porta)"
+  "S_LOG_SERVER": "Minister syslog (hospes:porta)",
+  "S_BRIGHTNESS": "Claritas"
  },
  "android": {
   "auto_sync_hint": "Hora sponte congruit cum horologium prope adest.",
@@ -298,7 +299,8 @@
   "log_serial": "Serialis",
   "log_syslog": "Syslog",
   "log_both": "Serialis + syslog",
-  "log_server": "Minister syslog (hospes:porta)"
+  "log_server": "Minister syslog (hospes:porta)",
+  "watch_brightness": "Claritas"
  },
  "android_plurals": {
   "status_found_networks": {

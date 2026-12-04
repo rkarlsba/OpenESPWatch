@@ -120,6 +120,7 @@
     <string name="units_us">SUA (°F, mph, in)</string>
     <string name="versions">Aplikacija %1$s · ora %2$s</string>
     <string name="watch_address">Ora: %1$s</string>
+    <string name="watch_brightness">Strafinimos</string>
     <string name="watch_face">Muj la orako</string>
     <string name="watch_language">Čhib la orako</string>
     <string name="watch_log">Logujipe</string>

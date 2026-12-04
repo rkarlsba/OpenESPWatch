@@ -147,7 +147,8 @@
   "S_LOG_SERIAL": "Serieel",
   "S_LOG_SYSLOG": "Syslog",
   "S_LOG_BOTH": "Serieel + syslog",
-  "S_LOG_SERVER": "Syslog-server (host:poort)"
+  "S_LOG_SERVER": "Syslog-server (host:poort)",
+  "S_BRIGHTNESS": "Helderheid"
  },
  "android": {
   "auto_sync_hint": "De tijd wordt automatisch gesynchroniseerd zodra het horloge binnen bereik is.",
@@ -298,7 +299,8 @@
   "log_serial": "Serieel",
   "log_syslog": "Syslog",
   "log_both": "Serieel + syslog",
-  "log_server": "Syslog-server (host:poort)"
+  "log_server": "Syslog-server (host:poort)",
+  "watch_brightness": "Helderheid"
  },
  "android_plurals": {
   "status_found_networks": {

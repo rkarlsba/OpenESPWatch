@@ -147,7 +147,8 @@
   "S_LOG_SERIAL": "Seria",
   "S_LOG_SYSLOG": "Syslog",
   "S_LOG_BOTH": "Seria + syslog",
-  "S_LOG_SERVER": "Syslog-servilo (gastiganto:pordo)"
+  "S_LOG_SERVER": "Syslog-servilo (gastiganto:pordo)",
+  "S_BRIGHTNESS": "Heleco"
  },
  "android": {
   "auto_sync_hint": "La horo sinkroniĝas aŭtomate kiam la horloĝo estas atingebla.",
@@ -298,7 +299,8 @@
   "log_serial": "Seria",
   "log_syslog": "Syslog",
   "log_both": "Seria + syslog",
-  "log_server": "Syslog-servilo (gastiganto:pordo)"
+  "log_server": "Syslog-servilo (gastiganto:pordo)",
+  "watch_brightness": "Heleco"
  },
  "android_plurals": {
   "status_found_networks": {

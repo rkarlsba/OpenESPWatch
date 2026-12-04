@@ -31,6 +31,9 @@ static lv_obj_t *s_lbl_face, *s_lbl_palette, *s_lbl_lang, *s_lbl_scr, *s_lbl_uni
 static lv_obj_t *s_lbl_log, *s_kb_box, *s_kb_ta;
 static const i18n_str_t s_log_modes[LOG_TO_COUNT] = { S_LOG_OFF, S_LOG_SERIAL, S_LOG_SYSLOG, S_LOG_BOTH };
 static const int s_timeouts[] = SCREEN_TIMEOUTS;
+static const int s_levels[] = SCREEN_BRIGHTNESS_LEVELS;
+#define NLEVELS (int)(sizeof(s_levels) / sizeof(s_levels[0]))
+static lv_obj_t *s_lbl_bright;
 #define NTIMEOUTS (int)(sizeof(s_timeouts) / sizeof(s_timeouts[0]))
 static lv_timer_t *s_timer = NULL;
 
@@ -75,6 +78,7 @@ static void refresh(void)
     set_text(s_lbl_scr, tr(S_SCREEN_OFF_FMT), tr(s_scr_modes[screen_power_mode()]));
     set_text(s_lbl_units, tr(S_UNITS_FMT), units_summary());
     set_text(s_lbl_scr_to, "%s: %d s", tr(S_SCREEN_TIMEOUT), screen_power_timeout());
+    set_text(s_lbl_bright, "%s: %d %%", tr(S_BRIGHTNESS), screen_power_brightness());
     if (logsink_mode() & LOG_TO_SYSLOG) {
         set_text(s_lbl_log, "%s: %s → %s", tr(S_LOG), tr(s_log_modes[logsink_mode()]),
                  logsink_server()[0] ? logsink_server() : "?");
@@ -207,6 +211,32 @@ static void log_hold_cb(lv_event_t *e)
     lv_obj_add_event_cb(kb, kb_cb, LV_EVENT_CANCEL, NULL);
 }
 
+/* Brightness: applied at once, so the choice can be judged. */
+static const char *bright_label(int i)
+{
+    static char buf[8];
+    snprintf(buf, sizeof(buf), "%d %%", s_levels[i]);
+    return buf;
+}
+
+static void bright_pick(int i)
+{
+    uint8_t b = (uint8_t)s_levels[i];
+    screen_power_set_brightness(b);
+    settings_set_blob("bright", &b, 1);
+    refresh();
+}
+
+static void bright_click_cb(lv_event_t *e)
+{
+    (void)e;
+    int cur = NLEVELS - 1;
+    for (int i = 0; i < NLEVELS; i++) {
+        if (s_levels[i] == screen_power_brightness()) cur = i;
+    }
+    ui_chooser_show(tr(S_BRIGHTNESS), NLEVELS, bright_label, NULL, cur, bright_pick);
+}
+
 /* Screen timeout */
 static const char *to_label(int i)
 {
@@ -306,6 +336,7 @@ static void settings_open(lv_obj_t *root)
     s_lbl_palette = make_button(s_root, palette_click_cb);
     s_lbl_lang = make_button(s_root, lang_click_cb);
     s_lbl_scr = make_button(s_root, scr_click_cb);
+    s_lbl_bright = make_button(s_root, bright_click_cb);
     s_lbl_scr_to = make_button(s_root, to_click_cb);
     s_lbl_log = make_button(s_root, log_click_cb);
     lv_obj_add_event_cb(lv_obj_get_parent(s_lbl_log), log_hold_cb, LV_EVENT_LONG_PRESSED, NULL);

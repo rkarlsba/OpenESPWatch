@@ -147,7 +147,8 @@
   "S_LOG_SERIAL": "Cyfresol",
   "S_LOG_SYSLOG": "Syslog",
   "S_LOG_BOTH": "Cyfresol + syslog",
-  "S_LOG_SERVER": "Gweinydd syslog (gwesteiwr:porth)"
+  "S_LOG_SERVER": "Gweinydd syslog (gwesteiwr:porth)",
+  "S_BRIGHTNESS": "Disgleirdeb"
  },
  "android": {
   "auto_sync_hint": "Mae'r amser yn cael ei gysoni'n awtomatig pan fydd yr oriawr o fewn cyrraedd.",
@@ -298,7 +299,8 @@
   "log_serial": "Cyfresol",
   "log_syslog": "Syslog",
   "log_both": "Cyfresol + syslog",
-  "log_server": "Gweinydd syslog (gwesteiwr:porth)"
+  "log_server": "Gweinydd syslog (gwesteiwr:porth)",
+  "watch_brightness": "Disgleirdeb"
  },
  "android_plurals": {
   "status_found_networks": {

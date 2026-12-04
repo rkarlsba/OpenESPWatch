@@ -147,7 +147,8 @@
   "S_LOG_SERIAL": "Sarja",
   "S_LOG_SYSLOG": "Syslog",
   "S_LOG_BOTH": "Sarja + syslog",
-  "S_LOG_SERVER": "Syslog-palvelin (isäntä:portti)"
+  "S_LOG_SERVER": "Syslog-palvelin (isäntä:portti)",
+  "S_BRIGHTNESS": "Kirkkaus"
  },
  "android": {
   "auto_sync_hint": "Aika synkronoidaan automaattisesti, kun kello tulee kantaman sisälle.",
@@ -298,7 +299,8 @@
   "log_serial": "Sarja",
   "log_syslog": "Syslog",
   "log_both": "Sarja + syslog",
-  "log_server": "Syslog-palvelin (isäntä:portti)"
+  "log_server": "Syslog-palvelin (isäntä:portti)",
+  "watch_brightness": "Kirkkaus"
  },
  "android_plurals": {
   "status_found_networks": {

@@ -147,7 +147,8 @@
   "S_LOG_SERIAL": "Seriale",
   "S_LOG_SYSLOG": "Syslog",
   "S_LOG_BOTH": "Seriale + syslog",
-  "S_LOG_SERVER": "Server syslog (host:porta)"
+  "S_LOG_SERVER": "Server syslog (host:porta)",
+  "S_BRIGHTNESS": "Luminosità"
  },
  "android": {
   "auto_sync_hint": "L'ora viene sincronizzata automaticamente quando l'orologio è nel raggio d'azione.",
@@ -298,7 +299,8 @@
   "log_serial": "Seriale",
   "log_syslog": "Syslog",
   "log_both": "Seriale + syslog",
-  "log_server": "Server syslog (host:porta)"
+  "log_server": "Server syslog (host:porta)",
+  "watch_brightness": "Luminosità"
  },
  "android_plurals": {
   "status_found_networks": {

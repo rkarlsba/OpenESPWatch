@@ -147,7 +147,8 @@
   "S_LOG_SERIAL": "Sreathach",
   "S_LOG_SYSLOG": "Syslog",
   "S_LOG_BOTH": "Sreathach + syslog",
-  "S_LOG_SERVER": "Frithealaiche syslog (òstair:port)"
+  "S_LOG_SERVER": "Frithealaiche syslog (òstair:port)",
+  "S_BRIGHTNESS": "Soilleireachd"
  },
  "android": {
   "auto_sync_hint": "Thèid an t-àm a cho-thìmeachadh gu fèin-obrachail nuair a bhios an t-uaireadair faisg.",
@@ -298,7 +299,8 @@
   "log_serial": "Sreathach",
   "log_syslog": "Syslog",
   "log_both": "Sreathach + syslog",
-  "log_server": "Frithealaiche syslog (òstair:port)"
+  "log_server": "Frithealaiche syslog (òstair:port)",
+  "watch_brightness": "Soilleireachd"
  },
  "android_plurals": {
   "status_found_networks": {

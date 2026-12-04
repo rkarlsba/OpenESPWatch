@@ -147,7 +147,8 @@
   "S_LOG_SERIAL": "Serial",
   "S_LOG_SYSLOG": "Syslog",
   "S_LOG_BOTH": "Serial + syslog",
-  "S_LOG_SERVER": "Serveri syslog (host:port)"
+  "S_LOG_SERVER": "Serveri syslog (host:port)",
+  "S_BRIGHTNESS": "Ndriçimi"
  },
  "android": {
   "auto_sync_hint": "Ora sinkronizohet automatikisht kur ora e dorës është në rreze.",
@@ -298,7 +299,8 @@
   "log_serial": "Serial",
   "log_syslog": "Syslog",
   "log_both": "Serial + syslog",
-  "log_server": "Serveri syslog (host:port)"
+  "log_server": "Serveri syslog (host:port)",
+  "watch_brightness": "Ndriçimi"
  },
  "android_plurals": {
   "status_found_networks": {

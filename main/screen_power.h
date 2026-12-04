@@ -47,6 +47,11 @@ void screen_power_hold(bool hold);
 void screen_power_set_timeout(int seconds);
 int screen_power_timeout(void);
 
+/* Display brightness in percent (5-100), saved by the settings app. */
+#define SCREEN_BRIGHTNESS_LEVELS { 10, 25, 50, 75, 100 }
+void screen_power_set_brightness(int percent);
+int screen_power_brightness(void);
+
 #ifdef __cplusplus
 }
 #endif

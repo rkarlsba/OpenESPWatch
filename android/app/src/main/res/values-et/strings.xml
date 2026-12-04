@@ -120,6 +120,7 @@
     <string name="units_us">USA (°F, mph, in)</string>
     <string name="versions">Rakendus %1$s · kell %2$s</string>
     <string name="watch_address">Kell: %1$s</string>
+    <string name="watch_brightness">Heledus</string>
     <string name="watch_face">Sihverplaat</string>
     <string name="watch_language">Kella keel</string>
     <string name="watch_log">Logimine</string>

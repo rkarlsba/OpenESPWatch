@@ -120,6 +120,7 @@
     <string name="units_us">SAM (°F, mph, in)</string>
     <string name="versions">Aip %1$s · clog %2$s</string>
     <string name="watch_address">Clog: %1$s</string>
+    <string name="watch_brightness">Gile</string>
     <string name="watch_face">Aghaidh an chloig</string>
     <string name="watch_language">Teanga an chloig</string>
     <string name="watch_log">Logáil</string>

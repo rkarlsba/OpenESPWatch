@@ -17,6 +17,9 @@ const char *watch_face_id(int idx);
 const char *watch_face_name(int idx);  /* translated */
 int watch_face_find(const char *id);   /* -1 if unknown */
 
+/* Bring the face up to the current time now (before a wake's first frame). */
+void watch_face_refresh(void);
+
 #ifdef __cplusplus
 }
 #endif

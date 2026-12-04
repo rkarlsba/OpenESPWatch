@@ -120,6 +120,7 @@
     <string name="units_us">ZDA (°F, mph, in)</string>
     <string name="versions">Aplikacija %1$s · ura %2$s</string>
     <string name="watch_address">Ura: %1$s</string>
+    <string name="watch_brightness">Svetlost</string>
     <string name="watch_face">Številčnica</string>
     <string name="watch_language">Jezik ure</string>
     <string name="watch_log">Beleženje</string>

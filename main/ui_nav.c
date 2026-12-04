@@ -140,6 +140,11 @@ void ui_nav_create(void)
     if (settings_get_blob("scr_to", &secs, &len) && secs >= 3) {
         screen_power_set_timeout(secs);
     }
+    uint8_t bright;
+    len = 1;
+    if (settings_get_blob("bright", &bright, &len)) {
+        screen_power_set_brightness(bright);
+    }
     lv_timer_create(buttons_timer_cb, 50, NULL);
     ESP_LOGI(TAG, "navigation ready");
 }

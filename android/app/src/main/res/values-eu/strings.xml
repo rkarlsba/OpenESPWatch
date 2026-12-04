@@ -120,6 +120,7 @@
     <string name="units_us">AEB (°F, mph, in)</string>
     <string name="versions">Aplikazioa %1$s · erlojua %2$s</string>
     <string name="watch_address">Erlojua: %1$s</string>
+    <string name="watch_brightness">Distira</string>
     <string name="watch_face">Esfera</string>
     <string name="watch_language">Erlojuaren hizkuntza</string>
     <string name="watch_log">Erregistroa</string>

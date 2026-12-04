@@ -147,7 +147,8 @@
   "S_LOG_SERIAL": "Sraitheach",
   "S_LOG_SYSLOG": "Syslog",
   "S_LOG_BOTH": "Sraitheach + syslog",
-  "S_LOG_SERVER": "Freastalaí syslog (óstach:port)"
+  "S_LOG_SERVER": "Freastalaí syslog (óstach:port)",
+  "S_BRIGHTNESS": "Gile"
  },
  "android": {
   "auto_sync_hint": "Sioncronaítear an t-am go huathoibríoch nuair a bhíonn an clog i raon.",
@@ -298,7 +299,8 @@
   "log_serial": "Sraitheach",
   "log_syslog": "Syslog",
   "log_both": "Sraitheach + syslog",
-  "log_server": "Freastalaí syslog (óstach:port)"
+  "log_server": "Freastalaí syslog (óstach:port)",
+  "watch_brightness": "Gile"
  },
  "android_plurals": {
   "status_found_networks": {

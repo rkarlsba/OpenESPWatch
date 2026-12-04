@@ -147,7 +147,8 @@
   "S_LOG_SERIAL": "Seriell",
   "S_LOG_SYSLOG": "Syslog",
   "S_LOG_BOTH": "Seriell + syslog",
-  "S_LOG_SERVER": "Syslog-server (vert:port)"
+  "S_LOG_SERVER": "Syslog-server (vert:port)",
+  "S_BRIGHTNESS": "Lysstyrke"
  },
  "android": {
   "auto_sync_hint": "Tiden synkes automatisk når klokka kommer innen rekkevidde.",
@@ -298,7 +299,8 @@
   "log_serial": "Seriell",
   "log_syslog": "Syslog",
   "log_both": "Seriell + syslog",
-  "log_server": "Syslog-server (vert:port)"
+  "log_server": "Syslog-server (vert:port)",
+  "watch_brightness": "Lysstyrke"
  },
  "android_plurals": {
   "status_found_networks": {

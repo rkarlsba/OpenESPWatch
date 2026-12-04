@@ -19,11 +19,13 @@
 #include "esp_system.h"
 
 #include "power.h"
+#include "screen_power.h"
 
 static const char *TAG = "buttons";
 
 #define BOOT_GPIO GPIO_NUM_9
 #define POLL_MS   40
+#define DARK_POLL_MS 80   /* screen off: fewer wakeups */
 #define RESET_MS  3000   /* BOOT and PWR held together: restart */
 
 static atomic_bool s_boot = false;
@@ -35,11 +37,13 @@ static void task(void *arg)
     int stable = 1, count = 0, div = 0, both_ms = 0;
     bool pwr_held = false;
     while (1) {
-        vTaskDelay(pdMS_TO_TICKS(POLL_MS));
+        bool dark = !screen_power_is_on();
+        vTaskDelay(pdMS_TO_TICKS(dark ? DARK_POLL_MS : POLL_MS));
         /* Debounce: the level must hold for two polls before it counts. */
         int level = gpio_get_level(BOOT_GPIO);
         if (level != stable) {
-            if (++count >= 2) {
+            /* Two polls to debounce; one while dark, where any press only wakes. */
+            if (++count >= (dark ? 1 : 2)) {
                 stable = level;
                 count = 0;
                 if (level == 0) {
@@ -49,7 +53,7 @@ static void task(void *arg)
         } else {
             count = 0;
         }
-        if (++div >= 3) {   /* PWR via I2C every ~120 ms */
+        if (++div >= 3) {   /* PWR via I2C every ~120 ms (240 ms dark) */
             div = 0;
             if (power_key_poll(&pwr_held)) {
                 atomic_store(&s_power, true);
@@ -57,7 +61,7 @@ static void task(void *arg)
         }
         /* The way out of anything: hold both buttons. */
         if (stable == 0 && pwr_held) {
-            both_ms += POLL_MS;
+            both_ms += dark ? DARK_POLL_MS : POLL_MS;
             if (both_ms >= RESET_MS) {
                 ESP_LOGW(TAG, "BOOT + PWR held: restarting");
                 vTaskDelay(pdMS_TO_TICKS(100));

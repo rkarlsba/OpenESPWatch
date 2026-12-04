@@ -120,6 +120,7 @@
     <string name="units_us">US (°F, mph, in)</string>
     <string name="versions">App %1$s · watch %2$s</string>
     <string name="watch_address">Watch: %1$s</string>
+    <string name="watch_brightness">Brichtness</string>
     <string name="watch_face">Watch face</string>
     <string name="watch_language">Leid on the watch</string>
     <string name="watch_log">Loggin</string>

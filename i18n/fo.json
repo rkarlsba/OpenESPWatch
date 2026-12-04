@@ -147,7 +147,8 @@
   "S_LOG_SERIAL": "Rað",
   "S_LOG_SYSLOG": "Syslog",
   "S_LOG_BOTH": "Rað + syslog",
-  "S_LOG_SERVER": "Syslog-ambætari (vertur:portur)"
+  "S_LOG_SERVER": "Syslog-ambætari (vertur:portur)",
+  "S_BRIGHTNESS": "Ljósstyrki"
  },
  "android": {
   "auto_sync_hint": "Tíðin verður samstillað sjálvvirkandi, tá ið klokkan er innan rækkivídd.",
@@ -298,7 +299,8 @@
   "log_serial": "Rað",
   "log_syslog": "Syslog",
   "log_both": "Rað + syslog",
-  "log_server": "Syslog-ambætari (vertur:portur)"
+  "log_server": "Syslog-ambætari (vertur:portur)",
+  "watch_brightness": "Ljósstyrki"
  },
  "android_plurals": {
   "status_found_networks": {

@@ -147,7 +147,8 @@
   "S_LOG_SERIAL": "Steudad",
   "S_LOG_SYSLOG": "Syslog",
   "S_LOG_BOTH": "Steudad + syslog",
-  "S_LOG_SERVER": "Servijer syslog (ostiz:porzh)"
+  "S_LOG_SERVER": "Servijer syslog (ostiz:porzh)",
+  "S_BRIGHTNESS": "Lintr"
  },
  "android": {
   "auto_sync_hint": "Kempredet e vez an eur ent emgefreek pa vez an horolaj e-tal.",
@@ -298,7 +299,8 @@
   "log_serial": "Steudad",
   "log_syslog": "Syslog",
   "log_both": "Steudad + syslog",
-  "log_server": "Servijer syslog (ostiz:porzh)"
+  "log_server": "Servijer syslog (ostiz:porzh)",
+  "watch_brightness": "Lintr"
  },
  "android_plurals": {
   "status_found_networks": {

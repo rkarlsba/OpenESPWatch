@@ -189,6 +189,8 @@ object WatchProtocol {
         /** Log output 0 off, 1 serial, 2 syslog, 3 both; null if the firmware can't. */
         val log: String? = null,
         val syslog: String = "",
+        /** Display brightness in percent; null if the firmware can't. */
+        val brightness: String? = null,
     )
 
     /** Parses the settings characteristic: "key=value" lines, unknown keys ignored. */
@@ -212,6 +214,7 @@ object WatchProtocol {
             palettes = list("palettes"),
             log = kv["log"],
             syslog = kv["syslog"].orEmpty(),
+            brightness = kv["brightness"],
             hasWxPlace = kv.containsKey("wx_place"),
             wxPlace = kv["wx_place"]?.split('|', limit = 3)?.takeIf { it.size == 3 }?.let { (lat, lon, name) ->
                 val la = lat.toDoubleOrNull()

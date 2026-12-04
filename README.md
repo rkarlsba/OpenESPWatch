@@ -72,8 +72,10 @@ which on this board drive the display, the amplifier and I²C; touch
 (GPIO 15), BOOT (9), the PMU, RTC and IMU can't wake it. So the watch
 uses automatic light sleep instead: the CPU runs at 40–160 MHz and sleeps
 between events, the BLE link stays up (controller sleep), and while the
-screen is dark the panel is in sleep mode, nothing is redrawn and touch is
-polled less often. The pins the board uses keep their configuration in
+screen is dark the panel is in sleep mode, nothing is drawn (the whole
+screen is redrawn before it is lit again), touch and the buttons are
+polled less often, and the wrist sensor slows to four reads a second
+while the watch lies still. The pins the board uses keep their configuration in
 light sleep (isolating them floats the display and touch reset lines).
 Light sleep is skipped while USB is connected, so the
 console and flashing work as before.
@@ -106,7 +108,7 @@ to fit in the ~330 KB heap; see `sdkconfig.defaults`.
 
 - *Wi-Fi*: tap to choose the mode (off / always on / sync every few hours);
   press and hold to choose a network and type the password on the watch.
-- *Watch face*, *Dial colour*, *Language*, *Screen off* (always / on battery only / never), *Screen timeout* (5–30 s), *Logging* (off / serial / syslog / both; hold to set the syslog server `host[:port]`, UDP 514 by default, also in the Android app; without Wi-Fi the phone app sends it on)
+- *Watch face*, *Dial colour*, *Language*, *Screen off* (always / on battery only / never), *Brightness* (10–100 %), *Screen timeout* (5–30 s on the watch face; apps and menus wait at least 10 s and ignore turning the wrist away; a game in play keeps the screen on), *Logging* (off / serial / syslog / both; hold to set the syslog server `host[:port]`, UDP 514 by default, also in the Android app; without Wi-Fi the phone app sends it on)
   and *Units* (automatic / metric / UK / US) open a chooser.
 
 **Wi-Fi modes**

@@ -120,6 +120,7 @@
     <string name="units_us">FS (°F, mph, in)</string>
     <string name="versions">App %1$s · horloazje %2$s</string>
     <string name="watch_address">Horloazje: %1$s</string>
+    <string name="watch_brightness">Helderheid</string>
     <string name="watch_face">Wizerplaat</string>
     <string name="watch_language">Taal op it horloazje</string>
     <string name="watch_log">Loggen</string>

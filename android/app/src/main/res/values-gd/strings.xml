@@ -120,6 +120,7 @@
     <string name="units_us">SA (°F, mph, in)</string>
     <string name="versions">Aplacaid %1$s · uaireadair %2$s</string>
     <string name="watch_address">Uaireadair: %1$s</string>
+    <string name="watch_brightness">Soilleireachd</string>
     <string name="watch_face">Aghaidh an uaireadair</string>
     <string name="watch_language">Cànan an uaireadair</string>
     <string name="watch_log">Logadh</string>

@@ -147,7 +147,8 @@
   "S_LOG_SERIAL": "Послідовний",
   "S_LOG_SYSLOG": "Syslog",
   "S_LOG_BOTH": "Послідовний + syslog",
-  "S_LOG_SERVER": "Сервер syslog (хост:порт)"
+  "S_LOG_SERVER": "Сервер syslog (хост:порт)",
+  "S_BRIGHTNESS": "Яскравість"
  },
  "android": {
   "auto_sync_hint": "Час синхронізується автоматично, коли годинник у зоні дії.",
@@ -298,7 +299,8 @@
   "log_serial": "Послідовний",
   "log_syslog": "Syslog",
   "log_both": "Послідовний + syslog",
-  "log_server": "Сервер syslog (хост:порт)"
+  "log_server": "Сервер syslog (хост:порт)",
+  "watch_brightness": "Яскравість"
  },
  "android_plurals": {
   "status_found_networks": {

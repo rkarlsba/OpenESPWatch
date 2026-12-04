@@ -147,7 +147,8 @@
   "S_LOG_SERIAL": "Nuoseklusis",
   "S_LOG_SYSLOG": "Syslog",
   "S_LOG_BOTH": "Nuoseklusis + syslog",
-  "S_LOG_SERVER": "Syslog serveris (host:prievadas)"
+  "S_LOG_SERVER": "Syslog serveris (host:prievadas)",
+  "S_BRIGHTNESS": "Ryškumas"
  },
  "android": {
   "auto_sync_hint": "Laikas sinchronizuojamas automatiškai, kai laikrodis yra ryšio zonoje.",
@@ -298,7 +299,8 @@
   "log_serial": "Nuoseklusis",
   "log_syslog": "Syslog",
   "log_both": "Nuoseklusis + syslog",
-  "log_server": "Syslog serveris (host:prievadas)"
+  "log_server": "Syslog serveris (host:prievadas)",
+  "watch_brightness": "Ryškumas"
  },
  "android_plurals": {
   "status_found_networks": {

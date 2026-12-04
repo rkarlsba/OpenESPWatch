@@ -147,7 +147,8 @@
   "S_LOG_SERIAL": "Сериен",
   "S_LOG_SYSLOG": "Syslog",
   "S_LOG_BOTH": "Сериен + syslog",
-  "S_LOG_SERVER": "Сървър syslog (хост:порт)"
+  "S_LOG_SERVER": "Сървър syslog (хост:порт)",
+  "S_BRIGHTNESS": "Яркост"
  },
  "android": {
   "auto_sync_hint": "Часът се синхронизира автоматично, когато часовникът е в обхват.",
@@ -298,7 +299,8 @@
   "log_serial": "Сериен",
   "log_syslog": "Syslog",
   "log_both": "Сериен + syslog",
-  "log_server": "Сървър syslog (хост:порт)"
+  "log_server": "Сървър syslog (хост:порт)",
+  "watch_brightness": "Яркост"
  },
  "android_plurals": {
   "status_found_networks": {

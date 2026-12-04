@@ -120,6 +120,7 @@
     <string name="units_us">JAV (°F, mph, in)</string>
     <string name="versions">Programa %1$s · laikrodis %2$s</string>
     <string name="watch_address">Laikrodis: %1$s</string>
+    <string name="watch_brightness">Ryškumas</string>
     <string name="watch_face">Ciferblatas</string>
     <string name="watch_language">Laikrodžio kalba</string>
     <string name="watch_log">Registravimas</string>

@@ -120,6 +120,7 @@
     <string name="units_us">Amerikansk (°F, mph, in)</string>
     <string name="versions">App %1$s · ur %2$s</string>
     <string name="watch_address">Ur: %1$s</string>
+    <string name="watch_brightness">Lysstyrke</string>
     <string name="watch_face">Urskive</string>
     <string name="watch_language">Sprog på uret</string>
     <string name="watch_log">Logning</string>

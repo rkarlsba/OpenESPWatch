@@ -120,6 +120,7 @@
     <string name="units_us">USA (°F, mph, in)</string>
     <string name="versions">App %1$s · óra %2$s</string>
     <string name="watch_address">Óra: %1$s</string>
+    <string name="watch_brightness">Fényerő</string>
     <string name="watch_face">Számlap</string>
     <string name="watch_language">Az óra nyelve</string>
     <string name="watch_log">Naplózás</string>

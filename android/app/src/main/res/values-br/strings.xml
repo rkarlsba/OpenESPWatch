@@ -120,6 +120,7 @@
     <string name="units_us">SUA (°F, mph, in)</string>
     <string name="versions">Arload %1$s · horolaj %2$s</string>
     <string name="watch_address">Horolaj: %1$s</string>
+    <string name="watch_brightness">Lintr</string>
     <string name="watch_face">Enepad an horolaj</string>
     <string name="watch_language">Yezh an horolaj</string>
     <string name="watch_log">Enrollañ</string>

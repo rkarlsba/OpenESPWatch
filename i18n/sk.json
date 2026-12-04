@@ -147,7 +147,8 @@
   "S_LOG_SERIAL": "Sériový port",
   "S_LOG_SYSLOG": "Syslog",
   "S_LOG_BOTH": "Sériový + syslog",
-  "S_LOG_SERVER": "Server syslog (hostiteľ:port)"
+  "S_LOG_SERVER": "Server syslog (hostiteľ:port)",
+  "S_BRIGHTNESS": "Jas"
  },
  "android": {
   "auto_sync_hint": "Čas sa synchronizuje automaticky, keď sú hodinky v dosahu.",
@@ -298,7 +299,8 @@
   "log_serial": "Sériový port",
   "log_syslog": "Syslog",
   "log_both": "Sériový + syslog",
-  "log_server": "Server syslog (hostiteľ:port)"
+  "log_server": "Server syslog (hostiteľ:port)",
+  "watch_brightness": "Jas"
  },
  "android_plurals": {
   "status_found_networks": {

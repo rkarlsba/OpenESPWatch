@@ -90,6 +90,14 @@ static void show(const char *id)
     ESP_LOGI(TAG, "face: %s", f->id);
 }
 
+static void tick_cb(lv_timer_t *timer);
+
+void watch_face_refresh(void)
+{
+    s_last_second = -1;
+    tick_cb(NULL);
+}
+
 static void tick_cb(lv_timer_t *timer)
 {
     LV_UNUSED(timer);

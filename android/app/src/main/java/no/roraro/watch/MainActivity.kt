@@ -314,6 +314,20 @@ private fun WatchScreen(activity: ComponentActivity) {
                     }
                 }
             }
+            s.brightness?.let { b ->
+                SettingPicker(
+                    label = stringResource(R.string.watch_brightness),
+                    current = b,
+                    options = listOf("10", "25", "50", "75", "100"),
+                    name = { "$it %" },
+                    enabled = !busy,
+                ) { v ->
+                    withWatch(activity.getString(R.string.status_saving)) { g ->
+                        g.writeSetting("brightness", v); loadSettings(g)
+                        activity.getString(R.string.status_saved)
+                    }
+                }
+            }
             s.log?.let { log ->
                 val logNames = listOf(R.string.log_off, R.string.log_serial, R.string.log_syslog, R.string.log_both)
                 SettingPicker(

@@ -120,6 +120,7 @@
     <string name="units_us">SHBA (°F, mph, in)</string>
     <string name="versions">Aplikacioni %1$s · ora %2$s</string>
     <string name="watch_address">Ora: %1$s</string>
+    <string name="watch_brightness">Ndriçimi</string>
     <string name="watch_face">Fusha e orës</string>
     <string name="watch_language">Gjuha e orës</string>
     <string name="watch_log">Regjistrimi</string>

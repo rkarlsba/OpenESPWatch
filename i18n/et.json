@@ -147,7 +147,8 @@
   "S_LOG_SERIAL": "Jadaport",
   "S_LOG_SYSLOG": "Syslog",
   "S_LOG_BOTH": "Jadaport + syslog",
-  "S_LOG_SERVER": "Syslogi server (host:port)"
+  "S_LOG_SERVER": "Syslogi server (host:port)",
+  "S_BRIGHTNESS": "Heledus"
  },
  "android": {
   "auto_sync_hint": "Aeg sünkroonitakse automaatselt, kui kell on levialas.",
@@ -298,7 +299,8 @@
   "log_serial": "Jadaport",
   "log_syslog": "Syslog",
   "log_both": "Jadaport + syslog",
-  "log_server": "Syslogi server (host:port)"
+  "log_server": "Syslogi server (host:port)",
+  "watch_brightness": "Heledus"
  },
  "android_plurals": {
   "status_found_networks": {

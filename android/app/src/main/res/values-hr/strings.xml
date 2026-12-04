@@ -120,6 +120,7 @@
     <string name="units_us">SAD (°F, mph, in)</string>
     <string name="versions">Aplikacija %1$s · sat %2$s</string>
     <string name="watch_address">Sat: %1$s</string>
+    <string name="watch_brightness">Svjetlina</string>
     <string name="watch_face">Brojčanik</string>
     <string name="watch_language">Jezik sata</string>
     <string name="watch_log">Zapisivanje</string>

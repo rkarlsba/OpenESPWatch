@@ -147,7 +147,8 @@
   "S_LOG_SERIAL": "Seriea",
   "S_LOG_SYSLOG": "Syslog",
   "S_LOG_BOTH": "Seriea + syslog",
-  "S_LOG_SERVER": "Syslog zerbitzaria (ostalaria:ataka)"
+  "S_LOG_SERVER": "Syslog zerbitzaria (ostalaria:ataka)",
+  "S_BRIGHTNESS": "Distira"
  },
  "android": {
   "auto_sync_hint": "Ordua automatikoki sinkronizatzen da erlojua irismenean dagoenean.",
@@ -298,7 +299,8 @@
   "log_serial": "Seriea",
   "log_syslog": "Syslog",
   "log_both": "Seriea + syslog",
-  "log_server": "Syslog zerbitzaria (ostalaria:ataka)"
+  "log_server": "Syslog zerbitzaria (ostalaria:ataka)",
+  "watch_brightness": "Distira"
  },
  "android_plurals": {
   "status_found_networks": {

@@ -147,7 +147,8 @@
   "S_LOG_SERIAL": "Serialo",
   "S_LOG_SYSLOG": "Syslog",
   "S_LOG_BOTH": "Serialo + syslog",
-  "S_LOG_SERVER": "Serveri syslog (host:port)"
+  "S_LOG_SERVER": "Serveri syslog (host:port)",
+  "S_BRIGHTNESS": "Strafinimos"
  },
  "android": {
   "auto_sync_hint": "O ćiro lačhardol automatikane kana e ora si pašal.",
@@ -298,7 +299,8 @@
   "log_serial": "Serialo",
   "log_syslog": "Syslog",
   "log_both": "Serialo + syslog",
-  "log_server": "Serveri syslog (host:port)"
+  "log_server": "Serveri syslog (host:port)",
+  "watch_brightness": "Strafinimos"
  },
  "android_plurals": {
   "status_found_networks": {

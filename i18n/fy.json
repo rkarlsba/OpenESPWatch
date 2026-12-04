@@ -147,7 +147,8 @@
   "S_LOG_SERIAL": "Serieel",
   "S_LOG_SYSLOG": "Syslog",
   "S_LOG_BOTH": "Serieel + syslog",
-  "S_LOG_SERVER": "Syslog-tsjinner (host:poarte)"
+  "S_LOG_SERVER": "Syslog-tsjinner (host:poarte)",
+  "S_BRIGHTNESS": "Helderheid"
  },
  "android": {
   "auto_sync_hint": "De tiid wurdt automatysk syngronisearre as it horloazje binnen berik is.",
@@ -298,7 +299,8 @@
   "log_serial": "Serieel",
   "log_syslog": "Syslog",
   "log_both": "Serieel + syslog",
-  "log_server": "Syslog-tsjinner (host:poarte)"
+  "log_server": "Syslog-tsjinner (host:poarte)",
+  "watch_brightness": "Helderheid"
  },
  "android_plurals": {
   "status_found_networks": {

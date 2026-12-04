@@ -147,7 +147,8 @@
   "S_LOG_SERIAL": "Паслядоўны",
   "S_LOG_SYSLOG": "Syslog",
   "S_LOG_BOTH": "Паслядоўны + syslog",
-  "S_LOG_SERVER": "Сервер syslog (хост:порт)"
+  "S_LOG_SERVER": "Сервер syslog (хост:порт)",
+  "S_BRIGHTNESS": "Яркасць"
  },
  "android": {
   "auto_sync_hint": "Час сінхранізуецца аўтаматычна, калі гадзіннік у зоне дзеяння.",
@@ -298,7 +299,8 @@
   "log_serial": "Паслядоўны",
   "log_syslog": "Syslog",
   "log_both": "Паслядоўны + syslog",
-  "log_server": "Сервер syslog (хост:порт)"
+  "log_server": "Сервер syslog (хост:порт)",
+  "watch_brightness": "Яркасць"
  },
  "android_plurals": {
   "status_found_networks": {

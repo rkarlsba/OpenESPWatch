@@ -54,6 +54,7 @@
 #include "wx_fetch.h"
 #include "messages.h"
 #include "logsink.h"
+#include "screen_power.h"
 #include "apps/app_reader.h"
 #include "wifi_mgr.h"
 
@@ -181,7 +182,8 @@ static int settings_access(struct ble_gatt_access_ctxt *ctxt)
                        : snprintf(out + n, sizeof(out) - n, "\nwx_place=");
         }
         if (n < (int)sizeof(out)) {
-            n += snprintf(out + n, sizeof(out) - n, "\nlog=%d\nsyslog=%s", logsink_mode(), logsink_server());
+            n += snprintf(out + n, sizeof(out) - n, "\nlog=%d\nsyslog=%s\nbrightness=%d", logsink_mode(),
+                          logsink_server(), screen_power_brightness());
         }
         if (n >= (int)sizeof(out)) {
             return BLE_ATT_ERR_INSUFFICIENT_RES;
@@ -232,6 +234,14 @@ static int settings_access(struct ble_gatt_access_ctxt *ctxt)
         int m = atoi(val);
         if (val[0] >= '0' && val[0] <= '3' && !val[1]) {
             logsink_set_mode(m);
+            ok = true;
+        }
+    } else if (strcmp(buf, "brightness") == 0) {
+        int b = atoi(val);
+        if (b >= 5 && b <= 100) {
+            uint8_t v = (uint8_t)b;
+            screen_power_set_brightness(b);   /* the LVGL timer applies it next wake if dark */
+            settings_set_blob("bright", &v, 1);
             ok = true;
         }
     } else if (strcmp(buf, "syslog") == 0) {

@@ -287,7 +287,13 @@ static void snake_close(void)
     s_field = s_score = s_msg = NULL;
 }
 
+static bool snake_keep_awake(void)
+{
+    return s_state == ST_RUNNING;
+}
+
 const watch_app_t app_snake = {
+    .keep_awake = snake_keep_awake,
     .name = S_APP_SNAKE,
     .icon = ui_icon_app_snake,
     .open = snake_open,

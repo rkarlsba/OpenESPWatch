@@ -120,6 +120,7 @@
     <string name="units_us">Usonaj (°F, mph, in)</string>
     <string name="versions">Aplikaĵo %1$s · horloĝo %2$s</string>
     <string name="watch_address">Horloĝo: %1$s</string>
+    <string name="watch_brightness">Heleco</string>
     <string name="watch_face">Horloĝfaco</string>
     <string name="watch_language">Lingvo de la horloĝo</string>
     <string name="watch_log">Protokolado</string>

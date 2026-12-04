@@ -120,6 +120,7 @@
     <string name="units_us">Amerykańskie (°F, mph, in)</string>
     <string name="versions">Aplikacja %1$s · zegarek %2$s</string>
     <string name="watch_address">Zegarek: %1$s</string>
+    <string name="watch_brightness">Jasność</string>
     <string name="watch_face">Tarcza</string>
     <string name="watch_language">Język zegarka</string>
     <string name="watch_log">Logowanie</string>

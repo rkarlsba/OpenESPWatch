@@ -150,6 +150,7 @@ typedef enum {
     S_LOG_SYSLOG,
     S_LOG_BOTH,
     S_LOG_SERVER,
+    S_BRIGHTNESS,
     S_COUNT
 } i18n_str_t;
 

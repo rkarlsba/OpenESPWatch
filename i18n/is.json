@@ -147,7 +147,8 @@
   "S_LOG_SERIAL": "Raðtengi",
   "S_LOG_SYSLOG": "Syslog",
   "S_LOG_BOTH": "Raðtengi + syslog",
-  "S_LOG_SERVER": "Syslog-þjónn (vél:gátt)"
+  "S_LOG_SERVER": "Syslog-þjónn (vél:gátt)",
+  "S_BRIGHTNESS": "Birta"
  },
  "android": {
   "auto_sync_hint": "Tíminn er samstilltur sjálfkrafa þegar úrið kemur innan seilingar.",
@@ -298,7 +299,8 @@
   "log_serial": "Raðtengi",
   "log_syslog": "Syslog",
   "log_both": "Raðtengi + syslog",
-  "log_server": "Syslog-þjónn (vél:gátt)"
+  "log_server": "Syslog-þjónn (vél:gátt)",
+  "watch_brightness": "Birta"
  },
  "android_plurals": {
   "status_found_networks": {

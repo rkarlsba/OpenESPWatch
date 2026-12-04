@@ -41,6 +41,9 @@ static const char *TAG = "wrist";
 #define ACC_LSB_PER_G       8192.0f
 
 #define POLL_MS             50
+#define IDLE_POLL_MS        250     /* dark and lying still */
+#define IDLE_AFTER_MS       8000    /* still this long: poll slowly */
+#define MOTION_G            0.08f   /* change per sample that counts as moving */
 #define FACE_UP_G           0.75f   /* z above this: screen faces user */
 #define AWAY_G              0.40f   /* z below this: screen turned away */
 #define SIDE_MAX_G          0.65f   /* x/y must be small when facing up */
@@ -130,15 +133,25 @@ static void wrist_task(void *arg)
     int away_count = 0;
     bool seen_facing = false;    /* faced up since the screen came on */
     int log_div = 0;
+    float px = 0, py = 0, pz = 0;
+    int64_t moved_ms = 0;
+    bool idle = false;
 
     while (1) {
-        vTaskDelay(pdMS_TO_TICKS(POLL_MS));
+        /* Lying still with the screen dark (on the table, at night): a few
+         * samples a second will do; any movement brings full speed back. */
+        vTaskDelay(pdMS_TO_TICKS(idle ? IDLE_POLL_MS : POLL_MS));
 
         float x, y, z;
         if (!imu_read_g(&x, &y, &z)) {
             continue;
         }
         int64_t now_ms = esp_timer_get_time() / 1000;
+        if (fabsf(x - px) + fabsf(y - py) + fabsf(z - pz) > MOTION_G) {
+            moved_ms = now_ms;
+        }
+        px = x; py = y; pz = z;
+        idle = !screen_power_is_on() && now_ms - moved_ms > IDLE_AFTER_MS;
         taskENTER_CRITICAL(&s_mux);
         s_ax = x; s_ay = y; s_az = z;
         s_samples++;

@@ -147,7 +147,8 @@
   "S_LOG_SERIAL": "Serijsko",
   "S_LOG_SYSLOG": "Syslog",
   "S_LOG_BOTH": "Serijsko + syslog",
-  "S_LOG_SERVER": "Strežnik syslog (gostitelj:vrata)"
+  "S_LOG_SERVER": "Strežnik syslog (gostitelj:vrata)",
+  "S_BRIGHTNESS": "Svetlost"
  },
  "android": {
   "auto_sync_hint": "Čas se samodejno uskladi, ko je ura v dosegu.",
@@ -298,7 +299,8 @@
   "log_serial": "Serijsko",
   "log_syslog": "Syslog",
   "log_both": "Serijsko + syslog",
-  "log_server": "Strežnik syslog (gostitelj:vrata)"
+  "log_server": "Strežnik syslog (gostitelj:vrata)",
+  "watch_brightness": "Svetlost"
  },
  "android_plurals": {
   "status_found_networks": {

@@ -147,7 +147,8 @@
   "S_LOG_SERIAL": "Serijski",
   "S_LOG_SYSLOG": "Syslog",
   "S_LOG_BOTH": "Serijski + syslog",
-  "S_LOG_SERVER": "Syslog server (host:port)"
+  "S_LOG_SERVER": "Syslog server (host:port)",
+  "S_BRIGHTNESS": "Svjetlina"
  },
  "android": {
   "auto_sync_hint": "Vrijeme se automatski usklađuje kad je sat u dometu.",
@@ -298,7 +299,8 @@
   "log_serial": "Serijski",
   "log_syslog": "Syslog",
   "log_both": "Serijski + syslog",
-  "log_server": "Syslog server (host:port)"
+  "log_server": "Syslog server (host:port)",
+  "watch_brightness": "Svjetlina"
  },
  "android_plurals": {
   "status_found_networks": {

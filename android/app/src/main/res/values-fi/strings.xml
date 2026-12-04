@@ -120,6 +120,7 @@
     <string name="units_us">Amerikkalainen (°F, mph, in)</string>
     <string name="versions">Sovellus %1$s · kello %2$s</string>
     <string name="watch_address">Kello: %1$s</string>
+    <string name="watch_brightness">Kirkkaus</string>
     <string name="watch_face">Kellotaulu</string>
     <string name="watch_language">Kellon kieli</string>
     <string name="watch_log">Lokitus</string>

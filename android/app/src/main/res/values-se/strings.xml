@@ -120,6 +120,7 @@
     <string name="units_us">USA (°F, mph, in)</string>
     <string name="versions">Prográmma %1$s · diibmu %2$s</string>
     <string name="watch_address">Diibmu: %1$s</string>
+    <string name="watch_brightness">Čuvgodat</string>
     <string name="watch_face">Diibmolávdi</string>
     <string name="watch_language">Diimmu giella</string>
     <string name="watch_log">Loggen</string>

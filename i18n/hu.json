@@ -147,7 +147,8 @@
   "S_LOG_SERIAL": "Soros",
   "S_LOG_SYSLOG": "Syslog",
   "S_LOG_BOTH": "Soros + syslog",
-  "S_LOG_SERVER": "Syslog-szerver (gép:port)"
+  "S_LOG_SERVER": "Syslog-szerver (gép:port)",
+  "S_BRIGHTNESS": "Fényerő"
  },
  "android": {
   "auto_sync_hint": "Az idő automatikusan szinkronizálódik, amikor az óra hatótávon belül van.",
@@ -298,7 +299,8 @@
   "log_serial": "Soros",
   "log_syslog": "Syslog",
   "log_both": "Soros + syslog",
-  "log_server": "Syslog-szerver (gép:port)"
+  "log_server": "Syslog-szerver (gép:port)",
+  "watch_brightness": "Fényerő"
  },
  "android_plurals": {
   "status_found_networks": {

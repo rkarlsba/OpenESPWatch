@@ -120,6 +120,7 @@
     <string name="units_us">US-amerikanisch (°F, mph, in)</string>
     <string name="versions">App %1$s · Uhr %2$s</string>
     <string name="watch_address">Uhr: %1$s</string>
+    <string name="watch_brightness">Helligkeit</string>
     <string name="watch_face">Zifferblatt</string>
     <string name="watch_language">Sprache der Uhr</string>
     <string name="watch_log">Protokoll</string>

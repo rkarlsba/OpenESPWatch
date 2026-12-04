@@ -22,7 +22,12 @@
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 
+#include "calendar.h"
 #include "power.h"
+#include "ui_apps.h"
+#include "ui_chooser.h"
+#include "watch_face.h"
+#include "wifi_setup_ui.h"
 
 static const char *TAG = "screen_power";
 
@@ -59,10 +64,16 @@ static void panel_cmd(uint8_t cmd)
     esp_lcd_panel_io_tx_param(ctx->io_handle, (0x02 << 24) | (cmd << 8), NULL, 0);
 }
 
-/* While dark: the panel controller sleeps (SLPIN keeps its frame memory),
- * and LVGL polls touch and redraws less often, so the CPU can sleep. */
-#define OFF_REFR_MS 1000
+/* While dark: the panel controller sleeps and LVGL draws nothing (a
+ * sleeping panel ignores pixel writes, so anything drawn then would be
+ * lost and the next wake would show a mix of old and new). Touch is polled
+ * less often, so the CPU can sleep. On wake the panel comes out of sleep
+ * first, then the whole screen is drawn, then it is switched on. */
 #define OFF_TOUCH_MS 80
+#define MENU_TIMEOUT_MS 10000U   /* at least this long in apps and menus */
+
+static int s_brightness = 100;
+static atomic_bool s_bright_req = false;
 
 static void set_on(bool on)
 {
@@ -73,26 +84,34 @@ static void set_on(bool on)
     if (on) {
         panel_cmd(0x11);                 /* sleep out */
         vTaskDelay(pdMS_TO_TICKS(120));  /* as in the BSP's init sequence */
+        atomic_store(&s_screen_on, true);
+        watch_face_refresh();            /* the time, before the first frame */
+        lv_obj_invalidate(lv_screen_active());
+        lv_obj_invalidate(lv_layer_top());
+        if (refr) lv_timer_resume(refr);
+        if (disp) lv_refr_now(disp);
         panel_cmd(0x29);                 /* display on */
-        bsp_display_backlight_on();
-        if (refr) lv_timer_set_period(refr, LV_DEF_REFR_PERIOD);
+        bsp_display_brightness_set(s_brightness);
         if (read) lv_timer_set_period(read, LV_DEF_REFR_PERIOD);
         ESP_LOGI(TAG, "screen on");
     } else {
         bsp_display_backlight_off();
         panel_cmd(0x28);                 /* display off */
         panel_cmd(0x10);                 /* sleep in */
-        if (refr) lv_timer_set_period(refr, OFF_REFR_MS);
+        if (refr) lv_timer_pause(refr);
         if (read) lv_timer_set_period(read, OFF_TOUCH_MS);
+        atomic_store(&s_screen_on, false);
         ESP_LOGI(TAG, "screen off");
     }
-    atomic_store(&s_screen_on, on);
 }
 
 static void power_timer_cb(lv_timer_t *t)
 {
     LV_UNUSED(t);
     bool on = atomic_load(&s_screen_on);
+    if (atomic_exchange(&s_bright_req, false) && on) {
+        bsp_display_brightness_set(s_brightness);
+    }
 
     if (atomic_exchange(&s_sleep_req, false)) {
         if (on) {
@@ -145,8 +164,14 @@ static void power_timer_cb(lv_timer_t *t)
     if (!on) {
         return;
     }
+    /* A game in play stays lit; apps and menus wait at least 10 s and
+     * ignore the wrist; on the face, the chosen timeout. */
+    if (ui_apps_keep_awake()) {
+        return;
+    }
+    bool menu = ui_apps_is_open() || ui_chooser_is_open() || calendar_is_open() || wifi_setup_ui_is_open();
     /* An untouched glance goes at once; after a touch, wait a little. */
-    if (away && (s_glance || inactive > TOUCH_HOLD_MS)) {
+    if (away && !menu && (s_glance || inactive > TOUCH_HOLD_MS)) {
         ESP_LOGI(TAG, "wrist turned away");
         set_on(false);
         return;
@@ -154,6 +179,7 @@ static void power_timer_cb(lv_timer_t *t)
     /* Grace period after a wake so a stale inactivity value can't
      * immediately turn the screen off again. */
     uint32_t timeout = s_glance ? GLANCE_TIMEOUT_MS : s_timeout_ms;
+    if (menu && !s_glance && timeout < MENU_TIMEOUT_MS) timeout = MENU_TIMEOUT_MS;
     if (lv_tick_elaps(s_wake_tick) > 1000 && inactive > timeout) {
         set_on(false);
     }
@@ -220,6 +246,19 @@ void screen_power_set_timeout(int seconds)
 int screen_power_timeout(void)
 {
     return (int)(s_timeout_ms / 1000U);
+}
+
+void screen_power_set_brightness(int percent)
+{
+    if (percent < 5) percent = 5;
+    if (percent > 100) percent = 100;
+    s_brightness = percent;
+    atomic_store(&s_bright_req, true);   /* applied in the LVGL task */
+}
+
+int screen_power_brightness(void)
+{
+    return s_brightness;
 }
 
 void screen_power_hold(bool hold)

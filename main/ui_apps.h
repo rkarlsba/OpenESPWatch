@@ -20,6 +20,8 @@ typedef struct {
     /* Optional: return true to consume a swipe (e.g. steering in a game);
      * unconsumed swipes navigate as usual. */
     bool (*gesture)(lv_dir_t dir);
+    /* Optional: true while the screen must stay on (a game in play). */
+    bool (*keep_awake)(void);
 } watch_app_t;
 
 /* Create the (hidden) app list. Call with the display lock held. */
@@ -32,6 +34,9 @@ void ui_apps_open(const watch_app_t *app);
  * the right (+1, like the app list); back is a swipe the other way. */
 void ui_apps_open_side(const watch_app_t *app, int side);
 int ui_apps_side(void);
+
+/* The open app wants the screen kept on. */
+bool ui_apps_keep_awake(void);
 extern const watch_app_t app_messages;
 extern const watch_app_t app_alarm;
 

@@ -120,6 +120,7 @@
     <string name="units_us">Americana (°F, mph, in)</string>
     <string name="versions">Applicatio %1$s · horologium %2$s</string>
     <string name="watch_address">Horologium: %1$s</string>
+    <string name="watch_brightness">Claritas</string>
     <string name="watch_face">Facies horologii</string>
     <string name="watch_language">Lingua horologii</string>
     <string name="watch_log">Acta</string>

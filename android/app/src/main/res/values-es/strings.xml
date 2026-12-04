@@ -120,6 +120,7 @@
     <string name="units_us">EE. UU. (°F, mph, in)</string>
     <string name="versions">App %1$s · reloj %2$s</string>
     <string name="watch_address">Reloj: %1$s</string>
+    <string name="watch_brightness">Brillo</string>
     <string name="watch_face">Esfera</string>
     <string name="watch_language">Idioma del reloj</string>
     <string name="watch_log">Registro</string>
