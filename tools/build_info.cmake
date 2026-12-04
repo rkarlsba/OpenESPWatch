@@ -40,4 +40,4 @@ file(WRITE "${OUT}.tmp"
 #define WATCH_VERSION_FULL \"${version} (${built}, ${git})\"
 ")
 file(RENAME "${OUT}.tmp" "${OUT}")
-message(STATUS "rorawatch ${version} (${built}, ${git})")
+message(STATUS "openespwatch ${version} (${built}, ${git})")

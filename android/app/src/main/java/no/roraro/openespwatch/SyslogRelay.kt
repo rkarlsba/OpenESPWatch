@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-package no.roraro.watch
+package no.roraro.openespwatch
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -41,7 +41,7 @@ object SyslogRelay {
             if (line.isBlank()) continue
             val msg = line.replaceFirst(uptime, "")
             // A lone space pads single-digit days in RFC 3164 ("Nov  9").
-            val head = "<${8 + severity(line[0])}>${stamp.format(Date()).replace(Regex(" 0(\\d) "), "  $1 ")} rorawatch "
+            val head = "<${8 + severity(line[0])}>${stamp.format(Date()).replace(Regex(" 0(\\d) "), "  $1 ")} openespwatch "
             val data = (head + msg).toByteArray(Charsets.UTF_8)
             runCatching { sock.send(DatagramPacket(data, data.size, addr, port)) }
         }

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-package no.roraro.watch
+package no.roraro.openespwatch
 
 import android.companion.CompanionDeviceService
 import android.util.Log
@@ -8,8 +8,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
-import no.roraro.watch.WatchStore.lastSyncMillis
-import no.roraro.watch.WatchStore.lastSyncText
+import no.roraro.openespwatch.WatchStore.lastSyncMillis
+import no.roraro.openespwatch.WatchStore.lastSyncText
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 

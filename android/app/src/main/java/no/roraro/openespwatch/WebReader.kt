@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-package no.roraro.watch
+package no.roraro.openespwatch
 
 import android.text.Html
 import kotlinx.coroutines.Dispatchers
@@ -20,7 +20,7 @@ object WebReader {
     private const val PAGE_BYTES = 480
     private const val MAX_HTML = 3 * 1024 * 1024
     private const val MAX_LINKS = 300
-    private const val UA = "Mozilla/5.0 (Linux; Android 14; Mobile) rorawatch-reader"
+    private const val UA = "Mozilla/5.0 (Linux; Android 14; Mobile) openespwatch-reader"
 
     data class Doc(val url: String, val title: String, val pages: List<String>, val links: List<Pair<String, String>>)
 

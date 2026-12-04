@@ -85,7 +85,7 @@
   "S_SNAKE_OVER": "Gemme ower",
   "S_SNAKE_SCORE": "Score %d · best %d",
   "S_APP_WEATHER": "Weather",
-  "S_WX_NO_DATA": "Nae forecast yet. Open the rorawatch app on yer phone.",
+  "S_WX_NO_DATA": "Nae forecast yet. Open the openespwatch app on yer phone.",
   "S_WX_UPDATED": "Updatit %s",
   "S_WX_SOURCE": "Data: MET Norway (yr.no)",
   "S_WX_TODAY": "The day",

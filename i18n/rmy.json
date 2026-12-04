@@ -85,7 +85,7 @@
   "S_SNAKE_OVER": "O khelipe getosajlo",
   "S_SNAKE_SCORE": "Punkte %d · maj lačho %d",
   "S_APP_WEATHER": "Vrjama",
-  "S_WX_NO_DATA": "Inke nai prognoza. Phundrav e aplikacija rorawatch ando telefono.",
+  "S_WX_NO_DATA": "Inke nai prognoza. Phundrav e aplikacija openespwatch ando telefono.",
   "S_WX_UPDATED": "Nevardo %s",
   "S_WX_SOURCE": "Data: MET Norway (yr.no)",
   "S_WX_TODAY": "Adjes",

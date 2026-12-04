@@ -8,6 +8,14 @@ number is bumped automatically by every firmware build (see `README.md`).
 
 ## [Unreleased]
 
+### Changed
+
+- The project is renamed from rorawatch to **openespwatch**
+  (`rkarlsba/open-esp-watch`): BLE name `openespwatch-XXXX`, syslog tag,
+  `menuconfig` menu, app name, and "openespwatch" on the dials. The
+  Android package is now `no.roraro.openespwatch`, so the app installs
+  alongside the old one and has to be paired with the watch again.
+
 ### Added
 
 - Brightness setting (10–100 %; watch, app, BLE key `brightness`).
@@ -68,7 +76,7 @@ number is bumped automatically by every firmware build (see `README.md`).
   open *Alarm*.
 - The *LCD* face is now *Casio-style LCD*: metal frame, printed bezel and
   ALM/SIG indicators for the alarms and the chime.
-- The brand on the dials is now "RoRaWatch".
+- The brand on the dials is now "openespwatch".
 - *Screen timeout* setting (5, 10, 20 or 30 s; default 10 s, was a fixed
   20 s).
 
@@ -160,7 +168,7 @@ number is bumped automatically by every firmware build (see `README.md`).
   mode; the status characteristic reports the mode as a fifth field.
 - Temperatures show their unit (`-3°C`, `27°F`) on the watch and in the
   app.
-- The project moved to its own repository (`rkarlsba/rorawatch`); code,
+- The project moved to its own repository (`rkarlsba/open-esp-watch`); code,
   comments and documentation are in English.
 
 ### Fixed
@@ -196,10 +204,10 @@ number is bumped automatically by every firmware build (see `README.md`).
 - Android companion app (AGPL-3.0-or-later): background time sync when the
   watch is in range, Wi-Fi setup, watch settings, diagnostics, weather.
 - Reading CTS returns the watch's current time (year 0 = unknown).
-- `menuconfig` → *rorawatch*: time zone, NTP server, sync interval, screen
+- `menuconfig` → *openespwatch*: time zone, NTP server, sync interval, screen
   timeout, wrist-raise wake.
 - Interchangeable watch faces: *guilloche* (light patterned dial with
-  baton indices, dauphine hands, small seconds, date and "RoRaRo") and
+  baton indices, dauphine hands, small seconds, date and "openespwatch") and
   *classic*.
 - 11 languages on the watch, in the app and on the web page: English (UK,
   default), English (US, lightly caricatured), Norwegian Bokmål, Norwegian
@@ -230,5 +238,5 @@ number is bumped automatically by every firmware build (see `README.md`).
 - Snake with a saved high score.
 - Icons for apps, weather and language flags on the watch; the app and web
   page use Unicode flags.
-- The watch is called **rorawatch** (BLE name `rorawatch-XXXX`); app icon
+- The watch is called **openespwatch** (BLE name `openespwatch-XXXX`); app icon
   made from the guilloche dial.

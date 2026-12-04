@@ -85,7 +85,7 @@
   "S_SNAKE_OVER": "Крај на играта",
   "S_SNAKE_SCORE": "Поени %d · рекорд %d",
   "S_APP_WEATHER": "Време",
-  "S_WX_NO_DATA": "Сè уште нема прогноза. Отворете ја апликацијата rorawatch на телефонот.",
+  "S_WX_NO_DATA": "Сè уште нема прогноза. Отворете ја апликацијата openespwatch на телефонот.",
   "S_WX_UPDATED": "Ажурирано %s",
   "S_WX_SOURCE": "Податоци: MET Norway (yr.no)",
   "S_WX_TODAY": "Денес",

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-package no.roraro.watch
+package no.roraro.openespwatch
 
 import android.app.Notification
 import android.content.ComponentName

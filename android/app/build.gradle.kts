@@ -16,11 +16,11 @@ val (vMajor, vMinor, vPatch) = appVersion.split(".").map { it.toInt() }
 val buildTime: String = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm"))
 
 android {
-    namespace = "no.roraro.watch"
+    namespace = "no.roraro.openespwatch"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "no.roraro.watch"
+        applicationId = "no.roraro.openespwatch"
         // CompanionDeviceService (background presence) needs API 31.
         minSdk = 31
         targetSdk = 35

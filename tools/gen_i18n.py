@@ -38,7 +38,7 @@ SRC = os.path.join(ROOT, "i18n")
 MAIN = os.path.join(ROOT, "main")
 ANDROID = os.path.join(ROOT, "android", "app", "src", "main")
 RES = os.path.join(ANDROID, "res")
-KOTLIN = os.path.join(ANDROID, "java", "no", "roraro", "watch", "Languages.kt")
+KOTLIN = os.path.join(ANDROID, "java", "no", "roraro", "openespwatch", "Languages.kt")
 WEB = os.path.join(ROOT, "web", "index.html")
 
 SECTIONS = ("watch", "android", "android_plurals", "web")
@@ -172,7 +172,7 @@ def gen_android(codes, langs):
                "<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->",
                f"<!-- {HEADER} -->", "<resources>"]
         if i == 0:
-            out += ['    <string name="app_name" translatable="false">rorawatch</string>',
+            out += ['    <string name="app_name" translatable="false">openespwatch</string>',
                     '    <string name="wifi_ip" translatable="false">IP: %1$s</string>']
         for k in sorted(lang.get("android", {})):
             out.append(f'    <string name="{k}">{xml_str(lang["android"][k])}</string>')
@@ -192,7 +192,7 @@ def gen_android(codes, langs):
     loc.append("</locale-config>")
     write(os.path.join(RES, "xml", "locales_config.xml"), loc)
 
-    kt = ["// SPDX-License-Identifier: AGPL-3.0-or-later", f"// {HEADER}", "package no.roraro.watch", "",
+    kt = ["// SPDX-License-Identifier: AGPL-3.0-or-later", f"// {HEADER}", "package no.roraro.openespwatch", "",
           "/** Watch languages in menu order, with their native names and flags. */",
           "object Languages {", "    val CODES = listOf(",
           *[f'        "{c}",' for c in codes], "    )", "",

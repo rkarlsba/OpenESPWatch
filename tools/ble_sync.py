@@ -11,7 +11,7 @@ def cts_payload(now):
 
 async def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--name", default="rorawatch")
+    ap.add_argument("--name", default="openespwatch")
     args = ap.parse_args()
     dev = None
     # macOS may cache an old GATT name, so check the advertised name too.

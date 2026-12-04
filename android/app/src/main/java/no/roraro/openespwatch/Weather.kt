@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-package no.roraro.watch
+package no.roraro.openespwatch
 
 import android.Manifest
 import android.annotation.SuppressLint
@@ -30,7 +30,7 @@ import kotlin.math.roundToInt
  * (we fetch at most every 30 minutes) and credit "MET Norway".
  */
 object Weather {
-    private const val USER_AGENT = "rorawatch/0.1 https://github.com/rkarlsba/privat"
+    private const val USER_AGENT = "openespwatch/0.1 https://github.com/rkarlsba/open-esp-watch"
     private const val MIN_FETCH_MS = 30 * 60 * 1000L
     private const val PREFS = "weather"
     private const val MAX_PAYLOAD = 512

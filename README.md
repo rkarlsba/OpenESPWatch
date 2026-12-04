@@ -1,4 +1,4 @@
-# rorawatch
+# openespwatch
 
 Open firmware for the
 [Waveshare ESP32-C6-Touch-AMOLED-2.06](https://www.waveshare.com/esp32-c6-touch-amoled-2.06.htm)
@@ -160,7 +160,7 @@ cd build && python -m esptool --chip esp32c6 -p /dev/cu.usbmodem13201 -b 921600 
 
 ### Configuration
 
-`idf.py menuconfig` → **rorawatch**: time zone (POSIX TZ, default
+`idf.py menuconfig` → **openespwatch**: time zone (POSIX TZ, default
 Europe/Oslo), NTP server, periodic sync interval, screen timeout and
 wrist-raise wake. If the watch wakes when the screen faces *down*, enable
 "Invert IMU Z axis".
@@ -203,7 +203,7 @@ uses whatever version is in the file when it is built.
 
 ## Android app (`android/`)
 
-Kotlin + Jetpack Compose, Android 12+, package `no.roraro.watch`.
+Kotlin + Jetpack Compose, Android 12+, package `no.roraro.openespwatch`.
 
 - Pairs through Android's companion-device chooser (no location permission
   needed for that).

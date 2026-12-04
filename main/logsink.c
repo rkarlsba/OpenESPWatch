@@ -132,7 +132,7 @@ static void send_udp(int sock, const struct sockaddr_in *to, const char *line)
     struct tm tm;
     localtime_r(&now, &tm);
     char pkt[LOG_LINE_MAX + 48];
-    int n = snprintf(pkt, sizeof(pkt), "<%d>%s %2d %02d:%02d:%02d rorawatch %s", 8 + severity(level),
+    int n = snprintf(pkt, sizeof(pkt), "<%d>%s %2d %02d:%02d:%02d openespwatch %s", 8 + severity(level),
                      MON[tm.tm_mon], tm.tm_mday, tm.tm_hour, tm.tm_min, tm.tm_sec, msg);
     if (n > (int)sizeof(pkt)) n = sizeof(pkt);
     /* A backlog goes out after a connect: pace it so lwIP keeps up. */

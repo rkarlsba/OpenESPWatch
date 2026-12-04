@@ -85,7 +85,7 @@
   "S_SNAKE_OVER": "Cluiche thart",
   "S_SNAKE_SCORE": "Scór %d · is fearr %d",
   "S_APP_WEATHER": "Aimsir",
-  "S_WX_NO_DATA": "Níl réamhaisnéis ann fós. Oscail an aip rorawatch ar do ghuthán.",
+  "S_WX_NO_DATA": "Níl réamhaisnéis ann fós. Oscail an aip openespwatch ar do ghuthán.",
   "S_WX_UPDATED": "Nuashonraithe %s",
   "S_WX_SOURCE": "Sonraí: MET Norway (yr.no)",
   "S_WX_TODAY": "Inniu",

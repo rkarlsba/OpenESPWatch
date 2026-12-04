@@ -85,7 +85,7 @@
   "S_SNAKE_OVER": "Vége a játéknak",
   "S_SNAKE_SCORE": "Pont %d · legjobb %d",
   "S_APP_WEATHER": "Időjárás",
-  "S_WX_NO_DATA": "Még nincs előrejelzés. Nyisd meg a rorawatch appot a telefonon.",
+  "S_WX_NO_DATA": "Még nincs előrejelzés. Nyisd meg a openespwatch appot a telefonon.",
   "S_WX_UPDATED": "Frissítve: %s",
   "S_WX_SOURCE": "Adatok: MET Norway (yr.no)",
   "S_WX_TODAY": "Ma",

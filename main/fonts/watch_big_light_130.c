@@ -1,7 +1,7 @@
 /*******************************************************************************
  * Size: 130 px
  * Bpp: 4
- * Opts: --bpp 4 --no-compress --size 130 --format lvgl --lv-include lvgl.h --font /Users/roysk/src/git/rkarlsba/rorawatch/tools/../tools/fonts/Montserrat-ExtraLight.ttf --symbols 0123456789 --lv-font-name watch_big_light_130 -o /Users/roysk/src/git/rkarlsba/rorawatch/tools/../main/fonts/watch_big_light_130.c
+ * Opts: --bpp 4 --no-compress --size 130 --format lvgl --lv-include lvgl.h --font /Users/roysk/src/git/rkarlsba/open-esp-watch/tools/../tools/fonts/Montserrat-ExtraLight.ttf --symbols 0123456789 --lv-font-name watch_big_light_130 -o /Users/roysk/src/git/rkarlsba/open-esp-watch/tools/../main/fonts/watch_big_light_130.c
  ******************************************************************************/
 
 #ifdef LV_LVGL_H_INCLUDE_SIMPLE

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-package no.roraro.watch
+package no.roraro.openespwatch
 
 import android.Manifest
 import android.companion.AssociationInfo
@@ -63,8 +63,8 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import no.roraro.watch.WatchStore.lastSyncMillis
-import no.roraro.watch.WatchStore.lastSyncText
+import no.roraro.openespwatch.WatchStore.lastSyncMillis
+import no.roraro.openespwatch.WatchStore.lastSyncText
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 import java.util.regex.Pattern

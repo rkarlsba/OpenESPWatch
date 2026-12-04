@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-/* Start the NimBLE peripheral. Advertises as rorawatch-XXXX where XXXX is
+/* Start the NimBLE peripheral. Advertises as openespwatch-XXXX where XXXX is
  * derived from the last MAC bytes. Provides a GATT service for time sync. */
 void ble_time_start(void);
 

@@ -5,7 +5,7 @@ file(READ "${CMAKE_CURRENT_LIST_DIR}/version.json" _version_json)
 string(JSON PROJECT_VER GET "${_version_json}" version)
 
 include($ENV{IDF_PATH}/tools/cmake/project.cmake)
-project(rorawatch)
+project(openespwatch)
 
 # Bitmaps (watch faces, icons) go into the "storage" partition instead of
 # the app, packed by tools/pack_assets.py and flashed by `idf.py flash`.

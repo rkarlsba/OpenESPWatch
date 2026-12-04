@@ -13,5 +13,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "rorawatch"
+rootProject.name = "openespwatch"
 include(":app")

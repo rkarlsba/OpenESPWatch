@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>rorawatch</title>
+<title>openespwatch</title>
 <style>
   :root { color-scheme: dark; }
   * { box-sizing: border-box; }
@@ -41,7 +41,7 @@
 <body>
 <main>
   <div class="top">
-    <h1>rorawatch</h1>
+    <h1>openespwatch</h1>
     <select id="uilang" data-i18n-aria="lang_label"></select>
   </div>
   <p class="sub" data-i18n="subtitle"></p>
@@ -3727,7 +3727,7 @@ $("connect").onclick = async () => {
   try {
     setStatus("st_searching");
     device = await navigator.bluetooth.requestDevice({
-      filters: [{ namePrefix: "rorawatch" }],
+      filters: [{ namePrefix: "openespwatch" }],
       optionalServices: [CTS_SERVICE, WIFI_SVC],
     });
     device.addEventListener("gattserverdisconnected", onDisconnected);

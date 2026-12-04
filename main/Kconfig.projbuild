@@ -1,4 +1,4 @@
-menu "rorawatch"
+menu "openespwatch"
 
     config WATCH_TIMEZONE
         string "POSIX timezone"
