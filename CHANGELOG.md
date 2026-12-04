@@ -8,6 +8,8 @@ number is bumped automatically by every firmware build (see `README.md`).
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-05
+
 ### Changed
 
 - The project is renamed from rorawatch to **openespwatch**
