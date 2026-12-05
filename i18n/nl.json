@@ -85,7 +85,7 @@
   "S_SNAKE_OVER": "Game over",
   "S_SNAKE_SCORE": "Score %d · record %d",
   "S_APP_WEATHER": "Weer",
-  "S_WX_NO_DATA": "Nog geen weerbericht. Open de openespwatch-app op je telefoon.",
+  "S_WX_NO_DATA": "Nog geen weerbericht. Open de OpenESPWatch-app op je telefoon.",
   "S_WX_UPDATED": "Bijgewerkt %s",
   "S_WX_SOURCE": "Gegevens: MET Norway (yr.no)",
   "S_WX_TODAY": "Vandaag",

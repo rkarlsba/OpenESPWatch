@@ -1,12 +1,12 @@
 ---
-title: openespwatch – Personvernerklæring
+title: OpenESPWatch – Personvernerklæring
 ---
 
-# openespwatch – Personvernerklæring
+# OpenESPWatch – Personvernerklæring
 
 *Sist oppdatert: 5. desember 2026* · [English](privacy.html)
 
-openespwatch er en følgeapp med åpen kildekode for openespwatch-firmwaren
+OpenESPWatch er en følgeapp med åpen kildekode for OpenESPWatch-firmwaren
 på klokka Waveshare ESP32-C6-Touch-AMOLED-2.06. Kildekoden ligger åpent på
 <https://github.com/rkarlsba/open-esp-watch>.
 

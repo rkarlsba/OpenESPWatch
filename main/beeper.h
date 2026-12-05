@@ -15,8 +15,8 @@ void beeper_chime(void);
 void beeper_alarm(void);
 
 /* The wake-up alarm, recordings from the asset partition (main/sounds):
- * Grieg's Morning Mood growing from piano to forte over 45 s, then In the
- * Hall of the Mountain King at fortissimo and Bruderovet at full blast,
+ * Grieg's Morning Mood growing from piano to forte over 45 s, then all of In
+ * the Hall of the Mountain King and Bruderovet at full blast,
  * those two again and again, until beeper_stop() or 4 minutes; the
  * arpeggio if the recordings are missing. */
 void beeper_wake(void);

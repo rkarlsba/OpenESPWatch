@@ -12,11 +12,11 @@ number is bumped automatically by every firmware build (see `README.md`).
 
 - Swipe down on the watch face for a brightness slider.
 - Alarms play Grieg: *Morning Mood* through both climaxes (2:01), growing
-  from piano to forte, then *In the Hall of the Mountain King* from the
-  last build-up (58 s) at fortissimo and *Bruderovet* (its opening blows
+  from piano to forte, then all of *In the Hall of the Mountain King*
+  (2:34, from its quiet start) at fortissimo and *Bruderovet* (its opening blows
   and climax, 28 s) at full blast, those two repeated, for up to 4
-  minutes (was 60 s). Streamed from the asset partition as mu-law (16 or
-  12 kHz), made by `tools/gen_sounds.py`; recordings and licences in
+  minutes (was 60 s). Streamed from the asset partition as 16 kHz mu-law
+  (*Morning Mood*) or 12 kHz IMA ADPCM (the loud ones), made by `tools/gen_sounds.py`; recordings and licences in
   `main/sounds/README.md`. The alarm app's *Test* plays it too.
 - The timer and the hourly chime are soft bell notes instead of beeps: a
   rising arpeggio, and a ding-dong.
@@ -31,6 +31,10 @@ number is bumped automatically by every firmware build (see `README.md`).
 
 ### Changed
 
+- The name is written OpenESPWatch wherever it shows: on the dials and digital
+  faces, the app icon and name, the Bluetooth name (`OpenESPWatch-XXXX`; the app,
+  the web page and `tools/ble_sync.py` find either spelling), the
+  `menuconfig` menu, the web page, the docs and the store listing.
 - Partitions: the app slot is 3 MB (was 4 MB; the app is 2.7 MB) and the
   storage partition starts at `0x310000`, to hold the music. Flash
   with `idf.py flash` (app and assets together); settings are kept.
@@ -50,9 +54,9 @@ number is bumped automatically by every firmware build (see `README.md`).
 
 ### Changed
 
-- The project is renamed from rorawatch to **openespwatch**
-  (`rkarlsba/open-esp-watch`): BLE name `openespwatch-XXXX`, syslog tag,
-  `menuconfig` menu, app name, and "openespwatch" on the dials. The
+- The project is renamed from rorawatch to **OpenESPWatch**
+  (`rkarlsba/open-esp-watch`): BLE name `OpenESPWatch-XXXX`, syslog tag,
+  `menuconfig` menu, app name, and "OpenESPWatch" on the dials. The
   Android package is now `no.roraro.openespwatch`, so the app installs
   alongside the old one and has to be paired with the watch again.
 
@@ -116,7 +120,7 @@ number is bumped automatically by every firmware build (see `README.md`).
   open *Alarm*.
 - The *LCD* face is now *Casio-style LCD*: metal frame, printed bezel and
   ALM/SIG indicators for the alarms and the chime.
-- The brand on the dials is now "openespwatch".
+- The brand on the dials is now "OpenESPWatch".
 - *Screen timeout* setting (5, 10, 20 or 30 s; default 10 s, was a fixed
   20 s).
 
@@ -244,10 +248,10 @@ number is bumped automatically by every firmware build (see `README.md`).
 - Android companion app (AGPL-3.0-or-later): background time sync when the
   watch is in range, Wi-Fi setup, watch settings, diagnostics, weather.
 - Reading CTS returns the watch's current time (year 0 = unknown).
-- `menuconfig` → *openespwatch*: time zone, NTP server, sync interval, screen
+- `menuconfig` → *OpenESPWatch*: time zone, NTP server, sync interval, screen
   timeout, wrist-raise wake.
 - Interchangeable watch faces: *guilloche* (light patterned dial with
-  baton indices, dauphine hands, small seconds, date and "openespwatch") and
+  baton indices, dauphine hands, small seconds, date and "OpenESPWatch") and
   *classic*.
 - 11 languages on the watch, in the app and on the web page: English (UK,
   default), English (US, lightly caricatured), Norwegian Bokmål, Norwegian
@@ -278,5 +282,5 @@ number is bumped automatically by every firmware build (see `README.md`).
 - Snake with a saved high score.
 - Icons for apps, weather and language flags on the watch; the app and web
   page use Unicode flags.
-- The watch is called **openespwatch** (BLE name `openespwatch-XXXX`); app icon
+- The watch is called **OpenESPWatch** (BLE name `OpenESPWatch-XXXX`); app icon
   made from the guilloche dial.

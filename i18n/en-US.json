@@ -32,7 +32,7 @@
   "S_SNAKE_OVER": "GAME OVER, MAN!",
   "S_SNAKE_SCORE": "Score %d · high score %d",
   "S_APP_WEATHER": "Weather, y'all",
-  "S_WX_NO_DATA": "No forecast yet. Fire up the openespwatch app on your phone, buddy!",
+  "S_WX_NO_DATA": "No forecast yet. Fire up the OpenESPWatch app on your phone, buddy!",
   "S_SCR_NEVER": "never, ever",
   "S_UNITS_US": "Freedom units (°F, mph, in)",
   "S_WIFI_MODE_ON": "Always on, baby"

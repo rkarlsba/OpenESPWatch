@@ -85,7 +85,7 @@
   "S_SNAKE_OVER": "Leik lokið",
   "S_SNAKE_SCORE": "Stig %d · met %d",
   "S_APP_WEATHER": "Veður",
-  "S_WX_NO_DATA": "Engin veðurspá enn. Opnaðu openespwatch-forritið í símanum.",
+  "S_WX_NO_DATA": "Engin veðurspá enn. Opnaðu OpenESPWatch-forritið í símanum.",
   "S_WX_UPDATED": "Uppfært %s",
   "S_WX_SOURCE": "Gögn: MET Norway (yr.no)",
   "S_WX_TODAY": "Í dag",

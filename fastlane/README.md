@@ -29,7 +29,7 @@ release build is unsigned.
 
 ## Play Console, once
 
-1. *Create app*: name `openespwatch`, default language English (UK) or
+1. *Create app*: name `OpenESPWatch`, default language English (UK) or
    Norwegian, App, Free.
 2. *Store presence → Main store listing*: paste `title.txt`,
    `short_description.txt` and `full_description.txt`, upload
@@ -60,7 +60,7 @@ Avoid real notifications, Wi-Fi names and your own location in them.
 **Ads:** No.
 
 **App access:** *All or some functionality is restricted.* Instructions:
-"The app is a companion for the openespwatch firmware on a Waveshare
+"The app is a companion for the OpenESPWatch firmware on a Waveshare
 ESP32-C6-Touch-AMOLED-2.06 watch and needs that watch over Bluetooth for
 pairing, time sync, notifications and settings. Without the watch the app
 shows the pairing screen and the weather/feed settings. No login is

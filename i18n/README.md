@@ -36,7 +36,7 @@ lives here, one file per language. `tools/gen_i18n.py` turns them into
   generator checks this.
 - Keep product and technical names: Bluetooth, Wi-Fi (or the local norm,
   e.g. WLAN), NTP, SSID, IP, USB, `RTC (UTC)`, `MET Norway (yr.no)`, units
-  and the product name (`openespwatch`).
+  and the product name (`OpenESPWatch`).
 - **Watch strings must be short**: the screen holds roughly 25–30
   characters per line. Be as terse as `nb.json` and `de.json`.
 - `S_WEEKDAYS`: seven abbreviations starting with Sunday, comma-separated

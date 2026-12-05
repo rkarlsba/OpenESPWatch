@@ -9,7 +9,7 @@
  * Write is used to set the time; read returns the last value.
  * Any standard CTS client can set the clock.
  *
- * Device name: openespwatch-XXXX, XXXX from the low bytes of the BT MAC.
+ * Device name: OpenESPWatch-XXXX, XXXX from the low bytes of the BT MAC.
  */
 
 #include "ble_time.h"
@@ -249,7 +249,7 @@ void ble_time_start(void)
 {
     uint8_t mac[6] = {0};
     esp_read_mac(mac, ESP_MAC_BT);
-    snprintf(s_name, sizeof(s_name), "openespwatch-%02x%02x", mac[4], mac[5]);
+    snprintf(s_name, sizeof(s_name), "OpenESPWatch-%02x%02x", mac[4], mac[5]);
 
     esp_err_t err = nimble_port_init();
     if (err != ESP_OK) {

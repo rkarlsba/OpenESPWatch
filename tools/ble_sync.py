@@ -11,13 +11,14 @@ def cts_payload(now):
 
 async def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--name", default="openespwatch")
+    ap.add_argument("--name", default="OpenESPWatch")
     args = ap.parse_args()
     dev = None
     # macOS may cache an old GATT name, so check the advertised name too.
     found = await BleakScanner.discover(timeout=10.0, return_adv=True)
     for d, adv in found.values():
-        if args.name in (adv.local_name or "") or args.name in (d.name or ""):
+        want = args.name.lower()
+        if want in (adv.local_name or "").lower() or want in (d.name or "").lower():
             dev = d
             break
     if not dev:

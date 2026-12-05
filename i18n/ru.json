@@ -85,7 +85,7 @@
   "S_SNAKE_OVER": "Игра окончена",
   "S_SNAKE_SCORE": "Очки %d · рекорд %d",
   "S_APP_WEATHER": "Погода",
-  "S_WX_NO_DATA": "Прогноза пока нет. Откройте приложение openespwatch на телефоне.",
+  "S_WX_NO_DATA": "Прогноза пока нет. Откройте приложение OpenESPWatch на телефоне.",
   "S_WX_UPDATED": "Обновлено %s",
   "S_WX_SOURCE": "Данные: MET Norway (yr.no)",
   "S_WX_TODAY": "Сегодня",

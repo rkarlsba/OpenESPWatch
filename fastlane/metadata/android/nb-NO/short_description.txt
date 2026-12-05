@@ -1,1 +1,1 @@
-Følgeapp for den åpne openespwatch-firmwaren på Waveshare ESP32-C6-klokka.
+Følgeapp for den åpne OpenESPWatch-firmwaren på Waveshare ESP32-C6-klokka.

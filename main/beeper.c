@@ -1,8 +1,8 @@
 /* SPDX-License-Identifier: AGPL-3.0-or-later */
 /*
  * Watch sounds through the ES8311 speaker codec (beeper.h): recorded
- * music streamed from the asset partition (8-bit mu-law, made by
- * tools/gen_sounds.py), and struck, bell-like notes made of a few partials
+ * music streamed from the asset partition (8-bit mu-law or 4-bit IMA
+ * ADPCM, made by tools/gen_sounds.py), and struck, bell-like notes made of a few partials
  * that each die away, computed from a sine table with integer phase
  * accumulators (no FPU on the C6).
  */
@@ -69,8 +69,40 @@ typedef struct {
 
 static bool clip_header(const char *name, clip_header_t *h)
 {
-    return assets_read(name, 0, h, sizeof(*h)) && memcmp(h->magic, "ULAW", 4) == 0 &&
-           h->count <= assets_size(name) - sizeof(*h);
+    if (!assets_read(name, 0, h, sizeof(*h))) return false;
+    size_t data = assets_size(name) - sizeof(*h);
+    if (memcmp(h->magic, "ULAW", 4) == 0) return h->count <= data;
+    if (memcmp(h->magic, "IMA1", 4) == 0) return (h->count + 1) / 2 <= data;
+    return false;
+}
+
+static const int16_t IMA_STEPS[89] = {
+    7, 8, 9, 10, 11, 12, 13, 14, 16, 17, 19, 21, 23, 25, 28, 31, 34, 37, 41, 45,
+    50, 55, 60, 66, 73, 80, 88, 97, 107, 118, 130, 143, 157, 173, 190, 209, 230,
+    253, 279, 307, 337, 371, 408, 449, 494, 544, 598, 658, 724, 796, 876, 963,
+    1060, 1166, 1282, 1411, 1552, 1707, 1878, 2066, 2272, 2499, 2749, 3024, 3327,
+    3660, 4026, 4428, 4871, 5358, 5894, 6484, 7132, 7845, 8630, 9493, 10442,
+    11487, 12635, 13899, 15289, 16818, 18500, 20350, 22385, 24623, 27086, 29794,
+    32767,
+};
+static const int8_t IMA_INDEX[8] = { -1, -1, -1, -1, 2, 4, 6, 8 };
+
+typedef struct { int32_t pred; int idx; } ima_t;
+
+static int16_t ima_next(ima_t *st, int code)
+{
+    int step = IMA_STEPS[st->idx];
+    int delta = step >> 3;
+    if (code & 4) delta += step;
+    if (code & 2) delta += step >> 1;
+    if (code & 1) delta += step >> 2;
+    st->pred += code & 8 ? -delta : delta;
+    if (st->pred > 32767) st->pred = 32767;
+    if (st->pred < -32768) st->pred = -32768;
+    st->idx += IMA_INDEX[code & 7];
+    if (st->idx < 0) st->idx = 0;
+    if (st->idx > 88) st->idx = 88;
+    return (int16_t)st->pred;
 }
 
 /* Opens the codec for a sample rate; false if it can't. */
@@ -85,9 +117,12 @@ static bool open_rate(uint32_t rate)
 }
 
 /* A recorded clip, start to end; false if stopped or unreadable. */
-static bool clip(int16_t *buf, const char *name, uint32_t count, int from, int to)
+static bool clip(int16_t *buf, const char *name, const clip_header_t *h, int from, int to)
 {
     uint8_t raw[CHUNK];
+    bool ima = memcmp(h->magic, "IMA1", 4) == 0;
+    ima_t st = { 0, 0 };
+    uint32_t count = h->count;
     int vol = -1;
     TickType_t since = xTaskGetTickCount();
     for (uint32_t pos = 0; pos < count;) {
@@ -98,8 +133,14 @@ static bool clip(int16_t *buf, const char *name, uint32_t count, int from, int t
         int v = ms >= WAKE_RAMP_MS ? to : from + (to - from) * (int)ms / WAKE_RAMP_MS;
         if (v != vol) esp_codec_dev_set_out_vol(s_dev, vol = v);
         uint32_t k = count - pos < CHUNK ? count - pos : CHUNK;
-        if (!assets_read(name, sizeof(clip_header_t) + pos, raw, k)) return false;
-        for (uint32_t i = 0; i < k; i++) buf[i] = s_ulaw[raw[i]];
+        if (ima) {
+            /* CHUNK is even, so every chunk starts on a byte. */
+            if (!assets_read(name, sizeof(clip_header_t) + pos / 2, raw, (k + 1) / 2)) return false;
+            for (uint32_t i = 0; i < k; i++) buf[i] = ima_next(&st, i & 1 ? raw[i / 2] >> 4 : raw[i / 2] & 0x0F);
+        } else {
+            if (!assets_read(name, sizeof(clip_header_t) + pos, raw, k)) return false;
+            for (uint32_t i = 0; i < k; i++) buf[i] = s_ulaw[raw[i]];
+        }
         esp_codec_dev_write(s_dev, buf, k * sizeof(int16_t));
         pos += k;
     }
@@ -217,7 +258,8 @@ static void task(void *arg)
         bool closed = false;   /* a failed reopen left the codec closed */
         if (cmd == CMD_WAKE) {
             /* Morning Mood growing from piano to forte, then the Mountain
-             * King at fortissimo and Bruderovet at full blast, those two
+             * King (it starts quietly and grows by itself) and Bruderovet
+             * at full blast, those two
              * again until stopped, for ALARM_MS at most. Clips may have
              * different sample rates: the codec is reopened for each. */
             static const struct { const char *name; int from, to; } seq[] = {
@@ -242,7 +284,7 @@ static void task(void *arg)
                         break;
                     }
                 }
-                ok = clip(buf, seq[i].name, h.count, seq[i].from, seq[i].to);
+                ok = clip(buf, seq[i].name, &h, seq[i].from, seq[i].to);
                 played = true;
             }
         } else if (cmd == CMD_CHIME) {

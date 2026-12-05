@@ -1,6 +1,6 @@
-openespwatch er følgeappen for openespwatch, en firmware med åpen kildekode for smartklokka Waveshare ESP32-C6-Touch-AMOLED-2.06.
+OpenESPWatch er følgeappen for OpenESPWatch, en firmware med åpen kildekode for smartklokka Waveshare ESP32-C6-Touch-AMOLED-2.06.
 
-Viktig: Appen virker bare med en Waveshare ESP32-C6-Touch-AMOLED-2.06-klokke som kjører openespwatch-firmwaren. Den virker ikke med Wear OS eller andre smartklokker. Firmware og veiledning: https://github.com/rkarlsba/open-esp-watch
+Viktig: Appen virker bare med en Waveshare ESP32-C6-Touch-AMOLED-2.06-klokke som kjører OpenESPWatch-firmwaren. Den virker ikke med Wear OS eller andre smartklokker. Firmware og veiledning: https://github.com/rkarlsba/open-esp-watch
 
 Hva appen gjør
 • Parer med klokka via Androids velger for følgeenheter, og holder klokka riktig hver gang den kommer innen rekkevidde, også når appen er lukket.

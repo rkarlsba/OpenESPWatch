@@ -11,7 +11,7 @@ import java.util.UUID
 
 /** The watch's GATT protocol, mirrors main/ble_time.c and main/ble_wifi.c. */
 object WatchProtocol {
-    const val NAME_PREFIX = "openespwatch"
+    const val NAME_PREFIX = "OpenESPWatch"
 
     val CTS_SERVICE: UUID = UUID.fromString("00001805-0000-1000-8000-00805f9b34fb")
     val CTS_TIME: UUID = UUID.fromString("00002a2b-0000-1000-8000-00805f9b34fb")

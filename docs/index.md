@@ -1,8 +1,8 @@
 ---
-title: openespwatch
+title: OpenESPWatch
 ---
 
-# openespwatch
+# OpenESPWatch
 
 Open firmware for the Waveshare ESP32-C6-Touch-AMOLED-2.06 smartwatch,
 with an Android companion app.

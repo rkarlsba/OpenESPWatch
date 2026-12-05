@@ -85,7 +85,7 @@
   "S_SNAKE_OVER": "Spelet är slut",
   "S_SNAKE_SCORE": "Poäng %d · rekord %d",
   "S_APP_WEATHER": "Väder",
-  "S_WX_NO_DATA": "Ingen prognos än. Öppna openespwatch-appen i telefonen.",
+  "S_WX_NO_DATA": "Ingen prognos än. Öppna OpenESPWatch-appen i telefonen.",
   "S_WX_UPDATED": "Uppdaterad %s",
   "S_WX_SOURCE": "Data: MET Norway (yr.no)",
   "S_WX_TODAY": "I dag",

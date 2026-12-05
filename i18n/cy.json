@@ -85,7 +85,7 @@
   "S_SNAKE_OVER": "Diwedd y gêm",
   "S_SNAKE_SCORE": "Sgôr %d · gorau %d",
   "S_APP_WEATHER": "Tywydd",
-  "S_WX_NO_DATA": "Dim rhagolwg eto. Agorwch ap openespwatch ar eich ffôn.",
+  "S_WX_NO_DATA": "Dim rhagolwg eto. Agorwch ap OpenESPWatch ar eich ffôn.",
   "S_WX_UPDATED": "Diweddarwyd %s",
   "S_WX_SOURCE": "Data: MET Norway (yr.no)",
   "S_WX_TODAY": "Heddiw",

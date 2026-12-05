@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """
-Renders the openespwatch app icon from the guilloche dial (tools/gen_faces.py):
-a round crop of the dial (with "openespwatch"), a date and the hands at 10:09.
+Renders the OpenESPWatch app icon from the guilloche dial (tools/gen_faces.py):
+a round crop of the dial (with "OpenESPWatch"), a date and the hands at 10:09.
 
 Writes an adaptive launcher icon (foreground PNG + background colour) into
 android/app/src/main/res, plus a preview in the session-independent path
@@ -28,7 +28,7 @@ R = 205           # crop radius on the 410-wide dial
 def dial_with_hands():
     pal = g.PALETTES["silver"]
     img = g.compose_dial(g.texture_guilloche(), pal).convert("RGBA")
-    # The dial already carries "openespwatch"; add a date like the watch shows.
+    # The dial already carries "OpenESPWatch"; add a date like the watch shows.
     d = ImageDraw.Draw(img)
     font = ImageFont.truetype(g.FONT, 24)
     d.text((g.DATE_CX, g.DATE_CY), "27", font=font, fill=(74, 74, 88, 255), anchor="mm")

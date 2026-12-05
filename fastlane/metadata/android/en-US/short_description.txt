@@ -1,1 +1,1 @@
-Companion app for the open openespwatch firmware on the Waveshare ESP32-C6 watch
+Companion app for the open OpenESPWatch firmware on the Waveshare ESP32-C6 watch

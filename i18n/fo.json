@@ -85,7 +85,7 @@
   "S_SNAKE_OVER": "Spælið er liðugt",
   "S_SNAKE_SCORE": "Stig %d · besta %d",
   "S_APP_WEATHER": "Veður",
-  "S_WX_NO_DATA": "Ongin veðurforsøgn enn. Opna appina openespwatch á telefonini.",
+  "S_WX_NO_DATA": "Ongin veðurforsøgn enn. Opna appina OpenESPWatch á telefonini.",
   "S_WX_UPDATED": "Dagført %s",
   "S_WX_SOURCE": "Dátur: MET Norway (yr.no)",
   "S_WX_TODAY": "Í dag",

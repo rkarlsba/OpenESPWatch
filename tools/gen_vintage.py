@@ -193,7 +193,7 @@ def diver_dial(p):
     d.rectangle([(wx - ww / 2) * s, (wy - wh / 2) * s, (wx + ww / 2) * s, (wy + wh / 2) * s], fill=rgba((248, 248, 244)))
     # Print.
     text = (230, 230, 234) if p["metal"] is STEEL else hi
-    d.text((CX * s, (CY - 70) * s), "openespwatch", font=font(20 * s), fill=rgba(text), anchor="mm")
+    d.text((CX * s, (CY - 70) * s), "OpenESPWatch", font=font(18 * s), fill=rgba(text), anchor="mm")
     d.text((CX * s, (CY - 46) * s), "AUTOMATIC", font=font(12 * s), fill=rgba(text), anchor="mm")
     d.text((CX * s, (CY + 50) * s), "DIVER", font=font(15 * s), fill=rgba(RED if p["metal"] is STEEL else hi), anchor="mm")
     d.text((CX * s, (CY + 70) * s), "300 m = 1000 ft", font=font(12 * s), fill=rgba(text), anchor="mm")
@@ -267,7 +267,7 @@ def pilot_dial():
     d.polygon(pts(s, [(CX - 22, CY - 172), (CX + 22, CY - 172), (CX, CY - 128)]), fill=rgba(white))
     for sx in (-38, 38):
         d.ellipse([(CX + sx - 6) * s, (CY - 166 - 6) * s, (CX + sx + 6) * s, (CY - 166 + 6) * s], fill=rgba(white))
-    d.text((CX * s, (CY + 62) * s), "openespwatch", font=font(15 * s), fill=rgba((150, 150, 146)), anchor="mm")
+    d.text((CX * s, (CY + 62) * s), "OpenESPWatch", font=font(15 * s), fill=rgba((150, 150, 146)), anchor="mm")
     base.alpha_composite(big.resize((W, H), Image.LANCZOS))
     return base.convert("RGB")
 
@@ -311,7 +311,7 @@ def bauhaus_dial():
     for h in range(1, 13):
         x, yy = polar(CX, CY, 152, h * 30)
         d.text((x * s, yy * s), str(h), font=f, fill=rgba(ink), anchor="mm")
-    d.text((CX * s, (CY - 70) * s), "openespwatch", font=font(17 * s), fill=rgba(ink), anchor="mm")
+    d.text((CX * s, (CY - 70) * s), "OpenESPWatch", font=font(17 * s), fill=rgba(ink), anchor="mm")
     base.alpha_composite(big.resize((W, H), Image.LANCZOS))
     return base.convert("RGB")
 

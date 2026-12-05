@@ -172,7 +172,7 @@ def gen_android(codes, langs):
                "<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->",
                f"<!-- {HEADER} -->", "<resources>"]
         if i == 0:
-            out += ['    <string name="app_name" translatable="false">openespwatch</string>',
+            out += ['    <string name="app_name" translatable="false">OpenESPWatch</string>',
                     '    <string name="wifi_ip" translatable="false">IP: %1$s</string>']
         for k in sorted(lang.get("android", {})):
             out.append(f'    <string name="{k}">{xml_str(lang["android"][k])}</string>')

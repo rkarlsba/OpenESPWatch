@@ -268,8 +268,8 @@ def date_window(d, s, st):
 
 def brand(d, s, st):
     """Printed name between 12 o'clock and the center."""
-    font = ImageFont.truetype(FONT, 26 * s)
-    d.text((CX * s, (CY - 88) * s), "openespwatch", font=font, fill=rgba(st["brand"]), anchor="mm")
+    font = ImageFont.truetype(FONT, 22 * s)
+    d.text((CX * s, (CY - 88) * s), "OpenESPWatch", font=font, fill=rgba(st["brand"]), anchor="mm")
 
 
 def compose_dial(lum, pal):

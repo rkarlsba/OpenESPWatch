@@ -59,7 +59,7 @@ def feature(locale):
         w = watch(face, h)
         out.alpha_composite(w, (cx - w.width // 2, (500 - h) // 2))
     d = ImageDraw.Draw(out)
-    d.text((44, 215), "openespwatch", font=ImageFont.truetype(BOLD, 50), fill=(240, 240, 246, 255), anchor="lm")
+    d.text((44, 215), "OpenESPWatch", font=ImageFont.truetype(BOLD, 50), fill=(240, 240, 246, 255), anchor="lm")
     d.text((46, 272), TAGLINE[locale], font=ImageFont.truetype(g.FONT, 22), fill=(170, 170, 186, 255), anchor="lm")
     return out.convert("RGB")
 

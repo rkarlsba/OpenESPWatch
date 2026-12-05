@@ -1,4 +1,4 @@
-menu "openespwatch"
+menu "OpenESPWatch"
 
     config WATCH_TIMEZONE
         string "POSIX timezone"

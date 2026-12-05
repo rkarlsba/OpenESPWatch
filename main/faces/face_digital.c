@@ -107,7 +107,7 @@ static void lcd_create(lv_obj_t *root)
 {
     reset();
     lv_obj_set_style_bg_color(root, lv_color_hex(0x101114), 0);
-    caption(root, &watch_font_32, 0xF4F4F4, "openespwatch", LV_ALIGN_TOP_MID, 0, 20);
+    caption(root, &watch_font_32, 0xF4F4F4, "OpenESPWatch", LV_ALIGN_TOP_MID, 0, 20);
     /* The printed bezel: button names in the corners, the model line. */
     caption(root, &watch_font_20, 0xB8B8B8, "LIGHT", LV_ALIGN_TOP_LEFT, 22, 66);
     caption(root, &watch_font_20, 0xB8B8B8, "ALARM", LV_ALIGN_TOP_RIGHT, -22, 66);
@@ -155,7 +155,7 @@ static void led_create(lv_obj_t *root)
     lv_obj_set_style_bg_color(root, lv_color_black(), 0);
     lv_obj_t *frame = box(root, 12, 22, 386, 458, 70, 0xFFFFFFFF, 4, LED_GOLD);
     lv_obj_set_style_border_opa(frame, LV_OPA_80, 0);
-    caption(root, &watch_font_24, LED_GOLD, "openespwatch", LV_ALIGN_TOP_MID, 0, 72);
+    caption(root, &watch_font_24, LED_GOLD, "OpenESPWatch", LV_ALIGN_TOP_MID, 0, 72);
 
     lv_obj_t *win = box(root, 40, 146, 330, 210, 32, 0x140303, 2, 0x2E0A0A);
     const lv_opa_t ghost = 26;

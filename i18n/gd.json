@@ -85,7 +85,7 @@
   "S_SNAKE_OVER": "Geama seachad",
   "S_SNAKE_SCORE": "Sgòr %d · as fheàrr %d",
   "S_APP_WEATHER": "Sìde",
-  "S_WX_NO_DATA": "Chan eil ro-aithris ann fhathast. Fosgail an aplacaid openespwatch air an fhòn.",
+  "S_WX_NO_DATA": "Chan eil ro-aithris ann fhathast. Fosgail an aplacaid OpenESPWatch air an fhòn.",
   "S_WX_UPDATED": "Ùraichte %s",
   "S_WX_SOURCE": "Dàta: MET Norway (yr.no)",
   "S_WX_TODAY": "An-diugh",

@@ -85,7 +85,7 @@
   "S_SNAKE_OVER": "Konec hry",
   "S_SNAKE_SCORE": "Skóre %d · rekord %d",
   "S_APP_WEATHER": "Počasí",
-  "S_WX_NO_DATA": "Zatím žádná předpověď. Otevřete v telefonu aplikaci openespwatch.",
+  "S_WX_NO_DATA": "Zatím žádná předpověď. Otevřete v telefonu aplikaci OpenESPWatch.",
   "S_WX_UPDATED": "Aktualizováno %s",
   "S_WX_SOURCE": "Data: MET Norway (yr.no)",
   "S_WX_TODAY": "Dnes",

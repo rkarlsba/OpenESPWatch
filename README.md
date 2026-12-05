@@ -1,4 +1,4 @@
-# openespwatch
+# OpenESPWatch
 
 Open firmware for the
 [Waveshare ESP32-C6-Touch-AMOLED-2.06](https://www.waveshare.com/esp32-c6-touch-amoled-2.06.htm)
@@ -166,7 +166,7 @@ cd build && python -m esptool --chip esp32c6 -p /dev/cu.usbmodem13201 -b 921600 
 
 ### Configuration
 
-`idf.py menuconfig` → **openespwatch**: time zone (POSIX TZ, default
+`idf.py menuconfig` → **OpenESPWatch**: time zone (POSIX TZ, default
 Europe/Oslo), NTP server, periodic sync interval, screen timeout and
 wrist-raise wake. If the watch wakes when the screen faces *down*, enable
 "Invert IMU Z axis".

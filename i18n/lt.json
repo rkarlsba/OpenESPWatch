@@ -85,7 +85,7 @@
   "S_SNAKE_OVER": "Žaidimas baigtas",
   "S_SNAKE_SCORE": "Taškai %d · rekordas %d",
   "S_APP_WEATHER": "Orai",
-  "S_WX_NO_DATA": "Prognozės dar nėra. Atverkite openespwatch programą telefone.",
+  "S_WX_NO_DATA": "Prognozės dar nėra. Atverkite OpenESPWatch programą telefone.",
   "S_WX_UPDATED": "Atnaujinta %s",
   "S_WX_SOURCE": "Duomenys: MET Norway (yr.no)",
   "S_WX_TODAY": "Šiandien",

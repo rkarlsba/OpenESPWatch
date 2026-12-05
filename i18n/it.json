@@ -85,7 +85,7 @@
   "S_SNAKE_OVER": "Fine partita",
   "S_SNAKE_SCORE": "Punti %d · record %d",
   "S_APP_WEATHER": "Meteo",
-  "S_WX_NO_DATA": "Nessuna previsione. Apri l'app openespwatch sul telefono.",
+  "S_WX_NO_DATA": "Nessuna previsione. Apri l'app OpenESPWatch sul telefono.",
   "S_WX_UPDATED": "Aggiornato %s",
   "S_WX_SOURCE": "Dati: MET Norway (yr.no)",
   "S_WX_TODAY": "Oggi",

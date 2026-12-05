@@ -169,7 +169,7 @@ private fun WatchScreen(activity: ComponentActivity) {
 
     fun associate() {
         val filter = BluetoothLeDeviceFilter.Builder()
-            .setNamePattern(Pattern.compile(Pattern.quote(WatchProtocol.NAME_PREFIX) + ".*"))
+            .setNamePattern(Pattern.compile(Pattern.quote(WatchProtocol.NAME_PREFIX) + ".*", Pattern.CASE_INSENSITIVE))
             .build()
         val request = AssociationRequest.Builder()
             .addDeviceFilter(filter)
