@@ -1,6 +1,6 @@
 # OpenESPWatch
 
-This firmware/software for the ESP32c6 watch was initiated by me, [Roy Sigurd Karlsbakk|mailto:roy@karlsbakk.net]
+This firmware/software for the ESP32c6 watch was initiated by me, [mailto:roy@karlsbakk.net Roy Sigurd Karlsbakk]
 I have used a lot of AI in this, so don't blame it all on me. I've tested it quite thoroughly, but noone can test anything enough.
 
 Please give feedback to this piece of software and make sure to keep in care of your neighbours, your friends and whomever you don't know.
