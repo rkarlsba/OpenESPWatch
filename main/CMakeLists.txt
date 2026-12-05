@@ -9,7 +9,7 @@ idf_component_register(
          "fonts/watch_seg7i_88.c" "fonts/watch_seg7i_44.c" "fonts/watch_seg14i_40.c"
          "fonts/watch_seg7_80.c" "fonts/watch_seg7_40.c" "fonts/watch_big_bold_130.c" "fonts/watch_big_light_130.c"
     INCLUDE_DIRS "." "faces" "fonts" "ui_icons"
-    REQUIRES esp_http_client mbedtls esp_timer esp_partition esp_driver_i2c esp_app_format nvs_flash bt esp_wifi esp_netif esp_event
+    REQUIRES esp_http_client mbedtls esp_timer esp_partition esp_driver_i2c esp_app_format nvs_flash bt esp_wifi esp_netif esp_event esp_ringbuf
 )
 
 # build_info.h (version from version.json, build time, git revision) is

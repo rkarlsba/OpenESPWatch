@@ -1,7 +1,7 @@
 /*******************************************************************************
  * Size: 40 px
  * Bpp: 4
- * Opts: --bpp 4 --no-compress --size 40 --format lvgl --lv-include lvgl.h --font /Users/roysk/src/git/rkarlsba/open-esp-watch/tools/../tools/fonts/DSEG7Classic-Bold.ttf --symbols 0123456789:!- --lv-font-name watch_seg7_40 -o /Users/roysk/src/git/rkarlsba/open-esp-watch/tools/../main/fonts/watch_seg7_40.c
+ * Opts: --bpp 4 --no-compress --size 40 --format lvgl --lv-include lvgl.h --font /Users/roysk/src/git/rkarlsba/OpenESPWatch/tools/../tools/fonts/DSEG7Classic-Bold.ttf --symbols 0123456789:!- --lv-font-name watch_seg7_40 -o /Users/roysk/src/git/rkarlsba/OpenESPWatch/tools/../main/fonts/watch_seg7_40.c
  ******************************************************************************/
 
 #ifdef LV_LVGL_H_INCLUDE_SIMPLE

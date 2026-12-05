@@ -8,6 +8,8 @@ number is bumped automatically by every firmware build (see `README.md`).
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-05
+
 ### Added
 
 - Swipe down on the watch face for a brightness slider.
@@ -35,6 +37,8 @@ number is bumped automatically by every firmware build (see `README.md`).
   drawn once more while sliding out, through a pointer already cleared).
 - Snake: the field is 18 x 19 cells, so its corners are no longer cut by
   the display's rounded corners.
+- `main` lists `esp_ringbuf` (used by the log sink) among its requirements,
+  which ESP-IDF 6 needs.
 
 ### Changed
 
@@ -45,6 +49,9 @@ number is bumped automatically by every firmware build (see `README.md`).
   faces, the app icon and name, the Bluetooth name (`OpenESPWatch-XXXX`; the app,
   the web page and `tools/ble_sync.py` find either spelling), the
   `menuconfig` menu, the web page, the docs and the store listing.
+- The repository is now `rkarlsba/OpenESPWatch` (was `rkarlsba/open-esp-watch`);
+  links in the docs, the store listing, the privacy policy
+  (`rkarlsba.github.io/OpenESPWatch`) and the weather User-Agent follow.
 - Partitions: the app slot is 3 MB (was 4 MB; the app is 2.7 MB) and the
   storage partition starts at `0x310000`, to hold the music. Flash
   with `idf.py flash` (app and assets together); settings are kept.

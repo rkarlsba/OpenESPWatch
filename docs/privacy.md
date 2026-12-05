@@ -8,7 +8,7 @@ title: OpenESPWatch – Privacy policy
 
 OpenESPWatch is an open-source companion app for the OpenESPWatch firmware
 on the Waveshare ESP32-C6-Touch-AMOLED-2.06 watch. The source code is
-public at <https://github.com/rkarlsba/open-esp-watch>.
+public at <https://github.com/rkarlsba/OpenESPWatch>.
 
 **The developer collects no data.** The app has no user accounts, no
 analytics, no advertising and no crash reporting, and it never sends
@@ -51,4 +51,4 @@ The app is not directed at children and collects no data from anyone.
 
 Changes to this policy are published on this page and in the project's
 history on GitHub. Questions: open an issue at
-<https://github.com/rkarlsba/open-esp-watch/issues>.
+<https://github.com/rkarlsba/OpenESPWatch/issues>.

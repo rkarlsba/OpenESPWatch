@@ -30,7 +30,7 @@ import kotlin.math.roundToInt
  * (we fetch at most every 30 minutes) and credit "MET Norway".
  */
 object Weather {
-    private const val USER_AGENT = "openespwatch/0.1 https://github.com/rkarlsba/open-esp-watch"
+    private const val USER_AGENT = "openespwatch/0.1 https://github.com/rkarlsba/OpenESPWatch"
     private const val MIN_FETCH_MS = 30 * 60 * 1000L
     private const val PREFS = "weather"
     private const val MAX_PAYLOAD = 512

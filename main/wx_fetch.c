@@ -41,7 +41,7 @@
 
 static const char *TAG = "wx_fetch";
 
-#define USER_AGENT     WATCH_NAME "/" WATCH_VERSION " https://github.com/rkarlsba/privat"
+#define USER_AGENT     WATCH_NAME "/" WATCH_VERSION " https://github.com/rkarlsba/OpenESPWatch"
 #define MIN_AGE_S      (30 * 60)   /* MET: don't repeat requests within 30 min */
 #define MAX_ENTRIES    96
 #define STACK_DEPTH    12

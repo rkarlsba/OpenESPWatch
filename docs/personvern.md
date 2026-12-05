@@ -8,7 +8,7 @@ title: OpenESPWatch – Personvernerklæring
 
 OpenESPWatch er en følgeapp med åpen kildekode for OpenESPWatch-firmwaren
 på klokka Waveshare ESP32-C6-Touch-AMOLED-2.06. Kildekoden ligger åpent på
-<https://github.com/rkarlsba/open-esp-watch>.
+<https://github.com/rkarlsba/OpenESPWatch>.
 
 **Utvikleren samler ikke inn noen data.** Appen har ingen brukerkontoer,
 ingen analyse, ingen reklame og ingen krasjrapportering, og den sender
@@ -51,4 +51,4 @@ Appen er ikke rettet mot barn og samler ikke inn data fra noen.
 
 Endringer i denne erklæringen publiseres på denne siden og i prosjektets
 historikk på GitHub. Spørsmål: opprett en sak på
-<https://github.com/rkarlsba/open-esp-watch/issues>.
+<https://github.com/rkarlsba/OpenESPWatch/issues>.

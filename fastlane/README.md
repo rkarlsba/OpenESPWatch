@@ -55,7 +55,7 @@ Avoid real notifications, Wi-Fi names and your own location in them.
 
 ## App content answers
 
-**Privacy policy:** <https://rkarlsba.github.io/open-esp-watch/privacy.html>
+**Privacy policy:** <https://rkarlsba.github.io/OpenESPWatch/privacy.html>
 
 **Ads:** No.
 
@@ -65,7 +65,7 @@ ESP32-C6-Touch-AMOLED-2.06 watch and needs that watch over Bluetooth for
 pairing, time sync, notifications and settings. Without the watch the app
 shows the pairing screen and the weather/feed settings. No login is
 needed. Firmware and documentation:
-https://github.com/rkarlsba/open-esp-watch"
+https://github.com/rkarlsba/OpenESPWatch"
 
 **Content rating** (IARC questionnaire): category *Utility, Productivity,
 Communication, or Other*. No violence, sexuality, language, controlled
