@@ -1,5 +1,12 @@
 # OpenESPWatch
 
+This firmware/software for the ESP32c6 watch was initiated by me, Roy Sigurd Karlsbakk <roy@karlsbakk.net>
+I have used a lot of AI in this, so don't blame it all on me. I've tested it quite thoroughly, but noone can test anything enough.
+
+Please giv feedback to this piece of software and make sure to keep in care of your neighbours, your friends and whomever you don't know.
+
+roy
+
 Open firmware for the
 [Waveshare ESP32-C6-Touch-AMOLED-2.06](https://www.waveshare.com/esp32-c6-touch-amoled-2.06.htm)
 smartwatch, written in plain ESP-IDF with LVGL 9, plus a small Android
