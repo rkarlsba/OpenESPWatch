@@ -29,6 +29,13 @@ number is bumped automatically by every firmware build (see `README.md`).
   `fastlane/metadata/android` (`tools/gen_store_graphics.py`), privacy
   policy in `docs/` for GitHub Pages, and `fastlane/README.md`.
 
+### Fixed
+
+- Snake: leaving the game after dying froze the watch (the field was
+  drawn once more while sliding out, through a pointer already cleared).
+- Snake: the field is 18 x 19 cells, so its corners are no longer cut by
+  the display's rounded corners.
+
 ### Changed
 
 - Apps, the app list, the calendar and Wi-Fi setup keep their first line

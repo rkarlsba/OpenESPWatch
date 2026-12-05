@@ -18,8 +18,10 @@
 #include "watch_fonts.h"
 
 #define CELL     20
-#define COLS     20
-#define ROWS     21
+/* 360 x 380 px: the field's corners stay inside the display's rounded
+ * corners (radius about 75 px). */
+#define COLS     18
+#define ROWS     19
 #define MAX_LEN  (COLS * ROWS)
 #define KEY_BEST "snake_best"
 
@@ -136,7 +138,9 @@ static void field_draw_cb(lv_event_t *e)
 {
     lv_layer_t *layer = lv_event_get_layer(e);
     lv_area_t o;
-    lv_obj_get_coords(s_field, &o);
+    /* The event's own object: after snake_close() the field still draws
+     * while the app slides out, and s_field is NULL by then. */
+    lv_obj_get_coords(lv_event_get_target_obj(e), &o);
     draw_cell(layer, &o, s_food, 0xE53935, 3, LV_RADIUS_CIRCLE);
     for (int i = s_len - 1; i >= 0; i--) {
         uint32_t c = i == 0 ? 0xA5D6A7 : (s_state == ST_OVER ? 0x607D61 : 0x43A047);
@@ -180,7 +184,7 @@ static bool s_long;
 static void touch_cb(lv_event_t *e)
 {
     lv_indev_t *indev = lv_indev_active();
-    if (!indev) {
+    if (!indev || !s_field) {   /* closed, still sliding out */
         return;
     }
     lv_point_t p;
@@ -256,7 +260,7 @@ static void snake_open(lv_obj_t *root)
     s_field = lv_obj_create(root);
     lv_obj_remove_style_all(s_field);
     lv_obj_set_size(s_field, COLS * CELL, ROWS * CELL);
-    lv_obj_align(s_field, LV_ALIGN_TOP_MID, 0, 52);
+    lv_obj_align(s_field, LV_ALIGN_TOP_MID, 0, 54);
     lv_obj_set_style_bg_color(s_field, lv_color_hex(0x10161A), 0);
     lv_obj_set_style_bg_opa(s_field, LV_OPA_COVER, 0);
     lv_obj_set_style_border_color(s_field, lv_color_hex(0x2E3B44), 0);
