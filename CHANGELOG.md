@@ -11,8 +11,12 @@ number is bumped automatically by every firmware build (see `README.md`).
 ### Added
 
 - Swipe down on the watch face for a brightness slider.
-- Alarms and the hourly chime are soft bell notes instead of beeps: a
-  rising arpeggio that grows louder, and a ding-dong.
+- Alarms play Grieg's *Morning Mood* (the opening up to the first climax,
+  77 s; Musopen Symphony, public domain), streamed from the asset
+  partition as 16 kHz mu-law and made by `tools/gen_sounds.py`. An alarm
+  rings for 90 s (was 60 s).
+- The timer and the hourly chime are soft bell notes instead of beeps: a
+  rising arpeggio, and a ding-dong.
 - *Messages* takes its colours from the chosen dial colour: a tinted
   background, messages as compact bubbles (yours on the right) and
   rounded buttons, instead of grey boxes on black.

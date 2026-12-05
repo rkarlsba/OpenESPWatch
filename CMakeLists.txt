@@ -12,6 +12,7 @@ project(openespwatch)
 idf_build_get_property(python PYTHON)
 file(GLOB asset_srcs CONFIGURE_DEPENDS
      "${CMAKE_CURRENT_LIST_DIR}/main/faces/*.bin"
+     "${CMAKE_CURRENT_LIST_DIR}/main/sounds/*.bin"
      "${CMAKE_CURRENT_LIST_DIR}/main/ui_icons/*.bin")
 set(assets_bin "${CMAKE_BINARY_DIR}/assets.bin")
 add_custom_command(

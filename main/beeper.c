@@ -1,15 +1,19 @@
 /* SPDX-License-Identifier: AGPL-3.0-or-later */
 /*
- * Watch sounds through the ES8311 speaker codec (beeper.h): struck,
- * bell-like notes made of a few partials that each die away, computed
- * from a sine table with integer phase accumulators (no FPU on the C6).
+ * Watch sounds through the ES8311 speaker codec (beeper.h): recorded
+ * music streamed from the asset partition (8-bit mu-law, made by
+ * tools/gen_sounds.py), and struck, bell-like notes made of a few partials
+ * that each die away, computed from a sine table with integer phase
+ * accumulators (no FPU on the C6).
  */
 
 #include "beeper.h"
 
 #include <math.h>
 #include <stdbool.h>
+#include <string.h>
 
+#include "assets.h"
 #include "bsp/esp-bsp.h"
 #include "driver/i2s_std.h"
 #include "esp_codec_dev.h"
@@ -24,7 +28,8 @@ static const char *TAG = "beeper";
 #define CHUNK 256
 #define BLOCK 32               /* envelope steps this often (1.5 ms) */
 #define VOLUME 80
-#define ALARM_MS 60000
+#define ALARM_MS 90000         /* the whole wake-up music, and a little */
+#define MUSIC "morning"        /* Grieg, Morning Mood (main/sounds) */
 #define PEAK 15000             /* all partials together, at full gain */
 #define NYQUIST_HZ 10000.0f    /* partials above this would alias */
 
@@ -44,13 +49,40 @@ static const struct { float ratio, amp, decay_ms; } PARTIALS[] = {
 #define NP (int)(sizeof(PARTIALS) / sizeof(PARTIALS[0]))
 #define ATTACK_MS 4.0f
 
-static int16_t s_sine[256];
-
-enum { CMD_CHIME = 1, CMD_ALARM, CMD_STOP };
-
 static TaskHandle_t s_task;
 static esp_codec_dev_handle_t s_dev;
 static volatile bool s_stop;
+static int16_t s_sine[256];
+static int16_t s_ulaw[256];
+
+typedef struct {
+    char magic[4];
+    uint32_t rate, count;
+} clip_header_t;
+
+static bool clip_header(const char *name, clip_header_t *h)
+{
+    return assets_read(name, 0, h, sizeof(*h)) && memcmp(h->magic, "ULAW", 4) == 0 &&
+           h->count <= assets_size(name) - sizeof(*h);
+}
+
+/* A recorded clip, start to end; false if stopped or unreadable. */
+static bool clip(int16_t *buf, const char *name, uint32_t count)
+{
+    uint8_t raw[CHUNK];
+    for (uint32_t pos = 0; pos < count;) {
+        if (s_stop) return false;
+        uint32_t k = count - pos < CHUNK ? count - pos : CHUNK;
+        if (!assets_read(name, sizeof(clip_header_t) + pos, raw, k)) return false;
+        for (uint32_t i = 0; i < k; i++) buf[i] = s_ulaw[raw[i]];
+        esp_codec_dev_write(s_dev, buf, k * sizeof(int16_t));
+        pos += k;
+    }
+    return true;
+}
+
+enum { CMD_CHIME = 1, CMD_ALARM, CMD_WAKE, CMD_STOP };
+
 
 /* One struck note of hz, gain 0..1, lasting ms (the tail is cut off
  * there); hz 0 is silence. False if stopped. */
@@ -144,14 +176,27 @@ static void task(void *arg)
                 continue;
             }
         }
-        esp_codec_dev_sample_info_t fs = { .sample_rate = RATE, .channel = 1, .bits_per_sample = 16 };
+        clip_header_t music = {0};
+        if (cmd == CMD_WAKE && !clip_header(MUSIC, &music)) {
+            ESP_LOGW(TAG, "no wake-up music, using the alarm");
+            cmd = CMD_ALARM;
+        }
+        uint32_t rate = cmd == CMD_WAKE ? music.rate : RATE;
+        esp_codec_dev_sample_info_t fs = { .sample_rate = rate, .channel = 1, .bits_per_sample = 16 };
         if (esp_codec_dev_open(s_dev, &fs) != ESP_CODEC_DEV_OK) {
             ESP_LOGE(TAG, "codec open failed");
             continue;
         }
         esp_codec_dev_set_out_vol(s_dev, VOLUME);
         s_stop = false;
-        if (cmd == CMD_CHIME) {
+        if (cmd == CMD_WAKE) {
+            /* The music, then again after a breath, for ALARM_MS at most. */
+            TickType_t end = xTaskGetTickCount() + pdMS_TO_TICKS(ALARM_MS);
+            while (xTaskGetTickCount() < end && clip(buf, MUSIC, music.count)) {
+                TickType_t pause = xTaskGetTickCount() + pdMS_TO_TICKS(2000);
+                while (!s_stop && xTaskGetTickCount() < pause) vTaskDelay(pdMS_TO_TICKS(50));
+            }
+        } else if (cmd == CMD_CHIME) {
             /* Ding-dong. */
             if (note(buf, E7, 260, 0.8f)) note(buf, C7, 700, 0.8f);
         } else {
@@ -174,16 +219,22 @@ static void task(void *arg)
 static void send(uint32_t cmd)
 {
     if (!s_task) {
-        for (int i = 0; i < 256; i++) s_sine[i] = (int16_t)(sinf(i * 2.0f * (float)M_PI / 256) * 32767);
+        for (int i = 0; i < 256; i++) {
+            s_sine[i] = (int16_t)(sinf(i * 2.0f * (float)M_PI / 256) * 32767);
+            /* G.711 mu-law to linear. */
+            int u = ~i & 0xFF, e = (u >> 4) & 7, v = ((((u & 0x0F) << 3) + 0x84) << e) - 0x84;
+            s_ulaw[i] = (int16_t)(u & 0x80 ? -v : v);
+        }
     }
     if (!s_task && xTaskCreate(task, "beeper", 3072, NULL, 4, &s_task) != pdPASS) {
         ESP_LOGE(TAG, "no task");
         return;
     }
-    if (cmd == CMD_STOP || cmd == CMD_ALARM) s_stop = true;   /* end what is sounding */
+    if (cmd != CMD_CHIME) s_stop = true;   /* end what is sounding */
     xTaskNotify(s_task, cmd, eSetValueWithOverwrite);
 }
 
 void beeper_chime(void) { send(CMD_CHIME); }
 void beeper_alarm(void) { send(CMD_ALARM); }
+void beeper_wake(void) { send(CMD_WAKE); }
 void beeper_stop(void) { send(CMD_STOP); }

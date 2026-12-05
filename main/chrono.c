@@ -20,7 +20,7 @@
 static const char *TAG = "chrono";
 
 #define SNOOZE_S (5 * 60)
-#define RING_MS 60000
+#define RING_MS 90000   /* the whole wake-up music */
 
 typedef struct {
     uint8_t n;
@@ -140,7 +140,8 @@ static void ring(const char *title, bool snoozable)
     s_ring_tick = lv_tick_get();
     screen_power_wake();
     screen_power_hold(true);
-    beeper_alarm();
+    if (snoozable) beeper_wake();   /* an alarm: music */
+    else beeper_alarm();            /* the timer: notes at once */
 
     s_card = lv_obj_create(lv_layer_top());
     lv_obj_remove_style_all(s_card);

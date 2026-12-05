@@ -90,22 +90,38 @@ static const uint8_t *map(const entry_t *e)
     return s_maps[s_nmaps++].ptr;
 }
 
-const uint8_t *assets_get(const char *name, size_t *size)
+static const entry_t *find(const char *name)
 {
-    if (!s_hdr) {
-        return NULL;
-    }
-    for (uint32_t i = 0; i < s_hdr->count; i++) {
-        const entry_t *e = &s_entries[i];
-        if (strncmp(e->name, name, sizeof(e->name)) == 0) {
-            if (size) {
-                *size = e->size;
-            }
-            return e->offset + e->size <= s_hdr->resident ? s_base + e->offset : map(e);
-        }
+    for (uint32_t i = 0; s_hdr && i < s_hdr->count; i++) {
+        if (strncmp(s_entries[i].name, name, sizeof(s_entries[i].name)) == 0) return &s_entries[i];
     }
     ESP_LOGW(TAG, "missing asset %s", name);
     return NULL;
+}
+
+const uint8_t *assets_get(const char *name, size_t *size)
+{
+    const entry_t *e = find(name);
+    if (!e) {
+        return NULL;
+    }
+    if (size) {
+        *size = e->size;
+    }
+    return e->offset + e->size <= s_hdr->resident ? s_base + e->offset : map(e);
+}
+
+size_t assets_size(const char *name)
+{
+    const entry_t *e = find(name);
+    return e ? e->size : 0;
+}
+
+bool assets_read(const char *name, size_t offset, void *buf, size_t len)
+{
+    const entry_t *e = find(name);
+    if (!e || offset > e->size || len > e->size - offset) return false;
+    return esp_partition_read(s_part, e->offset + offset, buf, len) == ESP_OK;
 }
 
 void assets_release(void)

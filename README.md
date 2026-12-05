@@ -18,8 +18,9 @@ companion app and a Web Bluetooth page.
 - *Alarm* (up to twelve alarms, each on chosen weekdays or once; hourly
   chime; snooze 5 min) and *Stopwatch* with a kitchen timer in the same app (two
   tabs, each showing its time live; laps; +10 s / +1 min / +5 min). They sound
-  through the speaker (soft bell notes: a rising arpeggio that grows
-  louder for alarms, ding-dong for the hourly chime) and ring with the app closed and the screen dark.
+  through the speaker (alarms wake you with Grieg's *Morning Mood*, a
+  public-domain recording; the timer plays a rising arpeggio, the hourly
+  chime a ding-dong) and ring with the app closed and the screen dark.
 - *Messages*: the open conversations from those apps; read them and reply
   with a quick reply or a typed answer (sent through the app's own
   notification reply), or mark them as read.
