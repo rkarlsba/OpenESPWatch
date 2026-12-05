@@ -1,0 +1,1 @@
+Følgeapp for den åpne openespwatch-firmwaren på Waveshare ESP32-C6-klokka.

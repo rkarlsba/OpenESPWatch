@@ -8,6 +8,18 @@ number is bumped automatically by every firmware build (see `README.md`).
 
 ## [Unreleased]
 
+### Added
+
+- Google Play release setup: signed release bundle from
+  `android/keystore.properties` (not in git), store texts and graphics in
+  `fastlane/metadata/android` (`tools/gen_store_graphics.py`), privacy
+  policy in `docs/` for GitHub Pages, and `fastlane/README.md`.
+
+### Changed
+
+- The Android app targets Android 16 (API 36), as Google Play requires;
+  Android Gradle Plugin 8.13.2, Gradle 8.13.
+
 ## [0.2.0] - 2026-12-05
 
 ### Changed

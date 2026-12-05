@@ -1,0 +1,16 @@
+openespwatch is the companion app for openespwatch, an open-source firmware for the Waveshare ESP32-C6-Touch-AMOLED-2.06 smartwatch.
+
+Important: this app only works with a Waveshare ESP32-C6-Touch-AMOLED-2.06 watch running the openespwatch firmware. It does not work with Wear OS or other smartwatches. Firmware and instructions: https://github.com/rkarlsba/open-esp-watch
+
+What the app does
+• Pairs with the watch through Android's companion-device chooser, and keeps the watch's time right whenever it comes into range, even with the app closed.
+• Forwards notifications from the apps you choose (Signal and Messenger by default) to the watch. Read conversations on the watch and reply with a quick reply or a typed answer, or mark them as read.
+• Weather from MET Norway (the data behind yr.no), for the phone's approximate location or a place you pick.
+• News on the watch: RSS/Atom feeds for the watch's Reader, with full articles as text.
+• Watch settings: twelve watch faces, dial colour, language (42 languages), units and Wi-Fi setup for the watch.
+• Live diagnostics from the watch.
+
+Privacy
+No accounts, no ads, no analytics. The developer collects no data. Notifications and Wi-Fi passwords go only to your own watch over Bluetooth. Privacy policy: https://rkarlsba.github.io/open-esp-watch/privacy.html
+
+Free and open source under the AGPL-3.0-or-later licence.

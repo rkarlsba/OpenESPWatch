@@ -235,6 +235,9 @@ cd android
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
+Release builds for Google Play (signed `.aab`, store texts and the
+privacy policy in `docs/`): see `fastlane/README.md`.
+
 ## Web page (`web/index.html`)
 
 The same time sync, settings and Wi-Fi setup from Chrome (Android or

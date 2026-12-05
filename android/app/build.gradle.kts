@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import groovy.json.JsonSlurper
 import java.time.LocalDateTime
+import java.util.Properties
 import java.time.format.DateTimeFormatter
 
 plugins {
@@ -15,23 +16,41 @@ val appVersion = versionInfo["version"] as String
 val (vMajor, vMinor, vPatch) = appVersion.split(".").map { it.toInt() }
 val buildTime: String = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm"))
 
+// Upload key for Google Play, from android/keystore.properties (not in git).
+// Without it, release builds are left unsigned.
+val keystoreProps = Properties().apply {
+    rootProject.file("keystore.properties").takeIf { it.exists() }?.inputStream()?.use { load(it) }
+}
+
 android {
     namespace = "no.roraro.openespwatch"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "no.roraro.openespwatch"
         // CompanionDeviceService (background presence) needs API 31.
         minSdk = 31
-        targetSdk = 35
+        targetSdk = 36
         versionCode = vMajor * 10000 + vMinor * 100 + vPatch
         versionName = appVersion
         buildConfigField("String", "BUILD_TIME", "\"$buildTime\"")
     }
 
+    signingConfigs {
+        if (keystoreProps.containsKey("storeFile")) {
+            create("release") {
+                storeFile = file(keystoreProps.getProperty("storeFile"))
+                storePassword = keystoreProps.getProperty("storePassword")
+                keyAlias = keystoreProps.getProperty("keyAlias")
+                keyPassword = keystoreProps.getProperty("keyPassword")
+            }
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = false
+            signingConfig = signingConfigs.findByName("release")
         }
     }
     compileOptions {
