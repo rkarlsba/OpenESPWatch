@@ -223,7 +223,7 @@ static void bright_pick(int i)
 {
     uint8_t b = (uint8_t)s_levels[i];
     screen_power_set_brightness(b);
-    settings_set_blob("bright", &b, 1);
+    settings_set_blob(SCREEN_BRIGHTNESS_KEY, &b, 1);
     refresh();
 }
 

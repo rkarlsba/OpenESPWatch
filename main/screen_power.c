@@ -27,6 +27,7 @@
 #include "power.h"
 #include "ui_apps.h"
 #include "ui_chooser.h"
+#include "ui_quick.h"
 #include "watch_face.h"
 #include "wifi_setup_ui.h"
 #include "wrist_wake.h"
@@ -36,6 +37,7 @@ static const char *TAG = "screen_power";
 #define GLANCE_TIMEOUT_MS (CONFIG_WATCH_GLANCE_TIMEOUT_S * 1000U)
 #define TOUCH_HOLD_MS     2000U   /* no turn-away sleep this soon after a touch */
 #define STILL_TIMEOUT_MS  5000U   /* untouched and lying still this long: off */
+#define IDLE_REFR_MS      200U    /* redraw rate on the untouched face (5 Hz) */
 
 static atomic_bool s_screen_on = true;
 static atomic_bool s_wake_req = false;
@@ -75,7 +77,7 @@ static void panel_cmd(uint8_t cmd)
 #define OFF_TOUCH_MS 80
 #define MENU_TIMEOUT_MS 10000U   /* at least this long in apps and menus */
 
-static int s_brightness = 100;
+static int s_brightness = SCREEN_BRIGHTNESS_DEFAULT;
 static atomic_bool s_bright_req = false;
 
 static void set_on(bool on)
@@ -178,7 +180,13 @@ static void power_timer_cb(lv_timer_t *t)
     if (ui_apps_keep_awake()) {
         return;
     }
-    bool menu = ui_apps_is_open() || ui_chooser_is_open() || calendar_is_open() || wifi_setup_ui_is_open();
+    bool menu = ui_apps_is_open() || ui_chooser_is_open() || calendar_is_open() || wifi_setup_ui_is_open() ||
+                ui_quick_is_open();
+    /* The face changes once a second at most: check for changes 5 times a
+     * second instead of 30, back to full speed as soon as it's touched. */
+    lv_display_t *disp = lv_display_get_default();
+    lv_timer_t *refr = disp ? lv_display_get_refr_timer(disp) : NULL;
+    if (refr) lv_timer_set_period(refr, !menu && inactive > 1000 ? IDLE_REFR_MS : LV_DEF_REFR_PERIOD);
     if (!menu && inactive > STILL_TIMEOUT_MS && lv_tick_elaps(s_wake_tick) > STILL_TIMEOUT_MS &&
         wrist_wake_still_ms() > STILL_TIMEOUT_MS) {
         ESP_LOGI(TAG, "lying still");

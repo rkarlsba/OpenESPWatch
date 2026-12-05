@@ -10,6 +10,9 @@ number is bumped automatically by every firmware build (see `README.md`).
 
 ### Added
 
+- Swipe down on the watch face for a brightness slider.
+- Alarms and the hourly chime are soft bell notes instead of beeps: a
+  rising arpeggio that grows louder, and a ding-dong.
 - *Messages* takes its colours from the chosen dial colour: a tinted
   background, messages as compact bubbles (yours on the right) and
   rounded buttons, instead of grey boxes on black.
@@ -21,6 +24,13 @@ number is bumped automatically by every firmware build (see `README.md`).
 
 ### Changed
 
+- Brightness starts at 40 % (was 100 %), with finer steps at the dark
+  end (10, 20, 30, 40, 60, 80, 100 %). Any saved level is reset to 40 % once.
+- The untouched watch face is redrawn 5 times a second instead of 30.
+- Syslog goes through the phone over Bluetooth when it is connected, and
+  over Wi-Fi only without it.
+- Bluetooth transmit power is 0 dBm (was +9 dBm), plenty for a phone
+  within a couple of metres.
 - The screen goes off after 2 s turned away (arm down, in a pocket), also
   in apps, menus and games, and after 5 s lying still and untouched.
 - The Android app targets Android 16 (API 36), as Google Play requires;

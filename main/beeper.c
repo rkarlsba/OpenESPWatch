@@ -1,5 +1,9 @@
 /* SPDX-License-Identifier: AGPL-3.0-or-later */
-/* Watch beeps through the ES8311 speaker codec (beeper.h). */
+/*
+ * Watch sounds through the ES8311 speaker codec (beeper.h): struck,
+ * bell-like notes made of a few partials that each die away, computed
+ * from a sine table with integer phase accumulators (no FPU on the C6).
+ */
 
 #include "beeper.h"
 
@@ -17,10 +21,30 @@
 static const char *TAG = "beeper";
 
 #define RATE 22050
-#define TONE_HZ 4096.0f
 #define CHUNK 256
+#define BLOCK 32               /* envelope steps this often (1.5 ms) */
 #define VOLUME 80
 #define ALARM_MS 60000
+#define PEAK 15000             /* all partials together, at full gain */
+#define NYQUIST_HZ 10000.0f    /* partials above this would alias */
+
+/* Notes; the small speaker is loudest from 1.5 to 4 kHz. */
+#define C7 2093.0f
+#define E7 2637.0f
+#define G7 3136.0f
+#define C8 4186.0f
+
+/* A soft bell: frequency ratio, level, decay time constant (ms). */
+static const struct { float ratio, amp, decay_ms; } PARTIALS[] = {
+    { 1.0f, 1.00f, 420.0f },
+    { 2.0f, 0.35f, 220.0f },
+    { 3.0f, 0.18f, 120.0f },
+    { 4.2f, 0.10f, 60.0f },
+};
+#define NP (int)(sizeof(PARTIALS) / sizeof(PARTIALS[0]))
+#define ATTACK_MS 4.0f
+
+static int16_t s_sine[256];
 
 enum { CMD_CHIME = 1, CMD_ALARM, CMD_STOP };
 
@@ -28,24 +52,43 @@ static TaskHandle_t s_task;
 static esp_codec_dev_handle_t s_dev;
 static volatile bool s_stop;
 
-/* Tone (or silence) for ms milliseconds; false if stopped. */
-static bool play(int16_t *buf, int ms, bool tone)
+/* One struck note of hz, gain 0..1, lasting ms (the tail is cut off
+ * there); hz 0 is silence. False if stopped. */
+static bool note(int16_t *buf, float hz, int ms, float gain)
 {
-    static float phase;
+    uint32_t ph[NP] = {0}, inc[NP];
+    for (int p = 0; p < NP; p++) {
+        float f = hz * PARTIALS[p].ratio;
+        inc[p] = f < NYQUIST_HZ ? (uint32_t)(f / RATE * 4294967296.0f) : 0;
+    }
     int n = RATE * ms / 1000;
-    while (n > 0) {
+    for (int done = 0; done < n;) {
         if (s_stop) return false;
-        int k = n < CHUNK ? n : CHUNK;
-        for (int i = 0; i < k; i++) {
-            buf[i] = tone ? (int16_t)(sinf(phase) * 14000) : 0;
-            phase += 2.0f * (float)M_PI * TONE_HZ / RATE;
-            if (phase > 2.0f * (float)M_PI) phase -= 2.0f * (float)M_PI;
+        int k = n - done < CHUNK ? n - done : CHUNK;
+        for (int b = 0; b < k; b += BLOCK) {
+            float t = (done + b) * 1000.0f / RATE;
+            float att = t < ATTACK_MS ? t / ATTACK_MS : 1.0f;
+            int32_t a[NP];
+            for (int p = 0; p < NP; p++) {
+                a[p] = inc[p] ? (int32_t)(PEAK * gain * att * PARTIALS[p].amp * expf(-t / PARTIALS[p].decay_ms)) : 0;
+            }
+            int end = b + BLOCK < k ? b + BLOCK : k;
+            for (int i = b; i < end; i++) {
+                int32_t v = 0;
+                for (int p = 0; p < NP; p++) {
+                    v += (s_sine[ph[p] >> 24] * a[p]) >> 15;
+                    ph[p] += inc[p];
+                }
+                buf[i] = (int16_t)(v > 32767 ? 32767 : v < -32768 ? -32768 : v);
+            }
         }
         esp_codec_dev_write(s_dev, buf, k * sizeof(int16_t));
-        n -= k;
+        done += k;
     }
     return true;
 }
+
+static bool rest(int16_t *buf, int ms) { return note(buf, 0, ms, 0); }
 
 /* The codec on an I2S channel of our own, transmit only: the BSP's
  * duplex setup leaves a receive channel enabled, whose power management
@@ -109,22 +152,30 @@ static void task(void *arg)
         esp_codec_dev_set_out_vol(s_dev, VOLUME);
         s_stop = false;
         if (cmd == CMD_CHIME) {
-            if (play(buf, 70, true) && play(buf, 90, false)) play(buf, 70, true);
+            /* Ding-dong. */
+            if (note(buf, E7, 260, 0.8f)) note(buf, C7, 700, 0.8f);
         } else {
-            TickType_t end = xTaskGetTickCount() + pdMS_TO_TICKS(ALARM_MS);
-            while (xTaskGetTickCount() < end) {
-                bool ok = true;
-                for (int i = 0; i < 4 && ok; i++) ok = play(buf, 60, true) && play(buf, 60, false);
-                if (!ok || !play(buf, 520, false)) break;
+            /* A rising arpeggio, growing from soft to full over 20 s. */
+            static const float tune[] = { C7, E7, G7, C8 };
+            TickType_t start = xTaskGetTickCount(), end = start + pdMS_TO_TICKS(ALARM_MS);
+            bool ok = true;
+            while (ok && xTaskGetTickCount() < end) {
+                float s = (xTaskGetTickCount() - start) * portTICK_PERIOD_MS / 20000.0f;
+                float g = 0.3f + 0.7f * (s > 1.0f ? 1.0f : s);
+                for (int i = 0; i < 4 && ok; i++) ok = note(buf, tune[i], i == 3 ? 420 : 150, g);
+                ok = ok && rest(buf, 600);
             }
         }
-        play(buf, 40, false);   /* flush the DMA with silence */
+        rest(buf, 40);   /* flush the DMA with silence */
         esp_codec_dev_close(s_dev);
     }
 }
 
 static void send(uint32_t cmd)
 {
+    if (!s_task) {
+        for (int i = 0; i < 256; i++) s_sine[i] = (int16_t)(sinf(i * 2.0f * (float)M_PI / 256) * 32767);
+    }
     if (!s_task && xTaskCreate(task, "beeper", 3072, NULL, 4, &s_task) != pdPASS) {
         ESP_LOGE(TAG, "no task");
         return;

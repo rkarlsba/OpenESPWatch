@@ -21,6 +21,7 @@
 #include "buttons.h"
 #include "calendar.h"
 #include "screen_power.h"
+#include "ui_quick.h"
 #include "settings.h"
 #include "pair_dialog.h"
 #include "ui_apps.h"
@@ -42,6 +43,10 @@ static void gesture_cb(lv_event_t *e)
         return;
     }
     lv_dir_t dir = lv_indev_get_gesture_dir(indev);
+    if (ui_quick_is_open()) {
+        if (dir == LV_DIR_TOP) ui_quick_close();
+        return;
+    }
     if (calendar_gesture(dir)) {
         return;
     }
@@ -49,10 +54,12 @@ static void gesture_cb(lv_event_t *e)
         return;
     }
     /* Face: swipe right for messages (in from the left), left for the
-     * apps and settings (in from the right). Back is the other way. */
+     * apps and settings (in from the right), down for the brightness.
+     * Back is the other way. */
     if (!ui_apps_is_open()) {
         if (dir == LV_DIR_RIGHT) ui_apps_open_side(&app_messages, -1);
         else if (dir == LV_DIR_LEFT) ui_apps_show();
+        else if (dir == LV_DIR_BOTTOM) ui_quick_show();
     } else if ((dir == LV_DIR_RIGHT && ui_apps_side() > 0) || (dir == LV_DIR_LEFT && ui_apps_side() < 0)) {
         ui_apps_back();
     }
@@ -81,6 +88,7 @@ static void click_filter_cb(lv_event_t *e)
 static void go_home(void)
 {
     ui_chooser_close();
+    ui_quick_close();
     wifi_setup_ui_close();
     calendar_close();
     ui_apps_close_all();
@@ -142,7 +150,7 @@ void ui_nav_create(void)
     }
     uint8_t bright;
     len = 1;
-    if (settings_get_blob("bright", &bright, &len)) {
+    if (settings_get_blob(SCREEN_BRIGHTNESS_KEY, &bright, &len)) {
         screen_power_set_brightness(bright);
     }
     lv_timer_create(buttons_timer_cb, 50, NULL);

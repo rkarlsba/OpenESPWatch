@@ -241,7 +241,7 @@ static int settings_access(struct ble_gatt_access_ctxt *ctxt)
         if (b >= 5 && b <= 100) {
             uint8_t v = (uint8_t)b;
             screen_power_set_brightness(b);   /* the LVGL timer applies it next wake if dark */
-            settings_set_blob("bright", &v, 1);
+            settings_set_blob(SCREEN_BRIGHTNESS_KEY, &v, 1);
             ok = true;
         }
     } else if (strcmp(buf, "syslog") == 0) {

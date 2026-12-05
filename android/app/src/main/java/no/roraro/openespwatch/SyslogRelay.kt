@@ -11,8 +11,8 @@ import java.util.Date
 import java.util.Locale
 
 /**
- * Sends the watch's log lines on to its syslog server when the watch has
- * no Wi-Fi: the watch sends "log\t<host[:port]>\n<line>\n..." over the
+ * Sends the watch's log lines on to its syslog server (the watch prefers
+ * this to its own Wi-Fi): the watch sends "log\t<host[:port]>\n<line>\n..." over the
  * request channel; each line goes out as an RFC 3164 UDP datagram.
  */
 object SyslogRelay {

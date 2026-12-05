@@ -187,16 +187,19 @@ static void sender(void *arg)
     int sock = -1;
     struct sockaddr_in to;
     for (;;) {
-        bool wifi = wifi_mgr_state() == WIFI_MGR_CONNECTED;
+        /* Through the phone when it is linked (the radio is on for it
+         * anyway); Wi-Fi only without it. */
+        bool phone = phone_link_up();
+        bool wifi = !phone && wifi_mgr_state() == WIFI_MGR_CONNECTED;
         if (!wifi && sock >= 0) {
             close(sock);
             sock = -1;
         }
-        if (!(s_mode & LOG_TO_SYSLOG) || !s_server[0] || (!wifi && !phone_link_up())) {
+        if (!(s_mode & LOG_TO_SYSLOG) || !s_server[0] || (!wifi && !phone)) {
             vTaskDelay(pdMS_TO_TICKS(2000));
             continue;
         }
-        if (!wifi) {
+        if (phone) {
             send_ble();
             continue;
         }

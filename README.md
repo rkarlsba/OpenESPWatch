@@ -17,8 +17,9 @@ companion app and a Web Bluetooth page.
   chosen in the Android app.
 - *Alarm* (up to twelve alarms, each on chosen weekdays or once; hourly
   chime; snooze 5 min) and *Stopwatch* with a kitchen timer in the same app (two
-  tabs, each showing its time live; laps; +10 s / +1 min / +5 min). They beep
-  through the speaker and ring with the app closed and the screen dark.
+  tabs, each showing its time live; laps; +10 s / +1 min / +5 min). They sound
+  through the speaker (soft bell notes: a rising arpeggio that grows
+  louder for alarms, ding-dong for the hourly chime) and ring with the app closed and the screen dark.
 - *Messages*: the open conversations from those apps; read them and reply
   with a quick reply or a typed answer (sent through the app's own
   notification reply), or mark them as read.
@@ -93,7 +94,8 @@ to fit in the ~330 KB heap; see `sdkconfig.defaults`.
 
 - Swipe **right** on the watch face: the messages slide in from the left.
   Swipe **left**: the apps and settings slide in from the right. Swipe the
-  other way to go back (app → list → face).
+  other way to go back (app → list → face). Swipe **down**: a brightness
+  slider; swipe up or tap outside to close it.
 - New messages don't light the screen: a small envelope with the count
   sits at the top of the watch face until the messages are opened.
 - Hold **BOOT** and **PWR** together for 3 seconds to restart the watch.
@@ -109,7 +111,7 @@ to fit in the ~330 KB heap; see `sdkconfig.defaults`.
 
 - *Wi-Fi*: tap to choose the mode (off / always on / sync every few hours);
   press and hold to choose a network and type the password on the watch.
-- *Watch face*, *Dial colour*, *Language*, *Screen off* (always / on battery only / never), *Brightness* (10–100 %), *Screen timeout* (5–30 s on the watch face; apps and menus wait at least 10 s; a game in play keeps the screen on unless the watch is put away), *Logging* (off / serial / syslog / both; hold to set the syslog server `host[:port]`, UDP 514 by default, also in the Android app; without Wi-Fi the phone app sends it on)
+- *Watch face*, *Dial colour*, *Language*, *Screen off* (always / on battery only / never), *Brightness* (10–100 %, 40 % to begin with; also a swipe down on the face), *Screen timeout* (5–30 s on the watch face; apps and menus wait at least 10 s; a game in play keeps the screen on unless the watch is put away), *Logging* (off / serial / syslog / both; hold to set the syslog server `host[:port]`, UDP 514 by default, also in the Android app; sent through the phone app when it is connected, else over Wi-Fi)
   and *Units* (automatic / metric / UK / US) open a chooser.
 
 **Wi-Fi modes**

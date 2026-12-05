@@ -318,7 +318,7 @@ private fun WatchScreen(activity: ComponentActivity) {
                 SettingPicker(
                     label = stringResource(R.string.watch_brightness),
                     current = b,
-                    options = listOf("10", "25", "50", "75", "100"),
+                    options = listOf("10", "20", "30", "40", "60", "80", "100"),
                     name = { "$it %" },
                     enabled = !busy,
                 ) { v ->
