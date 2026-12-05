@@ -9,6 +9,7 @@
 
 #include "wifi_setup_ui.h"
 #include "i18n.h"
+#include "ui_apps.h"
 #include "watch_fonts.h"
 
 #include <stdio.h>
@@ -215,6 +216,8 @@ void wifi_setup_ui_open(void (*on_close)(void))
     lv_obj_set_style_border_width(s_root, 0, 0);
     lv_obj_set_style_radius(s_root, 0, 0);
     lv_obj_set_style_pad_all(s_root, 14, 0);
+    lv_obj_set_style_pad_hor(s_root, UI_PAD_HOR, 0);
+    lv_obj_set_style_pad_top(s_root, UI_PAD_TOP, 0);
     lv_obj_set_style_text_font(s_root, &watch_font_24, 0);
     lv_obj_set_style_text_color(s_root, lv_color_white(), 0);
     lv_obj_remove_flag(s_root, LV_OBJ_FLAG_SCROLLABLE);

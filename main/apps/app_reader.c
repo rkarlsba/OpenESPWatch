@@ -480,8 +480,8 @@ static void reader_open(lv_obj_t *root)
     s_feed = -1;
     s_depth = 0;
     s_loading = false;
-    lv_obj_set_style_pad_hor(root, 22, 0);
-    lv_obj_set_style_pad_top(root, 16, 0);
+    lv_obj_set_style_pad_hor(root, UI_PAD_HOR, 0);
+    lv_obj_set_style_pad_top(root, UI_PAD_TOP, 0);
     lv_obj_set_style_pad_bottom(root, 8, 0);
     lv_obj_set_flex_flow(root, LV_FLEX_FLOW_COLUMN);
     lv_obj_set_style_pad_row(root, 4, 0);

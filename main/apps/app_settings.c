@@ -312,8 +312,9 @@ static void settings_open(lv_obj_t *root)
     s_root = lv_obj_create(root);
     lv_obj_remove_style_all(s_root);
     lv_obj_set_size(s_root, LV_PCT(100), LV_PCT(100));
-    lv_obj_set_style_pad_hor(s_root, 24, 0);
-    lv_obj_set_style_pad_ver(s_root, 20, 0);
+    lv_obj_set_style_pad_hor(s_root, UI_PAD_HOR, 0);
+    lv_obj_set_style_pad_top(s_root, UI_PAD_TOP, 0);
+    lv_obj_set_style_pad_bottom(s_root, 20, 0);
     lv_obj_set_style_pad_row(s_root, 12, 0);
     lv_obj_set_flex_flow(s_root, LV_FLEX_FLOW_COLUMN);
     lv_obj_set_flex_align(s_root, LV_FLEX_ALIGN_START, LV_FLEX_ALIGN_CENTER, LV_FLEX_ALIGN_CENTER);

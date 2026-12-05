@@ -112,6 +112,8 @@ void ui_apps_create(void)
     lv_obj_set_style_bg_color(s_list_root, lv_color_black(), 0);
     lv_obj_set_style_bg_opa(s_list_root, LV_OPA_COVER, 0);
     lv_obj_set_style_pad_all(s_list_root, 20, 0);
+    lv_obj_set_style_pad_hor(s_list_root, UI_PAD_HOR, 0);
+    lv_obj_set_style_pad_top(s_list_root, UI_PAD_TOP, 0);
     lv_obj_set_style_pad_row(s_list_root, 12, 0);
     lv_obj_set_style_text_font(s_list_root, &watch_font_24, 0);
     lv_obj_set_style_text_color(s_list_root, lv_color_white(), 0);

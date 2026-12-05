@@ -12,6 +12,7 @@
 
 #include "i18n.h"
 #include "ui_anim.h"
+#include "ui_apps.h"
 #include "watch_fonts.h"
 
 static lv_obj_t *s_root = NULL, *s_cal, *s_title;
@@ -91,6 +92,8 @@ void calendar_open(void)
     lv_obj_set_style_bg_color(s_root, lv_color_black(), 0);
     lv_obj_set_style_bg_opa(s_root, LV_OPA_COVER, 0);
     lv_obj_set_style_pad_all(s_root, 16, 0);
+    lv_obj_set_style_pad_hor(s_root, UI_PAD_HOR, 0);
+    lv_obj_set_style_pad_top(s_root, UI_PAD_TOP, 0);
     lv_obj_set_style_pad_row(s_root, 12, 0);
     lv_obj_set_style_text_font(s_root, &watch_font_24, 0);
     lv_obj_set_style_text_color(s_root, lv_color_white(), 0);

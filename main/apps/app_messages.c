@@ -52,11 +52,11 @@ static void theme_load(void)
     face_palette_classic(&bg, &tick, &hand);
     lv_color_t b = lv_color_hex(bg), t = lv_color_hex(tick);
     T.bg = b;
-    T.top = lv_color_mix(t, b, 48);
-    T.card = lv_color_mix(t, b, 34);
-    T.in = lv_color_mix(t, b, 46);
+    T.top = lv_color_mix(t, b, 30);   /* the page */
+    T.card = lv_color_mix(t, b, 54);
+    T.in = lv_color_mix(t, b, 62);
     T.me = lv_color_mix(t, b, 100);
-    T.button = lv_color_mix(t, b, 72);
+    T.button = lv_color_mix(t, b, 84);
     T.accent = t;
     T.text = lv_color_hex(hand);
     T.muted = lv_color_mix(t, b, 160);
@@ -301,14 +301,14 @@ static void msg_open(lv_obj_t *root)
     S = calloc(1, sizeof(*S));
     s_root = root;
     theme_load();
+    /* Solid: a gradient shows bands in 16-bit colour. */
     lv_obj_set_style_bg_color(root, T.top, 0);
-    lv_obj_set_style_bg_grad_color(root, T.bg, 0);
-    lv_obj_set_style_bg_grad_dir(root, LV_GRAD_DIR_VER, 0);
     lv_obj_set_style_text_color(root, T.text, 0);
     lv_obj_add_flag(root, LV_OBJ_FLAG_SCROLLABLE);
     lv_obj_set_scroll_dir(root, LV_DIR_VER);
-    lv_obj_set_style_pad_hor(root, 24, 0);
-    lv_obj_set_style_pad_ver(root, 18, 0);
+    lv_obj_set_style_pad_hor(root, UI_PAD_HOR, 0);
+    lv_obj_set_style_pad_top(root, UI_PAD_TOP, 0);
+    lv_obj_set_style_pad_bottom(root, 18, 0);
     lv_obj_set_style_pad_row(root, 10, 0);
     lv_obj_set_flex_flow(root, LV_FLEX_FLOW_COLUMN);
     if (!S) return;

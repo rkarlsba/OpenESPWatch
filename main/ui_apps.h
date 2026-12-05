@@ -6,6 +6,11 @@
 #include "lvgl.h"
 #include "i18n.h"
 
+/* Padding that keeps the first line of a full-screen view clear of the
+ * display's rounded corners (radius about 75 px). */
+#define UI_PAD_TOP 28
+#define UI_PAD_HOR 30
+
 #ifdef __cplusplus
 extern "C" {
 #endif
