@@ -31,6 +31,9 @@ number is bumped automatically by every firmware build (see `README.md`).
 
 ### Changed
 
+- Apps, the app list, the calendar and Wi-Fi setup keep their first line
+  clear of the display's rounded corners (`UI_PAD_TOP`, `UI_PAD_HOR`).
+  *Messages* has a solid tinted background (the gradient showed bands).
 - The name is written OpenESPWatch wherever it shows: on the dials and digital
   faces, the app icon and name, the Bluetooth name (`OpenESPWatch-XXXX`; the app,
   the web page and `tools/ble_sync.py` find either spelling), the
