@@ -4,8 +4,9 @@
  *
  * A wrist raise is a glance: the screen goes dark again after the short
  * CONFIG_WATCH_GLANCE_TIMEOUT_S unless it is touched, which switches to
- * the normal timeout. Turning the wrist away turns it off at once, except
- * right after a touch (the watch may be held at an odd angle).
+ * the normal timeout. Turned away for 2 s (arm down, in a pocket) it goes
+ * off, even in apps, except right after a touch (the watch may be held at
+ * an odd angle). Lying still and untouched, it goes off after 5 s.
  *
  * All panel access happens from an LVGL timer, i.e. in the LVGL task, so it
  * never races with an ongoing flush. Inactivity is LVGL's own counter, which
@@ -28,11 +29,13 @@
 #include "ui_chooser.h"
 #include "watch_face.h"
 #include "wifi_setup_ui.h"
+#include "wrist_wake.h"
 
 static const char *TAG = "screen_power";
 
 #define GLANCE_TIMEOUT_MS (CONFIG_WATCH_GLANCE_TIMEOUT_S * 1000U)
 #define TOUCH_HOLD_MS     2000U   /* no turn-away sleep this soon after a touch */
+#define STILL_TIMEOUT_MS  5000U   /* untouched and lying still this long: off */
 
 static atomic_bool s_screen_on = true;
 static atomic_bool s_wake_req = false;
@@ -164,15 +167,21 @@ static void power_timer_cb(lv_timer_t *t)
     if (!on) {
         return;
     }
-    /* A game in play stays lit; apps and menus wait at least 10 s and
-     * ignore the wrist; on the face, the chosen timeout. */
+    /* Put away (wrist_wake has waited 2 s): off, also in apps and games. */
+    if (away && (s_glance || inactive > TOUCH_HOLD_MS)) {
+        ESP_LOGI(TAG, "wrist turned away");
+        set_on(false);
+        return;
+    }
+    /* A game in play stays lit; apps and menus wait at least 10 s; on the
+     * face, the chosen timeout, or 5 s when the watch lies still. */
     if (ui_apps_keep_awake()) {
         return;
     }
     bool menu = ui_apps_is_open() || ui_chooser_is_open() || calendar_is_open() || wifi_setup_ui_is_open();
-    /* An untouched glance goes at once; after a touch, wait a little. */
-    if (away && !menu && (s_glance || inactive > TOUCH_HOLD_MS)) {
-        ESP_LOGI(TAG, "wrist turned away");
+    if (!menu && inactive > STILL_TIMEOUT_MS && lv_tick_elaps(s_wake_tick) > STILL_TIMEOUT_MS &&
+        wrist_wake_still_ms() > STILL_TIMEOUT_MS) {
+        ESP_LOGI(TAG, "lying still");
         set_on(false);
         return;
     }

@@ -10,6 +10,10 @@ number is bumped automatically by every firmware build (see `README.md`).
 
 ### Added
 
+- *Messages* takes its colours from the chosen dial colour: a tinted
+  background, messages as compact bubbles (yours on the right) and
+  rounded buttons, instead of grey boxes on black.
+
 - Google Play release setup: signed release bundle from
   `android/keystore.properties` (not in git), store texts and graphics in
   `fastlane/metadata/android` (`tools/gen_store_graphics.py`), privacy
@@ -17,6 +21,8 @@ number is bumped automatically by every firmware build (see `README.md`).
 
 ### Changed
 
+- The screen goes off after 2 s turned away (arm down, in a pocket), also
+  in apps, menus and games, and after 5 s lying still and untouched.
 - The Android app targets Android 16 (API 36), as Google Play requires;
   Android Gradle Plugin 8.13.2, Gradle 8.13.
 

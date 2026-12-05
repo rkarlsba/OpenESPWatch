@@ -7,8 +7,9 @@
  * The detector is edge-triggered: it re-arms only once the watch has been
  * turned away again, so resting the arm on a table doesn't keep waking it.
  *
- * The reverse edge, facing up and then turned away for a moment while the
- * screen is on, tells screen_power the user stopped looking.
+ * While the screen is on, being turned away (arm down, in a pocket) for
+ * AWAY_MS tells screen_power the user stopped looking. The time since the
+ * watch last moved is kept too, so a watch lying still goes dark sooner.
  */
 
 #include "wrist_wake.h"
@@ -49,7 +50,7 @@ static const char *TAG = "wrist";
 #define SIDE_MAX_G          0.65f   /* x/y must be small when facing up */
 #define STABLE_SAMPLES      3       /* ~150 ms facing up before waking */
 #define RAISE_WINDOW_MS     1500    /* turned away no longer ago than this */
-#define AWAY_SAMPLES        4       /* ~200 ms turned away before sleeping */
+#define AWAY_MS             2000    /* turned away this long, screen on: sleep */
 
 #ifdef CONFIG_WATCH_IMU_Z_INVERT
 #define Z_SIGN (-1.0f)
@@ -65,6 +66,7 @@ static float s_ax, s_ay, s_az;
 static uint32_t s_samples, s_raises;
 static bool s_running;
 static bool s_armed, s_facing;
+static int64_t s_moved_ms;
 
 static esp_err_t reg_write(uint8_t reg, uint8_t val)
 {
@@ -130,8 +132,7 @@ static void wrist_task(void *arg)
     bool armed = false;
     int64_t away_ms = 0;
     int stable = 0;
-    int away_count = 0;
-    bool seen_facing = false;    /* faced up since the screen came on */
+    int64_t away_since = 0;      /* turned away while lit, since; 0 = not */
     int log_div = 0;
     float px = 0, py = 0, pz = 0;
     int64_t moved_ms = 0;
@@ -149,6 +150,9 @@ static void wrist_task(void *arg)
         int64_t now_ms = esp_timer_get_time() / 1000;
         if (fabsf(x - px) + fabsf(y - py) + fabsf(z - pz) > MOTION_G) {
             moved_ms = now_ms;
+            taskENTER_CRITICAL(&s_mux);
+            s_moved_ms = now_ms;
+            taskEXIT_CRITICAL(&s_mux);
         }
         px = x; py = y; pz = z;
         idle = !screen_power_is_on() && now_ms - moved_ms > IDLE_AFTER_MS;
@@ -164,14 +168,18 @@ static void wrist_task(void *arg)
         }
 
         bool lit = screen_power_is_on();
-        if (!lit) {
-            seen_facing = false;
-        }
 
         if (z < AWAY_G) {
 #ifdef CONFIG_WATCH_WRIST_SLEEP
-            if (lit && seen_facing && ++away_count >= AWAY_SAMPLES) {
-                seen_facing = false;
+            /* Counted only while lit, so a button pressed with the arm
+             * down isn't undone at once. Repeated while it stays away, as
+             * a request right after a touch is ignored. */
+            if (!lit) {
+                away_since = 0;
+            } else if (!away_since) {
+                away_since = now_ms;
+            } else if (now_ms - away_since >= AWAY_MS) {
+                away_since = now_ms;
                 screen_power_turned_away();
             }
 #endif
@@ -183,12 +191,9 @@ static void wrist_task(void *arg)
             continue;
         }
 
-        away_count = 0;
+        away_since = 0;
         bool facing = z > FACE_UP_G && fabsf(x) < SIDE_MAX_G && fabsf(y) < SIDE_MAX_G;
         s_facing = facing;
-        if (facing && lit) {
-            seen_facing = true;
-        }
         if (!facing) {
             stable = 0;
             continue;
@@ -207,7 +212,6 @@ static void wrist_task(void *arg)
             if (!lit) {
                 ESP_LOGI(TAG, "wrist raise -> wake");
                 screen_power_glance();
-                seen_facing = true;
             }
         }
     }
@@ -227,6 +231,15 @@ void wrist_wake_start(void)
     s_running = true;
     xTaskCreate(wrist_task, "wrist", 3072, NULL, 3, NULL);
 #endif
+}
+
+uint32_t wrist_wake_still_ms(void)
+{
+    if (!s_running) return 0;
+    taskENTER_CRITICAL(&s_mux);
+    int64_t moved = s_moved_ms;
+    taskEXIT_CRITICAL(&s_mux);
+    return (uint32_t)(esp_timer_get_time() / 1000 - moved);
 }
 
 bool wrist_wake_get(wrist_sample_t *out)

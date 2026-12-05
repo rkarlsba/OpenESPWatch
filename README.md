@@ -38,7 +38,8 @@ companion app and a Web Bluetooth page.
 - Apps: Weather, Snake, Debug (live sensor and system readings) and
   Settings.
 - Wrist-raise wake (QMI8658): a glance lights the screen for 4 s unless
-  touched, and turning the wrist away turns it off at once. Screen
+  touched; turned away for 2 s (arm down, in a pocket) it goes off, also
+  in apps, and lying still and untouched it goes off after 5 s. Screen
   timeout, buttons (BOOT = home, PWR = screen on/off). When the screen
   goes off the watch returns to the face.
 - 42 languages: English (UK, default), English (US), Norwegian Bokmål,
@@ -108,7 +109,7 @@ to fit in the ~330 KB heap; see `sdkconfig.defaults`.
 
 - *Wi-Fi*: tap to choose the mode (off / always on / sync every few hours);
   press and hold to choose a network and type the password on the watch.
-- *Watch face*, *Dial colour*, *Language*, *Screen off* (always / on battery only / never), *Brightness* (10–100 %), *Screen timeout* (5–30 s on the watch face; apps and menus wait at least 10 s and ignore turning the wrist away; a game in play keeps the screen on), *Logging* (off / serial / syslog / both; hold to set the syslog server `host[:port]`, UDP 514 by default, also in the Android app; without Wi-Fi the phone app sends it on)
+- *Watch face*, *Dial colour*, *Language*, *Screen off* (always / on battery only / never), *Brightness* (10–100 %), *Screen timeout* (5–30 s on the watch face; apps and menus wait at least 10 s; a game in play keeps the screen on unless the watch is put away), *Logging* (off / serial / syslog / both; hold to set the syslog server `host[:port]`, UDP 514 by default, also in the Android app; without Wi-Fi the phone app sends it on)
   and *Units* (automatic / metric / UK / US) open a chooser.
 
 **Wi-Fi modes**
