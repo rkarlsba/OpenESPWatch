@@ -20,7 +20,7 @@
 static const char *TAG = "chrono";
 
 #define SNOOZE_S (5 * 60)
-#define RING_MS 90000   /* the whole wake-up music */
+#define RING_MS 240000   /* the whole wake-up music */
 
 typedef struct {
     uint8_t n;
@@ -132,7 +132,7 @@ static lv_obj_t *card_button(lv_obj_t *parent, const char *text, uint32_t color,
     return b;
 }
 
-static void ring(const char *title, bool snoozable)
+static void ring(const char *title, bool snoozable, bool music)
 {
     ESP_LOGI(TAG, "ringing: %s", title);
     stop_ring();
@@ -140,8 +140,8 @@ static void ring(const char *title, bool snoozable)
     s_ring_tick = lv_tick_get();
     screen_power_wake();
     screen_power_hold(true);
-    if (snoozable) beeper_wake();   /* an alarm: music */
-    else beeper_alarm();            /* the timer: notes at once */
+    if (music) beeper_wake();   /* an alarm (or its test): the music */
+    else beeper_alarm();        /* the timer: notes at once */
 
     s_card = lv_obj_create(lv_layer_top());
     lv_obj_remove_style_all(s_card);
@@ -180,7 +180,7 @@ static void ring(const char *title, bool snoozable)
 
 void chrono_test(void)
 {
-    ring(tr(S_APP_ALARM), false);
+    ring(tr(S_APP_ALARM), false, true);
 }
 
 /* ---------- countdown ---------- */
@@ -243,7 +243,7 @@ static void tick(lv_timer_t *t)
     }
     if (s_timer_run && esp_timer_get_time() >= s_timer_end_us) {
         s_timer_run = false;
-        ring(tr(S_TIMER_DONE), false);
+        ring(tr(S_TIMER_DONE), false, false);
     }
     time_t now = time(NULL);
     struct tm tm;
@@ -251,7 +251,7 @@ static void tick(lv_timer_t *t)
     if (tm.tm_year + 1900 < 2024) return;     /* no time yet */
     if (s_snooze_at && now >= s_snooze_at) {
         s_snooze_at = 0;
-        ring(tr(S_APP_ALARM), true);
+        ring(tr(S_APP_ALARM), true, true);
     }
     int minute = tm.tm_yday * 1440 + tm.tm_hour * 60 + tm.tm_min;
     if (minute == s_last_minute) return;
@@ -266,7 +266,7 @@ static void tick(lv_timer_t *t)
             a->on = false;
             save();
         }
-        ring(tr(S_APP_ALARM), true);
+        ring(tr(S_APP_ALARM), true, true);
         return;
     }
     if (s_cfg.chime && tm.tm_min == 0 && !s_card) {

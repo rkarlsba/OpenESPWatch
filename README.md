@@ -18,8 +18,10 @@ companion app and a Web Bluetooth page.
 - *Alarm* (up to twelve alarms, each on chosen weekdays or once; hourly
   chime; snooze 5 min) and *Stopwatch* with a kitchen timer in the same app (two
   tabs, each showing its time live; laps; +10 s / +1 min / +5 min). They sound
-  through the speaker (alarms wake you with Grieg's *Morning Mood*, a
-  public-domain recording; the timer plays a rising arpeggio, the hourly
+  through the speaker (alarms wake you with Grieg's *Morning Mood*,
+  growing from piano to forte, then *In the Hall of the Mountain
+  King* and, at full blast, *Bruderovet* for as long as you sleep on;
+  see `main/sounds/README.md` for the recordings; the timer plays a rising arpeggio, the hourly
   chime a ding-dong) and ring with the app closed and the screen dark.
 - *Messages*: the open conversations from those apps; read them and reply
   with a quick reply or a typed answer (sent through the app's own
@@ -159,7 +161,7 @@ cd build && python -m esptool --chip esp32c6 -p /dev/cu.usbmodem13201 -b 921600 
 ```
 
 `flash_args` includes `assets.bin` (watch-face bitmaps and icons) for the
-`storage` partition at `0x410000`. Without it the watch falls back to the
+`storage` partition at `0x310000`. Without it the watch falls back to the
 *classic* face.
 
 ### Configuration
@@ -287,7 +289,7 @@ android/         companion app
 web/             Web Bluetooth page
 tools/           generators and helper scripts
 version.json     shared version number
-partitions.csv   factory app 4 MB + storage partition for images
+partitions.csv   factory app 3 MB + storage partition for images and sounds
 ```
 
 See `NOTES.md` for hardware notes and design decisions, and `CHANGELOG.md`

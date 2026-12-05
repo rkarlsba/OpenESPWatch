@@ -12,7 +12,7 @@ CONFIG_BT_NIMBLE_NVS_PERSIST=y
 # Wi-Fi is off by default; enabled from the on-screen menu only
 CONFIG_ESP_WIFI_ENABLED=y
 
-# 16 MB flash, custom partition table with a 4 MB app slot
+# 16 MB flash, custom partition table with a 3 MB app slot
 CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
 CONFIG_PARTITION_TABLE_CUSTOM=y
 CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"

@@ -28,8 +28,15 @@ static const char *TAG = "beeper";
 #define CHUNK 256
 #define BLOCK 32               /* envelope steps this often (1.5 ms) */
 #define VOLUME 80
-#define ALARM_MS 90000         /* the whole wake-up music, and a little */
+#define ALARM_MS 240000        /* the wake-up music, then the trolls again */
 #define MUSIC "morning"        /* Grieg, Morning Mood (main/sounds) */
+#define MUSIC2 "mountain"      /* then In the Hall of the Mountain King */
+#define MUSIC3 "bruderovet"    /* then Bruderovet, at full blast */
+#define WAKE_VOL_P 60          /* codec volume at the start ... */
+#define WAKE_VOL_F VOLUME      /* ... up to this (clean on this speaker) */
+#define WAKE_VOL_FF 85         /* the Mountain King */
+#define WAKE_VOL_FFF 90        /* Bruderovet */
+#define WAKE_RAMP_MS 45000     /* forte with the music's own climax */
 #define PEAK 15000             /* all partials together, at full gain */
 #define NYQUIST_HZ 10000.0f    /* partials above this would alias */
 
@@ -66,12 +73,30 @@ static bool clip_header(const char *name, clip_header_t *h)
            h->count <= assets_size(name) - sizeof(*h);
 }
 
+/* Opens the codec for a sample rate; false if it can't. */
+static bool open_rate(uint32_t rate)
+{
+    esp_codec_dev_sample_info_t fs = { .sample_rate = rate, .channel = 1, .bits_per_sample = 16 };
+    if (esp_codec_dev_open(s_dev, &fs) != ESP_CODEC_DEV_OK) {
+        ESP_LOGE(TAG, "codec open failed");
+        return false;
+    }
+    return true;
+}
+
 /* A recorded clip, start to end; false if stopped or unreadable. */
-static bool clip(int16_t *buf, const char *name, uint32_t count)
+static bool clip(int16_t *buf, const char *name, uint32_t count, int from, int to)
 {
     uint8_t raw[CHUNK];
+    int vol = -1;
+    TickType_t since = xTaskGetTickCount();
     for (uint32_t pos = 0; pos < count;) {
         if (s_stop) return false;
+        /* Codec volume from `from` to `to` over WAKE_RAMP_MS: a gentle
+         * crescendo, piano through mezzopiano to forte. */
+        uint32_t ms = (xTaskGetTickCount() - since) * portTICK_PERIOD_MS;
+        int v = ms >= WAKE_RAMP_MS ? to : from + (to - from) * (int)ms / WAKE_RAMP_MS;
+        if (v != vol) esp_codec_dev_set_out_vol(s_dev, vol = v);
         uint32_t k = count - pos < CHUNK ? count - pos : CHUNK;
         if (!assets_read(name, sizeof(clip_header_t) + pos, raw, k)) return false;
         for (uint32_t i = 0; i < k; i++) buf[i] = s_ulaw[raw[i]];
@@ -181,7 +206,7 @@ static void task(void *arg)
             ESP_LOGW(TAG, "no wake-up music, using the alarm");
             cmd = CMD_ALARM;
         }
-        uint32_t rate = cmd == CMD_WAKE ? music.rate : RATE;
+        uint32_t rate = cmd == CMD_ALARM || cmd == CMD_CHIME ? RATE : music.rate;
         esp_codec_dev_sample_info_t fs = { .sample_rate = rate, .channel = 1, .bits_per_sample = 16 };
         if (esp_codec_dev_open(s_dev, &fs) != ESP_CODEC_DEV_OK) {
             ESP_LOGE(TAG, "codec open failed");
@@ -189,12 +214,36 @@ static void task(void *arg)
         }
         esp_codec_dev_set_out_vol(s_dev, VOLUME);
         s_stop = false;
+        bool closed = false;   /* a failed reopen left the codec closed */
         if (cmd == CMD_WAKE) {
-            /* The music, then again after a breath, for ALARM_MS at most. */
+            /* Morning Mood growing from piano to forte, then the Mountain
+             * King at fortissimo and Bruderovet at full blast, those two
+             * again until stopped, for ALARM_MS at most. Clips may have
+             * different sample rates: the codec is reopened for each. */
+            static const struct { const char *name; int from, to; } seq[] = {
+                { MUSIC, WAKE_VOL_P, WAKE_VOL_F },
+                { MUSIC2, WAKE_VOL_FF, WAKE_VOL_FF },
+                { MUSIC3, WAKE_VOL_FFF, WAKE_VOL_FFF },
+            };
             TickType_t end = xTaskGetTickCount() + pdMS_TO_TICKS(ALARM_MS);
-            while (xTaskGetTickCount() < end && clip(buf, MUSIC, music.count)) {
-                TickType_t pause = xTaskGetTickCount() + pdMS_TO_TICKS(2000);
-                while (!s_stop && xTaskGetTickCount() < pause) vTaskDelay(pdMS_TO_TICKS(50));
+            uint32_t cur = rate;
+            bool ok = true, played = true;
+            for (int i = 0; ok && xTaskGetTickCount() < end; i = i == 2 ? 1 : i + 1) {
+                if (i == 1) played = false;
+                clip_header_t h;
+                if (!clip_header(seq[i].name, &h)) {
+                    if (i == 2 && !played) break;   /* nothing left to play */
+                    continue;
+                }
+                if (h.rate != cur) {
+                    esp_codec_dev_close(s_dev);
+                    if (!(ok = open_rate(cur = h.rate))) {
+                        closed = true;
+                        break;
+                    }
+                }
+                ok = clip(buf, seq[i].name, h.count, seq[i].from, seq[i].to);
+                played = true;
             }
         } else if (cmd == CMD_CHIME) {
             /* Ding-dong. */
@@ -211,6 +260,7 @@ static void task(void *arg)
                 ok = ok && rest(buf, 600);
             }
         }
+        if (closed) continue;
         rest(buf, 40);   /* flush the DMA with silence */
         esp_codec_dev_close(s_dev);
     }

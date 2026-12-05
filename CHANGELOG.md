@@ -11,10 +11,13 @@ number is bumped automatically by every firmware build (see `README.md`).
 ### Added
 
 - Swipe down on the watch face for a brightness slider.
-- Alarms play Grieg's *Morning Mood* (the opening up to the first climax,
-  77 s; Musopen Symphony, public domain), streamed from the asset
-  partition as 16 kHz mu-law and made by `tools/gen_sounds.py`. An alarm
-  rings for 90 s (was 60 s).
+- Alarms play Grieg: *Morning Mood* through both climaxes (2:01), growing
+  from piano to forte, then *In the Hall of the Mountain King* from the
+  last build-up (58 s) at fortissimo and *Bruderovet* (its opening blows
+  and climax, 28 s) at full blast, those two repeated, for up to 4
+  minutes (was 60 s). Streamed from the asset partition as mu-law (16 or
+  12 kHz), made by `tools/gen_sounds.py`; recordings and licences in
+  `main/sounds/README.md`. The alarm app's *Test* plays it too.
 - The timer and the hourly chime are soft bell notes instead of beeps: a
   rising arpeggio, and a ding-dong.
 - *Messages* takes its colours from the chosen dial colour: a tinted
@@ -28,6 +31,9 @@ number is bumped automatically by every firmware build (see `README.md`).
 
 ### Changed
 
+- Partitions: the app slot is 3 MB (was 4 MB; the app is 2.7 MB) and the
+  storage partition starts at `0x310000`, to hold the music. Flash
+  with `idf.py flash` (app and assets together); settings are kept.
 - Brightness starts at 40 % (was 100 %), with finer steps at the dark
   end (10, 20, 30, 40, 60, 80, 100 %). Any saved level is reset to 40 % once.
 - The untouched watch face is redrawn 5 times a second instead of 30.
