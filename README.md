@@ -202,6 +202,11 @@ cd build && python -m esptool --chip esp32s3 -p /dev/cu.usbmodem13201 -b 921600 
 `storage` partition at `0x310000`. Without it the watch falls back to the
 *classic* face.
 
+Builds are named after the chip, so it is clear which watch one is for:
+the image is `openespwatch-s3.bin` (or `-c6`), the version reads
+`0.3.x-S3` (in the Debug app and the Android app), and the watch
+advertises as `OpenESPWatch-S3-xxxx`.
+
 ### Configuration
 
 `idf.py menuconfig` → **OpenESPWatch**: time zone (POSIX TZ, default

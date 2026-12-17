@@ -16,6 +16,7 @@ idf_component_register(
 # regenerated on every build.
 add_custom_target(build_info
     COMMAND ${CMAKE_COMMAND} -DROOT=${PROJECT_DIR} -DOUT=${CMAKE_CURRENT_BINARY_DIR}/build_info.h
+            -DCHIP=${IDF_TARGET}
             -P ${PROJECT_DIR}/tools/build_info.cmake
     BYPRODUCTS ${CMAKE_CURRENT_BINARY_DIR}/build_info.h
     VERBATIM)

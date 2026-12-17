@@ -27,7 +27,9 @@ include($ENV{IDF_PATH}/tools/cmake/project.cmake)
 if(NOT idf_found STREQUAL idf_pinned)
     idf_build_set_property(DEPENDENCIES_LOCK "${CMAKE_BINARY_DIR}/dependencies.lock")
 endif()
-project(openespwatch)
+# openespwatch-s3.bin / openespwatch-c6.bin, so the image says which watch.
+string(REGEX REPLACE "^esp32" "" chip "${IDF_TARGET}")
+project(openespwatch-${chip})
 
 # Bitmaps (watch faces, icons) go into the "storage" partition instead of
 # the app, packed by tools/pack_assets.py and flashed by `idf.py flash`.

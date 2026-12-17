@@ -41,7 +41,7 @@ void diag_collect(diag_t *d)
     ble_time_stats(&d->ble);
 
     const esp_app_desc_t *app = esp_app_get_description();
-    strlcpy(d->fw_version, WATCH_VERSION, sizeof(d->fw_version));
+    strlcpy(d->fw_version, WATCH_VERSION "-" WATCH_CHIP, sizeof(d->fw_version));
     strlcpy(d->fw_built, WATCH_BUILD_TIME, sizeof(d->fw_built));
     strlcpy(d->fw_git, WATCH_GIT, sizeof(d->fw_git));
     strlcpy(d->idf_version, app->idf_ver, sizeof(d->idf_version));
