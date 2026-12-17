@@ -32,10 +32,12 @@ void power_init(void);
 /* Read the current power status. Safe from any task (I2C is locked). */
 void power_read(power_status_t *out);
 
-/* No automatic light sleep while on USB power, checked every 2 s. ESP-IDF's
- * own guard (USJ_NO_AUTO_LS_ON_CONNECTION) loses the USB link when the
- * host re-enumerates (after a reset) while the CPU sleeps, and the serial
- * console goes quiet. On USB the battery doesn't matter anyway. */
+/* No power saving while on USB power, checked every 2 s: no automatic
+ * light sleep, and full APB clock. When the CPU drops to 40 MHz it runs
+ * from the crystal and the PLL that USB-Serial/JTAG needs stops, so the
+ * serial console goes quiet as soon as the watch idles; ESP-IDF's guard
+ * (USJ_NO_AUTO_LS_ON_CONNECTION) covers light sleep only. On USB the
+ * battery doesn't matter anyway. */
 void power_usb_watch_start(void);
 
 /* PWR key: true after a short press (released within the PMU's long-press

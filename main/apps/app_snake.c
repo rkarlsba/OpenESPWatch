@@ -303,4 +303,5 @@ const watch_app_t app_snake = {
     .open = snake_open,
     .close = snake_close,
     .gesture = snake_gesture,
+    .no_status_bar = true,
 };

@@ -19,6 +19,9 @@ number is bumped automatically by every firmware build (see `README.md`).
 - Wake on motion: with the screen dark and the watch still, the IMU
   wakes the CPU by interrupt instead of being read four times a second.
 - Optional PSRAM on the S3 (menuconfig, off by default).
+- A status line over the app list and the apps: time, Bluetooth, Wi-Fi
+  and battery, kept in the middle, clear of the rounded corners. Not on
+  the watch face, nor in Snake.
 - The ESP-IDF version is pinned (`.idf-version`, 5.5); `tools/idf.sh`
   uses it, and the build stops on another one unless asked for.
 
@@ -26,8 +29,10 @@ number is bumped automatically by every firmware build (see `README.md`).
 
 - About 33 KB more free RAM: the display no longer allocates a software
   rotation buffer it never used.
-- No automatic light sleep on USB power, so the serial console doesn't
-  drop out.
+- No power saving on USB power (no light sleep, full clock), so the
+  serial console doesn't drop out when the watch idles.
+- App content ends further from the bottom edge, and the stopwatch's
+  tabs and laps moved in, so no text runs into the rounded corners.
 - Android: a newly paired watch no longer clears the weather place chosen
   in the app; weather push failures are logged and retried.
 
@@ -36,6 +41,8 @@ number is bumped automatically by every firmware build (see `README.md`).
 - ESP32-S3: the BSP registered the QSPI display as an RGB panel (memory
   corruption, LVGL waiting for a vsync that never came); the display is
   now started by `main/display.c`.
+- ESP32-S3: any sound crashed and restarted the watch (the sound task's
+  stack, 3 KB, was enough on the C6 but not on the S3; now 5 KB).
 
 ## [0.3.0] - 2026-12-05
 

@@ -123,7 +123,7 @@ bool power_key_poll(bool *held)
 }
 
 #if CONFIG_PM_ENABLE
-static esp_pm_lock_handle_t s_usb_lock;
+static esp_pm_lock_handle_t s_usb_lock, s_usb_freq_lock;
 static bool s_usb_held;
 
 static void usb_watch(void *arg)
@@ -135,10 +135,12 @@ static void usb_watch(void *arg)
     s_usb_held = p.vbus_present;
     if (s_usb_held) {
         esp_pm_lock_acquire(s_usb_lock);
+        esp_pm_lock_acquire(s_usb_freq_lock);
     } else {
+        esp_pm_lock_release(s_usb_freq_lock);
         esp_pm_lock_release(s_usb_lock);
     }
-    ESP_LOGI(TAG, "USB power %s: light sleep %s", s_usb_held ? "on" : "off",
+    ESP_LOGI(TAG, "USB power %s: power saving %s", s_usb_held ? "on" : "off",
              s_usb_held ? "off" : "on");
 }
 #endif
@@ -146,7 +148,10 @@ static void usb_watch(void *arg)
 void power_usb_watch_start(void)
 {
 #if CONFIG_PM_ENABLE
-    if (esp_pm_lock_create(ESP_PM_NO_LIGHT_SLEEP, 0, "usb_power", &s_usb_lock) != ESP_OK) return;
+    if (esp_pm_lock_create(ESP_PM_NO_LIGHT_SLEEP, 0, "usb_power", &s_usb_lock) != ESP_OK ||
+        esp_pm_lock_create(ESP_PM_APB_FREQ_MAX, 0, "usb_power_apb", &s_usb_freq_lock) != ESP_OK) {
+        return;
+    }
     usb_watch(NULL);
     const esp_timer_create_args_t args = { .callback = usb_watch, .name = "usb_power" };
     esp_timer_handle_t t;

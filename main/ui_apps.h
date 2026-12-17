@@ -10,6 +10,12 @@
  * display's rounded corners (radius about 75 px). */
 #define UI_PAD_TOP 28
 #define UI_PAD_HOR 30
+/* The status line over the app list and the apps (status_bar.h); their
+ * content starts below it, and ends this far above the bottom edge so a
+ * scrolling list stays out of the lower corners. */
+#define UI_STATUS_H   44
+#define UI_APP_TOP    (UI_STATUS_H + 8)
+#define UI_PAD_BOTTOM 36
 
 #ifdef __cplusplus
 extern "C" {
@@ -27,6 +33,8 @@ typedef struct {
     bool (*gesture)(lv_dir_t dir);
     /* Optional: true while the screen must stay on (a game in play). */
     bool (*keep_awake)(void);
+    /* Uses the whole screen: no status line over it. */
+    bool no_status_bar;
 } watch_app_t;
 
 /* Create the (hidden) app list. Call with the display lock held. */
@@ -53,6 +61,9 @@ bool ui_apps_is_open(void);
 
 /* Close any app and the list (back to the watch face). */
 void ui_apps_close_all(void);
+
+/* The list or an app that wants the status line is on screen. */
+bool ui_apps_status_bar_wanted(void);
 
 /* Offer a swipe to the running app first; true if it consumed it. */
 bool ui_apps_gesture(lv_dir_t dir);

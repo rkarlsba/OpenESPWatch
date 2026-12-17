@@ -26,6 +26,10 @@
 #define RED 0xD9483B
 #define GREY 0x2A2A34
 #define ORANGE 0xFFA23A
+/* Body under the tabs (which sit under the status line), ending clear of
+ * the lower corners. */
+#define BODY_Y (UI_STATUS_H + 74)
+#define BODY_H (LV_VER_RES - BODY_Y - UI_PAD_BOTTOM)
 
 /* Stopwatch state (kept while the app is closed). */
 static bool s_running;
@@ -146,7 +150,7 @@ static void tab_cb(lv_event_t *e)
 static void make_tabs(void)
 {
     static const i18n_str_t names[2] = { S_APP_STOPWATCH, S_APP_TIMER };
-    lv_obj_t *r = row(s_root, 6);
+    lv_obj_t *r = row(s_root, UI_STATUS_H + 2);
     for (int i = 0; i < 2; i++) {
         lv_obj_t *b = lv_obj_create(r);
         lv_obj_set_size(b, 176, LV_SIZE_CONTENT);
@@ -264,8 +268,8 @@ static void sw_show(void)
     s_right = pill(r, "", GREEN, sw_right_cb, 168, 76, 0);
     s_laps_box = lv_obj_create(s_body);
     lv_obj_remove_style_all(s_laps_box);
-    lv_obj_set_size(s_laps_box, 360, 150);
-    lv_obj_align(s_laps_box, LV_ALIGN_TOP_MID, 0, 256);
+    lv_obj_set_size(s_laps_box, 360, BODY_H - 252);
+    lv_obj_align(s_laps_box, LV_ALIGN_TOP_MID, 0, 252);
     lv_obj_set_flex_flow(s_laps_box, LV_FLEX_FLOW_COLUMN);
     lv_obj_set_flex_align(s_laps_box, LV_FLEX_ALIGN_START, LV_FLEX_ALIGN_CENTER, LV_FLEX_ALIGN_CENTER);
     lv_obj_set_style_pad_row(s_laps_box, 6, 0);
@@ -370,8 +374,8 @@ static void show(void)
     make_tabs();
     s_body = lv_obj_create(s_root);
     lv_obj_remove_style_all(s_body);
-    lv_obj_set_size(s_body, LV_PCT(100), 410);
-    lv_obj_align(s_body, LV_ALIGN_TOP_MID, 0, 92);
+    lv_obj_set_size(s_body, LV_PCT(100), BODY_H);
+    lv_obj_align(s_body, LV_ALIGN_TOP_MID, 0, BODY_Y);
     lv_obj_remove_flag(s_body, LV_OBJ_FLAG_SCROLLABLE);
     if (s_tab == 0) sw_show();
     else tm_show();

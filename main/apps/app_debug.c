@@ -275,8 +275,8 @@ static void dbg_open(lv_obj_t *root)
     lv_obj_set_scroll_dir(root, LV_DIR_VER);
     lv_obj_set_scrollbar_mode(root, LV_SCROLLBAR_MODE_ACTIVE);
     lv_obj_set_style_pad_hor(root, UI_PAD_HOR, 0);
-    lv_obj_set_style_pad_top(root, UI_PAD_TOP, 0);
-    lv_obj_set_style_pad_bottom(root, 18, 0);
+    lv_obj_set_style_pad_top(root, UI_APP_TOP, 0);
+    lv_obj_set_style_pad_bottom(root, UI_PAD_BOTTOM, 0);
     lv_obj_set_flex_flow(root, LV_FLEX_FLOW_COLUMN);
     lv_obj_set_style_pad_row(root, 6, 0);
     lv_obj_add_event_cb(root, long_press_cb, LV_EVENT_LONG_PRESSED, NULL);

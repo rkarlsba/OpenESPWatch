@@ -307,8 +307,8 @@ static void msg_open(lv_obj_t *root)
     lv_obj_add_flag(root, LV_OBJ_FLAG_SCROLLABLE);
     lv_obj_set_scroll_dir(root, LV_DIR_VER);
     lv_obj_set_style_pad_hor(root, UI_PAD_HOR, 0);
-    lv_obj_set_style_pad_top(root, UI_PAD_TOP, 0);
-    lv_obj_set_style_pad_bottom(root, 18, 0);
+    lv_obj_set_style_pad_top(root, UI_APP_TOP, 0);
+    lv_obj_set_style_pad_bottom(root, UI_PAD_BOTTOM, 0);
     lv_obj_set_style_pad_row(root, 10, 0);
     lv_obj_set_flex_flow(root, LV_FLEX_FLOW_COLUMN);
     if (!S) return;

@@ -58,6 +58,9 @@ board (see *Building the firmware*).
   in apps, and lying still and untouched it goes off after 5 s. Screen
   timeout, buttons (BOOT = home, PWR = screen on/off). When the screen
   goes off the watch returns to the face.
+- A status line over the app list and the apps: the time in the middle,
+  Bluetooth and Wi-Fi to its left, the battery (charging, percent) to its
+  right. Apps keep their content clear of the display's rounded corners.
 - 42 languages: English (UK, default), English (US), Norwegian Bokmål,
   Norwegian Nynorsk, Icelandic, German, Swedish, Danish, Polish, Dutch,
   Finnish, Spanish, Portuguese, Italian, Latin, Basque, Hungarian,
@@ -101,8 +104,10 @@ and the buttons are polled less often. When the watch has lain still for
 task stops reading it altogether: the IMU's interrupt line (GPIO21 on the
 S3, GPIO17 on the C6) wakes the CPU when the watch moves. The pins the
 board uses keep their configuration in light sleep (isolating them floats
-the display and touch reset lines). There is no light sleep on USB power
-(the PMU is asked every 2 s), so the console and flashing always work.
+the display and touch reset lines). There is no power saving on USB power
+(the PMU is asked every 2 s): no light sleep, and the clock stays up, as
+USB-Serial/JTAG stops when the CPU drops to 40 MHz; so the console and
+flashing always work.
 
 Deep sleep: the S3 can wake from deep sleep on any RTC GPIO (0–21), which
 includes BOOT (GPIO0) and the IMU's INT1 (GPIO21). The C6 can only wake

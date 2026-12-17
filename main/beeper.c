@@ -4,7 +4,8 @@
  * music streamed from the asset partition (8-bit mu-law or 4-bit IMA
  * ADPCM, made by tools/gen_sounds.py), and struck, bell-like notes made of a few partials
  * that each die away, computed from a sine table with integer phase
- * accumulators (no FPU on the C6).
+ * accumulators (no FPU on the C6). The task needs ~3.4 KB of stack on the
+ * S3 (Xtensa register windows, FPU context); 3 KB overflowed there.
  */
 
 #include "beeper.h"
@@ -318,7 +319,7 @@ static void send(uint32_t cmd)
             s_ulaw[i] = (int16_t)(u & 0x80 ? -v : v);
         }
     }
-    if (!s_task && xTaskCreate(task, "beeper", 3072, NULL, 4, &s_task) != pdPASS) {
+    if (!s_task && xTaskCreate(task, "beeper", 5120, NULL, 4, &s_task) != pdPASS) {
         ESP_LOGE(TAG, "no task");
         return;
     }

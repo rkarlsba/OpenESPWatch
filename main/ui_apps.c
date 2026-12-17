@@ -11,6 +11,7 @@
 #include "esp_log.h"
 
 #include "settings.h"
+#include "status_bar.h"
 #include "ui_anim.h"
 #include "watch_fonts.h"
 
@@ -82,6 +83,7 @@ void ui_apps_open_side(const watch_app_t *app, int side)
     lv_obj_remove_flag(s_app_root, LV_OBJ_FLAG_SCROLLABLE);
     s_running = app;
     app->open(s_app_root);
+    status_bar_raise();
     ui_slide_in(s_app_root, s_side * LV_HOR_RES);
     ESP_LOGI(TAG, "opened %s", tr(app->name));
 }
@@ -113,7 +115,8 @@ void ui_apps_create(void)
     lv_obj_set_style_bg_opa(s_list_root, LV_OPA_COVER, 0);
     lv_obj_set_style_pad_all(s_list_root, 20, 0);
     lv_obj_set_style_pad_hor(s_list_root, UI_PAD_HOR, 0);
-    lv_obj_set_style_pad_top(s_list_root, UI_PAD_TOP, 0);
+    lv_obj_set_style_pad_top(s_list_root, UI_APP_TOP, 0);
+    lv_obj_set_style_pad_bottom(s_list_root, UI_PAD_BOTTOM, 0);
     lv_obj_set_style_pad_row(s_list_root, 12, 0);
     lv_obj_set_style_text_font(s_list_root, &watch_font_24, 0);
     lv_obj_set_style_text_color(s_list_root, lv_color_white(), 0);
@@ -143,6 +146,7 @@ void ui_apps_show(void)
     lv_obj_remove_flag(s_list_root, LV_OBJ_FLAG_HIDDEN);
     lv_obj_move_foreground(s_list_root);
     s_side = 1;
+    status_bar_raise();
     ui_slide_in(s_list_root, LV_HOR_RES);    /* in from the right */
 }
 
@@ -157,6 +161,13 @@ void ui_apps_close_all(void)
     if (s_list_root) {
         lv_obj_add_flag(s_list_root, LV_OBJ_FLAG_HIDDEN);
     }
+    status_bar_hide();
+}
+
+bool ui_apps_status_bar_wanted(void)
+{
+    if (s_running) return !s_running->no_status_bar;
+    return ui_apps_is_open();
 }
 
 bool ui_apps_gesture(lv_dir_t dir)
@@ -172,7 +183,9 @@ void ui_apps_back(void)
         s_running = NULL;
         ui_slide_out(s_app_root, s_side * LV_HOR_RES, ui_slide_done_delete);
         s_app_root = NULL;
+        status_bar_raise();     /* back to the list, or hidden for the face */
     } else if (s_list_root) {
+        status_bar_hide();
         ui_slide_out(s_list_root, LV_HOR_RES, ui_slide_done_hide);
     }
 }

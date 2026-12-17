@@ -31,6 +31,7 @@
 #include "units.h"
 #include "power.h"
 #include "ui_apps.h"
+#include "status_bar.h"
 #include "ble_wifi.h"
 #include "notify.h"
 
@@ -107,6 +108,7 @@ void app_main(void)
         lv_obj_set_style_bg_color(scr, lv_color_black(), 0);
         watch_face_create();
         ui_apps_create();
+        status_bar_create();
         ui_nav_create();
         screen_power_init();
         notify_ui_init();
