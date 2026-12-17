@@ -5,6 +5,7 @@
  "watch": {
   "S_BLE_CONNECTED": "Bluetooth: ühendatud",
   "S_BLE_WAITING": "Bluetooth: ootab",
+  "S_BLE_OFF": "Bluetooth: väljas",
   "S_WIFI_OFF": "Wi-Fi: väljas",
   "S_WIFI_CONNECTING": "Wi-Fi: ühendamine…",
   "S_WIFI_CONNECTED": "Wi-Fi: ühendatud",

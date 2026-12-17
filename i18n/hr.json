@@ -5,6 +5,7 @@
  "watch": {
   "S_BLE_CONNECTED": "Bluetooth: povezano",
   "S_BLE_WAITING": "Bluetooth: čeka",
+  "S_BLE_OFF": "Bluetooth: isključeno",
   "S_WIFI_OFF": "Wi-Fi: isključen",
   "S_WIFI_CONNECTING": "Wi-Fi: povezivanje…",
   "S_WIFI_CONNECTED": "Wi-Fi: povezan",

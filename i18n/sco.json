@@ -5,6 +5,7 @@
  "watch": {
   "S_BLE_CONNECTED": "Bluetooth: connectit",
   "S_BLE_WAITING": "Bluetooth: waitin",
+  "S_BLE_OFF": "Bluetooth: aff",
   "S_WIFI_OFF": "Wi-Fi: aff",
   "S_WIFI_CONNECTING": "Wi-Fi: connectin…",
   "S_WIFI_CONNECTED": "Wi-Fi: connectit",

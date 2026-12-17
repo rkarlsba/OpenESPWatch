@@ -188,7 +188,7 @@ watches, `--target s3` (the default; `OEW_TARGET` changes it) or
 ```shell
 tools/idf.sh build                              # S3 watch
 tools/idf.sh --target c6 build                  # C6 watch
-tools/idf.sh --target c6 -p /dev/cu.usbmodem13201 flash monitor
+tools/idf.sh -p /dev/cu.usbmodem13201 flash monitor   # target read from the chip
 ```
 
 Each watch has its own build directory (`build-s3/`, `build-c6/`),
@@ -196,8 +196,10 @@ sdkconfig (`sdkconfig.esp32s3`, `sdkconfig.esp32c6`) and dependency lock
 (`dependencies.lock.esp32s3`, …), so both can be built side by side.
 Settings for both are in `sdkconfig.defaults`, the chip-specific ones in
 `sdkconfig.defaults.esp32s3` and `sdkconfig.defaults.esp32c6`; the few
-board differences in the code (pins) are in `main/board.h`. esptool
-refuses to flash an image built for the other chip.
+board differences in the code (pins) are in `main/board.h`. With `-p`,
+`tools/idf.sh` reads the chip on the port first: without `--target` it
+builds for that chip, and with a `--target` for the other one it stops,
+so a watch never gets the other watch's firmware.
 
 To try another ESP-IDF, ask for it explicitly; it builds in its own
 `build-<target>-idf<version>/` with its own sdkconfig, leaving the pinned

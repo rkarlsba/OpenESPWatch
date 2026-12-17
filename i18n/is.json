@@ -5,6 +5,7 @@
  "watch": {
   "S_BLE_CONNECTED": "Bluetooth: tengt",
   "S_BLE_WAITING": "Bluetooth: bíður",
+  "S_BLE_OFF": "Bluetooth: slökkt",
   "S_WIFI_OFF": "Wi-Fi: slökkt",
   "S_WIFI_CONNECTING": "Wi-Fi: tengist …",
   "S_WIFI_CONNECTED": "Wi-Fi: tengt",

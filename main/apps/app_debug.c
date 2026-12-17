@@ -11,6 +11,9 @@
 #include <string.h>
 #include <time.h>
 
+#include "esp_heap_caps.h"
+#include "sdkconfig.h"
+
 #include "diag.h"
 #include "settings.h"
 #include "ui_apps.h"
@@ -171,7 +174,14 @@ static void refresh(lv_timer_t *tm)
     add(&t, "%s: %lu / %lu kB\n  min %lu kB · max %lu kB\n", tr(S_DBG_MEMORY),
         (unsigned long)(d.heap_free / 1024), (unsigned long)(d.heap_total / 1024),
         (unsigned long)(d.heap_min / 1024), (unsigned long)(d.heap_largest / 1024));
+#if CONFIG_SPIRAM
+    add(&t, "PSRAM: %lu / %lu kB\n", (unsigned long)(heap_caps_get_free_size(MALLOC_CAP_SPIRAM) / 1024),
+        (unsigned long)(heap_caps_get_total_size(MALLOC_CAP_SPIRAM) / 1024));
+#elif CONFIG_IDF_TARGET_ESP32C6
     add(&t, "%s\n", tr(S_DBG_PSRAM));
+#else
+    add(&t, "PSRAM: %s\n", tr(S_LOG_OFF));   /* on the board, not enabled */
+#endif
     lv_indev_t *indev = lv_indev_get_next(NULL);
     if (indev) {
         lv_point_t pt;

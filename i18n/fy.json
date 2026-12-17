@@ -5,6 +5,7 @@
  "watch": {
   "S_BLE_CONNECTED": "Bluetooth: ferbûn",
   "S_BLE_WAITING": "Bluetooth: wachtet",
+  "S_BLE_OFF": "Bluetooth: út",
   "S_WIFI_OFF": "Wi-Fi: út",
   "S_WIFI_CONNECTING": "Wi-Fi: ferbine…",
   "S_WIFI_CONNECTED": "Wi-Fi: ferbûn",

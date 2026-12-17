@@ -15,6 +15,7 @@
 
 #include "ble_time.h"
 #include "build_info.h"
+#include "settings.h"
 
 #include <string.h>
 #include <time.h>
@@ -47,6 +48,7 @@ static uint16_t s_conn_handle = BLE_HS_CONN_HANDLE_NONE;
 static int64_t s_last_contact_us = 0;   /* esp_timer time of last (dis)connect */
 static uint32_t s_conn_count = 0;
 static char s_name[24];
+static volatile bool s_enabled = true;
 
 /* Scratch buffer for incoming CTS writes. */
 static uint8_t s_cts[10] = {0};
@@ -79,6 +81,9 @@ static int gap_event(struct ble_gap_event *event, void *arg);
 
 static void advertise(void)
 {
+    if (!s_enabled) {
+        return;
+    }
     struct ble_hs_adv_fields fields;
     memset(&fields, 0, sizeof(fields));
     fields.flags = BLE_HS_ADV_F_DISC_GEN | BLE_HS_ADV_F_BREDR_UNSUP;
@@ -247,8 +252,38 @@ static void host_task(void *param)
     nimble_port_freertos_deinit();
 }
 
+void ble_time_set_enabled(bool on)
+{
+    uint8_t v = on;
+    settings_set_blob("ble_on", &v, 1);
+    s_enabled = on;
+    ESP_LOGI(TAG, "Bluetooth %s", on ? "on" : "off");
+    if (!ble_hs_synced()) {
+        return;
+    }
+    if (on) {
+        advertise();
+        return;
+    }
+    ble_gap_adv_stop();
+    uint16_t conn = s_conn_handle;
+    if (conn != BLE_HS_CONN_HANDLE_NONE) {
+        ble_gap_terminate(conn, BLE_ERR_REM_USER_CONN_TERM);
+    }
+}
+
+bool ble_time_enabled(void)
+{
+    return s_enabled;
+}
+
 void ble_time_start(void)
 {
+    uint8_t on = 1;
+    size_t len = 1;
+    if (settings_get_blob("ble_on", &on, &len) && len == 1) {
+        s_enabled = on != 0;
+    }
     uint8_t mac[6] = {0};
     esp_read_mac(mac, ESP_MAC_BT);
     snprintf(s_name, sizeof(s_name), "OpenESPWatch-" WATCH_CHIP "-%02x%02x", mac[4], mac[5]);
@@ -278,7 +313,11 @@ void ble_time_start(void)
     ble_svc_gap_device_name_set(s_name);
 
     nimble_port_freertos_init(host_task);
-    ESP_LOGI(TAG, "advertising as %s (CTS 0x1805)", s_name);
+    if (s_enabled) {
+        ESP_LOGI(TAG, "advertising as %s (CTS 0x1805)", s_name);
+    } else {
+        ESP_LOGI(TAG, "%s: Bluetooth is off", s_name);
+    }
 }
 
 bool ble_time_connected(void)

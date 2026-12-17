@@ -72,7 +72,8 @@ static void refresh(void)
     char mode[64];
     snprintf(mode, sizeof(mode), tr(S_WIFI_MODE_FMT), tr(s_wifi_modes[wifi_mgr_mode()]));
     set_text(s_lbl_wifi_hint, "%s\n%s", mode, tr(S_HOLD_FOR_NETWORKS));
-    set_text(s_lbl_ble, "%s", tr(ble_time_connected() ? S_BLE_CONNECTED : S_BLE_WAITING));
+    set_text(s_lbl_ble, "%s", tr(!ble_time_enabled() ? S_BLE_OFF
+                                 : ble_time_connected() ? S_BLE_CONNECTED : S_BLE_WAITING));
     set_text(s_lbl_face, tr(S_FACE_FMT), watch_face_name(watch_face_find(settings_face())));
     set_text(s_lbl_palette, tr(S_DIAL_COLOR_FMT), face_palette_name(face_palette_find(settings_palette())));
     set_text(s_lbl_scr, tr(S_SCREEN_OFF_FMT), tr(s_scr_modes[screen_power_mode()]));
@@ -292,6 +293,14 @@ static void wifi_event_cb(lv_event_t *e)
     ui_chooser_show(tr(S_WIFI_MODE), WIFI_MGR_MODE_COUNT, wifi_label, NULL, wifi_mgr_mode(), wifi_pick);
 }
 
+/* Two states: a tap toggles. */
+static void ble_click_cb(lv_event_t *e)
+{
+    (void)e;
+    ble_time_set_enabled(!ble_time_enabled());
+    refresh();
+}
+
 static lv_obj_t *make_button(lv_obj_t *parent, lv_event_cb_t cb)
 {
     lv_obj_t *btn = lv_button_create(parent);
@@ -323,8 +332,7 @@ static void settings_open(lv_obj_t *root)
 
     s_title = lv_label_create(s_root);
     lv_obj_set_style_text_font(s_title, &watch_font_32, 0);
-    s_lbl_ble = lv_label_create(s_root);
-    lv_obj_set_style_text_color(s_lbl_ble, lv_color_hex(0xB0B0C0), 0);
+    s_lbl_ble = make_button(s_root, ble_click_cb);
 
     s_lbl_wifi = make_button(s_root, wifi_event_cb);
     lv_obj_add_event_cb(lv_obj_get_parent(s_lbl_wifi), wifi_event_cb, LV_EVENT_LONG_PRESSED, NULL);

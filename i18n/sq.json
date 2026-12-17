@@ -5,6 +5,7 @@
  "watch": {
   "S_BLE_CONNECTED": "Bluetooth: i lidhur",
   "S_BLE_WAITING": "Bluetooth: në pritje",
+  "S_BLE_OFF": "Bluetooth: i fikur",
   "S_WIFI_OFF": "Wi-Fi: i fikur",
   "S_WIFI_CONNECTING": "Wi-Fi: po lidhet…",
   "S_WIFI_CONNECTED": "Wi-Fi: i lidhur",

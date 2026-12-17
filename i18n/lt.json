@@ -5,6 +5,7 @@
  "watch": {
   "S_BLE_CONNECTED": "Bluetooth: prijungta",
   "S_BLE_WAITING": "Bluetooth: laukia",
+  "S_BLE_OFF": "Bluetooth: išjungta",
   "S_WIFI_OFF": "Wi-Fi: išjungta",
   "S_WIFI_CONNECTING": "Wi-Fi: jungiamasi…",
   "S_WIFI_CONNECTED": "Wi-Fi: prijungta",

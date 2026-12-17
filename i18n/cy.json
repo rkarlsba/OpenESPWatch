@@ -5,6 +5,7 @@
  "watch": {
   "S_BLE_CONNECTED": "Bluetooth: wedi cysylltu",
   "S_BLE_WAITING": "Bluetooth: yn aros",
+  "S_BLE_OFF": "Bluetooth: i ffwrdd",
   "S_WIFI_OFF": "Wi-Fi: i ffwrdd",
   "S_WIFI_CONNECTING": "Wi-Fi: yn cysylltu…",
   "S_WIFI_CONNECTED": "Wi-Fi: wedi cysylltu",

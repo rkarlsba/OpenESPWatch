@@ -19,6 +19,8 @@ number is bumped automatically by every firmware build (see `README.md`).
 - Wake on motion: with the screen dark and the watch still, the IMU
   wakes the CPU by interrupt instead of being read four times a second.
 - Optional PSRAM on the S3 (menuconfig, off by default).
+- Bluetooth can be turned off in Settings on the watch (tap the
+  Bluetooth row); the pairing is kept, and the choice survives restarts.
 - A status line over the app list and the apps: time, Bluetooth, Wi-Fi
   and battery, kept in the middle, clear of the rounded corners. Not on
   the watch face, nor in Snake.

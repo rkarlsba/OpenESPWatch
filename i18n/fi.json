@@ -5,6 +5,7 @@
  "watch": {
   "S_BLE_CONNECTED": "Bluetooth: yhdistetty",
   "S_BLE_WAITING": "Bluetooth: odottaa",
+  "S_BLE_OFF": "Bluetooth: pois",
   "S_WIFI_OFF": "Wi-Fi: pois",
   "S_WIFI_CONNECTING": "Wi-Fi: yhdistetään…",
   "S_WIFI_CONNECTED": "Wi-Fi: yhdistetty",

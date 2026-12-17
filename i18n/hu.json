@@ -5,6 +5,7 @@
  "watch": {
   "S_BLE_CONNECTED": "Bluetooth: csatlakozva",
   "S_BLE_WAITING": "Bluetooth: várakozik",
+  "S_BLE_OFF": "Bluetooth: ki",
   "S_WIFI_OFF": "Wi-Fi: ki",
   "S_WIFI_CONNECTING": "Wi-Fi: csatlakozás…",
   "S_WIFI_CONNECTED": "Wi-Fi: csatlakozva",

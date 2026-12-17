@@ -5,6 +5,7 @@
  "watch": {
   "S_BLE_CONNECTED": "Bluetooth: konektatuta",
   "S_BLE_WAITING": "Bluetooth: zain",
+  "S_BLE_OFF": "Bluetooth: itzalita",
   "S_WIFI_OFF": "Wi-Fi: itzalita",
   "S_WIFI_CONNECTING": "Wi-Fi: konektatzen…",
   "S_WIFI_CONNECTED": "Wi-Fi: konektatuta",

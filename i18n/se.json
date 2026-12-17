@@ -5,6 +5,7 @@
  "watch": {
   "S_BLE_CONNECTED": "Bluetooth: čatnon",
   "S_BLE_WAITING": "Bluetooth: vuordá",
+  "S_BLE_OFF": "Bluetooth: čáskojuvvon",
   "S_WIFI_OFF": "Wi-Fi: čáskojuvvon",
   "S_WIFI_CONNECTING": "Wi-Fi: čatná…",
   "S_WIFI_CONNECTED": "Wi-Fi: čatnon",

@@ -5,6 +5,7 @@
  "watch": {
   "S_BLE_CONNECTED": "Bluetooth: ceangailte",
   "S_BLE_WAITING": "Bluetooth: a' feitheamh",
+  "S_BLE_OFF": "Bluetooth: dheth",
   "S_WIFI_OFF": "Wi-Fi: dheth",
   "S_WIFI_CONNECTING": "Wi-Fi: a' ceangal…",
   "S_WIFI_CONNECTED": "Wi-Fi: ceangailte",
