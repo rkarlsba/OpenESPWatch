@@ -9,6 +9,8 @@
 #include <string.h>
 
 #include "esp_log.h"
+#include "esp_pm.h"
+#include "esp_timer.h"
 #include "driver/i2c_master.h"
 #include "bsp/esp-bsp.h"
 
@@ -118,4 +120,38 @@ bool power_key_poll(bool *held)
     else if (st & PKEY_DOWN) down = true;
     *held = down;
     return st & PKEY_SHORT;
+}
+
+#if CONFIG_PM_ENABLE
+static esp_pm_lock_handle_t s_usb_lock;
+static bool s_usb_held;
+
+static void usb_watch(void *arg)
+{
+    (void)arg;
+    power_status_t p;
+    power_read(&p);
+    if (!p.ok || p.vbus_present == s_usb_held) return;
+    s_usb_held = p.vbus_present;
+    if (s_usb_held) {
+        esp_pm_lock_acquire(s_usb_lock);
+    } else {
+        esp_pm_lock_release(s_usb_lock);
+    }
+    ESP_LOGI(TAG, "USB power %s: light sleep %s", s_usb_held ? "on" : "off",
+             s_usb_held ? "off" : "on");
+}
+#endif
+
+void power_usb_watch_start(void)
+{
+#if CONFIG_PM_ENABLE
+    if (esp_pm_lock_create(ESP_PM_NO_LIGHT_SLEEP, 0, "usb_power", &s_usb_lock) != ESP_OK) return;
+    usb_watch(NULL);
+    const esp_timer_create_args_t args = { .callback = usb_watch, .name = "usb_power" };
+    esp_timer_handle_t t;
+    if (esp_timer_create(&args, &t) == ESP_OK) {
+        esp_timer_start_periodic(t, 2000 * 1000);
+    }
+#endif
 }

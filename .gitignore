@@ -1,8 +1,11 @@
 # ESP-IDF
 build/
-build-idf*/
+build-*/
+# Per watch: sdkconfig.esp32s3 / sdkconfig.esp32c6 (tools/idf.sh)
+/sdkconfig
 managed_components/
 sdkconfig.old
+sdkconfig.*.old
 
 # Android
 android/.gradle/

@@ -46,15 +46,17 @@ menu "OpenESPWatch"
     config WATCH_IMU_Z_INVERT
         bool "Invert IMU Z axis"
         depends on WATCH_WRIST_WAKE
-        default y
+        default y if IDF_TARGET_ESP32S3
+        default n
         help
             Enable if the watch wakes when the screen faces down instead of
             up. Check the "wrist" log lines with the watch lying flat. On
             the ESP32-S3 board the IMU is mounted the other way up from the
-            C6 board, so this is on by default.
+            C6 board, so this is on by default there.
 
     config WATCH_PSRAM
         bool "Use the 8 MB PSRAM"
+        depends on IDF_TARGET_ESP32S3
         default n
         select SPIRAM
         help

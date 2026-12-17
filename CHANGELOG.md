@@ -8,6 +8,35 @@ number is bumped automatically by every firmware build (see `README.md`).
 
 ## [Unreleased]
 
+### Added
+
+- Support for the Waveshare ESP32-S3-Touch-AMOLED-2.06 next to the
+  ESP32-C6 watch, from one source tree: `tools/idf.sh --target s3|c6`
+  builds either, with its own build directory, sdkconfig and dependency
+  lock; pin differences are in `main/board.h`. Builds are named after
+  the chip (`openespwatch-s3.bin`, version `0.3.x-S3`, BLE name
+  `OpenESPWatch-S3-xxxx`).
+- Wake on motion: with the screen dark and the watch still, the IMU
+  wakes the CPU by interrupt instead of being read four times a second.
+- Optional PSRAM on the S3 (menuconfig, off by default).
+- The ESP-IDF version is pinned (`.idf-version`, 5.5); `tools/idf.sh`
+  uses it, and the build stops on another one unless asked for.
+
+### Changed
+
+- About 33 KB more free RAM: the display no longer allocates a software
+  rotation buffer it never used.
+- No automatic light sleep on USB power, so the serial console doesn't
+  drop out.
+- Android: a newly paired watch no longer clears the weather place chosen
+  in the app; weather push failures are logged and retried.
+
+### Fixed
+
+- ESP32-S3: the BSP registered the QSPI display as an RGB panel (memory
+  corruption, LVGL waiting for a vsync that never came); the display is
+  now started by `main/display.c`.
+
 ## [0.3.0] - 2026-12-05
 
 ### Added

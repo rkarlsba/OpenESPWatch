@@ -1,7 +1,14 @@
 dependencies:
+  # One board support package per watch; the build target picks it.
   waveshare/esp32_s3_touch_amoled_2_06:
     version: "^2.0.0"
-  # Touch handle types for display.c (a private dependency of the BSP).
+    rules:
+      - if: "target == esp32s3"
+  waveshare/esp32_c6_touch_amoled_2_06:
+    version: "^2.0.0"
+    rules:
+      - if: "target == esp32c6"
+  # Touch handle types for display.c (a private dependency of the BSPs).
   espressif/esp_lcd_touch:
     version: "^1.1.2"
   lvgl/lvgl:

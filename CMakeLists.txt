@@ -24,7 +24,11 @@ if(NOT idf_found STREQUAL idf_wanted)
 endif()
 
 include($ENV{IDF_PATH}/tools/cmake/project.cmake)
-if(NOT idf_found STREQUAL idf_pinned)
+# One dependency lock per watch (the board support packages differ); with
+# an unpinned ESP-IDF, in the build directory.
+if(idf_found STREQUAL idf_pinned)
+    idf_build_set_property(DEPENDENCIES_LOCK "${CMAKE_CURRENT_LIST_DIR}/dependencies.lock.${IDF_TARGET}")
+else()
     idf_build_set_property(DEPENDENCIES_LOCK "${CMAKE_BINARY_DIR}/dependencies.lock")
 endif()
 # openespwatch-s3.bin / openespwatch-c6.bin, so the image says which watch.

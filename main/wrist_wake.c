@@ -12,9 +12,9 @@
  * watch last moved is kept too, so a watch lying still goes dark sooner.
  *
  * Dark and lying still, the IMU is put in Wake on Motion (WoM) mode and the
- * task waits for its INT1 line (GPIO21), which also wakes the CPU from
- * light sleep: no polling at all until the watch moves or the screen comes
- * on. If WoM can't be set up, a slow poll takes its place.
+ * task waits for its interrupt line (board.h), which also wakes the CPU
+ * from light sleep: no polling at all until the watch moves or the screen
+ * comes on. If WoM can't be set up, a slow poll takes its place.
  */
 
 #include "wrist_wake.h"
@@ -31,6 +31,7 @@
 #include "driver/i2c_master.h"
 #include "bsp/esp-bsp.h"
 
+#include "board.h"
 #include "screen_power.h"
 
 static const char *TAG = "wrist";
@@ -54,13 +55,15 @@ static const char *TAG = "wrist";
 #define CTRL9_WOM_SETTING   0x08
 #define STATUSINT_CMD_DONE  0x80
 
-/* CTRL1: register auto-increment, INT1 output enabled (QMI8658A; a
- * reserved bit on the C). */
-#define CTRL1_VALUE         0x48
+/* CTRL1: register auto-increment. The INT pin's output enable (QMI8658A;
+ * reserved bits on the C) is set only while in WoM, so INT2, on the C6's
+ * UART0 RX, is quiet otherwise. */
+#define CTRL1_VALUE         0x40
+#define CTRL1_INT_EN        (BOARD_IMU_INT_PIN == 1 ? 0x08 : 0x10)
+/* CAL1_H bits 7:6: interrupt pin, initial level 0 (INT1: 00, INT2: 01). */
+#define CAL1_H_INT_SEL      ((BOARD_IMU_INT_PIN == 1 ? 0 : 1) << 6)
 
-/* QMI_INT1 on the ESP32-S3-Touch-AMOLED-2.06 (an RTC GPIO, so it can wake
- * the chip from deep sleep as well). */
-#define IMU_INT_GPIO        GPIO_NUM_21
+#define IMU_INT_GPIO        BOARD_IMU_INT_GPIO
 #define WOM_THRESHOLD_MG    50      /* per-axis change that counts as motion */
 #define WOM_BLANKING        4       /* samples ignored after entering WoM */
 
@@ -181,21 +184,22 @@ static bool imu_sample_mode(void)
            reg_write(QMI8658_CTRL7, 0x01) == ESP_OK;
 }
 
-/* Into WoM (datasheet section 9.4): INT1, idle low, toggling on motion. */
+/* Into WoM (datasheet section 9.4): idle low, toggling on motion. */
 static bool wom_enter(void)
 {
     uint8_t st;
     if (reg_write(QMI8658_CTRL7, 0x00) != ESP_OK ||
         reg_write(QMI8658_CTRL2, ACC_CTRL2) != ESP_OK ||
         reg_write(QMI8658_CAL1_L, WOM_THRESHOLD_MG) != ESP_OK ||
-        reg_write(QMI8658_CAL1_H, (0 << 6) | WOM_BLANKING) != ESP_OK ||
+        reg_write(QMI8658_CAL1_H, CAL1_H_INT_SEL | WOM_BLANKING) != ESP_OK ||
         !ctrl9(CTRL9_WOM_SETTING) ||
+        reg_write(QMI8658_CTRL1, CTRL1_VALUE | CTRL1_INT_EN) != ESP_OK ||
         reg_write(QMI8658_CTRL7, 0x01) != ESP_OK ||
         reg_read(QMI8658_STATUS1, &st, 1) != ESP_OK) {
         return false;
     }
     if (gpio_get_level(IMU_INT_GPIO) != 0) {
-        return false;   /* INT1 isn't idling low: not driven by WoM */
+        return false;   /* the line isn't idling low: not driven by WoM */
     }
     xTaskNotifyStateClear(NULL);
     ulTaskNotifyValueClear(NULL, UINT32_MAX);
@@ -213,6 +217,7 @@ static void wom_exit(void)
     reg_write(QMI8658_CTRL7, 0x00);
     reg_write(QMI8658_CAL1_L, 0x00);
     ctrl9(CTRL9_WOM_SETTING);
+    reg_write(QMI8658_CTRL1, CTRL1_VALUE);
     reg_read(QMI8658_STATUS1, &st, 1);
     imu_sample_mode();
 }

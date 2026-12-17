@@ -8,10 +8,12 @@ or from the device itself; the rest are assessments.
 
 ## 1. Hardware
 
-This branch is for the **ESP32-S3**-Touch-AMOLED-2.06. The firmware began
-on the ESP32-C6 version of the same watch (the `main` branch); the two
-boards share the display, touch, PMU, IMU, RTC and speaker codec, on
-different pins.
+The firmware runs on both the **ESP32-S3**- and the **ESP32-C6**-Touch-
+AMOLED-2.06. It began on the C6; the two boards share the display, touch,
+PMU, IMU, RTC and speaker codec, on different pins. The differences the
+code needs are in `main/board.h`; the rest comes from each board's BSP.
+
+### ESP32-S3 board
 
 From the [Waveshare repository](https://github.com/waveshareteam/ESP32-S3-Touch-AMOLED-2.06),
 the schematic and the BSP **(confirmed)**:
@@ -30,8 +32,6 @@ the schematic and the BSP **(confirmed)**:
   the next connection.
 - Audio: ES8311 speaker codec with amplifier, ES7210 microphone ADC.
 - microSD slot (1-bit SDMMC) and a vibration motor.
-
-### Pins
 
 | GPIO | Use |
 |---|---|
@@ -56,6 +56,39 @@ the schematic and the BSP **(confirmed)**:
 RTC GPIOs on the S3 are 0–21, so BOOT and the IMU can wake the chip from
 deep sleep; touch, the RTC alarm and the PMU can't.
 
+### ESP32-C6 board
+
+From the [Waveshare repository](https://github.com/waveshareteam/ESP32-C6-Touch-AMOLED-2.06),
+the schematic and the device (`esptool chip-id`: ESP32-C6 QFN40 rev v0.2,
+single core + LP core, 160 MHz, USB-Serial/JTAG) **(confirmed)**:
+
+- Flash: 16 MB. SRAM: 512 KB HP + 16 KB LP. No PSRAM.
+- IMU: QMI8658 at 0x6B; INT1 on GPIO16 and INT2 on GPIO17 (through 0 Ω
+  resistors R3/R4), which are also UART0 TX and RX. TX carries the
+  console, so wake on motion uses INT2.
+- Power: AXP2101; its IRQ line is not connected to the ESP32.
+
+| GPIO | Use |
+|---|---|
+| 0–4 | display QSPI clock, data 0–3 |
+| 5 | display CS |
+| 6 | amplifier enable |
+| 7, 8 | I²C SCL, SDA (touch, PMU, RTC, IMU, codec) |
+| 9 | BOOT button (active low) |
+| 10, 11 | touch reset, display reset |
+| 12, 13 | USB D−, D+ |
+| 15 | touch INT |
+| 16, 17 | IMU INT1, INT2 (also UART0 TX, RX) |
+| 18 | SYS_OUT (PMU) |
+| 19–23 | I²S MCLK, BCLK, data from the codec, LRCK, data to the codec |
+
+The C6 can only wake from deep sleep on LP GPIO 0–7 (the rest of the
+GPIOs are in the HP power domain, which is off), and on this board those
+are all taken by the display, the amplifier and I²C. The IMU, touch and
+BOOT can wake it from light sleep only; this is the chip, not ESP-IDF. The
+LP core can't read the IMU in deep sleep either: LP I²C needs SDA on
+GPIO6, and the board's SDA is on GPIO8.
+
 ### Memory budget
 
 | Item | Size |
@@ -66,10 +99,14 @@ deep sleep; touch, the RTC alarm and the PMU can't.
 | NimBLE peripheral | ~40–60 KB |
 | Wi-Fi station + TLS (dynamic buffers) | ~60–90 KB while active |
 
-These numbers and the lessons below come from the C6, where memory was
-tight. The S3 has the same 512 KB of SRAM but more of it free (no LP
-core, Bluetooth controller in ROM): about 180 KB of static DIRAM is left
-after the build, so the C6 settings are kept and PSRAM stays off.
+These numbers and the lessons below come from the C6. The S3 has the same
+512 KB of SRAM but less of it free: its caches and more code that must run
+from IRAM (Bluetooth controller, sleep code) take a share, leaving ~275 KB
+of heap at boot and ~106 KB once everything has started (largest block
+64 KB), against roughly 200 KB on the C6. That is enough for Wi-Fi, so
+PSRAM stays off. The BSPs' `bsp_display_start()` asks esp_lvgl_port for
+software rotation, which allocates a second draw buffer (~33 KB) that is
+never used; `main/display.c` leaves it out, on both boards.
 
 Lessons learned on the C6:
 
@@ -85,15 +122,18 @@ Lessons learned on the C6:
 
 ## 2. Display and LVGL 9
 
-The Waveshare managed component (`waveshare/esp32_s3_touch_amoled_2_06`)
-provides the display, touch and I²C set-up; LVGL itself is 9.5. All LVGL
+The Waveshare managed components (`waveshare/esp32_s3_touch_amoled_2_06`
+and `waveshare/esp32_c6_touch_amoled_2_06`, chosen by the build target in
+`main/idf_component.yml`) provide the display, touch and I²C set-up; LVGL
+itself is 9.5. All LVGL
 calls outside the LVGL task take `bsp_display_lock`.
 
 The S3 BSP (2.0.1) adds the QSPI panel with `lvgl_port_add_disp_rgb()`,
 which registers RGB-panel callbacks on it (writing past the panel object)
 and makes LVGL wait for a vsync that never comes. `main/display.c`
 therefore starts the display itself from the BSP's `bsp_display_new()`
-and `bsp_touch_new()`, with `lvgl_port_add_disp()` as the C6 BSP did.
+and `bsp_touch_new()`, with `lvgl_port_add_disp()` as the C6 BSP does,
+and is used on both boards.
 
 Gotchas:
 
@@ -138,7 +178,7 @@ Bluetooth LE is the default channel; Wi-Fi costs far more power and is
 - *Periodic*: connects briefly after boot and every few hours for NTP and
   weather, then turns the radio off again.
 
-The ESP32-S3, like the C6, shares one radio between Wi-Fi and BLE. Both run at the same
+Both chips share one radio between Wi-Fi and BLE. Both run at the same
 time (software coexistence), at some cost in throughput and power.
 
 ---
@@ -165,7 +205,9 @@ time (software coexistence), at some cost in throughput and power.
 2. Battery life with a battery connected. Deep sleep is possible on the
    S3 (wake on BOOT or on motion through the IMU's INT1), at the cost of
    the BLE connection, which the phone must re-establish after each wake
-   (the bond is kept in NVS).
+   (the bond is kept in NVS). Not on the C6 (see section 1). On both,
+   touch and BOOT could wake the CPU by interrupt instead of being polled
+   while the screen is dark.
 4. The microphones, microSD slot and vibration motor.
 3. OTA updates over Wi-Fi (the partition table has a single factory app
    today).
@@ -178,5 +220,6 @@ time (software coexistence), at some cost in throughput and power.
 - Managed component: https://components.espressif.com/components/waveshare/esp32_s3_touch_amoled_2_06
 - Product wiki and schematic: https://www.waveshare.com/wiki/ESP32-S3-Touch-AMOLED-2.06
 - QMI8658 datasheet (wake on motion: section 9): https://files.waveshare.com/wiki/common/QMI8658C.pdf
-- The C6 version: https://github.com/waveshareteam/ESP32-C6-Touch-AMOLED-2.06
+- The C6 version: https://github.com/waveshareteam/ESP32-C6-Touch-AMOLED-2.06,
+  https://components.espressif.com/components/waveshare/esp32_c6_touch_amoled_2_06
 - MET Norway API: https://api.met.no/

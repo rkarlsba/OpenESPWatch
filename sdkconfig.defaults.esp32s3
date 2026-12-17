@@ -1,0 +1,24 @@
+# ESP32-S3-Touch-AMOLED-2.06 (ESP32-S3R8); read after sdkconfig.defaults.
+
+# The board has 32 MB of quad flash, but addresses above 16 MB need 4-byte
+# flash addressing (experimental on the S3), so 16 MB is used, like
+# Waveshare's own examples.
+CONFIG_ESPTOOLPY_FLASHMODE_QIO=y
+
+# BLE modem sleep on the S3 controller. There is no 32 kHz crystal for
+# the ESP32, so the main crystal stays powered in light sleep to keep the
+# BLE connection timing.
+CONFIG_BT_CTRL_MODEM_SLEEP=y
+CONFIG_BT_CTRL_MODEM_SLEEP_MODE_1=y
+CONFIG_BT_CTRL_LPCLK_SEL_MAIN_XTAL=y
+CONFIG_BT_CTRL_MAIN_XTAL_PU_DURING_LIGHT_SLEEP=y
+
+# BLE TX power: 0 dBm is plenty for a phone within a couple of metres.
+CONFIG_BT_CTRL_DFT_TX_POWER_LEVEL_N0=y
+
+# PSRAM (8 MB octal) is off: everything fits in the 512 KB SRAM, and
+# internal RAM is faster and draws less. Turn on "OpenESPWatch > Use the
+# 8 MB PSRAM" in menuconfig to use it; mode and speed are set here so
+# they are right when it is switched on.
+CONFIG_SPIRAM_MODE_OCT=y
+CONFIG_SPIRAM_SPEED_80M=y

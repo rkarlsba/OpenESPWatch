@@ -8,13 +8,14 @@ Please give feedback to this piece of software and make sure to keep in care of 
 
 roy
 
-Open firmware for the
-[Waveshare ESP32-S3-Touch-AMOLED-2.06](https://www.waveshare.com/esp32-s3-touch-amoled-2.06.htm)
-smartwatch, written in plain ESP-IDF with LVGL 9, plus a small Android
-companion app and a Web Bluetooth page. It began on the
-[ESP32-C6 version](https://www.waveshare.com/esp32-c6-touch-amoled-2.06.htm)
-of the same watch, which the `main` branch is for; this branch is the
-ESP32-S3 port.
+Open firmware for the Waveshare
+[ESP32-S3-Touch-AMOLED-2.06](https://www.waveshare.com/esp32-s3-touch-amoled-2.06.htm)
+and
+[ESP32-C6-Touch-AMOLED-2.06](https://www.waveshare.com/esp32-c6-touch-amoled-2.06.htm)
+smartwatches, written in plain ESP-IDF with LVGL 9, plus a small Android
+companion app and a Web Bluetooth page. The two watches share the case,
+display, sensors and nearly all of the code; the build target picks the
+board (see *Building the firmware*).
 
 - Watch faces, twelve of them. Analog: *Guilloché* (wavy rings),
   *Sunburst* (fine rays from the centre), *Diver* (bezel, lume, date with
@@ -72,46 +73,48 @@ Licence: **AGPL-3.0-or-later** (see `LICENSE`).
 
 ## Hardware
 
-| Function | Part |
-|---|---|
-| MCU | ESP32-S3R8 (dual-core Xtensa LX7, up to 240 MHz, 512 KB SRAM, 8 MB octal PSRAM) |
-| Radio | Wi-Fi 4 (2.4 GHz), Bluetooth 5 LE |
-| Flash | 32 MB (16 MB used, see below) |
-| Display | 2.06" 410 × 502 QSPI AMOLED (CO5300 / SH8601 driver) |
-| Touch | FT3168 / FT6146, I²C |
-| PMU | AXP2101 (charging, battery, PWR key) |
-| IMU | QMI8658, INT1 on GPIO21 |
-| RTC | PCF85063 |
-| Audio | ES8311 (speaker), ES7210 (microphones) |
-| Other | microSD slot (1-bit SDMMC), vibration motor (GPIO18) |
+| Function | ESP32-S3 watch | ESP32-C6 watch |
+|---|---|---|
+| MCU | ESP32-S3R8: dual-core Xtensa LX7, 240 MHz | ESP32-C6: RISC-V, 160 MHz, plus LP core |
+| RAM | 512 KB SRAM, 8 MB octal PSRAM | 512 KB SRAM, no PSRAM |
+| Radio | Wi-Fi 4, Bluetooth 5 LE | Wi-Fi 6, Bluetooth 5 LE, 802.15.4 |
+| Flash | 32 MB (16 MB used, see below) | 16 MB |
+| Display | 2.06" 410 × 502 QSPI AMOLED (CO5300, SH8601 driver) | same |
+| Touch | FT3168 / FT6146, I²C | same |
+| PMU | AXP2101 (charging, battery, PWR key) | same |
+| IMU | QMI8658, INT1 on GPIO21 | QMI8658, INT1/INT2 on GPIO16/17 |
+| RTC | PCF85063 | same |
+| Audio | ES8311 speaker codec, ES7210 microphones | ES8311 speaker codec and microphone |
+| Other | microSD slot, vibration motor (GPIO18) | – |
 
 The microphones, the microSD slot and the vibration motor are not used
-yet. Flash is configured as 16 MB: addresses above 16 MB need 4-byte
-addressing, which is experimental on the S3 in ESP-IDF 5.5, and 16 MB is
-plenty (Waveshare's own examples do the same).
+yet. The S3's flash is configured as 16 MB: addresses above 16 MB need
+4-byte addressing, which is experimental on the S3 in ESP-IDF 5.5, and
+16 MB is plenty (Waveshare's own examples do the same).
 
-**Power.** The watch uses automatic light sleep: the CPU runs at
+**Power.** Both watches use automatic light sleep: the CPU runs at
 40–160 MHz and sleeps between events, the BLE link stays up (controller
-modem sleep; with no 32 kHz crystal for the ESP32, the main crystal stays
-powered in light sleep), and while the screen is dark the panel is in
-sleep mode, nothing is drawn (the whole screen is redrawn before it is lit
-again), and touch and the buttons are polled less often. When the watch
-has lain still for 8 s with the screen dark, the IMU switches to wake on
-motion and the wrist task stops reading it altogether: the IMU's INT1
-line (GPIO21) wakes the CPU when the watch moves. The pins the board uses
-keep their configuration in light sleep (isolating them floats the
-display and touch reset lines). Light sleep is skipped while USB is
-connected, so the console and flashing work as before.
+sleep), and while the screen is dark the panel is in sleep mode, nothing
+is drawn (the whole screen is redrawn before it is lit again), and touch
+and the buttons are polled less often. When the watch has lain still for
+8 s with the screen dark, the IMU switches to wake on motion and the wrist
+task stops reading it altogether: the IMU's interrupt line (GPIO21 on the
+S3, GPIO17 on the C6) wakes the CPU when the watch moves. The pins the
+board uses keep their configuration in light sleep (isolating them floats
+the display and touch reset lines). There is no light sleep on USB power
+(the PMU is asked every 2 s), so the console and flashing always work.
 
-Unlike the C6, whose deep sleep wake-up pins are all taken by the display,
-amplifier and I²C, the S3 can wake from deep sleep on any RTC GPIO (0–21),
-which includes BOOT (GPIO0) and the IMU's INT1 (GPIO21). Deep sleep isn't
-used yet. The PMU's IRQ line and the PWR key are not connected to the
-ESP32, so PWR can't wake it.
+Deep sleep: the S3 can wake from deep sleep on any RTC GPIO (0–21), which
+includes BOOT (GPIO0) and the IMU's INT1 (GPIO21). The C6 can only wake
+from deep sleep on LP GPIO 0–7, which on its board drive the display, the
+amplifier and I²C; the IMU (GPIO16/17), touch (15) and BOOT (9) can't wake
+it, a limit of the chip, not of ESP-IDF. Deep sleep isn't used yet. On
+neither board is the PMU's IRQ line connected to the ESP32, so PWR can't
+wake it.
 
 A full 16-bit frame is ~411 KB, so LVGL draws through a small partial
-buffer in internal RAM. Everything fits in the internal SRAM, which is
-faster and draws less than PSRAM, so PSRAM is off by default; it can be
+buffer in internal RAM. Everything fits in the internal SRAM; on the S3,
+PSRAM is off by default (internal RAM is faster and draws less) and can be
 switched on in menuconfig (see *Configuration*).
 
 ---
@@ -173,17 +176,27 @@ images.
 The ESP-IDF version is pinned in `.idf-version`, and the build stops if
 another one is active. `tools/idf.sh` finds the pinned ESP-IDF
 (`~/src/git/espressif/esp-idf-5.5`; set `OEW_IDF_ROOT` or `OEW_IDF_PATH`
-if yours is elsewhere), sources it and runs `idf.py`:
+if yours is elsewhere), sources it and runs `idf.py` for one of the
+watches, `--target s3` (the default; `OEW_TARGET` changes it) or
+`--target c6`:
 
 ```shell
-tools/idf.sh set-target esp32s3    # first time only
-tools/idf.sh build
-tools/idf.sh -p /dev/cu.usbmodem13201 flash
+tools/idf.sh build                              # S3 watch
+tools/idf.sh --target c6 build                  # C6 watch
+tools/idf.sh --target c6 -p /dev/cu.usbmodem13201 flash monitor
 ```
 
+Each watch has its own build directory (`build-s3/`, `build-c6/`),
+sdkconfig (`sdkconfig.esp32s3`, `sdkconfig.esp32c6`) and dependency lock
+(`dependencies.lock.esp32s3`, …), so both can be built side by side.
+Settings for both are in `sdkconfig.defaults`, the chip-specific ones in
+`sdkconfig.defaults.esp32s3` and `sdkconfig.defaults.esp32c6`; the few
+board differences in the code (pins) are in `main/board.h`. esptool
+refuses to flash an image built for the other chip.
+
 To try another ESP-IDF, ask for it explicitly; it builds in its own
-`build-idf<version>/` with its own sdkconfig, leaving the pinned build
-alone:
+`build-<target>-idf<version>/` with its own sdkconfig, leaving the pinned
+build alone:
 
 ```shell
 tools/idf.sh --idf 6.0 build
@@ -193,10 +206,13 @@ If `idf.py` is unavailable, CMake and Ninja work directly (with `IDF_PATH`
 pointing at ESP-IDF 5.5):
 
 ```shell
-cmake -G Ninja -B build -DIDF_TARGET=esp32s3
-ninja -C build
-cd build && python -m esptool --chip esp32s3 -p /dev/cu.usbmodem13201 -b 921600 write_flash @flash_args
+cmake -G Ninja -B build-s3 -DIDF_TARGET=esp32s3 -DSDKCONFIG=$PWD/sdkconfig.esp32s3
+ninja -C build-s3
+cd build-s3 && python -m esptool --chip esp32s3 -p /dev/cu.usbmodem13201 -b 921600 write_flash @flash_args
 ```
+
+A running `adb` server can make the watch's USB serial port go quiet after
+a while (it probes USB devices); `adb kill-server` if the log stops.
 
 `flash_args` includes `assets.bin` (watch-face bitmaps and icons) for the
 `storage` partition at `0x310000`. Without it the watch falls back to the
@@ -209,12 +225,13 @@ advertises as `OpenESPWatch-S3-xxxx`.
 
 ### Configuration
 
-`idf.py menuconfig` → **OpenESPWatch**: time zone (POSIX TZ, default
-Europe/Oslo), NTP server, periodic sync interval, screen timeout and
-wrist-raise wake. "Invert IMU Z axis" is on by default, as the IMU on the
-S3 board is mounted the other way up from the C6 board; if the watch wakes
-when the screen faces *down*, toggle it. "Use the 8 MB PSRAM" is off by default: the firmware
-fits in the internal SRAM, which is faster and draws less.
+`tools/idf.sh [--target c6] menuconfig` → **OpenESPWatch**: time zone
+(POSIX TZ, default Europe/Oslo), NTP server, periodic sync interval,
+screen timeout and wrist-raise wake. "Invert IMU Z axis" is on by default
+on the S3, whose IMU is mounted the other way up from the C6's; if the
+watch wakes when the screen faces *down*, toggle it. "Use the 8 MB PSRAM"
+(S3 only) is off by default: the firmware fits in the internal SRAM,
+which is faster and draws less.
 
 ### Versioning
 
@@ -235,7 +252,7 @@ uses whatever version is in the file when it is built.
 | `tools/gen_vintage.py` | Renders the *Diver*, *Pilot*, *Bauhaus* and *Nixie* bitmaps; `--preview FACE [PALETTE]` writes a PNG. |
 | `tools/gen_ui_icons.py` | Flags, app icons and weather icons for the watch. |
 | `tools/gen_icon.py` | The Android launcher icon. |
-| `tools/pack_assets.py` | Packs bitmaps into `build/assets.bin` (run by CMake). The UI icons are mapped at boot; watch face bitmaps only while their face is shown, as all of them would not fit the flash cache's address space. |
+| `tools/pack_assets.py` | Packs bitmaps into `build-<target>/assets.bin` (run by CMake). The UI icons are mapped at boot; watch face bitmaps only while their face is shown, as all of them would not fit the flash cache's address space. |
 | `tools/build_info.cmake` | Version bump and `build_info.h` (run by CMake). |
 | `tools/ble_sync.py` | Sets the watch time from a computer over BLE. |
 
@@ -325,7 +342,7 @@ link.
 ## Repository layout
 
 ```
-main/            firmware (ESP-IDF component "main")
+main/            firmware (ESP-IDF component "main"); board.h: pins per watch
   apps/          launcher apps: weather, snake, debug, settings
   faces/         watch faces and their bitmaps
   fonts/         generated LVGL fonts

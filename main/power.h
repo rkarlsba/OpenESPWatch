@@ -32,6 +32,12 @@ void power_init(void);
 /* Read the current power status. Safe from any task (I2C is locked). */
 void power_read(power_status_t *out);
 
+/* No automatic light sleep while on USB power, checked every 2 s. ESP-IDF's
+ * own guard (USJ_NO_AUTO_LS_ON_CONNECTION) loses the USB link when the
+ * host re-enumerates (after a reset) while the CPU sleeps, and the serial
+ * console goes quiet. On USB the battery doesn't matter anyway. */
+void power_usb_watch_start(void);
+
 /* PWR key: true after a short press (released within the PMU's long-press
  * time); *held tells whether it is down right now. Clears what it read. */
 bool power_key_poll(bool *held);

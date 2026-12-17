@@ -1,13 +1,19 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: AGPL-3.0-or-later
 #
-# Runs idf.py with the ESP-IDF version pinned in .idf-version, so the build
-# doesn't silently pick up whatever IDF the shell or editor has active.
+# Runs idf.py for one of the watches, with the ESP-IDF version pinned in
+# .idf-version, so the build doesn't silently pick up whatever IDF the
+# shell or editor has active.
 #
-#   tools/idf.sh build                    pinned version, build/ and sdkconfig
-#   tools/idf.sh --idf 6.0 build          another version, explicitly; it
-#                                         builds in build-idf6.0/ with its
-#                                         own sdkconfig there
+#   tools/idf.sh build                     S3 watch (the default)
+#   tools/idf.sh --target c6 build         C6 watch
+#   tools/idf.sh --target c6 -p PORT flash monitor
+#   tools/idf.sh --idf 6.0 build           another ESP-IDF, explicitly
+#
+# Each watch has its own build directory (build-s3/, build-c6/), sdkconfig
+# (sdkconfig.esp32s3, sdkconfig.esp32c6) and dependency lock. Another
+# ESP-IDF builds in build-<target>-idf<version>/ with its sdkconfig there,
+# leaving the pinned build alone. OEW_TARGET sets the default target.
 #
 # ESP-IDF is looked up as $OEW_IDF_ROOT/esp-idf-<version> (default root
 # ~/src/git/espressif), then $IDF_PATH if it has the right version.
@@ -18,12 +24,21 @@ set -euo pipefail
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 pinned="$(head -n1 "$here/.idf-version" | tr -d '[:space:]')"
 want="$pinned"
+target="${OEW_TARGET:-s3}"
 
-if [[ "${1:-}" == "--idf" ]]; then
-    [[ $# -ge 2 ]] || { echo "usage: $0 [--idf X.Y] <idf.py args>" >&2; exit 2; }
-    want="$2"
-    shift 2
-fi
+usage() { echo "usage: $0 [--target s3|c6] [--idf X.Y] <idf.py args>" >&2; exit 2; }
+while [[ $# -gt 0 ]]; do
+    case "$1" in
+        --idf)    [[ $# -ge 2 ]] || usage; want="$2"; shift 2 ;;
+        --target) [[ $# -ge 2 ]] || usage; target="$2"; shift 2 ;;
+        *)        break ;;
+    esac
+done
+case "$target" in
+    s3|esp32s3) target=esp32s3; short=s3 ;;
+    c6|esp32c6) target=esp32c6; short=c6 ;;
+    *) echo "unknown target '$target' (s3 or c6)" >&2; exit 2 ;;
+esac
 
 idf_version() {
     local f="$1/tools/cmake/version.cmake"
@@ -69,7 +84,12 @@ export OEW_IDF_VERSION="$want"
 
 cd "$here"
 if [[ "$want" == "$pinned" ]]; then
-    exec idf.py "$@"
+    build="build-$short"
+    sdkconfig="$here/sdkconfig.$target"
+else
+    build="build-$short-idf$want"
+    sdkconfig="$here/$build/sdkconfig"
+    mkdir -p "$build"
 fi
-mkdir -p "build-idf$want"
-exec idf.py -B "build-idf$want" -D SDKCONFIG="$here/build-idf$want/sdkconfig" "$@"
+echo "OpenESPWatch: $target, ESP-IDF $want, $build/" >&2
+exec idf.py -B "$build" -D IDF_TARGET="$target" -D SDKCONFIG="$sdkconfig" "$@"

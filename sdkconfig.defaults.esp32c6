@@ -1,0 +1,7 @@
+# ESP32-C6-Touch-AMOLED-2.06; read after sdkconfig.defaults.
+
+# BLE controller sleep, so the phone link survives automatic light sleep.
+CONFIG_BT_LE_SLEEP_ENABLE=y
+
+# BLE TX power: 0 dBm is plenty for a phone within a couple of metres.
+CONFIG_BT_LE_DFT_TX_POWER_LEVEL_N0=y

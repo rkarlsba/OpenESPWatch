@@ -10,6 +10,7 @@
 #include "esp_timer.h"
 #include "driver/gpio.h"
 #include "bsp/esp-bsp.h"
+#include "board.h"
 #include "display.h"
 #include "bsp/display.h"
 
@@ -53,13 +54,11 @@ static void power_save_init(void)
         lv_timer_enable(true);       /* ...which we want back */
         bsp_display_unlock();
     }
-    /* Light sleep must leave every pin the board uses as it is: isolated,
-     * the display and touch reset lines (8, 9), QSPI chip select and I2C
-     * float, the panel and touch controller glitch or reset, and phantom
-     * touches wake the screen over and over. BOOT (0), QSPI (4-7, 11, 12),
-     * I2C (14, 15), IMU INT1 (21), touch INT (38), I2S and PA (16, 40-42,
-     * 45, 46). */
-    static const gpio_num_t pins[] = { 0, 4, 5, 6, 7, 8, 9, 11, 12, 14, 15, 16, 21, 38, 40, 41, 42, 45, 46 };
+    /* Light sleep must leave every pin the board uses as it is (board.h):
+     * isolated, the display and touch reset lines, QSPI chip select and
+     * I2C float, the panel and touch controller glitch or reset, and
+     * phantom touches wake the screen over and over. */
+    static const gpio_num_t pins[] = BOARD_SLEEP_HOLD_PINS;
     for (size_t i = 0; i < sizeof(pins) / sizeof(pins[0]); i++) {
         gpio_sleep_sel_dis(pins[i]);
     }
@@ -93,6 +92,7 @@ void app_main(void)
     power_save_init();
     /* After the BSP has brought up the shared I2C bus. */
     power_init();
+    power_usb_watch_start();
     clock_init();
     power_status_t pw;
     power_read(&pw);
