@@ -246,9 +246,14 @@ class WatchGatt private constructor() : BluetoothGattCallback(), Closeable {
         var refetch = force
         if (s != null && s.hasWxPlace) {
             val mine = Weather.fixedPlace(ctx)
-            if (Weather.placeDirty(ctx)) {
+            val addr = gatt.device.address
+            // The app's place wins when it was changed in the app, or when
+            // this watch hasn't had the place from this phone yet (newly
+            // paired, or reset), so a fresh watch can't clear it.
+            if (Weather.placeDirty(ctx) || !Weather.placeSyncedWith(ctx, addr)) {
                 writeSetting("wx_place", WatchProtocol.placeSetting(mine))
                 Weather.clearPlaceDirty(ctx)
+                Weather.setPlaceSyncedWith(ctx, addr)
             } else if (!samePlace(mine, s.wxPlace)) {
                 Weather.setFixedPlace(ctx, s.wxPlace, byUser = false)
                 refetch = true

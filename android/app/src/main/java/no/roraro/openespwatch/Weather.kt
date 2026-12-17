@@ -115,6 +115,14 @@ object Weather {
     fun placeDirty(ctx: Context) =
         ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean("place_dirty", false)
 
+    /** True if the place was last agreed with the watch at [address]. */
+    fun placeSyncedWith(ctx: Context, address: String) =
+        ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            .getString("place_watch", null).equals(address, ignoreCase = true)
+
+    fun setPlaceSyncedWith(ctx: Context, address: String) =
+        ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString("place_watch", address).apply()
+
     fun clearPlaceDirty(ctx: Context) =
         ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putBoolean("place_dirty", false).apply()
 

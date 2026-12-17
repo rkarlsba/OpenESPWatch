@@ -9,6 +9,7 @@ import android.companion.CompanionDeviceManager
 import android.content.IntentSender
 import android.os.Build
 import android.os.Bundle
+import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
@@ -150,8 +151,16 @@ private fun WatchScreen(activity: ComponentActivity) {
             }
             wifi = runCatching { g.wifiStatus() }.getOrNull()
             loadSettings(g)
-            // Push the (cached or fresh) forecast along with the time.
-            runCatching { g.pushWeather(activity)?.let { forecast = it } }
+            // Push the (cached or fresh) forecast along with the time. Right
+            // after pairing the first attempt can fail; try once more.
+            runCatching { g.pushWeather(activity) }
+                .recoverCatching { e ->
+                    Log.w("MainActivity", "weather push failed, retrying", e)
+                    delay(2000)
+                    g.pushWeather(activity)
+                }
+                .onSuccess { f -> f?.let { forecast = it } }
+                .onFailure { Log.w("MainActivity", "weather push failed", it) }
             if (offset == null) activity.getString(R.string.status_time_set_no_time)
             else activity.getString(R.string.status_time_ok, offset.seconds)
         }
