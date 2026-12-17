@@ -115,9 +115,14 @@ class NotificationRelay : NotificationListenerService() {
                 delay(60_000)
                 continue
             }
+            // Bluetooth off: wait here. (A `continue` inside the try below
+            // skipped the delay at the end and spun the main thread.)
+            if (!bluetoothOn()) {
+                delay(5_000)
+                continue
+            }
             var g: WatchGatt? = null
             try {
-                if (!bluetoothOn()) continue
                 Log.i(TAG, "waiting for the watch")
                 // A background connect started while Bluetooth goes off never
                 // completes: give it up then, and start over once it's back.
@@ -133,30 +138,32 @@ class NotificationRelay : NotificationListenerService() {
                         if (!currentCoroutineContext().isActive) throw e
                         null
                     }
-                } ?: continue
-                g = gatt
-                Log.i(TAG, "linked")
-                link = gatt
-                val requests = Channel<String>(capacity = 8)
-                gatt.onNotify = { uuid, v -> if (uuid == WatchProtocol.PHONE_REQUEST) requests.trySend(String(v, Charsets.UTF_8)) }
-                coroutineScope {
-                    launch { keepLinked.first { it == false }; gatt.close() }
-                    launch { gatt.disconnected.await(); requests.close() }
-                    gatt.lowPower()
-                    runCatching { gatt.subscribe(WatchProtocol.WIFI_SERVICE, WatchProtocol.PHONE_REQUEST) }
-                        .onFailure { Log.w(TAG, "watch firmware has no request channel", it) }
-                    runCatching { gatt.pushWeather(this@NotificationRelay) }
-                    runCatching { gatt.writeSetting("replies", replies(this@NotificationRelay).take(180)) }
-                    runCatching { syncConversations(gatt) }
-                    val refresh = launch {
-                        while (true) {
-                            delay(REFRESH_MS)
-                            runCatching { gatt.pushWeather(this@NotificationRelay) }
+                }
+                if (gatt != null) {
+                    g = gatt
+                    Log.i(TAG, "linked")
+                    link = gatt
+                    val requests = Channel<String>(capacity = 8)
+                    gatt.onNotify = { uuid, v -> if (uuid == WatchProtocol.PHONE_REQUEST) requests.trySend(String(v, Charsets.UTF_8)) }
+                    coroutineScope {
+                        launch { keepLinked.first { it == false }; gatt.close() }
+                        launch { gatt.disconnected.await(); requests.close() }
+                        gatt.lowPower()
+                        runCatching { gatt.subscribe(WatchProtocol.WIFI_SERVICE, WatchProtocol.PHONE_REQUEST) }
+                            .onFailure { Log.w(TAG, "watch firmware has no request channel", it) }
+                        runCatching { gatt.pushWeather(this@NotificationRelay) }
+                        runCatching { gatt.writeSetting("replies", replies(this@NotificationRelay).take(180)) }
+                        runCatching { syncConversations(gatt) }
+                        val refresh = launch {
+                            while (true) {
+                                delay(REFRESH_MS)
+                                runCatching { gatt.pushWeather(this@NotificationRelay) }
+                            }
                         }
+                        for (r in requests) runCatching { answer(gatt, r) }.onFailure { Log.w(TAG, "request $r failed", it) }
+                        refresh.cancel()
+                        coroutineContext.cancelChildren()
                     }
-                    for (r in requests) runCatching { answer(gatt, r) }.onFailure { Log.w(TAG, "request $r failed", it) }
-                    refresh.cancel()
-                    coroutineContext.cancelChildren()
                 }
             } catch (e: kotlinx.coroutines.CancellationException) {
                 throw e
@@ -164,9 +171,11 @@ class NotificationRelay : NotificationListenerService() {
                 Log.w(TAG, "link failed", e)
             } finally {
                 // Also when cancelled, or the old client keeps the link busy.
-                g?.close()
+                if (g != null) {
+                    g.close()
+                    Log.i(TAG, "link closed")
+                }
                 link = null
-                Log.i(TAG, "link closed")
             }
             delay(5_000)
         }
