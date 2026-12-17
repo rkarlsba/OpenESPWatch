@@ -94,7 +94,7 @@ Data types (everything else: not collected):
 
 | Type | Collected | Shared | Ephemeral | Required | Purpose |
 |---|---|---|---|---|---|
-| Location → Approximate location | Yes | Yes (MET Norway, for the forecast) | Yes | Optional | App functionality |
+| Location → Approximate location | Yes | Yes (MET Norway, for the forecast) | No (the last position is kept on the phone for background syncs) | Optional | App functionality |
 | App activity → In-app search history (place search) | Yes | Yes (yr.no) | Yes | Optional | App functionality |
 
 Not collected, and why: notifications and Wi-Fi passwords only go to the
