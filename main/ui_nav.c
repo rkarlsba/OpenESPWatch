@@ -17,6 +17,7 @@
 #include "esp_log.h"
 
 #include "bsp/esp-bsp.h"
+#include "display.h"
 
 #include "buttons.h"
 #include "calendar.h"
@@ -130,7 +131,7 @@ void ui_nav_create(void)
     created = true;
     lv_obj_add_event_cb(lv_screen_active(), gesture_cb, LV_EVENT_GESTURE, NULL);
 
-    lv_indev_t *indev = bsp_display_get_input_dev();
+    lv_indev_t *indev = display_get_input_dev();
     if (indev) {
         lv_indev_add_event_cb(indev, click_filter_cb, LV_EVENT_PRESSED, NULL);
         lv_indev_add_event_cb(indev, click_filter_cb, LV_EVENT_CLICKED, NULL);

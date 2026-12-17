@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: AGPL-3.0-or-later */
 /*
- * Side buttons. BOOT is GPIO9 (strapping pin, free after boot, active low);
+ * Side buttons. BOOT is GPIO0 (strapping pin, free after boot, active low);
  * PWR goes to the AXP2101, which latches short presses in an IRQ status
  * register. Both are polled from a small task; the UI picks presses up in
  * the LVGL task (ui_nav.c): BOOT = back to the watch face, PWR = screen
@@ -23,7 +23,7 @@
 
 static const char *TAG = "buttons";
 
-#define BOOT_GPIO GPIO_NUM_9
+#define BOOT_GPIO GPIO_NUM_0
 #define POLL_MS   40
 #define DARK_POLL_MS 80   /* screen off: fewer wakeups */
 #define RESET_MS  3000   /* BOOT and PWR held together: restart */

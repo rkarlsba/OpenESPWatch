@@ -1,6 +1,6 @@
 # OpenESPWatch
 
-This firmware/software for the ESP32c6 watch was initiated by me, Roy Sigurd Karlsbakk, <roy@karlsbakk.net>.
+This firmware/software for the ESP32 watches was initiated by me, Roy Sigurd Karlsbakk, <roy@karlsbakk.net>.
 
 I have used a lot of AI in this, so don't blame it all on me. I've tested it quite thoroughly, but noone can test anything enough.
 
@@ -9,9 +9,12 @@ Please give feedback to this piece of software and make sure to keep in care of 
 roy
 
 Open firmware for the
-[Waveshare ESP32-C6-Touch-AMOLED-2.06](https://www.waveshare.com/esp32-c6-touch-amoled-2.06.htm)
+[Waveshare ESP32-S3-Touch-AMOLED-2.06](https://www.waveshare.com/esp32-s3-touch-amoled-2.06.htm)
 smartwatch, written in plain ESP-IDF with LVGL 9, plus a small Android
-companion app and a Web Bluetooth page.
+companion app and a Web Bluetooth page. It began on the
+[ESP32-C6 version](https://www.waveshare.com/esp32-c6-touch-amoled-2.06.htm)
+of the same watch, which the `main` branch is for; this branch is the
+ESP32-S3 port.
 
 - Watch faces, twelve of them. Analog: *Guilloché* (wavy rings),
   *Sunburst* (fine rays from the centre), *Diver* (bezel, lume, date with
@@ -71,31 +74,45 @@ Licence: **AGPL-3.0-or-later** (see `LICENSE`).
 
 | Function | Part |
 |---|---|
-| MCU | ESP32-C6 (RISC-V, 160 MHz, 512 KB SRAM, **no PSRAM**) |
-| Radio | Wi-Fi 6, Bluetooth 5 LE, 802.15.4 |
-| Flash | 16 MB |
+| MCU | ESP32-S3R8 (dual-core Xtensa LX7, up to 240 MHz, 512 KB SRAM, 8 MB octal PSRAM) |
+| Radio | Wi-Fi 4 (2.4 GHz), Bluetooth 5 LE |
+| Flash | 32 MB (16 MB used, see below) |
 | Display | 2.06" 410 × 502 QSPI AMOLED (CO5300 / SH8601 driver) |
 | Touch | FT3168 / FT6146, I²C |
 | PMU | AXP2101 (charging, battery, PWR key) |
-| IMU | QMI8658 |
+| IMU | QMI8658, INT1 on GPIO21 |
 | RTC | PCF85063 |
+| Audio | ES8311 (speaker), ES7210 (microphones) |
+| Other | microSD slot (1-bit SDMMC), vibration motor (GPIO18) |
 
-**Power.** The ESP32-C6 can only wake from deep sleep on LP GPIO 0–7,
-which on this board drive the display, the amplifier and I²C; touch
-(GPIO 15), BOOT (9), the PMU, RTC and IMU can't wake it. So the watch
-uses automatic light sleep instead: the CPU runs at 40–160 MHz and sleeps
-between events, the BLE link stays up (controller sleep), and while the
-screen is dark the panel is in sleep mode, nothing is drawn (the whole
-screen is redrawn before it is lit again), touch and the buttons are
-polled less often, and the wrist sensor slows to four reads a second
-while the watch lies still. The pins the board uses keep their configuration in
-light sleep (isolating them floats the display and touch reset lines).
-Light sleep is skipped while USB is connected, so the
-console and flashing work as before.
+The microphones, the microSD slot and the vibration motor are not used
+yet. Flash is configured as 16 MB: addresses above 16 MB need 4-byte
+addressing, which is experimental on the S3 in ESP-IDF 5.5, and 16 MB is
+plenty (Waveshare's own examples do the same).
+
+**Power.** The watch uses automatic light sleep: the CPU runs at
+40–160 MHz and sleeps between events, the BLE link stays up (controller
+modem sleep; with no 32 kHz crystal for the ESP32, the main crystal stays
+powered in light sleep), and while the screen is dark the panel is in
+sleep mode, nothing is drawn (the whole screen is redrawn before it is lit
+again), and touch and the buttons are polled less often. When the watch
+has lain still for 8 s with the screen dark, the IMU switches to wake on
+motion and the wrist task stops reading it altogether: the IMU's INT1
+line (GPIO21) wakes the CPU when the watch moves. The pins the board uses
+keep their configuration in light sleep (isolating them floats the
+display and touch reset lines). Light sleep is skipped while USB is
+connected, so the console and flashing work as before.
+
+Unlike the C6, whose deep sleep wake-up pins are all taken by the display,
+amplifier and I²C, the S3 can wake from deep sleep on any RTC GPIO (0–21),
+which includes BOOT (GPIO0) and the IMU's INT1 (GPIO21). Deep sleep isn't
+used yet. The PMU's IRQ line and the PWR key are not connected to the
+ESP32, so PWR can't wake it.
 
 A full 16-bit frame is ~411 KB, so LVGL draws through a small partial
-buffer. Memory is tight: Wi-Fi, TLS (dynamic buffers) and NimBLE all have
-to fit in the ~330 KB heap; see `sdkconfig.defaults`.
+buffer in internal RAM. Everything fits in the internal SRAM, which is
+faster and draws less than PSRAM, so PSRAM is off by default; it can be
+switched on in menuconfig (see *Configuration*).
 
 ---
 
@@ -153,19 +170,32 @@ Requirements: ESP-IDF 5.5 and the managed components listed in
 numpy and `lv_font_conv` (npm) is only needed to regenerate fonts and
 images.
 
+The ESP-IDF version is pinned in `.idf-version`, and the build stops if
+another one is active. `tools/idf.sh` finds the pinned ESP-IDF
+(`~/src/git/espressif/esp-idf-5.5`; set `OEW_IDF_ROOT` or `OEW_IDF_PATH`
+if yours is elsewhere), sources it and runs `idf.py`:
+
 ```shell
-. $IDF_PATH/export.sh
-idf.py set-target esp32c6     # first time only
-idf.py build
-idf.py -p /dev/cu.usbmodem13201 flash
+tools/idf.sh set-target esp32s3    # first time only
+tools/idf.sh build
+tools/idf.sh -p /dev/cu.usbmodem13201 flash
 ```
 
-If `idf.py` is unavailable, CMake and Ninja work directly:
+To try another ESP-IDF, ask for it explicitly; it builds in its own
+`build-idf<version>/` with its own sdkconfig, leaving the pinned build
+alone:
 
 ```shell
-cmake -G Ninja -B build -DIDF_TARGET=esp32c6
+tools/idf.sh --idf 6.0 build
+```
+
+If `idf.py` is unavailable, CMake and Ninja work directly (with `IDF_PATH`
+pointing at ESP-IDF 5.5):
+
+```shell
+cmake -G Ninja -B build -DIDF_TARGET=esp32s3
 ninja -C build
-cd build && python -m esptool --chip esp32c6 -p /dev/cu.usbmodem13201 -b 921600 write_flash @flash_args
+cd build && python -m esptool --chip esp32s3 -p /dev/cu.usbmodem13201 -b 921600 write_flash @flash_args
 ```
 
 `flash_args` includes `assets.bin` (watch-face bitmaps and icons) for the
@@ -176,8 +206,10 @@ cd build && python -m esptool --chip esp32c6 -p /dev/cu.usbmodem13201 -b 921600 
 
 `idf.py menuconfig` → **OpenESPWatch**: time zone (POSIX TZ, default
 Europe/Oslo), NTP server, periodic sync interval, screen timeout and
-wrist-raise wake. If the watch wakes when the screen faces *down*, enable
-"Invert IMU Z axis".
+wrist-raise wake. "Invert IMU Z axis" is on by default, as the IMU on the
+S3 board is mounted the other way up from the C6 board; if the watch wakes
+when the screen faces *down*, toggle it. "Use the 8 MB PSRAM" is off by default: the firmware
+fits in the internal SRAM, which is faster and draws less.
 
 ### Versioning
 

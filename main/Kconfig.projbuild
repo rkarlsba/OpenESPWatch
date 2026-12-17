@@ -46,9 +46,21 @@ menu "OpenESPWatch"
     config WATCH_IMU_Z_INVERT
         bool "Invert IMU Z axis"
         depends on WATCH_WRIST_WAKE
-        default n
+        default y
         help
             Enable if the watch wakes when the screen faces down instead of
-            up. Check the "wrist" log lines with the watch lying flat.
+            up. Check the "wrist" log lines with the watch lying flat. On
+            the ESP32-S3 board the IMU is mounted the other way up from the
+            C6 board, so this is on by default.
+
+    config WATCH_PSRAM
+        bool "Use the 8 MB PSRAM"
+        default n
+        select SPIRAM
+        help
+            The ESP32-S3R8 has 8 MB of octal PSRAM. The firmware fits in the
+            512 KB internal SRAM, which is faster and draws less power, so
+            PSRAM is off by default. When on, large allocations (over 16 KB,
+            e.g. TLS buffers) may go to PSRAM.
 
 endmenu

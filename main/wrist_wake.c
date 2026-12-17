@@ -10,6 +10,11 @@
  * While the screen is on, being turned away (arm down, in a pocket) for
  * AWAY_MS tells screen_power the user stopped looking. The time since the
  * watch last moved is kept too, so a watch lying still goes dark sooner.
+ *
+ * Dark and lying still, the IMU is put in Wake on Motion (WoM) mode and the
+ * task waits for its INT1 line (GPIO21), which also wakes the CPU from
+ * light sleep: no polling at all until the watch moves or the screen comes
+ * on. If WoM can't be set up, a slow poll takes its place.
  */
 
 #include "wrist_wake.h"
@@ -21,6 +26,8 @@
 #include "freertos/task.h"
 #include "esp_log.h"
 #include "esp_timer.h"
+#include "esp_sleep.h"
+#include "driver/gpio.h"
 #include "driver/i2c_master.h"
 #include "bsp/esp-bsp.h"
 
@@ -33,9 +40,32 @@ static const char *TAG = "wrist";
 #define QMI8658_CTRL1       0x02
 #define QMI8658_CTRL2       0x03
 #define QMI8658_CTRL7       0x08
+#define QMI8658_CTRL9       0x0A
+#define QMI8658_CAL1_L      0x0B
+#define QMI8658_CAL1_H      0x0C
+#define QMI8658_STATUSINT   0x2D
+#define QMI8658_STATUS0     0x2E
+#define QMI8658_STATUS1     0x2F
 #define QMI8658_AX_L        0x35
 #define QMI8658_RESET       0x60
 #define QMI8658_ID          0x05
+
+#define CTRL9_ACK           0x00
+#define CTRL9_WOM_SETTING   0x08
+#define STATUSINT_CMD_DONE  0x80
+
+/* CTRL1: register auto-increment, INT1 output enabled (QMI8658A; a
+ * reserved bit on the C). */
+#define CTRL1_VALUE         0x48
+
+/* QMI_INT1 on the ESP32-S3-Touch-AMOLED-2.06 (an RTC GPIO, so it can wake
+ * the chip from deep sleep as well). */
+#define IMU_INT_GPIO        GPIO_NUM_21
+#define WOM_THRESHOLD_MG    50      /* per-axis change that counts as motion */
+#define WOM_BLANKING        4       /* samples ignored after entering WoM */
+
+#define NOTIFY_MOTION       (1u << 0)
+#define NOTIFY_SCREEN_ON    (1u << 1)
 
 /* ±4 g full scale, low-power ODR 21 Hz (accel only). */
 #define ACC_CTRL2           ((1 << 4) | 0x0D)
@@ -59,6 +89,8 @@ static const char *TAG = "wrist";
 #endif
 
 static i2c_master_dev_handle_t s_imu = NULL;
+static TaskHandle_t s_task = NULL;
+static bool s_wom_ok;            /* WoM works; false: poll slowly instead */
 
 /* Latest sample and counters, for the debug app. */
 static portMUX_TYPE s_mux = portMUX_INITIALIZER_UNLOCKED;
@@ -91,6 +123,125 @@ static bool imu_read_g(float *x, float *y, float *z)
     return true;
 }
 
+/* Runs a CTRL9 command with the handshake: wait for CmdDone, then ack. */
+static bool ctrl9(uint8_t cmd)
+{
+    if (reg_write(QMI8658_CTRL9, cmd) != ESP_OK) return false;
+    uint8_t st = 0;
+    for (int i = 0; ; i++) {
+        if (reg_read(QMI8658_STATUSINT, &st, 1) == ESP_OK && (st & STATUSINT_CMD_DONE)) break;
+        if (i >= 20) return false;
+        vTaskDelay(1);
+    }
+    if (reg_write(QMI8658_CTRL9, CTRL9_ACK) != ESP_OK) return false;
+    for (int i = 0; ; i++) {
+        if (reg_read(QMI8658_STATUSINT, &st, 1) == ESP_OK && !(st & STATUSINT_CMD_DONE)) break;
+        if (i >= 20) return false;
+        vTaskDelay(1);
+    }
+    return true;
+}
+
+static void imu_int_isr(void *arg)
+{
+    (void)arg;
+    /* Level triggered: off until the task has taken the IMU out of WoM. */
+    gpio_intr_disable(IMU_INT_GPIO);
+    BaseType_t woken = pdFALSE;
+    xTaskNotifyFromISR(s_task, NOTIFY_MOTION, eSetBits, &woken);
+    portYIELD_FROM_ISR(woken);
+}
+
+static bool int_gpio_init(void)
+{
+    const gpio_config_t cfg = {
+        .pin_bit_mask = 1ULL << IMU_INT_GPIO,
+        .mode = GPIO_MODE_INPUT,
+        .pull_down_en = GPIO_PULLDOWN_ENABLE,
+        .intr_type = GPIO_INTR_DISABLE,
+    };
+    esp_err_t err = gpio_config(&cfg);
+    if (err == ESP_OK) {
+        /* Usually installed already (touch); that "error" is fine. */
+        esp_log_level_t lvl = esp_log_level_get("gpio");
+        esp_log_level_set("gpio", ESP_LOG_NONE);
+        err = gpio_install_isr_service(0);
+        esp_log_level_set("gpio", lvl);
+        if (err == ESP_ERR_INVALID_STATE) err = ESP_OK;
+    }
+    if (err == ESP_OK) err = gpio_isr_handler_add(IMU_INT_GPIO, imu_int_isr, NULL);
+    if (err == ESP_OK) err = esp_sleep_enable_gpio_wakeup();
+    return err == ESP_OK;
+}
+
+/* Normal sampling: accelerometer only, low-power ODR. */
+static bool imu_sample_mode(void)
+{
+    return reg_write(QMI8658_CTRL2, ACC_CTRL2) == ESP_OK &&
+           reg_write(QMI8658_CTRL7, 0x01) == ESP_OK;
+}
+
+/* Into WoM (datasheet section 9.4): INT1, idle low, toggling on motion. */
+static bool wom_enter(void)
+{
+    uint8_t st;
+    if (reg_write(QMI8658_CTRL7, 0x00) != ESP_OK ||
+        reg_write(QMI8658_CTRL2, ACC_CTRL2) != ESP_OK ||
+        reg_write(QMI8658_CAL1_L, WOM_THRESHOLD_MG) != ESP_OK ||
+        reg_write(QMI8658_CAL1_H, (0 << 6) | WOM_BLANKING) != ESP_OK ||
+        !ctrl9(CTRL9_WOM_SETTING) ||
+        reg_write(QMI8658_CTRL7, 0x01) != ESP_OK ||
+        reg_read(QMI8658_STATUS1, &st, 1) != ESP_OK) {
+        return false;
+    }
+    if (gpio_get_level(IMU_INT_GPIO) != 0) {
+        return false;   /* INT1 isn't idling low: not driven by WoM */
+    }
+    xTaskNotifyStateClear(NULL);
+    ulTaskNotifyValueClear(NULL, UINT32_MAX);
+    gpio_wakeup_enable(IMU_INT_GPIO, GPIO_INTR_HIGH_LEVEL);
+    gpio_intr_enable(IMU_INT_GPIO);
+    return true;
+}
+
+/* Out of WoM (datasheet section 9.6), back to normal sampling. */
+static void wom_exit(void)
+{
+    gpio_intr_disable(IMU_INT_GPIO);
+    gpio_wakeup_disable(IMU_INT_GPIO);
+    uint8_t st;
+    reg_write(QMI8658_CTRL7, 0x00);
+    reg_write(QMI8658_CAL1_L, 0x00);
+    ctrl9(CTRL9_WOM_SETTING);
+    reg_read(QMI8658_STATUS1, &st, 1);
+    imu_sample_mode();
+}
+
+/* Dark and still: wait for motion or the screen coming on. Returns true if
+ * the watch moved, false if WoM failed (the caller polls instead). */
+static bool wom_wait(bool *moved)
+{
+    if (!wom_enter()) {
+        ESP_LOGW(TAG, "wake on motion failed, polling instead");
+        imu_sample_mode();
+        return false;
+    }
+    uint32_t why = 0;
+    while (!why && !screen_power_is_on()) {
+        xTaskNotifyWait(0, UINT32_MAX, &why, portMAX_DELAY);
+    }
+    wom_exit();
+    *moved = (why & NOTIFY_MOTION) != 0;
+    static bool s_logged;
+    if (*moved && !s_logged) {
+        s_logged = true;
+        ESP_LOGI(TAG, "wake on motion works (GPIO%d)", IMU_INT_GPIO);
+    }
+    ESP_LOGD(TAG, "out of wake on motion: %s", *moved ? "motion" : "screen on");
+    vTaskDelay(pdMS_TO_TICKS(POLL_MS));   /* a fresh sample first */
+    return true;
+}
+
 static bool imu_init(void)
 {
     i2c_master_bus_handle_t bus = bsp_i2c_get_handle();
@@ -116,13 +267,16 @@ static bool imu_init(void)
         return false;
     }
     /* Register auto-increment, little endian. */
-    if (reg_write(QMI8658_CTRL1, 0x40) != ESP_OK ||
-        reg_write(QMI8658_CTRL2, ACC_CTRL2) != ESP_OK ||
-        reg_write(QMI8658_CTRL7, 0x01) != ESP_OK) {
+    if (reg_write(QMI8658_CTRL1, CTRL1_VALUE) != ESP_OK || !imu_sample_mode()) {
         ESP_LOGW(TAG, "QMI8658 config failed");
         return false;
     }
-    vTaskDelay(pdMS_TO_TICKS(50));
+    /* Wait for the first sample (STATUS0 bit 0: accelerometer data). */
+    for (int i = 0; i < 20; i++) {
+        uint8_t st0 = 0;
+        if (reg_read(QMI8658_STATUS0, &st0, 1) == ESP_OK && (st0 & 0x01)) break;
+        vTaskDelay(pdMS_TO_TICKS(10));
+    }
     return true;
 }
 
@@ -139,16 +293,27 @@ static void wrist_task(void *arg)
     bool idle = false;
 
     while (1) {
-        /* Lying still with the screen dark (on the table, at night): a few
-         * samples a second will do; any movement brings full speed back. */
-        vTaskDelay(pdMS_TO_TICKS(idle ? IDLE_POLL_MS : POLL_MS));
+        /* Lying still with the screen dark (on the table, at night): wait
+         * for the IMU to report motion, or poll slowly without WoM. */
+        bool woke_moving = false;
+        if (idle && s_wom_ok) {
+            s_wom_ok = wom_wait(&woke_moving);
+        } else {
+            vTaskDelay(pdMS_TO_TICKS(idle ? IDLE_POLL_MS : POLL_MS));
+        }
 
         float x, y, z;
         if (!imu_read_g(&x, &y, &z)) {
             continue;
         }
         int64_t now_ms = esp_timer_get_time() / 1000;
-        if (fabsf(x - px) + fabsf(y - py) + fabsf(z - pz) > MOTION_G) {
+        /* No samples while in WoM: if the watch was turned away when it
+         * went still, it has been until this motion, so a raise from the
+         * hanging arm still counts. */
+        if (woke_moving && armed && pz < AWAY_G) {
+            away_ms = now_ms;
+        }
+        if (woke_moving || fabsf(x - px) + fabsf(y - py) + fabsf(z - pz) > MOTION_G) {
             moved_ms = now_ms;
             taskENTER_CRITICAL(&s_mux);
             s_moved_ms = now_ms;
@@ -228,9 +393,18 @@ void wrist_wake_start(void)
         ESP_LOGI(TAG, "QMI8658 ok, accel x=%.2f y=%.2f z=%.2f g "
                  "(flat, screen up: z should be ~+1)", x, y, z);
     }
+    s_wom_ok = int_gpio_init();
+    if (!s_wom_ok) {
+        ESP_LOGW(TAG, "GPIO%d interrupt setup failed, polling while idle", IMU_INT_GPIO);
+    }
     s_running = true;
-    xTaskCreate(wrist_task, "wrist", 3072, NULL, 3, NULL);
+    xTaskCreate(wrist_task, "wrist", 3072, NULL, 3, &s_task);
 #endif
+}
+
+void wrist_wake_screen_on(void)
+{
+    if (s_task) xTaskNotify(s_task, NOTIFY_SCREEN_ON, eSetBits);
 }
 
 uint32_t wrist_wake_still_ms(void)

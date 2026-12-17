@@ -10,6 +10,7 @@
 #include "esp_timer.h"
 #include "driver/gpio.h"
 #include "bsp/esp-bsp.h"
+#include "display.h"
 #include "bsp/display.h"
 
 #include "watch_face.h"
@@ -53,10 +54,12 @@ static void power_save_init(void)
         bsp_display_unlock();
     }
     /* Light sleep must leave every pin the board uses as it is: isolated,
-     * the display and touch reset lines (10, 11), QSPI chip select and I2C
+     * the display and touch reset lines (8, 9), QSPI chip select and I2C
      * float, the panel and touch controller glitch or reset, and phantom
-     * touches wake the screen over and over. */
-    static const gpio_num_t pins[] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 15, 19, 20, 21, 22, 23 };
+     * touches wake the screen over and over. BOOT (0), QSPI (4-7, 11, 12),
+     * I2C (14, 15), IMU INT1 (21), touch INT (38), I2S and PA (16, 40-42,
+     * 45, 46). */
+    static const gpio_num_t pins[] = { 0, 4, 5, 6, 7, 8, 9, 11, 12, 14, 15, 16, 21, 38, 40, 41, 42, 45, 46 };
     for (size_t i = 0; i < sizeof(pins) / sizeof(pins[0]); i++) {
         gpio_sleep_sel_dis(pins[i]);
     }
@@ -82,9 +85,9 @@ void app_main(void)
     weather_init();
     units_init();
 
-    lv_display_t *disp = bsp_display_start();
+    lv_display_t *disp = display_start();
     if (disp == NULL) {
-        ESP_LOGE(TAG, "bsp_display_start failed");
+        ESP_LOGE(TAG, "display_start failed");
         return;
     }
     power_save_init();
@@ -123,6 +126,9 @@ void app_main(void)
     ESP_LOGI(TAG, "free heap %u, largest block %u",
              (unsigned)heap_caps_get_free_size(MALLOC_CAP_INTERNAL),
              (unsigned)heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL));
+#if CONFIG_SPIRAM
+    ESP_LOGI(TAG, "PSRAM free %u", (unsigned)heap_caps_get_free_size(MALLOC_CAP_SPIRAM));
+#endif
 
     while (1) {
         vTaskDelay(pdMS_TO_TICKS(1000));

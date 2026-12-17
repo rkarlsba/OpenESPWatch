@@ -7,7 +7,7 @@ title: OpenESPWatch – Personvernerklæring
 *Sist oppdatert: 5. desember 2026* · [English](privacy.html)
 
 OpenESPWatch er en følgeapp med åpen kildekode for OpenESPWatch-firmwaren
-på klokka Waveshare ESP32-C6-Touch-AMOLED-2.06. Kildekoden ligger åpent på
+på klokkene Waveshare ESP32-C6- og ESP32-S3-Touch-AMOLED-2.06. Kildekoden ligger åpent på
 <https://github.com/rkarlsba/OpenESPWatch>.
 
 **Utvikleren samler ikke inn noen data.** Appen har ingen brukerkontoer,

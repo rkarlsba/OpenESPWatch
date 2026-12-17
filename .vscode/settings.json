@@ -1,7 +1,7 @@
 {
     "C_Cpp.default.compileCommands": "${workspaceFolder}/build/compile_commands.json",
     "C_Cpp.default.cStandard": "gnu17",
-    "idf.adapterTargetName": "esp32c6",
+    "idf.adapterTargetName": "esp32s3",
     "idf.port": "/dev/cu.usbmodem13201",
     "idf.flashType": "UART",
     "files.associations": {

@@ -4,7 +4,29 @@ cmake_minimum_required(VERSION 3.16)
 file(READ "${CMAKE_CURRENT_LIST_DIR}/version.json" _version_json)
 string(JSON PROJECT_VER GET "${_version_json}" version)
 
+# The ESP-IDF version is pinned in .idf-version. Another version is used
+# only when asked for explicitly (tools/idf.sh --idf X.Y sets
+# OEW_IDF_VERSION); it then gets its own build directory, sdkconfig and
+# dependency lock, so the pinned build is left alone.
+file(STRINGS "${CMAKE_CURRENT_LIST_DIR}/.idf-version" idf_pinned LIMIT_COUNT 1)
+if(DEFINED ENV{OEW_IDF_VERSION})
+    set(idf_wanted "$ENV{OEW_IDF_VERSION}")
+else()
+    set(idf_wanted "${idf_pinned}")
+endif()
+include($ENV{IDF_PATH}/tools/cmake/version.cmake)
+set(idf_found "${IDF_VERSION_MAJOR}.${IDF_VERSION_MINOR}")
+if(NOT idf_found STREQUAL idf_wanted)
+    message(FATAL_ERROR
+        "ESP-IDF ${idf_found} ($ENV{IDF_PATH}), but this build wants ESP-IDF "
+        "${idf_wanted}. Use tools/idf.sh, which picks ESP-IDF ${idf_pinned}, "
+        "or tools/idf.sh --idf ${idf_found} to build with this one.")
+endif()
+
 include($ENV{IDF_PATH}/tools/cmake/project.cmake)
+if(NOT idf_found STREQUAL idf_pinned)
+    idf_build_set_property(DEPENDENCIES_LOCK "${CMAKE_BINARY_DIR}/dependencies.lock")
+endif()
 project(openespwatch)
 
 # Bitmaps (watch faces, icons) go into the "storage" partition instead of

@@ -19,6 +19,9 @@ typedef struct {
     bool facing;          /* screen currently faces up */
 } wrist_sample_t;
 
+/* The screen came on: leave wake-on-motion waiting and sample again. */
+void wrist_wake_screen_on(void);
+
 /* How long the watch has lain still (no motion), in ms; 0 without the IMU. */
 uint32_t wrist_wake_still_ms(void);
 

@@ -20,6 +20,7 @@
 #include "esp_lcd_panel_io.h"
 #include "esp_log.h"
 #include "bsp/esp-bsp.h"
+#include "display.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 
@@ -84,12 +85,13 @@ static void set_on(bool on)
 {
     lv_display_t *disp = lv_display_get_default();
     lv_timer_t *refr = disp ? lv_display_get_refr_timer(disp) : NULL;
-    lv_indev_t *indev = bsp_display_get_input_dev();
+    lv_indev_t *indev = display_get_input_dev();
     lv_timer_t *read = indev ? lv_indev_get_read_timer(indev) : NULL;
     if (on) {
         panel_cmd(0x11);                 /* sleep out */
         vTaskDelay(pdMS_TO_TICKS(120));  /* as in the BSP's init sequence */
         atomic_store(&s_screen_on, true);
+        wrist_wake_screen_on();
         watch_face_refresh();            /* the time, before the first frame */
         lv_obj_invalidate(lv_screen_active());
         lv_obj_invalidate(lv_layer_top());
@@ -228,7 +230,7 @@ void screen_power_init(void)
     s_wake_tick = lv_tick_get();
     lv_timer_create(power_timer_cb, 100, NULL);
 
-    lv_indev_t *indev = bsp_display_get_input_dev();
+    lv_indev_t *indev = display_get_input_dev();
     if (indev) {
         lv_indev_add_event_cb(indev, indev_cb, LV_EVENT_PRESSED, NULL);
     }
