@@ -21,8 +21,8 @@ META = os.path.join(g.ROOT, "fastlane", "metadata", "android")
 LOCALES = ("en-US", "nb-NO")
 BOLD = os.path.join(g.ROOT, "tools", "fonts", "Montserrat-Bold.ttf")
 TAGLINE = {
-    "en-US": "Open firmware for the ESP32-C6 watch",
-    "nb-NO": "Åpen firmware for ESP32-C6-klokka",
+    "en-US": "Open firmware for the ESP32 watches",
+    "nb-NO": "Åpen firmware for ESP32-klokkene",
 }
 
 

@@ -61,7 +61,7 @@ Avoid real notifications, Wi-Fi names and your own location in them.
 
 **App access:** *All or some functionality is restricted.* Instructions:
 "The app is a companion for the OpenESPWatch firmware on a Waveshare
-ESP32-C6-Touch-AMOLED-2.06 watch and needs that watch over Bluetooth for
+ESP32-S3- or ESP32-C6-Touch-AMOLED-2.06 watch and needs that watch over Bluetooth for
 pairing, time sync, notifications and settings. Without the watch the app
 shows the pairing screen and the weather/feed settings. No login is
 needed. Firmware and documentation:
