@@ -105,7 +105,7 @@ static const uint32_t s_hand_tints[FACE_PALETTE_COUNT] = { 0xD4D6DE, 0xE8A890, 0
 bool face_hand_color(uint32_t *rgb)
 {
     const char *id = settings_hand_color();
-    if (!id[0]) return false;
+    if (!id[0]) return false;      /* "Standard": the face's own hands */
     if (parse_rgb(id, rgb)) return true;
     int i = face_palette_find(id);
     if (i < 0) return false;

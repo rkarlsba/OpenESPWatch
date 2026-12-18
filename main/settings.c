@@ -20,6 +20,8 @@ static const char *TAG = "settings";
 static char s_face[16];
 static char s_lang[8] = "en";
 static char s_palette[16];
+static char s_hands[16];       /* hand colour, "" = standard */
+static bool s_hands_loaded;
 static atomic_uint s_gen = 0;
 
 static void load(const char *key, char *buf, size_t len)
@@ -88,6 +90,12 @@ bool settings_set_face(const char *id)
 {
     if (watch_face_find(id) < 0) {
         return false;
+    }
+    if (strcmp(id, s_face) != 0) {
+        /* A new face starts with its standard hands. */
+        s_hands_loaded = true;
+        s_hands[0] = '\0';
+        store("hands", s_hands);
     }
     strlcpy(s_face, id, sizeof(s_face));
     store("face", s_face);
@@ -158,8 +166,6 @@ void settings_set_blob(const char *key, const void *buf, size_t len)
     }
 }
 
-static char s_hands[16];
-static bool s_hands_loaded;
 
 const char *settings_hand_color(void)
 {

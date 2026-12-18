@@ -88,7 +88,10 @@ static void nth(const char *list, int n, char *out, size_t len)
 
 static void modern_create(lv_obj_t *root)
 {
-    uint32_t acc = face_marks_color(accent());
+    uint32_t acc = accent();
+    uint32_t chosen;
+    bool own = face_hand_color(&chosen);
+    if (own) acc = chosen;
     lv_obj_set_style_bg_color(root, lv_color_black(), 0);
 
     s_arc = lv_arc_create(root);
@@ -105,7 +108,7 @@ static void modern_create(lv_obj_t *root)
     lv_obj_set_style_arc_color(s_arc, lv_color_hex(acc), LV_PART_INDICATOR);
 
     /* The hand colour, if chosen, for both rows of digits and the ring. */
-    s_hours = label(root, &watch_big_bold_130, face_marks_color(0xFFFFFF));
+    s_hours = label(root, &watch_big_bold_130, own ? chosen : 0xFFFFFF);
     lv_obj_align(s_hours, LV_ALIGN_CENTER, 0, -64);
     s_mins = label(root, &watch_big_light_130, acc);
     lv_obj_align(s_mins, LV_ALIGN_CENTER, 0, 66);

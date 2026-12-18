@@ -54,7 +54,7 @@ bool face_tint_color(uint32_t *rgb);
 /* Tint an image (dial, tubes) with that colour at opa; nothing for silver. */
 void face_tint(lv_obj_t *img, lv_opa_t opa);
 /* The hand colour (settings_hand_color()), for the hands, numbers and
- * segments: false when the face keeps its own. */
+ * segments: false for "Standard", the face's own. */
 bool face_marks(void);
 bool face_hand_color(uint32_t *rgb);
 /* Tint hands (ARGB images) with the hand colour, if one is chosen. */

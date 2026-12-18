@@ -235,6 +235,19 @@ static void pilot_create(lv_obj_t *root)
 {
     reset();
     face_tint(dial(root, assets_get("pilot_dial", NULL)), LV_OPA_40);
+    /* The numerals and text are white on a black dial: multiplied by the
+     * hand colour, they take it and the black stays black (as if the white
+     * were transparent over a layer of the colour, without another bitmap). */
+    uint32_t hands;
+    if (face_hand_color(&hands)) {
+        lv_obj_t *m = lv_obj_create(root);
+        lv_obj_remove_style_all(m);
+        lv_obj_set_size(m, FACE_DIAL_W, FACE_DIAL_H);
+        lv_obj_set_style_bg_color(m, lv_color_hex(hands), 0);
+        lv_obj_set_style_bg_opa(m, LV_OPA_COVER, 0);
+        lv_obj_set_style_blend_mode(m, LV_BLEND_MODE_MULTIPLY, 0);
+        lv_obj_remove_flag(m, LV_OBJ_FLAG_CLICKABLE);
+    }
     s_hour = image_hand(root, &s_hour_dsc, assets_get("pilot_hour", NULL), PILOT_HOUR_W, PILOT_HOUR_H,
                         PILOT_HOUR_PX, PILOT_HOUR_PY);
     s_min = image_hand(root, &s_min_dsc, assets_get("pilot_min", NULL), PILOT_MIN_W, PILOT_MIN_H,

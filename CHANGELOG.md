@@ -8,6 +8,14 @@ number is bumped automatically by every firmware build (see `README.md`).
 
 ## [Unreleased]
 
+## [0.4.1a] - 2026-12-18
+
+### Changed
+
+- *Pilot*: the numerals and text on the dial take the hand colour too
+  (a layer of it multiplied over the black-and-white dial).
+- Changing the watch face sets the hand colour back to *Standard*.
+
 ## [0.4.1] - 2026-12-18
 
 ### Added
