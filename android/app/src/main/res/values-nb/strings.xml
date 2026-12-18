@@ -50,6 +50,8 @@
     <string name="face_modern">Moderne</string>
     <string name="face_nixie">Nixie</string>
     <string name="face_pilot">Pilot</string>
+    <string name="face_pride">Pride</string>
+    <string name="face_pride_analog">Pride analog</string>
     <string name="face_sunburst">Solstråle</string>
     <string name="find_watch">Finn og koble til klokka</string>
     <string name="flight_mode">Flymodus</string>

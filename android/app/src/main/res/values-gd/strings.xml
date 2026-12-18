@@ -50,6 +50,8 @@
     <string name="face_modern">Ùr-nodha</string>
     <string name="face_nixie">Nixie</string>
     <string name="face_pilot">Pìleat</string>
+    <string name="face_pride">Pròis</string>
+    <string name="face_pride_analog">Pròis analogach</string>
     <string name="face_sunburst">Gathan grèine</string>
     <string name="find_watch">Lorg is ceangail an t-uaireadair</string>
     <string name="flight_mode">Modh itealain</string>

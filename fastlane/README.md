@@ -23,9 +23,8 @@ export JAVA_HOME=/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home
 # -> app/build/outputs/bundle/release/app-release.aab
 ```
 
-`versionCode` comes from `version.json` ((major·10000 + minor·100 +
-patch)·100 + letter, a = 1) and must grow with every upload: set a new
-version (or add a letter) in `version.json` before each upload. Without `keystore.properties` the
+`versionCode` comes from `version.json`, (major·10000 + minor·100 +
+patch)·100 + letter (a = 1, b = 2, …), and must grow with every upload. Without `keystore.properties` the
 release build is unsigned.
 
 ## Play Console, once
@@ -110,7 +109,7 @@ explained in the description and privacy policy. No foreground services.
 
 ## Each release
 
-1. Set the new version in `version.json` (a letter for small changes),
-   add a CHANGELOG entry.
+1. Set the version in `version.json` (builds never change it), add a
+   CHANGELOG entry, tag it (`git tag -a vX.Y.Z`).
 2. `./gradlew bundleRelease`, upload under *Production → Create new
    release*, paste the release notes.

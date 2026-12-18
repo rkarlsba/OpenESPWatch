@@ -50,6 +50,8 @@
     <string name="face_modern">Moderna</string>
     <string name="face_nixie">Nixie</string>
     <string name="face_pilot">Piloto</string>
+    <string name="face_pride">Fiero</string>
+    <string name="face_pride_analog">Fiero analoga</string>
     <string name="face_sunburst">Sunradioj</string>
     <string name="find_watch">Trovi kaj konekti la horloĝon</string>
     <string name="flight_mode">Aviadila reĝimo</string>

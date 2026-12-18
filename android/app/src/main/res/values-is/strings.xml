@@ -50,6 +50,8 @@
     <string name="face_modern">Nútímalegt</string>
     <string name="face_nixie">Nixie</string>
     <string name="face_pilot">Flugmaður</string>
+    <string name="face_pride">Hinsegin</string>
+    <string name="face_pride_analog">Hinsegin hliðrænt</string>
     <string name="face_sunburst">Sólargeislar</string>
     <string name="find_watch">Finna og tengja úrið</string>
     <string name="flight_mode">Flugstilling</string>

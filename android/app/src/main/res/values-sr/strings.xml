@@ -50,6 +50,8 @@
     <string name="face_modern">Модерни</string>
     <string name="face_nixie">Никси</string>
     <string name="face_pilot">Пилотски</string>
+    <string name="face_pride">Прајд</string>
+    <string name="face_pride_analog">Прајд аналогни</string>
     <string name="face_sunburst">Сунчеви зраци</string>
     <string name="find_watch">Пронађи и повежи сат</string>
     <string name="flight_mode">Режим рада у авиону</string>

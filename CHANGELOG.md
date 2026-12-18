@@ -1,12 +1,22 @@
 # Changelog
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
-and versions follow [Semantic Versioning](https://semver.org/). The patch
-number is bumped automatically by every firmware build (see `README.md`).
+and versions follow [Semantic Versioning](https://semver.org/). The version
+is set by hand in `version.json`; small changes get a letter (0.4.1a).
 
 ---
 
 ## [Unreleased]
+
+## [0.4.2] - 2026-12-18
+
+### Added
+
+- Two *Pride* watch faces: *Pride* with the time in big digits and
+  *Pride analog* with outlined white hands, both over a pride flag:
+  Rainbow, Progress, Trans, Bi, Pan, Non-binary, Lesbian or Asexual.
+  The stripes blend softly into each other, or stay sharp. Hold the face
+  in the face chooser to pick the flag and the transitions.
 
 ## [0.4.1a] - 2026-12-18
 

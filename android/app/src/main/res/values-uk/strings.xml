@@ -50,6 +50,8 @@
     <string name="face_modern">Модерн</string>
     <string name="face_nixie">Ніксі</string>
     <string name="face_pilot">Пілот</string>
+    <string name="face_pride">Прайд</string>
+    <string name="face_pride_analog">Прайд аналоговий</string>
     <string name="face_sunburst">Сонячні промені</string>
     <string name="find_watch">Знайти й під’єднати годинник</string>
     <string name="flight_mode">Режим польоту</string>

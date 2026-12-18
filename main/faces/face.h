@@ -19,6 +19,9 @@ typedef struct {
     void (*create)(lv_obj_t *root);
     void (*update)(const struct tm *now);  /* called when the second changes */
     void (*destroy)(void);
+    /* Optional: the face's own choices (held in the face chooser); else
+     * the dial and hand colours. */
+    void (*options)(void);
 } face_def_t;
 
 extern const face_def_t face_classic;
@@ -31,6 +34,8 @@ extern const face_def_t face_lcd;
 extern const face_def_t face_led;
 extern const face_def_t face_modern;
 extern const face_def_t face_nixie;
+extern const face_def_t face_pride;
+extern const face_def_t face_pride_analog;
 
 /* Dial colours of the textured faces (face_textured.c). */
 int face_palette_count(void);

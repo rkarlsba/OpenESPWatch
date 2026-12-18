@@ -50,6 +50,8 @@
     <string name="face_modern">Moderni</string>
     <string name="face_nixie">Nixie</string>
     <string name="face_pilot">Lentäjä</string>
+    <string name="face_pride">Pride</string>
+    <string name="face_pride_analog">Pride analoginen</string>
     <string name="face_sunburst">Aurinkokuvio</string>
     <string name="find_watch">Etsi ja yhdistä kello</string>
     <string name="flight_mode">Lentokonetila</string>

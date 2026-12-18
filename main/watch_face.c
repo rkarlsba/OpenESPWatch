@@ -34,6 +34,8 @@ static const face_def_t *const s_faces[] = {
     &face_nixie,
     &face_lcd,
     &face_led,
+    &face_pride,
+    &face_pride_analog,
 };
 #define NFACES (int)(sizeof(s_faces) / sizeof(s_faces[0]))
 
@@ -140,7 +142,9 @@ static void click_cb(lv_event_t *e)
 static void face_hold(int i)
 {
     settings_set_face(watch_face_id(i));
-    ui_color_choose();
+    const face_def_t *f = s_faces[i < 0 || i >= NFACES ? 0 : i];
+    if (f->options) f->options();
+    else ui_color_choose();
 }
 
 /* Press and hold the face to choose another; hold one in the list to pick

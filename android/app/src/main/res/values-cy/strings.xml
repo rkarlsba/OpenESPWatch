@@ -50,6 +50,8 @@
     <string name="face_modern">Modern</string>
     <string name="face_nixie">Nixie</string>
     <string name="face_pilot">Peilot</string>
+    <string name="face_pride">Balchder</string>
+    <string name="face_pride_analog">Balchder analog</string>
     <string name="face_sunburst">Pelydrau haul</string>
     <string name="find_watch">Dod o hyd i\'r oriawr a\'i chysylltu</string>
     <string name="flight_mode">Modd awyren</string>

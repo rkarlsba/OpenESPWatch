@@ -50,6 +50,8 @@
     <string name="face_modern">Modernus</string>
     <string name="face_nixie">Nixie</string>
     <string name="face_pilot">Pilotas</string>
+    <string name="face_pride">Pride</string>
+    <string name="face_pride_analog">Pride analoginis</string>
     <string name="face_sunburst">Saulės spinduliai</string>
     <string name="find_watch">Rasti ir prijungti laikrodį</string>
     <string name="flight_mode">Lėktuvo režimas</string>

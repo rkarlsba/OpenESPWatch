@@ -50,6 +50,8 @@
     <string name="face_modern">Moderné</string>
     <string name="face_nixie">Nixie</string>
     <string name="face_pilot">Letecké</string>
+    <string name="face_pride">Pride</string>
+    <string name="face_pride_analog">Pride analógový</string>
     <string name="face_sunburst">Slnečné lúče</string>
     <string name="find_watch">Nájsť a pripojiť hodinky</string>
     <string name="flight_mode">Režim v lietadle</string>

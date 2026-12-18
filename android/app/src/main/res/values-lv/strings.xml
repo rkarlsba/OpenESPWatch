@@ -50,6 +50,8 @@
     <string name="face_modern">Moderns</string>
     <string name="face_nixie">Nixie</string>
     <string name="face_pilot">Pilots</string>
+    <string name="face_pride">Pride</string>
+    <string name="face_pride_analog">Pride analogais</string>
     <string name="face_sunburst">Saules stari</string>
     <string name="find_watch">Atrast un savienot pulksteni</string>
     <string name="flight_mode">Lidmašīnas režīms</string>
