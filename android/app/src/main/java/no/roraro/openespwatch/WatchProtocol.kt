@@ -138,7 +138,7 @@ object WatchProtocol {
         "lcd" -> R.string.face_lcd
         "led" -> R.string.face_led
         "pride" -> R.string.face_pride
-        "pride_analog" -> R.string.face_pride_analog
+        "pride_digital" -> R.string.face_pride_digital
         else -> null
     }
 

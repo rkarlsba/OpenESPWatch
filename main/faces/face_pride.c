@@ -1,8 +1,8 @@
 /* SPDX-License-Identifier: AGPL-3.0-or-later */
 /*
- * "pride" and "pride_analog": a pride flag over the whole screen. The
- * digital face has the time in a dark, see-through panel so it reads on
- * every flag; the analog one has outlined white hands. Drawn at run time
+ * "pride" and "pride_digital": a pride flag over the whole screen. The
+ * first has outlined white hands; the digital one has the time in a dark,
+ * see-through panel so it reads on every flag. Drawn at run time
  * (stripes, and triangles for the Progress chevron), no bitmaps. Hold the
  * face in the face chooser to pick the flag and the transitions.
  */
@@ -81,8 +81,8 @@ static bool soft(void)
     return v != 0;
 }
 
-/* Two faces share this file: "pride" with digits, "pride_analog" with
- * hands. Both use the same flag and transition choices. */
+/* Two faces share this file: "pride" with hands, "pride_digital" with
+ * digits. Both use the same flag and transition choices. */
 static bool s_analog;
 
 static lv_obj_t *rect(lv_obj_t *parent, int x, int y, int w, int h, uint32_t colour)
@@ -373,18 +373,18 @@ static void options(void)
     ui_chooser_show(tr(S_PRIDE_FLAG), NFLAGS + 1, flag_name, NULL, flag_index(), flag_pick);
 }
 
-const face_def_t face_pride = {
-    .id = "pride",
-    .name = S_FACE_PRIDE,
+const face_def_t face_pride_digital = {
+    .id = "pride_digital",
+    .name = S_FACE_PRIDE_DIGITAL,
     .create = create,
     .update = update,
     .destroy = destroy,
     .options = options,
 };
 
-const face_def_t face_pride_analog = {
-    .id = "pride_analog",
-    .name = S_FACE_PRIDE_ANALOG,
+const face_def_t face_pride = {
+    .id = "pride",
+    .name = S_FACE_PRIDE,
     .create = create_analog,
     .update = update,
     .destroy = destroy,

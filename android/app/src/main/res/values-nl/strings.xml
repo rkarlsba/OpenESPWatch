@@ -51,7 +51,7 @@
     <string name="face_nixie">Nixie</string>
     <string name="face_pilot">Piloot</string>
     <string name="face_pride">Pride</string>
-    <string name="face_pride_analog">Pride analoog</string>
+    <string name="face_pride_digital">Pride digitaal</string>
     <string name="face_sunburst">Zonnestraal</string>
     <string name="find_watch">Horloge zoeken en verbinden</string>
     <string name="flight_mode">Vliegtuigmodus</string>

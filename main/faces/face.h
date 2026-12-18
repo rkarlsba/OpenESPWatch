@@ -35,7 +35,7 @@ extern const face_def_t face_led;
 extern const face_def_t face_modern;
 extern const face_def_t face_nixie;
 extern const face_def_t face_pride;
-extern const face_def_t face_pride_analog;
+extern const face_def_t face_pride_digital;
 
 /* Dial colours of the textured faces (face_textured.c). */
 int face_palette_count(void);

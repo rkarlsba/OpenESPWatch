@@ -51,7 +51,7 @@
     <string name="face_nixie">Nixie</string>
     <string name="face_pilot">Piloto</string>
     <string name="face_pride">Orgulho</string>
-    <string name="face_pride_analog">Orgulho analógico</string>
+    <string name="face_pride_digital">Orgulho digital</string>
     <string name="face_sunburst">Raios de sol</string>
     <string name="find_watch">Encontrar e ligar o relógio</string>
     <string name="flight_mode">Modo de voo</string>

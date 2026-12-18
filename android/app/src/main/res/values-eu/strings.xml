@@ -51,7 +51,7 @@
     <string name="face_nixie">Nixie</string>
     <string name="face_pilot">Pilotua</string>
     <string name="face_pride">Harrotasuna</string>
-    <string name="face_pride_analog">Harrotasuna analogikoa</string>
+    <string name="face_pride_digital">Harrotasuna digitala</string>
     <string name="face_sunburst">Eguzki-izpiak</string>
     <string name="find_watch">Bilatu eta konektatu erlojua</string>
     <string name="flight_mode">Hegazkin modua</string>

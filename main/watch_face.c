@@ -35,7 +35,7 @@ static const face_def_t *const s_faces[] = {
     &face_lcd,
     &face_led,
     &face_pride,
-    &face_pride_analog,
+    &face_pride_digital,
 };
 #define NFACES (int)(sizeof(s_faces) / sizeof(s_faces[0]))
 

@@ -43,7 +43,7 @@ typedef enum {
     S_FACE_LCD,
     S_FACE_LED,
     S_FACE_PRIDE,
-    S_FACE_PRIDE_ANALOG,
+    S_FACE_PRIDE_DIGITAL,
     S_PRIDE_FLAG,
     S_FLAG_RAINBOW,
     S_FLAG_PROGRESS,

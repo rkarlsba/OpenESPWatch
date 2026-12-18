@@ -51,7 +51,7 @@
     <string name="face_nixie">Никси</string>
     <string name="face_pilot">Пилот</string>
     <string name="face_pride">Прайд</string>
-    <string name="face_pride_analog">Прайд аналоговый</string>
+    <string name="face_pride_digital">Прайд цифровой</string>
     <string name="face_sunburst">Солнечные лучи</string>
     <string name="find_watch">Найти и подключить часы</string>
     <string name="flight_mode">Режим полёта</string>

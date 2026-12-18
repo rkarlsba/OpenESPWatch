@@ -51,7 +51,7 @@
     <string name="face_nixie">Nixie</string>
     <string name="face_pilot">Pilot</string>
     <string name="face_pride">Duma</string>
-    <string name="face_pride_analog">Duma analogowy</string>
+    <string name="face_pride_digital">Duma cyfrowy</string>
     <string name="face_sunburst">Promienista</string>
     <string name="find_watch">Znajdź i połącz zegarek</string>
     <string name="flight_mode">Tryb samolotowy</string>
