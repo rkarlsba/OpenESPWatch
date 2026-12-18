@@ -21,6 +21,10 @@ number is bumped automatically by every firmware build (see `README.md`).
 - Optional PSRAM on the S3 (menuconfig, off by default).
 - Bluetooth can be turned off in Settings on the watch (tap the
   Bluetooth row); the pairing is kept, and the choice survives restarts.
+- Flight mode in Settings: no Bluetooth stack and no Wi-Fi, for the
+  longest battery life; the Wi-Fi and Bluetooth settings apply again when
+  it is turned off.
+- Press and hold a face in the watch-face chooser to pick its dial colour.
 - A status line over the app list and the apps: time, Bluetooth, Wi-Fi
   and battery, kept in the middle, clear of the rounded corners. Not on
   the watch face, nor in Snake.

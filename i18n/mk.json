@@ -6,6 +6,7 @@
   "S_BLE_CONNECTED": "Bluetooth: поврзано",
   "S_BLE_WAITING": "Bluetooth: чека",
   "S_BLE_OFF": "Bluetooth: исклучено",
+  "S_FLIGHT_MODE": "Авионски режим",
   "S_WIFI_OFF": "Wi-Fi: исклучен",
   "S_WIFI_CONNECTING": "Wi-Fi: поврзување…",
   "S_WIFI_CONNECTED": "Wi-Fi: поврзан",

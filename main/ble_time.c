@@ -49,6 +49,7 @@ static int64_t s_last_contact_us = 0;   /* esp_timer time of last (dis)connect *
 static uint32_t s_conn_count = 0;
 static char s_name[24];
 static volatile bool s_enabled = true;
+static bool s_started;
 
 /* Scratch buffer for incoming CTS writes. */
 static uint8_t s_cts[10] = {0};
@@ -279,6 +280,10 @@ bool ble_time_enabled(void)
 
 void ble_time_start(void)
 {
+    if (s_started) {
+        return;
+    }
+    s_started = true;
     uint8_t on = 1;
     size_t len = 1;
     if (settings_get_blob("ble_on", &on, &len) && len == 1) {
@@ -332,7 +337,9 @@ void ble_time_stats(ble_stats_t *out)
     out->last_contact_s = s_last_contact_us
         ? (int32_t)((esp_timer_get_time() - s_last_contact_us) / 1000000) : -1;
     int n = 0;
-    ble_store_util_count(BLE_STORE_OBJ_TYPE_OUR_SEC, &n);
+    if (s_started) {
+        ble_store_util_count(BLE_STORE_OBJ_TYPE_OUR_SEC, &n);
+    }
     out->bonds = n;
     strlcpy(out->name, s_name, sizeof(out->name));
 }

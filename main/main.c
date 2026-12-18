@@ -34,6 +34,7 @@
 #include "status_bar.h"
 #include "ble_wifi.h"
 #include "notify.h"
+#include "flight_mode.h"
 
 static const char *TAG = "app_main";
 
@@ -81,6 +82,7 @@ void app_main(void)
     ESP_ERROR_CHECK(err);
     assets_init();
     settings_init();
+    flight_mode_init();
     logsink_init();
     weather_init();
     units_init();
@@ -123,7 +125,9 @@ void app_main(void)
     wrist_wake_start();
     buttons_start();
     ble_wifi_init();
-    ble_time_start();
+    if (!flight_mode_on()) {
+        ble_time_start();
+    }
     wifi_mgr_auto_sync_start();
     ESP_LOGI(TAG, "free heap %u, largest block %u",
              (unsigned)heap_caps_get_free_size(MALLOC_CAP_INTERNAL),

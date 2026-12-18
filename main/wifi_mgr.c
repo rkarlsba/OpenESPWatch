@@ -25,6 +25,7 @@
 #include "nvs.h"
 
 #include "clock.h"
+#include "flight_mode.h"
 #include "settings.h"
 #include "wx_fetch.h"
 
@@ -248,6 +249,11 @@ static void set_enabled(bool on, bool automatic)
 {
     xSemaphoreTake(s_lock, portMAX_DELAY);
     s_auto = on && automatic;
+    if (on && flight_mode_on()) {
+        /* Flight mode: the radio stays off whatever the mode says. */
+        xSemaphoreGive(s_lock);
+        return;
+    }
     if (on) {
         if (!s_ssid[0]) {
             atomic_store(&s_state, WIFI_MGR_NO_CONFIG);
@@ -368,6 +374,9 @@ void wifi_mgr_auto_sync_start(void)
 
 bool wifi_mgr_temp_on(void)
 {
+    if (flight_mode_on()) {
+        return false;
+    }
     xSemaphoreTake(s_lock, portMAX_DELAY);
     bool have_ssid = s_ssid[0] != '\0';
     bool already = s_enabled;
@@ -448,6 +457,9 @@ void wifi_mgr_forget(void)
 
 esp_err_t wifi_mgr_scan_start(void)
 {
+    if (flight_mode_on()) {
+        return ESP_ERR_INVALID_STATE;
+    }
     if (atomic_load(&s_scan_state) == WIFI_MGR_SCAN_BUSY) {
         return ESP_OK;
     }

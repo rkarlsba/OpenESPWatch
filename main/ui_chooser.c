@@ -8,6 +8,7 @@
 
 static lv_obj_t *s_popup = NULL;
 static void (*s_on_pick)(int idx);
+static void (*s_on_hold)(int idx);
 
 void ui_chooser_close(void)
 {
@@ -32,6 +33,22 @@ static void pick_cb(lv_event_t *e)
     }
 }
 
+static void hold_cb(lv_event_t *e)
+{
+    void (*fn)(int) = s_on_hold;
+    if (!fn) return;
+    int idx = (int)(intptr_t)lv_event_get_user_data(e);
+    /* No click when the finger lifts: the hold was the choice. */
+    lv_indev_wait_release(lv_indev_active());
+    ui_chooser_close();
+    fn(idx);
+}
+
+void ui_chooser_on_hold(void (*on_hold)(int idx))
+{
+    s_on_hold = on_hold;
+}
+
 static void backdrop_cb(lv_event_t *e)
 {
     /* Only taps on the dimmed area around the list close the chooser. */
@@ -47,6 +64,7 @@ void ui_chooser_show(const char *title, int count, const char *(*label)(int),
         return;
     }
     s_on_pick = on_pick;
+    s_on_hold = NULL;
     s_popup = lv_obj_create(lv_screen_active());
     lv_obj_remove_style_all(s_popup);
     lv_obj_set_size(s_popup, LV_PCT(100), LV_PCT(100));
@@ -87,6 +105,7 @@ void ui_chooser_show(const char *title, int count, const char *(*label)(int),
         lv_obj_set_style_bg_color(btn, lv_color_hex(i == current ? 0x2C2C3A : 0x1C1C22), 0);
         lv_obj_set_style_text_color(btn, lv_color_white(), 0);
         lv_obj_add_event_cb(btn, pick_cb, LV_EVENT_CLICKED, (void *)(intptr_t)i);
+        lv_obj_add_event_cb(btn, hold_cb, LV_EVENT_LONG_PRESSED, (void *)(intptr_t)i);
         if (i == current) {
             cur_btn = btn;
         }

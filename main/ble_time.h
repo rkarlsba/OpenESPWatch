@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-/* Start the NimBLE peripheral. Advertises as OpenESPWatch-<chip>-XXXX where
+/* Start the NimBLE peripheral (once; not in flight mode). Advertises as OpenESPWatch-<chip>-XXXX where
  * XXXX is derived from the last MAC bytes. Provides a GATT service for time sync. */
 void ble_time_start(void);
 

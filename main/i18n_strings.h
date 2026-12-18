@@ -8,6 +8,7 @@ typedef enum {
     S_BLE_CONNECTED,
     S_BLE_WAITING,
     S_BLE_OFF,
+    S_FLIGHT_MODE,
     S_WIFI_OFF,
     S_WIFI_CONNECTING,
     S_WIFI_CONNECTED,

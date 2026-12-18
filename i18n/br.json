@@ -6,6 +6,7 @@
   "S_BLE_CONNECTED": "Bluetooth: kevreet",
   "S_BLE_WAITING": "Bluetooth: o c'hortoz",
   "S_BLE_OFF": "Bluetooth: lazhet",
+  "S_FLIGHT_MODE": "Mod nijerez",
   "S_WIFI_OFF": "Wi-Fi: lazhet",
   "S_WIFI_CONNECTING": "Wi-Fi: o kevreañ…",
   "S_WIFI_CONNECTED": "Wi-Fi: kevreet",

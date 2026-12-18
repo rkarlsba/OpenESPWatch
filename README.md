@@ -138,13 +138,17 @@ switched on in menuconfig (see *Configuration*).
 - **BOOT** returns to the watch face from anywhere; **PWR** turns the
   screen off/on (a long press is still the PMU's power switch).
 - Tap the watch face for the alarms; press and hold it to choose another
-  face.
+  face, and press and hold a face in that list to pick its dial colour.
 - Tap the date on the watch face for a month calendar (swipe to change
   month).
 - A touch that moves more than a few pixels is a swipe, never a tap.
 
 **Settings app** (in the app list)
 
+- *Bluetooth*: tap to turn it off or on (the pairing is kept).
+- *Flight mode*: no radio at all, for the longest battery life. Turning it
+  on restarts the watch without Bluetooth; turning it off brings Bluetooth
+  back at once and Wi-Fi as it was set (off stays off).
 - *Wi-Fi*: tap to choose the mode (off / always on / sync every few hours);
   press and hold to choose a network and type the password on the watch.
 - *Watch face*, *Dial colour*, *Language*, *Screen off* (always / on battery only / never), *Brightness* (10–100 %, 40 % to begin with; also a swipe down on the face), *Screen timeout* (5–30 s on the watch face; apps and menus wait at least 10 s; a game in play keeps the screen on unless the watch is put away), *Logging* (off / serial / syslog / both; hold to set the syslog server `host[:port]`, UDP 514 by default, also in the Android app; sent through the phone app when it is connected, else over Wi-Fi)

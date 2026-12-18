@@ -6,6 +6,7 @@
   "S_BLE_CONNECTED": "Bluetooth: падключана",
   "S_BLE_WAITING": "Bluetooth: чаканне",
   "S_BLE_OFF": "Bluetooth: выкл.",
+  "S_FLIGHT_MODE": "Рэжым палёту",
   "S_WIFI_OFF": "Wi-Fi: выкл.",
   "S_WIFI_CONNECTING": "Wi-Fi: падключэнне…",
   "S_WIFI_CONNECTED": "Wi-Fi: падключана",

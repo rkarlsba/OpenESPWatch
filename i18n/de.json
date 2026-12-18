@@ -6,6 +6,7 @@
   "S_BLE_CONNECTED": "Bluetooth: verbunden",
   "S_BLE_WAITING": "Bluetooth: wartet",
   "S_BLE_OFF": "Bluetooth: aus",
+  "S_FLIGHT_MODE": "Flugmodus",
   "S_WIFI_OFF": "WLAN: aus",
   "S_WIFI_CONNECTING": "WLAN: verbinde …",
   "S_WIFI_CONNECTED": "WLAN: verbunden",

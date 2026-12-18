@@ -6,6 +6,7 @@
   "S_BLE_CONNECTED": "Bluetooth: phandlo",
   "S_BLE_WAITING": "Bluetooth: ažukerel",
   "S_BLE_OFF": "Bluetooth: mudardo",
+  "S_FLIGHT_MODE": "Modo avioneske",
   "S_WIFI_OFF": "Wi-Fi: mudardo",
   "S_WIFI_CONNECTING": "Wi-Fi: phandel pes…",
   "S_WIFI_CONNECTED": "Wi-Fi: phandlo",

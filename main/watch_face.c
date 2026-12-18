@@ -132,11 +132,26 @@ static void click_cb(lv_event_t *e)
     ui_apps_open(&app_alarm);
 }
 
-/* Press and hold the face to choose another. */
+static void palette_pick(int i)
+{
+    settings_set_palette(face_palette_id(i));
+}
+
+/* Held in the chooser: that face, then its dial colour. */
+static void face_hold(int i)
+{
+    settings_set_face(watch_face_id(i));
+    ui_chooser_show(tr(S_DIAL_COLOR), face_palette_count(), face_palette_name, NULL,
+                    face_palette_find(settings_palette()), palette_pick);
+}
+
+/* Press and hold the face to choose another; hold one in the list to pick
+ * its dial colour too. */
 static void long_press_cb(lv_event_t *e)
 {
     (void)e;
     ui_chooser_show(tr(S_WATCH_FACE), NFACES, watch_face_name, NULL, watch_face_find(settings_face()), face_pick);
+    ui_chooser_on_hold(face_hold);
 }
 
 void watch_face_create(void)

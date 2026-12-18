@@ -6,6 +6,7 @@
   "S_BLE_CONNECTED": "Bluetooth: ceangailte",
   "S_BLE_WAITING": "Bluetooth: ag fanacht",
   "S_BLE_OFF": "Bluetooth: múchta",
+  "S_FLIGHT_MODE": "Mód eitleáin",
   "S_WIFI_OFF": "Wi-Fi: múchta",
   "S_WIFI_CONNECTING": "Wi-Fi: ag ceangal…",
   "S_WIFI_CONNECTED": "Wi-Fi: ceangailte",
