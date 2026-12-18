@@ -150,7 +150,8 @@
   "S_LOG_SYSLOG": "Syslog",
   "S_LOG_BOTH": "Sériový + syslog",
   "S_LOG_SERVER": "Server syslog (hostiteľ:port)",
-  "S_BRIGHTNESS": "Jas"
+  "S_BRIGHTNESS": "Jas",
+  "S_PAL_CUSTOM": "Vlastná farba…"
  },
  "android": {
   "auto_sync_hint": "Čas sa synchronizuje automaticky, keď sú hodinky v dosahu.",

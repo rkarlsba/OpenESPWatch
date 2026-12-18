@@ -150,7 +150,8 @@
   "S_LOG_SYSLOG": "Syslog",
   "S_LOG_BOTH": "Serieel + syslog",
   "S_LOG_SERVER": "Syslog-tsjinner (host:poarte)",
-  "S_BRIGHTNESS": "Helderheid"
+  "S_BRIGHTNESS": "Helderheid",
+  "S_PAL_CUSTOM": "Eigen kleur…"
  },
  "android": {
   "auto_sync_hint": "De tiid wurdt automatysk syngronisearre as it horloazje binnen berik is.",

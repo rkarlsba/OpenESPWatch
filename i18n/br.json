@@ -150,7 +150,8 @@
   "S_LOG_SYSLOG": "Syslog",
   "S_LOG_BOTH": "Steudad + syslog",
   "S_LOG_SERVER": "Servijer syslog (ostiz:porzh)",
-  "S_BRIGHTNESS": "Lintr"
+  "S_BRIGHTNESS": "Lintr",
+  "S_PAL_CUSTOM": "Liv personel…"
  },
  "android": {
   "auto_sync_hint": "Kempredet e vez an eur ent emgefreek pa vez an horolaj e-tal.",

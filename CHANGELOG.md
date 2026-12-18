@@ -8,6 +8,13 @@ number is bumped automatically by every firmware build (see `README.md`).
 
 ## [Unreleased]
 
+### Added
+
+- The dial colour applies to every watch face: Pilot, Bauhaus and the
+  Nixie tubes are tinted, the LCD backlight and the LED digits take the
+  colour. Besides the six palettes there is *Custom colour…*, a grid of
+  42 colours (twelve hues in three shades, and greys).
+
 ## [0.4.0] - 2026-12-18
 
 ### Added

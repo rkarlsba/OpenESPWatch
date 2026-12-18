@@ -150,7 +150,8 @@
   "S_LOG_SYSLOG": "Syslog",
   "S_LOG_BOTH": "Серијски + syslog",
   "S_LOG_SERVER": "Syslog сервер (host:port)",
-  "S_BRIGHTNESS": "Осветљеност"
+  "S_BRIGHTNESS": "Осветљеност",
+  "S_PAL_CUSTOM": "Сопствена боја…"
  },
  "android": {
   "auto_sync_hint": "Време се аутоматски усклађује кад је сат у домету.",

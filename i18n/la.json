@@ -150,7 +150,8 @@
   "S_LOG_SYSLOG": "Syslog",
   "S_LOG_BOTH": "Serialis + syslog",
   "S_LOG_SERVER": "Minister syslog (hospes:porta)",
-  "S_BRIGHTNESS": "Claritas"
+  "S_BRIGHTNESS": "Claritas",
+  "S_PAL_CUSTOM": "Color proprius…"
  },
  "android": {
   "auto_sync_hint": "Hora sponte congruit cum horologium prope adest.",

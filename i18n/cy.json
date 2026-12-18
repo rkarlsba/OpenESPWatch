@@ -150,7 +150,8 @@
   "S_LOG_SYSLOG": "Syslog",
   "S_LOG_BOTH": "Cyfresol + syslog",
   "S_LOG_SERVER": "Gweinydd syslog (gwesteiwr:porth)",
-  "S_BRIGHTNESS": "Disgleirdeb"
+  "S_BRIGHTNESS": "Disgleirdeb",
+  "S_PAL_CUSTOM": "Lliw eich hun…"
  },
  "android": {
   "auto_sync_hint": "Mae'r amser yn cael ei gysoni'n awtomatig pan fydd yr oriawr o fewn cyrraedd.",

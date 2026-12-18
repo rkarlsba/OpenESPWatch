@@ -151,7 +151,8 @@
   "S_LOG_SYSLOG": "Syslog",
   "S_LOG_BOTH": "Serial + syslog",
   "S_LOG_SERVER": "Syslog server (host:port)",
-  "S_BRIGHTNESS": "Brightness"
+  "S_BRIGHTNESS": "Brightness",
+  "S_PAL_CUSTOM": "Custom colour…"
  },
  "android": {
   "auto_sync_hint": "The time is synced automatically when the watch comes into range.",

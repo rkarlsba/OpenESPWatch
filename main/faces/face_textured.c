@@ -13,6 +13,7 @@
 
 #include <math.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
 #include "face.h"
@@ -58,6 +59,64 @@ int face_palette_find(const char *id)
     return -1;
 }
 
+/* Representative colour of each palette, for faces that tint (silver:
+ * none, the faces stay as drawn). Same order as FACE_PALETTES. */
+static const uint32_t s_tints[FACE_PALETTE_COUNT] = { 0, 0xD98E73, 0xD9B878, 0x2F64C8, 0x2E8B57, 0x3A3D44 };
+
+static bool parse_rgb(const char *id, uint32_t *rgb)
+{
+    if (!id || id[0] != '#' || strlen(id) != 7) return false;
+    char *end;
+    unsigned long v = strtoul(id + 1, &end, 16);
+    if (*end) return false;
+    if (rgb) *rgb = (uint32_t)v;
+    return true;
+}
+
+bool face_palette_valid(const char *id)
+{
+    return parse_rgb(id, NULL) || face_palette_find(id) >= 0;
+}
+
+bool face_palette_custom(uint32_t *rgb)
+{
+    return parse_rgb(settings_palette(), rgb);
+}
+
+const char *face_palette_current_name(void)
+{
+    if (face_palette_custom(NULL)) return settings_palette();
+    int i = face_palette_find(settings_palette());
+    return face_palette_name(i < 0 ? 0 : i);
+}
+
+bool face_tint_color(uint32_t *rgb)
+{
+    if (face_palette_custom(rgb)) return true;
+    int i = face_palette_find(settings_palette());
+    if (i <= 0) return false;
+    *rgb = s_tints[i];
+    return true;
+}
+
+void face_tint(lv_obj_t *img, lv_opa_t opa)
+{
+    uint32_t c;
+    if (!face_tint_color(&c)) return;
+    lv_obj_set_style_image_recolor(img, lv_color_hex(c), 0);
+    lv_obj_set_style_image_recolor_opa(img, opa, 0);
+}
+
+uint32_t face_mix(uint32_t a, uint32_t b, uint8_t t)
+{
+    uint32_t out = 0;
+    for (int sh = 0; sh <= 16; sh += 8) {
+        int x = (a >> sh) & 0xFF, y = (b >> sh) & 0xFF;
+        out |= (uint32_t)((x * (255 - t) + y * t) / 255) << sh;
+    }
+    return out;
+}
+
 static const palette_t *cur_palette(void)
 {
     int i = face_palette_find(settings_palette());
@@ -66,6 +125,13 @@ static const palette_t *cur_palette(void)
 
 void face_palette_classic(uint32_t *bg, uint32_t *tick, uint32_t *hand)
 {
+    uint32_t c;
+    if (face_palette_custom(&c)) {
+        *bg = face_mix(0x0A0A0C, c, 60);
+        *tick = face_mix(c, 0xFFFFFF, 150);
+        *hand = face_mix(c, 0xFFFFFF, 220);
+        return;
+    }
     const palette_t *p = cur_palette();
     *bg = p->cl_bg;
     *tick = p->cl_tick;
@@ -151,6 +217,8 @@ static void create(lv_obj_t *root, const char *texture)
     lv_image_set_src(dial, &s_dial_dsc);
     lv_obj_set_pos(dial, 0, 0);
     lv_obj_remove_flag(dial, LV_OBJ_FLAG_CLICKABLE);
+    /* A free colour: the silver dial, tinted. */
+    if (face_palette_custom(NULL)) face_tint(dial, LV_OPA_50);
 
     s_date = lv_label_create(root);
     lv_obj_set_style_text_font(s_date, &watch_font_24, 0);

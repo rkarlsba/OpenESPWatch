@@ -55,7 +55,7 @@ void settings_init(void)
     load("lang", s_lang, sizeof(s_lang));
     strlcpy(s_palette, face_palette_id(0), sizeof(s_palette));
     load("palette", s_palette, sizeof(s_palette));
-    if (face_palette_find(s_palette) < 0) {
+    if (!face_palette_valid(s_palette)) {
         strlcpy(s_palette, face_palette_id(0), sizeof(s_palette));
     }
     if (watch_face_find(s_face) < 0) {
@@ -74,7 +74,7 @@ const char *settings_palette(void) { return s_palette; }
 
 bool settings_set_palette(const char *id)
 {
-    if (face_palette_find(id) < 0) {
+    if (!face_palette_valid(id)) {
         return false;
     }
     strlcpy(s_palette, id, sizeof(s_palette));

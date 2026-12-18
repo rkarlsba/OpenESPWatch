@@ -150,7 +150,8 @@
   "S_LOG_SYSLOG": "Syslog",
   "S_LOG_BOTH": "Seriea + syslog",
   "S_LOG_SERVER": "Syslog zerbitzaria (ostalaria:ataka)",
-  "S_BRIGHTNESS": "Distira"
+  "S_BRIGHTNESS": "Distira",
+  "S_PAL_CUSTOM": "Kolore propioa…"
  },
  "android": {
   "auto_sync_hint": "Ordua automatikoki sinkronizatzen da erlojua irismenean dagoenean.",

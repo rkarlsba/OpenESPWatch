@@ -150,7 +150,8 @@
   "S_LOG_SYSLOG": "Syslog",
   "S_LOG_BOTH": "Jadaport + syslog",
   "S_LOG_SERVER": "Syslogi server (host:port)",
-  "S_BRIGHTNESS": "Heledus"
+  "S_BRIGHTNESS": "Heledus",
+  "S_PAL_CUSTOM": "Oma värv…"
  },
  "android": {
   "auto_sync_hint": "Aeg sünkroonitakse automaatselt, kui kell on levialas.",

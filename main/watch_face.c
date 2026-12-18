@@ -19,6 +19,7 @@
 #include "settings.h"
 #include "ui_apps.h"
 #include "ui_chooser.h"
+#include "ui_color.h"
 
 static const char *TAG = "watch_face";
 
@@ -132,17 +133,11 @@ static void click_cb(lv_event_t *e)
     ui_apps_open(&app_alarm);
 }
 
-static void palette_pick(int i)
-{
-    settings_set_palette(face_palette_id(i));
-}
-
 /* Held in the chooser: that face, then its dial colour. */
 static void face_hold(int i)
 {
     settings_set_face(watch_face_id(i));
-    ui_chooser_show(tr(S_DIAL_COLOR), face_palette_count(), face_palette_name, NULL,
-                    face_palette_find(settings_palette()), palette_pick);
+    ui_color_choose();
 }
 
 /* Press and hold the face to choose another; hold one in the list to pick

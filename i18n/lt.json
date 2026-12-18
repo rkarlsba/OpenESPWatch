@@ -150,7 +150,8 @@
   "S_LOG_SYSLOG": "Syslog",
   "S_LOG_BOTH": "Nuoseklusis + syslog",
   "S_LOG_SERVER": "Syslog serveris (host:prievadas)",
-  "S_BRIGHTNESS": "Ryškumas"
+  "S_BRIGHTNESS": "Ryškumas",
+  "S_PAL_CUSTOM": "Sava spalva…"
  },
  "android": {
   "auto_sync_hint": "Laikas sinchronizuojamas automatiškai, kai laikrodis yra ryšio zonoje.",

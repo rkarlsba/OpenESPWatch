@@ -150,7 +150,8 @@
   "S_LOG_SYSLOG": "Syslog",
   "S_LOG_BOTH": "Szeregowy + syslog",
   "S_LOG_SERVER": "Serwer syslog (host:port)",
-  "S_BRIGHTNESS": "Jasność"
+  "S_BRIGHTNESS": "Jasność",
+  "S_PAL_CUSTOM": "Własny kolor…"
  },
  "android": {
   "auto_sync_hint": "Czas synchronizuje się automatycznie, gdy zegarek jest w zasięgu.",

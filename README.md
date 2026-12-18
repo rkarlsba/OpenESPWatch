@@ -138,7 +138,9 @@ switched on in menuconfig (see *Configuration*).
 - **BOOT** returns to the watch face from anywhere; **PWR** turns the
   screen off/on (a long press is still the PMU's power switch).
 - Tap the watch face for the alarms; press and hold it to choose another
-  face, and press and hold a face in that list to pick its dial colour.
+  face, and press and hold a face in that list to pick its dial colour:
+  one of six palettes or, under *Custom colour…*, any of 42 colours. Every
+  face takes it.
 - Tap the date on the watch face for a month calendar (swipe to change
   month).
 - A touch that moves more than a few pixels is a swipe, never a tap.

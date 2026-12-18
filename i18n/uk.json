@@ -150,7 +150,8 @@
   "S_LOG_SYSLOG": "Syslog",
   "S_LOG_BOTH": "Послідовний + syslog",
   "S_LOG_SERVER": "Сервер syslog (хост:порт)",
-  "S_BRIGHTNESS": "Яскравість"
+  "S_BRIGHTNESS": "Яскравість",
+  "S_PAL_CUSTOM": "Свій колір…"
  },
  "android": {
   "auto_sync_hint": "Час синхронізується автоматично, коли годинник у зоні дії.",

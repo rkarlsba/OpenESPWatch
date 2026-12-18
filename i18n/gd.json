@@ -150,7 +150,8 @@
   "S_LOG_SYSLOG": "Syslog",
   "S_LOG_BOTH": "Sreathach + syslog",
   "S_LOG_SERVER": "Frithealaiche syslog (òstair:port)",
-  "S_BRIGHTNESS": "Soilleireachd"
+  "S_BRIGHTNESS": "Soilleireachd",
+  "S_PAL_CUSTOM": "An dath agad fhèin…"
  },
  "android": {
   "auto_sync_hint": "Thèid an t-àm a cho-thìmeachadh gu fèin-obrachail nuair a bhios an t-uaireadair faisg.",

@@ -150,7 +150,8 @@
   "S_LOG_SYSLOG": "Syslog",
   "S_LOG_BOTH": "Soros + syslog",
   "S_LOG_SERVER": "Syslog-szerver (gép:port)",
-  "S_BRIGHTNESS": "Fényerő"
+  "S_BRIGHTNESS": "Fényerő",
+  "S_PAL_CUSTOM": "Egyéni szín…"
  },
  "android": {
   "auto_sync_hint": "Az idő automatikusan szinkronizálódik, amikor az óra hatótávon belül van.",

@@ -19,6 +19,7 @@
 #include "settings.h"
 #include "ui_apps.h"
 #include "ui_chooser.h"
+#include "ui_color.h"
 #include "ui_icons.h"
 #include "units.h"
 #include "watch_face.h"
@@ -77,7 +78,7 @@ static void refresh(void)
     set_text(s_lbl_ble, "%s", tr(!ble_time_enabled() ? S_BLE_OFF
                                  : ble_time_connected() ? S_BLE_CONNECTED : S_BLE_WAITING));
     set_text(s_lbl_face, tr(S_FACE_FMT), watch_face_name(watch_face_find(settings_face())));
-    set_text(s_lbl_palette, tr(S_DIAL_COLOR_FMT), face_palette_name(face_palette_find(settings_palette())));
+    set_text(s_lbl_palette, tr(S_DIAL_COLOR_FMT), face_palette_current_name());
     set_text(s_lbl_scr, tr(S_SCREEN_OFF_FMT), tr(s_scr_modes[screen_power_mode()]));
     set_text(s_lbl_units, tr(S_UNITS_FMT), units_summary());
     set_text(s_lbl_scr_to, "%s: %d s", tr(S_SCREEN_TIMEOUT), screen_power_timeout());
@@ -125,13 +126,10 @@ static void face_click_cb(lv_event_t *e)
 }
 
 /* Dial colour of the textured faces */
-static void palette_pick(int i) { settings_set_palette(face_palette_id(i)); refresh(); }
-
 static void palette_click_cb(lv_event_t *e)
 {
     (void)e;
-    ui_chooser_show(tr(S_DIAL_COLOR), face_palette_count(), face_palette_name, NULL,
-                    face_palette_find(settings_palette()), palette_pick);
+    ui_color_choose();
 }
 
 /* Units */

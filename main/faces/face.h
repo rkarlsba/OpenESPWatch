@@ -39,3 +39,19 @@ const char *face_palette_name(int idx);   /* translated */
 int face_palette_find(const char *id);    /* -1 if unknown */
 /* Colours of the classic face in the current palette. */
 void face_palette_classic(uint32_t *bg, uint32_t *tick, uint32_t *hand);
+
+/*
+ * The dial colour is one of the palettes above or any colour, stored as
+ * "#RRGGBB". Faces without a pre-rendered dial per palette tint theirs.
+ */
+bool face_palette_valid(const char *id);
+/* Name of the current choice: the palette's, or "#RRGGBB". */
+const char *face_palette_current_name(void);
+/* True with *rgb set for a free colour. */
+bool face_palette_custom(uint32_t *rgb);
+/* The colour to tint with; false for the default (silver): leave as is. */
+bool face_tint_color(uint32_t *rgb);
+/* Tint an image (dial, tubes) with that colour at opa; nothing for silver. */
+void face_tint(lv_obj_t *img, lv_opa_t opa);
+/* a mixed towards b by t/255. */
+uint32_t face_mix(uint32_t a, uint32_t b, uint8_t t);

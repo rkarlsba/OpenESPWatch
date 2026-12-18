@@ -150,7 +150,8 @@
   "S_LOG_SYSLOG": "Syslog",
   "S_LOG_BOTH": "Serialo + syslog",
   "S_LOG_SERVER": "Serveri syslog (host:port)",
-  "S_BRIGHTNESS": "Strafinimos"
+  "S_BRIGHTNESS": "Strafinimos",
+  "S_PAL_CUSTOM": "Tiri kuloara…"
  },
  "android": {
   "auto_sync_hint": "O ćiro lačhardol automatikane kana e ora si pašal.",

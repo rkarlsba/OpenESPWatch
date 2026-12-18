@@ -150,7 +150,8 @@
   "S_LOG_SYSLOG": "Syslog",
   "S_LOG_BOTH": "Sarja + syslog",
   "S_LOG_SERVER": "Syslog-palvelin (isäntä:portti)",
-  "S_BRIGHTNESS": "Kirkkaus"
+  "S_BRIGHTNESS": "Kirkkaus",
+  "S_PAL_CUSTOM": "Oma väri…"
  },
  "android": {
   "auto_sync_hint": "Aika synkronoidaan automaattisesti, kun kello tulee kantaman sisälle.",

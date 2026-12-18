@@ -38,6 +38,12 @@ static uint32_t s_wx_gen;
 
 static uint32_t accent(void)
 {
+    uint32_t c;
+    if (face_palette_custom(&c)) {
+        /* Bright enough to read on black. */
+        int lum = ((c >> 16 & 0xFF) * 3 + (c >> 8 & 0xFF) * 6 + (c & 0xFF)) / 10;
+        return lum < 110 ? face_mix(c, 0xFFFFFF, 110) : c;
+    }
     const char *p = settings_palette();
     for (size_t i = 0; i < sizeof(ACCENTS) / sizeof(ACCENTS[0]); i++) {
         if (strcmp(p, ACCENTS[i].palette) == 0) return ACCENTS[i].accent;
@@ -217,6 +223,7 @@ static void nixie_create(lv_obj_t *root)
         s_tube[i] = lv_image_create(root);
         lv_obj_set_pos(s_tube[i], TUBE_POS[i][0], TUBE_POS[i][1]);
         lv_obj_remove_flag(s_tube[i], LV_OBJ_FLAG_CLICKABLE);
+        face_tint(s_tube[i], LV_OPA_50);
         s_shown[i] = -1;
     }
     /* Neon dots between the rows, with a soft glow. */
@@ -227,10 +234,15 @@ static void nixie_create(lv_obj_t *root)
         lv_obj_set_pos(d, 205 - 5 + (i ? 16 : -16), 248);
         lv_obj_set_style_radius(d, LV_RADIUS_CIRCLE, 0);
         lv_obj_set_style_bg_opa(d, LV_OPA_COVER, 0);
-        lv_obj_set_style_bg_color(d, lv_color_hex(0xFFB060), 0);
+        uint32_t tint, glow = 0xFFB060, halo = 0xFF6A10;
+        if (face_tint_color(&tint)) {
+            glow = face_mix(glow, tint, 128);
+            halo = face_mix(halo, tint, 160);
+        }
+        lv_obj_set_style_bg_color(d, lv_color_hex(glow), 0);
         lv_obj_set_style_shadow_width(d, 16, 0);
         lv_obj_set_style_shadow_spread(d, 2, 0);
-        lv_obj_set_style_shadow_color(d, lv_color_hex(0xFF6A10), 0);
+        lv_obj_set_style_shadow_color(d, lv_color_hex(halo), 0);
         lv_obj_remove_flag(d, LV_OBJ_FLAG_CLICKABLE);
         s_dot[i] = d;
     }

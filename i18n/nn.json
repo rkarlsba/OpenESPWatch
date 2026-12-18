@@ -150,7 +150,8 @@
   "S_LOG_SYSLOG": "Syslog",
   "S_LOG_BOTH": "Seriell + syslog",
   "S_LOG_SERVER": "Syslog-tenar (vert:port)",
-  "S_BRIGHTNESS": "Lysstyrke"
+  "S_BRIGHTNESS": "Lysstyrke",
+  "S_PAL_CUSTOM": "Eigen farge…"
  },
  "android": {
   "auto_sync_hint": "Tida blir synkronisert automatisk når klokka kjem innan rekkjevidd.",

@@ -82,13 +82,14 @@ static void reset(void)
     s_dot_r = 0;
 }
 
-static void dial(lv_obj_t *root, const uint8_t *data)
+static lv_obj_t *dial(lv_obj_t *root, const uint8_t *data)
 {
     init_dsc(&s_dial_dsc, data, FACE_DIAL_W, FACE_DIAL_H, LV_COLOR_FORMAT_RGB565, 2);
     lv_obj_t *img = lv_image_create(root);
     lv_image_set_src(img, &s_dial_dsc);
     lv_obj_set_pos(img, 0, 0);
     lv_obj_remove_flag(img, LV_OBJ_FLAG_CLICKABLE);
+    return img;
 }
 
 static lv_obj_t *image_hand(lv_obj_t *root, lv_image_dsc_t *dsc, const uint8_t *data, int w, int h, int px, int py)
@@ -194,7 +195,8 @@ static void diver_create(lv_obj_t *root)
     reset();
     const char *p = palette();
     const diver_colours_t *c = diver_colours();
-    dial(root, asset("diver_%s_dial", p));
+    lv_obj_t *d = dial(root, asset("diver_%s_dial", p));
+    if (face_palette_custom(NULL)) face_tint(d, LV_OPA_50);   /* silver dial, tinted */
 
     /* Under the cyclops the date looks larger than the window. */
     s_date = lv_label_create(root);
@@ -230,7 +232,7 @@ static bool pilot_available(void)
 static void pilot_create(lv_obj_t *root)
 {
     reset();
-    dial(root, assets_get("pilot_dial", NULL));
+    face_tint(dial(root, assets_get("pilot_dial", NULL)), LV_OPA_40);
     s_hour = image_hand(root, &s_hour_dsc, assets_get("pilot_hour", NULL), PILOT_HOUR_W, PILOT_HOUR_H,
                         PILOT_HOUR_PX, PILOT_HOUR_PY);
     s_min = image_hand(root, &s_min_dsc, assets_get("pilot_min", NULL), PILOT_MIN_W, PILOT_MIN_H,
@@ -251,7 +253,7 @@ static bool bauhaus_available(void)
 static void bauhaus_create(lv_obj_t *root)
 {
     reset();
-    dial(root, assets_get("bauhaus_dial", NULL));
+    face_tint(dial(root, assets_get("bauhaus_dial", NULL)), LV_OPA_40);
     s_line_hour = line(root, 7, 0x26262A, false);
     s_line_min = line(root, 5, 0x26262A, false);
     s_sec = line(root, 2, 0xC4262E, false);

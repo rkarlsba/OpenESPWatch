@@ -150,7 +150,8 @@
   "S_LOG_SYSLOG": "Syslog",
   "S_LOG_BOTH": "Serijsko + syslog",
   "S_LOG_SERVER": "Strežnik syslog (gostitelj:vrata)",
-  "S_BRIGHTNESS": "Svetlost"
+  "S_BRIGHTNESS": "Svetlost",
+  "S_PAL_CUSTOM": "Lastna barva…"
  },
  "android": {
   "auto_sync_hint": "Čas se samodejno uskladi, ko je ura v dosegu.",

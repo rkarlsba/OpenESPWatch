@@ -150,7 +150,8 @@
   "S_LOG_SYSLOG": "Syslog",
   "S_LOG_BOTH": "Seriale + syslog",
   "S_LOG_SERVER": "Server syslog (host:porta)",
-  "S_BRIGHTNESS": "Luminosità"
+  "S_BRIGHTNESS": "Luminosità",
+  "S_PAL_CUSTOM": "Colore personale…"
  },
  "android": {
   "auto_sync_hint": "L'ora viene sincronizzata automaticamente quando l'orologio è nel raggio d'azione.",

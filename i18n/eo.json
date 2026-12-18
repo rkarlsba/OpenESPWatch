@@ -150,7 +150,8 @@
   "S_LOG_SYSLOG": "Syslog",
   "S_LOG_BOTH": "Seria + syslog",
   "S_LOG_SERVER": "Syslog-servilo (gastiganto:pordo)",
-  "S_BRIGHTNESS": "Heleco"
+  "S_BRIGHTNESS": "Heleco",
+  "S_PAL_CUSTOM": "Propra koloro…"
  },
  "android": {
   "auto_sync_hint": "La horo sinkroniĝas aŭtomate kiam la horloĝo estas atingebla.",
