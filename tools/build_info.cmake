@@ -1,29 +1,19 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 #
-# Runs on every firmware build:
-#  1. bumps the patch number in version.json (0.1.4 -> 0.1.5); raise major
-#     or minor by hand in version.json when wanted, the patch then counts on
-#     from there. With OEW_RELEASE set (release builds) the version is kept,
-#  2. writes build_info.h with that version, the build time and the git
-#     revision.
-#  3. names the chip (CHIP=esp32s3 -> "S3"), so a build says which watch it
-#     is for: openespwatch-s3, version 0.3.7-S3, BLE name OpenESPWatch-S3-xxxx.
+# Runs on every firmware build and writes build_info.h with the version
+# from version.json, the build time and the git revision. The version is
+# never changed by a build: it is set by hand, MAJOR.MINOR.PATCH with an
+# optional letter for small changes in between (0.4.0, 0.4.0a, 0.4.0b, …).
+# The chip (CHIP=esp32s3 -> "S3") goes into the name, so a build says which
+# watch it is for: openespwatch-s3, version 0.4.0-S3, BLE name
+# OpenESPWatch-S3-xxxx.
 #   cmake -DROOT=<project dir> -DOUT=<header> -DCHIP=<IDF_TARGET> -P tools/build_info.cmake
 
 file(READ "${ROOT}/version.json" json)
 string(JSON name GET "${json}" name)
-string(JSON old GET "${json}" version)
-if(NOT old MATCHES "^([0-9]+)\\.([0-9]+)\\.([0-9]+)$")
-    message(FATAL_ERROR "version.json: version must be MAJOR.MINOR.PATCH, got '${old}'")
-endif()
-if(DEFINED ENV{OEW_RELEASE})
-    # A release build keeps the version as it is in version.json.
-    set(version "${old}")
-else()
-    math(EXPR patch "${CMAKE_MATCH_3} + 1")
-    set(version "${CMAKE_MATCH_1}.${CMAKE_MATCH_2}.${patch}")
-    string(JSON json SET "${json}" version "\"${version}\"")
-    file(WRITE "${ROOT}/version.json" "${json}\n")
+string(JSON version GET "${json}" version)
+if(NOT version MATCHES "^[0-9]+\\.[0-9]+\\.[0-9]+[a-z]?$")
+    message(FATAL_ERROR "version.json: version must be MAJOR.MINOR.PATCH or MAJOR.MINOR.PATCHx, got '${version}'")
 endif()
 
 string(TIMESTAMP built "%Y-%m-%d %H:%M:%S")

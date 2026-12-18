@@ -13,7 +13,11 @@ plugins {
 // Same version as the firmware, from esp32klokke/version.json.
 val versionInfo = JsonSlurper().parse(rootProject.file("../version.json")) as Map<*, *>
 val appVersion = versionInfo["version"] as String
-val (vMajor, vMinor, vPatch) = appVersion.split(".").map { it.toInt() }
+// MAJOR.MINOR.PATCH with an optional letter for small changes (0.4.0b).
+val versionMatch = Regex("""(\d+)\.(\d+)\.(\d+)([a-z]?)""").matchEntire(appVersion)
+    ?: error("version.json: bad version $appVersion")
+val (vMajor, vMinor, vPatch) = versionMatch.groupValues.drop(1).take(3).map { it.toInt() }
+val vLetter = versionMatch.groupValues[4].let { if (it.isEmpty()) 0 else it[0] - 'a' + 1 }
 val buildTime: String = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm"))
 
 // Upload key for Google Play, from android/keystore.properties (not in git).
@@ -31,7 +35,7 @@ android {
         // CompanionDeviceService (background presence) needs API 31.
         minSdk = 31
         targetSdk = 36
-        versionCode = vMajor * 10000 + vMinor * 100 + vPatch
+        versionCode = (vMajor * 10000 + vMinor * 100 + vPatch) * 100 + vLetter
         versionName = appVersion
         buildConfigField("String", "BUILD_TIME", "\"$buildTime\"")
     }

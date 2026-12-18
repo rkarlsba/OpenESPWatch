@@ -246,14 +246,13 @@ which is faster and draws less.
 
 ### Versioning
 
-`version.json` is shared by firmware and app. Every firmware build bumps
-the patch number (0.1.1, 0.1.2, …) and records the build time and git
-revision (`tools/build_info.cmake`), shown in the boot log, the Debug app
-and the phone app. To move to a new minor version, set e.g.
-`"version": "0.2.0"` by hand; the next build becomes 0.2.1. For a release
-build that keeps the version as it is, set `OEW_RELEASE=1`
-(`OEW_RELEASE=1 tools/idf.sh build`). The Android app uses whatever
-version is in the file when it is built.
+`version.json` is shared by firmware and app, and only changed by hand:
+`MAJOR.MINOR.PATCH` for releases, with a letter added for small changes
+in between (0.4.0, 0.4.0a, 0.4.0b, …). Builds never change it; they record
+the build time and git revision (`tools/build_info.cmake`), shown in the
+boot log, the Debug app and the phone app. The Android `versionCode` is
+`(major·10000 + minor·100 + patch)·100 + letter` (a = 1), so it grows with
+every version.
 
 ### Tools
 
