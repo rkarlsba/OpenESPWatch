@@ -165,6 +165,7 @@ class NotificationRelay : NotificationListenerService() {
                         runCatching { gatt.pushWeather(this@NotificationRelay) }
                         runCatching { gatt.writeSetting("replies", replies(this@NotificationRelay).take(180)) }
                         runCatching { syncConversations(gatt) }
+                        WatchStore.rememberName(this@NotificationRelay, gatt)
                         runCatching { BattStats.update(this@NotificationRelay, gatt) }
                         val refresh = launch {
                             while (true) {

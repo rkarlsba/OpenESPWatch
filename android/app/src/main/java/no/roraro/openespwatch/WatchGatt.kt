@@ -231,6 +231,12 @@ class WatchGatt private constructor() : BluetoothGattCallback(), Closeable {
     suspend fun wifiControl(c: WatchProtocol.Control) =
         write(WatchProtocol.WIFI_SERVICE, WatchProtocol.WIFI_CTRL, byteArrayOf(c.value))
 
+    /** The watch's own Bluetooth name (GAP Device Name), e.g. OpenESPWatch-S3-4732. */
+    suspend fun readName(): String? = runCatching {
+        String(read(UUID.fromString("00001800-0000-1000-8000-00805f9b34fb"),
+            UUID.fromString("00002a00-0000-1000-8000-00805f9b34fb")), Charsets.UTF_8).trim()
+    }.getOrNull()?.takeIf { it.isNotEmpty() }
+
     suspend fun readDiag(): Map<String, String> =
         WatchProtocol.parseDiag(read(WatchProtocol.WIFI_SERVICE, WatchProtocol.DIAG))
 

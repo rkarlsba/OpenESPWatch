@@ -99,6 +99,7 @@ private fun WatchScreen(activity: ComponentActivity) {
     var address by remember { mutableStateOf(WatchStore.address(activity)) }
     var watches by remember { mutableStateOf(WatchStore.addresses(activity)) }
     var battRefresh by remember { mutableStateOf(0) }
+    var forgetting by remember { mutableStateOf<String?>(null) }
     var hasPerm by remember { mutableStateOf(WatchStore.hasBtPermission(activity)) }
     var busy by remember { mutableStateOf(false) }
     var status by remember { mutableStateOf("") }
@@ -155,6 +156,7 @@ private fun WatchScreen(activity: ComponentActivity) {
             loadSettings(g)
             // Push the (cached or fresh) forecast along with the time. Right
             // after pairing the first attempt can fail; try once more.
+            WatchStore.rememberName(activity, g)
             runCatching { BattStats.update(activity, g) }.onSuccess { battRefresh++ }
             runCatching { g.pushWeather(activity) }
                 .recoverCatching { e ->
@@ -213,9 +215,8 @@ private fun WatchScreen(activity: ComponentActivity) {
         }, null)
     }
 
-    /** Forgets the watch the screen works on; other watches stay. */
-    fun forgetWatch() {
-        val addr = address ?: return
+    /** Forgets one watch; the others stay. */
+    fun forgetWatch(addr: String) {
         runCatching { cdm.stopObservingDevicePresence(addr) }
         if (Build.VERSION.SDK_INT >= 33) {
             cdm.myAssociations.filter { it.deviceMacAddress?.toString()?.uppercase() == addr }
@@ -274,17 +275,25 @@ private fun WatchScreen(activity: ComponentActivity) {
             return@Column
         }
 
-        // --- Watches ---
-        if (watches.size > 1) {
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                for (w in watches) {
-                    val name = WatchStore.name(activity, w).removePrefix(WatchProtocol.NAME_PREFIX + "-")
-                    if (w == address) Button({}, enabled = !busy) { Text(name) }
-                    else OutlinedButton({ choose(w) }, enabled = !busy) { Text(name) }
-                }
+        // --- Watches: tap one to set it up, ✕ to forget it ---
+        for (w in watches) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                val name = WatchStore.name(activity, w)
+                if (w == address) Button({}, Modifier.weight(1f), enabled = !busy) { Text(name) }
+                else OutlinedButton({ choose(w) }, Modifier.weight(1f), enabled = !busy) { Text(name) }
+                TextButton({ forgetting = w }, enabled = !busy) { Text("✕") }
             }
         }
         OutlinedButton(::associate, Modifier.fillMaxWidth(), enabled = !busy) { Text(stringResource(R.string.add_watch)) }
+        forgetting?.let { w ->
+            androidx.compose.material3.AlertDialog(
+                onDismissRequest = { forgetting = null },
+                title = { Text(stringResource(R.string.disconnect_watch)) },
+                text = { Text(WatchStore.name(activity, w)) },
+                confirmButton = { TextButton({ forgetting = null; forgetWatch(w) }) { Text(stringResource(android.R.string.ok)) } },
+                dismissButton = { TextButton({ forgetting = null }) { Text(stringResource(android.R.string.cancel)) } },
+            )
+        }
 
         // --- Time ---
         Text(stringResource(R.string.watch_address, WatchStore.name(activity, address!!)))
@@ -572,7 +581,7 @@ private fun WatchScreen(activity: ComponentActivity) {
         Spacer(Modifier.height(24.dp))
         Text(stringResource(R.string.versions, "${BuildConfig.VERSION_NAME} (${BuildConfig.BUILD_TIME})",
             settings?.firmware?.ifEmpty { null } ?: "–"), style = MaterialTheme.typography.bodySmall)
-        OutlinedButton(::forgetWatch, Modifier.fillMaxWidth(), enabled = !busy) {
+        OutlinedButton({ address?.let { forgetting = it } }, Modifier.fillMaxWidth(), enabled = !busy) {
             Text(stringResource(R.string.disconnect_watch))
         }
     }

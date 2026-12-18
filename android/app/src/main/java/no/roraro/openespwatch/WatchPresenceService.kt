@@ -44,6 +44,7 @@ class WatchPresenceService : CompanionDeviceService() {
                     // last known position when running in the background).
                     val wx = runCatching { g.pushWeather(this@WatchPresenceService) }
                         .onFailure { Log.w(TAG, "weather push failed", it) }
+                    WatchStore.rememberName(this@WatchPresenceService, g)
                     runCatching { BattStats.update(this@WatchPresenceService, g) }
                         .onFailure { Log.w(TAG, "battery statistics failed", it) }
                     // Without the forecast, try again the next time it appears.

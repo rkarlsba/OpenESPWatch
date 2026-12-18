@@ -47,11 +47,21 @@ object WatchStore {
     fun device(ctx: Context, address: String) =
         ctx.getSystemService(BluetoothManager::class.java).adapter.getRemoteDevice(address)
 
-    /** The watch's Bluetooth name (OpenESPWatch-S3-4732), else its address. */
+    /**
+     * The watch's name (OpenESPWatch-S3-4732): as it last said itself (Android
+     * keeps the name from the pairing), else Android's, else the address.
+     */
     @SuppressLint("MissingPermission")
     fun name(ctx: Context, address: String): String =
-        (if (hasBtPermission(ctx)) runCatching { device(ctx, address).name }.getOrNull() else null)
-            ?.takeIf { it.isNotBlank() } ?: address
+        ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString("name_$address", null)
+            ?: (if (hasBtPermission(ctx)) runCatching { device(ctx, address).name }.getOrNull() else null)
+                ?.takeIf { it.isNotBlank() } ?: address
+
+    /** Reads the name from a connected watch and remembers it. */
+    suspend fun rememberName(ctx: Context, g: WatchGatt) {
+        val n = g.readName() ?: return
+        ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString("name_${g.address}", n).apply()
+    }
 
     /** Last sync of the chosen watch (the screen shows it). */
     var Context.lastSyncMillis: Long
