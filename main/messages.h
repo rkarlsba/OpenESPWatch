@@ -48,6 +48,11 @@ int messages_count(void);
 bool messages_get(int idx, msg_conv_t *out);
 int messages_find(const char *id);
 
+/* Messages not read yet: the other side's lines in unread conversations.
+ * -1 until the phone has sent its list of conversations (it does on every
+ * connection when the app keeps the watch linked). */
+int messages_unread(void);
+
 /* Increments on every change. */
 uint32_t messages_generation(void);
 

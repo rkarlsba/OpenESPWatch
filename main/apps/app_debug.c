@@ -14,6 +14,7 @@
 #include "esp_heap_caps.h"
 #include "sdkconfig.h"
 
+#include "battstats.h"
 #include "diag.h"
 #include "settings.h"
 #include "ui_apps.h"
@@ -121,6 +122,14 @@ static void refresh(lv_timer_t *tm)
     if (p->ok) {
         add(&t, "USB: %s %d mV\n", p->vbus_present ? LV_SYMBOL_OK : "–", p->vbus_mv);
         add(&t, "%s: %.1f °C", tr(S_DBG_TEMP), p->die_temp_c);
+    }
+    /* Battery used per radio state (battstats.c), once there is an hour. */
+    battstats_use_t use[BATTSTATS_COUNT];
+    battstats_summary(use);
+    const char *names[BATTSTATS_COUNT] = { tr(S_FLIGHT_MODE), "Bluetooth", "Wi-Fi" };
+    for (int c = 0; c < BATTSTATS_COUNT; c++) {
+        if (use[c].hours < 1.0f) continue;
+        add(&t, "\n%s: %.1f %%/h (%.0f h)", names[c], use[c].percent_per_hour, use[c].hours);
     }
     set(SEC_POWER, &t);
 

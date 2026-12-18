@@ -5,7 +5,8 @@
  *
  * They don't light the screen or cover it: a small envelope with the
  * number of new messages sits at the top of the watch face until the
- * messages panel (swipe right) has been opened. The texts themselves are
+ * messages panel (swipe right) has been opened. Messages read elsewhere
+ * (the phone drops their conversation) come off the count too. The texts themselves are
  * in the Messages app (messages.c); nothing is kept here.
  */
 
@@ -17,6 +18,7 @@
 #include "esp_log.h"
 #include "lvgl.h"
 
+#include "messages.h"
 #include "ui_apps.h"
 #include "watch_fonts.h"
 
@@ -46,6 +48,11 @@ static void timer_cb(lv_timer_t *t)
 {
     (void)t;
     int n = atomic_load(&s_new);
+    /* Never more than are still unread on the phone. */
+    int unread = messages_unread();
+    if (unread >= 0 && n > unread && atomic_compare_exchange_strong(&s_new, &n, unread)) {
+        n = unread;
+    }
     if (n == s_shown) return;
     s_shown = n;
     if (n == 0) {

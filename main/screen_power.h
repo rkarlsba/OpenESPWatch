@@ -1,6 +1,7 @@
 #pragma once
 
 #include <stdbool.h>
+#include <stdint.h>
 
 #ifdef __cplusplus
 extern "C" {
@@ -36,6 +37,9 @@ void screen_power_turned_away(void);
 
 /* True while the display is lit. Safe from any task. */
 bool screen_power_is_on(void);
+
+/* Seconds the screen has been lit since boot. Any task. */
+uint32_t screen_power_on_seconds(void);
 
 /* While held (an alarm ringing), the screen doesn't time out or go dark
  * when the wrist turns away; the PWR key still turns it off. */

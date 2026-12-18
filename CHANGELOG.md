@@ -25,6 +25,10 @@ number is bumped automatically by every firmware build (see `README.md`).
   longest battery life; the Wi-Fi and Bluetooth settings apply again when
   it is turned off.
 - Press and hold a face in the watch-face chooser to pick its dial colour.
+- Battery statistics: every 10 minutes the watch records the battery
+  level, charging, radio state and screen time (three days, kept across
+  restarts). The Debug app shows the use per radio state in %/h; the phone
+  app reads the samples over BLE.
 - A status line over the app list and the apps: time, Bluetooth, Wi-Fi
   and battery, kept in the middle, clear of the rounded corners. Not on
   the watch face, nor in Snake.
@@ -44,6 +48,8 @@ number is bumped automatically by every firmware build (see `README.md`).
 
 ### Fixed
 
+- The message count on the watch face now drops when the messages are
+  read on another device (the phone drops their conversation).
 - ESP32-S3: the BSP registered the QSPI display as an RGB panel (memory
   corruption, LVGL waiting for a vsync that never came); the display is
   now started by `main/display.c`.

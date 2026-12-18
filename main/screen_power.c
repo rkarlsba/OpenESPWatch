@@ -19,6 +19,7 @@
 
 #include "esp_lcd_panel_io.h"
 #include "esp_log.h"
+#include "esp_timer.h"
 #include "bsp/esp-bsp.h"
 #include "display.h"
 #include "freertos/FreeRTOS.h"
@@ -41,6 +42,9 @@ static const char *TAG = "screen_power";
 #define IDLE_REFR_MS      200U    /* redraw rate on the untouched face (5 Hz) */
 
 static atomic_bool s_screen_on = true;
+/* Time lit, for the battery statistics. */
+static portMUX_TYPE s_on_mux = portMUX_INITIALIZER_UNLOCKED;
+static int64_t s_on_since_us, s_on_total_us;
 static atomic_bool s_wake_req = false;
 static atomic_bool s_sleep_req = false;
 static atomic_bool s_glance_req = false;
@@ -90,6 +94,9 @@ static void set_on(bool on)
     if (on) {
         panel_cmd(0x11);                 /* sleep out */
         vTaskDelay(pdMS_TO_TICKS(120));  /* as in the BSP's init sequence */
+        taskENTER_CRITICAL(&s_on_mux);
+        s_on_since_us = esp_timer_get_time();
+        taskEXIT_CRITICAL(&s_on_mux);
         atomic_store(&s_screen_on, true);
         wrist_wake_screen_on();
         watch_face_refresh();            /* the time, before the first frame */
@@ -108,6 +115,9 @@ static void set_on(bool on)
         if (refr) lv_timer_pause(refr);
         if (read) lv_timer_set_period(read, OFF_TOUCH_MS);
         atomic_store(&s_screen_on, false);
+        taskENTER_CRITICAL(&s_on_mux);
+        s_on_total_us += esp_timer_get_time() - s_on_since_us;
+        taskEXIT_CRITICAL(&s_on_mux);
         ESP_LOGI(TAG, "screen off");
     }
 }
@@ -298,4 +308,13 @@ void screen_power_turned_away(void)
 bool screen_power_is_on(void)
 {
     return atomic_load(&s_screen_on);
+}
+
+uint32_t screen_power_on_seconds(void)
+{
+    taskENTER_CRITICAL(&s_on_mux);
+    int64_t t = s_on_total_us;
+    if (atomic_load(&s_screen_on)) t += esp_timer_get_time() - s_on_since_us;
+    taskEXIT_CRITICAL(&s_on_mux);
+    return (uint32_t)(t / 1000000);
 }

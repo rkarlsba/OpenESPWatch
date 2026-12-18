@@ -24,6 +24,7 @@ static msg_conv_t *s_convs[MSG_MAX_CONVS];
 static int s_n;
 static SemaphoreHandle_t s_lock;
 static atomic_uint s_gen;
+static bool s_synced;     /* the phone has sent its conversation list */
 
 static void lock(void)
 {
@@ -71,6 +72,7 @@ void messages_from_phone(const char *payload, size_t len)
     if (strcmp(kind, "convs") == 0) {
         lock();
         while (s_n) remove_locked(s_n - 1);
+        s_synced = true;
         unlock();
     } else if (strcmp(kind, "convdel") == 0) {
         field(&p, end, id, sizeof(id));
@@ -110,6 +112,20 @@ void messages_from_phone(const char *payload, size_t len)
         return;
     }
     atomic_fetch_add(&s_gen, 1);
+}
+
+int messages_unread(void)
+{
+    lock();
+    int n = s_synced ? 0 : -1;
+    for (int i = 0; s_synced && i < s_n; i++) {
+        if (!s_convs[i]->unread) continue;
+        for (int k = 0; k < s_convs[i]->nlines; k++) {
+            if (!s_convs[i]->lines[k].me) n++;
+        }
+    }
+    unlock();
+    return n;
 }
 
 int messages_count(void)

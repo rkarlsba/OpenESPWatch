@@ -53,6 +53,7 @@
 #include "phone_link.h"
 #include "wx_fetch.h"
 #include "messages.h"
+#include "battstats.h"
 #include "logsink.h"
 #include "screen_power.h"
 #include "apps/app_reader.h"
@@ -74,6 +75,8 @@ static const ble_uuid128_t s_wx_uuid    = WATCH_UUID(0x08);
 static const ble_uuid128_t s_note_uuid  = WATCH_UUID(0x09);
 static const ble_uuid128_t s_req_uuid   = WATCH_UUID(0x0a);
 static const ble_uuid128_t s_ans_uuid   = WATCH_UUID(0x0b);
+static const ble_uuid128_t s_bat_uuid   = WATCH_UUID(0x0c);
+static unsigned s_bat_start;   /* written by the app before each read */
 static uint16_t s_req_handle;
 
 /* Writes are handled one at a time on the NimBLE host task, so the larger
@@ -267,6 +270,21 @@ static int access_cb(uint16_t conn_handle, uint16_t attr_handle,
         return write_creds(ctxt->om);
     }
 
+    if (ble_uuid_cmp(uuid, &s_bat_uuid.u) == 0) {
+        if (ctxt->op == BLE_GATT_ACCESS_OP_WRITE_CHR) {
+            uint8_t v[2] = {0};
+            uint16_t n = 0;
+            if (OS_MBUF_PKTLEN(ctxt->om) != 2 || ble_hs_mbuf_to_flat(ctxt->om, v, 2, &n) != 0) {
+                return BLE_ATT_ERR_INVALID_ATTR_VALUE_LEN;
+            }
+            s_bat_start = v[0] | (v[1] << 8);
+            return 0;
+        }
+        uint8_t buf[4 + 23 * 10];
+        size_t n = battstats_export(s_bat_start, 23, buf, sizeof(buf));
+        return os_mbuf_append(ctxt->om, buf, n) == 0 ? 0 : BLE_ATT_ERR_INSUFFICIENT_RES;
+    }
+
     if (ble_uuid_cmp(uuid, &s_scan_uuid.u) == 0) {
         if (ctxt->op == BLE_GATT_ACCESS_OP_WRITE_CHR) {
             cmd_t cmd = { .type = CMD_SCAN };
@@ -396,6 +414,9 @@ const struct ble_gatt_svc_def ble_wifi_gatt_svcs[] = {
             { .uuid = &s_req_uuid.u,   .access_cb = access_cb, .val_handle = &s_req_handle,
               .flags = F_R | BLE_GATT_CHR_F_NOTIFY },
             { .uuid = &s_ans_uuid.u,   .access_cb = access_cb, .flags = F_W },
+            /* Battery statistics: write the first sample (u16), read up to
+             * 23 of them (battstats.h), one packet at an MTU of 247. */
+            { .uuid = &s_bat_uuid.u,   .access_cb = access_cb, .flags = F_W | F_R },
             { 0 }
         },
     },

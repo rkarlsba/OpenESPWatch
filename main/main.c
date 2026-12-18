@@ -35,6 +35,7 @@
 #include "ble_wifi.h"
 #include "notify.h"
 #include "flight_mode.h"
+#include "battstats.h"
 
 static const char *TAG = "app_main";
 
@@ -97,6 +98,7 @@ void app_main(void)
     power_init();
     power_usb_watch_start();
     clock_init();
+    battstats_start();
     power_status_t pw;
     power_read(&pw);
     ESP_LOGI(TAG, "power: battery %s %d%% %d mV, charge %d, USB %s %d mV, %.1f C",
