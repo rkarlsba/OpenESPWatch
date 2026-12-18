@@ -160,9 +160,10 @@ static lv_obj_t *dot(lv_obj_t *parent, int d, lv_color_t c, lv_opa_t opa)
     return o;
 }
 
-/* Hands over the flag: twelve outlined marks, the date in a dark pill. */
+/* Hands over the flag: twelve outlined marks and the name, no date. */
 static void build_analog(void)
 {
+    s_date = NULL;
     for (int i = 0; i < 12; i++) {
         float a = i * 30.0f * (float)M_PI / 180.0f;
         int in = i % 3 == 0 ? DIAL_R - 34 : DIAL_R - 18;
@@ -175,20 +176,15 @@ static void build_analog(void)
         line(s_box, s_tick_pts[i], w, lv_color_white(), LV_OPA_COVER);
     }
 
-    lv_obj_t *pill = lv_obj_create(s_box);
-    lv_obj_remove_style_all(pill);
-    lv_obj_set_size(pill, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
-    lv_obj_set_style_pad_hor(pill, 16, 0);
-    lv_obj_set_style_pad_ver(pill, 6, 0);
-    lv_obj_set_style_radius(pill, LV_RADIUS_CIRCLE, 0);
-    lv_obj_set_style_bg_color(pill, lv_color_black(), 0);
-    lv_obj_set_style_bg_opa(pill, LV_OPA_50, 0);
-    lv_obj_align(pill, LV_ALIGN_CENTER, 0, 95);
-    lv_obj_add_flag(pill, LV_OBJ_FLAG_CLICKABLE);
-    lv_obj_set_ext_click_area(pill, 12);
-    lv_obj_add_event_cb(pill, date_click_cb, LV_EVENT_CLICKED, NULL);
-    lv_obj_remove_flag(pill, LV_OBJ_FLAG_SCROLLABLE);
-    s_date = label(pill, &watch_font_24);
+    /* OpenESPWatch pressed into the flag: dark text over a faint light
+     * edge one pixel lower; dark reads on every stripe, yellow too. */
+    for (int i = 0; i < 2; i++) {
+        lv_obj_t *b = label(s_box, &watch_font_24);
+        lv_label_set_text(b, "OpenESPWatch");
+        lv_obj_set_style_text_color(b, i ? lv_color_black() : lv_color_white(), 0);
+        lv_obj_set_style_text_opa(b, i ? LV_OPA_70 : LV_OPA_30, 0);
+        lv_obj_align(b, LV_ALIGN_CENTER, 0, i ? -90 : -89);
+    }
 
     for (int h = 0; h < NHANDS; h++) {
         s_hand[h][0] = line(s_box, NULL, HANDS[h].width + 4, lv_color_black(), LV_OPA_60);
@@ -258,7 +254,7 @@ static void build(void)
     /* The time, readable on any flag. */
     lv_obj_t *panel = lv_obj_create(s_box);
     lv_obj_remove_style_all(panel);
-    lv_obj_set_size(panel, 280, 330);
+    lv_obj_set_size(panel, 280, 360);
     lv_obj_center(panel);
     lv_obj_set_style_radius(panel, 40, 0);
     lv_obj_set_style_bg_color(panel, lv_color_black(), 0);
@@ -271,9 +267,13 @@ static void build(void)
     lv_obj_set_ext_click_area(s_date, 16);
     lv_obj_add_event_cb(s_date, date_click_cb, LV_EVENT_CLICKED, NULL);
     s_hours = label(panel, &watch_big_bold_130);
-    lv_obj_align(s_hours, LV_ALIGN_CENTER, 0, -50);
+    lv_obj_align(s_hours, LV_ALIGN_CENTER, 0, -56);
     s_mins = label(panel, &watch_big_light_130);
-    lv_obj_align(s_mins, LV_ALIGN_CENTER, 0, 80);
+    lv_obj_align(s_mins, LV_ALIGN_CENTER, 0, 70);
+    lv_obj_t *brand = label(panel, &watch_font_20);
+    lv_obj_set_style_text_color(brand, lv_color_hex(0xD0D0D0), 0);
+    lv_label_set_text(brand, "OpenESPWatch");
+    lv_obj_align(brand, LV_ALIGN_BOTTOM_MID, 0, -14);
     s_last_min = s_last_mday = -1;
 }
 
@@ -306,7 +306,7 @@ static void nth(const char *list, int n, char *out, size_t len)
 
 static void update(const struct tm *t)
 {
-    if (!s_date) return;
+    if (!s_box) return;
     if (s_hand[HOUR][0]) {
         set_hand(HOUR, (t->tm_hour % 12) * 30.0f + t->tm_min * 0.5f);
         set_hand(MIN, t->tm_min * 6.0f + t->tm_sec * 0.1f);
@@ -318,7 +318,7 @@ static void update(const struct tm *t)
         lv_label_set_text_fmt(s_hours, "%02d", t->tm_hour);
         lv_label_set_text_fmt(s_mins, "%02d", t->tm_min);
     }
-    if (t->tm_mday != s_last_mday) {
+    if (s_date && t->tm_mday != s_last_mday) {
         s_last_mday = t->tm_mday;
         char wd[12], mon[16];
         nth(tr(S_WEEKDAYS), t->tm_wday, wd, sizeof(wd));

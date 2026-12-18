@@ -8,6 +8,13 @@ is set by hand in `version.json`; small changes get a letter (0.4.1a).
 
 ## [Unreleased]
 
+### Changed
+
+- *Classic*, *Modern*, *Nixie* and both *Pride* faces say OpenESPWatch
+  on the dial, like the others; on *Pride analogue* it is pressed darkly
+  into the flag, and that face no longer shows the date.
+- *Pride analog* is called *Pride analogue* in English.
+
 ## [0.4.2] - 2026-12-18
 
 ### Added

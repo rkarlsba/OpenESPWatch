@@ -122,6 +122,10 @@ static void modern_create(lv_obj_t *root)
     lv_obj_align(s_steps, LV_ALIGN_TOP_MID, 0, 46);
     s_last_steps = UINT32_MAX;
 
+    lv_obj_t *brand = label(root, &watch_font_20, 0x6A6A76);
+    lv_label_set_text(brand, "OpenESPWatch");
+    lv_obj_align(brand, LV_ALIGN_CENTER, 0, 150);
+
     s_wx_icon = lv_image_create(root);
     lv_obj_align(s_wx_icon, LV_ALIGN_BOTTOM_LEFT, 34, -8);
     lv_obj_add_flag(s_wx_icon, LV_OBJ_FLAG_HIDDEN);
@@ -241,6 +245,15 @@ static void nixie_create(lv_obj_t *root)
         face_tint_marks(s_tube[i]);   /* colour on the digits */
         s_shown[i] = -1;
     }
+    /* Engraved on the front of the lower shelf. */
+    lv_obj_t *brand = lv_label_create(root);
+    lv_label_set_text(brand, "OpenESPWatch");
+    lv_obj_set_style_text_font(brand, &lv_font_montserrat_14, 0);
+    lv_obj_set_style_text_color(brand, lv_color_hex(0xE0C080), 0);
+    lv_obj_set_style_text_opa(brand, LV_OPA_80, 0);
+    lv_obj_align(brand, LV_ALIGN_TOP_MID, 0, 469);
+    lv_obj_remove_flag(brand, LV_OBJ_FLAG_CLICKABLE);
+
     /* Neon dots between the rows, with a soft glow. */
     for (int i = 0; i < 2; i++) {
         lv_obj_t *d = lv_obj_create(root);

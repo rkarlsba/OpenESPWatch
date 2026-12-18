@@ -1724,7 +1724,7 @@ const char *const i18n_strings[S_COUNT][I18N_NLANG] = {
         /* eo */ "Fiero",
     },
     [S_FACE_PRIDE_ANALOG] = {
-        /* en */ "Pride analog",
+        /* en */ "Pride analogue",
         /* en-US */ NULL,
         /* nb */ "Pride analog",
         /* nn */ "Pride analog",
@@ -1757,7 +1757,7 @@ const char *const i18n_strings[S_COUNT][I18N_NLANG] = {
         /* bg */ "Прайд аналогов",
         /* ga */ "Bród analógach",
         /* gd */ "Pròis analogach",
-        /* sco */ "Pride analog",
+        /* sco */ "Pride analogue",
         /* cy */ "Balchder analog",
         /* br */ "Pride analogel",
         /* fo */ "Pride analogur",

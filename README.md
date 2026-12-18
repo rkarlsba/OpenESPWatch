@@ -20,7 +20,7 @@ board (see *Building the firmware*).
 - Watch faces, twelve of them. Analog: *Guilloché* (wavy rings),
   *Sunburst* (fine rays from the centre), *Diver* (bezel, lume, date with
   cyclops), *Pilot* (observer's watch), *Bauhaus* (plain cream),
-  *Classic* and *Pride analog*. Digital: *Modern* (bold hours over thin minutes, seconds
+  *Classic* and *Pride analogue*. Digital: *Modern* (bold hours over thin minutes, seconds
   ring, date, weather, battery), *Nixie* (glowing tubes), *Casio-style LCD* (an
   early-eighties LCD watch with faint unlit segments and ALM/SIG marks) *LED* (seventies
   red LED) and *Pride*. The two Pride faces show a pride flag of your

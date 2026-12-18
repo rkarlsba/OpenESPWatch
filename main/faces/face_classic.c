@@ -8,6 +8,7 @@
 #include <math.h>
 
 #include "face.h"
+#include "watch_fonts.h"
 
 #define FACE_SIZE   380
 #define CENTER      (FACE_SIZE / 2)
@@ -63,6 +64,13 @@ static void create(lv_obj_t *root)
     lv_scale_set_rotation(scale, 270);
     lv_obj_set_style_line_color(scale, lv_color_hex(tick), LV_PART_ITEMS);
     lv_obj_set_style_line_color(scale, lv_color_hex(hand), LV_PART_INDICATOR);
+
+    lv_obj_t *brand = lv_label_create(face);
+    lv_label_set_text(brand, "OpenESPWatch");
+    lv_obj_set_style_text_font(brand, &watch_font_20, 0);
+    lv_obj_set_style_text_color(brand, lv_color_hex(tick), 0);
+    lv_obj_align(brand, LV_ALIGN_CENTER, 0, -84);
+    lv_obj_remove_flag(brand, LV_OBJ_FLAG_CLICKABLE);
 
     s_hand_hour = make_hand(face, 10, hand);
     s_hand_min  = make_hand(face, 6,  hand);
