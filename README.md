@@ -250,8 +250,10 @@ which is faster and draws less.
 the patch number (0.1.1, 0.1.2, …) and records the build time and git
 revision (`tools/build_info.cmake`), shown in the boot log, the Debug app
 and the phone app. To move to a new minor version, set e.g.
-`"version": "0.2.0"` by hand; the next build becomes 0.2.1. The Android app
-uses whatever version is in the file when it is built.
+`"version": "0.2.0"` by hand; the next build becomes 0.2.1. For a release
+build that keeps the version as it is, set `OEW_RELEASE=1`
+(`OEW_RELEASE=1 tools/idf.sh build`). The Android app uses whatever
+version is in the file when it is built.
 
 ### Tools
 

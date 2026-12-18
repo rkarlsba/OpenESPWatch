@@ -8,6 +8,8 @@ number is bumped automatically by every firmware build (see `README.md`).
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-18
+
 ### Added
 
 - Support for the Waveshare ESP32-S3-Touch-AMOLED-2.06 next to the

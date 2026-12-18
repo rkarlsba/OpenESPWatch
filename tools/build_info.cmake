@@ -3,7 +3,7 @@
 # Runs on every firmware build:
 #  1. bumps the patch number in version.json (0.1.4 -> 0.1.5); raise major
 #     or minor by hand in version.json when wanted, the patch then counts on
-#     from there,
+#     from there. With OEW_RELEASE set (release builds) the version is kept,
 #  2. writes build_info.h with that version, the build time and the git
 #     revision.
 #  3. names the chip (CHIP=esp32s3 -> "S3"), so a build says which watch it
@@ -16,10 +16,15 @@ string(JSON old GET "${json}" version)
 if(NOT old MATCHES "^([0-9]+)\\.([0-9]+)\\.([0-9]+)$")
     message(FATAL_ERROR "version.json: version must be MAJOR.MINOR.PATCH, got '${old}'")
 endif()
-math(EXPR patch "${CMAKE_MATCH_3} + 1")
-set(version "${CMAKE_MATCH_1}.${CMAKE_MATCH_2}.${patch}")
-string(JSON json SET "${json}" version "\"${version}\"")
-file(WRITE "${ROOT}/version.json" "${json}\n")
+if(DEFINED ENV{OEW_RELEASE})
+    # A release build keeps the version as it is in version.json.
+    set(version "${old}")
+else()
+    math(EXPR patch "${CMAKE_MATCH_3} + 1")
+    set(version "${CMAKE_MATCH_1}.${CMAKE_MATCH_2}.${patch}")
+    string(JSON json SET "${json}" version "\"${version}\"")
+    file(WRITE "${ROOT}/version.json" "${json}\n")
+endif()
 
 string(TIMESTAMP built "%Y-%m-%d %H:%M:%S")
 execute_process(
