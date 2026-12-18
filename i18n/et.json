@@ -151,7 +151,13 @@
   "S_LOG_BOTH": "Jadaport + syslog",
   "S_LOG_SERVER": "Syslogi server (host:port)",
   "S_BRIGHTNESS": "Heledus",
-  "S_PAL_CUSTOM": "Oma värv…"
+  "S_PAL_CUSTOM": "Oma värv…",
+  "S_STEPS_FMT": "%lu sammu",
+  "S_VIBRATION": "Vibreerimine",
+  "S_NIGHT_SLEEP": "Sügavuni öösel",
+  "S_COLOR_DIAL": "Sihverplaat",
+  "S_COLOR_HANDS": "Osutid",
+  "S_COLOR_STANDARD": "Vaikimisi"
  },
  "android": {
   "auto_sync_hint": "Aeg sünkroonitakse automaatselt, kui kell on levialas.",

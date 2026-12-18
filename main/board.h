@@ -17,11 +17,25 @@
 #define BOARD_IMU_INT_GPIO   GPIO_NUM_21
 #define BOARD_IMU_INT_PIN    1
 
+/* Vibration motor: NPN switch on GPIO18 (active high), motor supply from
+ * the PMU's ALDO3. Only if one is fitted to the P1/P2 pads. */
+#define BOARD_MOTOR_GPIO     18
+
+#define BOARD_CPU_MAX_MHZ    240
+
+/* Deep sleep: woken by BOOT (low) or the IMU's wake-on-motion line (high),
+ * both RTC GPIOs. */
+#define BOARD_DEEP_SLEEP     1
+
 /* Pins that keep their configuration in light sleep: BOOT (0), QSPI
- * (4-7, 11, 12), display and touch reset (8, 9), I2C (14, 15), IMU INT1
- * (21), touch INT (38), I2S and amplifier (16, 40-42, 45, 46). */
+ * (4-7, 11, 12), display and touch reset (8, 9), I2C (14, 15), motor (18),
+ * IMU INT1 (21), touch INT (38), I2S and amplifier (16, 40-42, 45, 46). */
 #define BOARD_SLEEP_HOLD_PINS \
-    { 0, 4, 5, 6, 7, 8, 9, 11, 12, 14, 15, 16, 21, 38, 40, 41, 42, 45, 46 }
+    { 0, 4, 5, 6, 7, 8, 9, 11, 12, 14, 15, 16, 18, 21, 38, 40, 41, 42, 45, 46 }
+
+/* Held at their level through deep sleep: display and touch reset (out of
+ * reset), motor and amplifier off. */
+#define BOARD_DEEP_HOLD_PINS { 8, 9, 18, 46 }
 
 #elif CONFIG_IDF_TARGET_ESP32C6
 /* ESP32-C6-Touch-AMOLED-2.06 */
@@ -34,6 +48,12 @@
  * sleep. */
 #define BOARD_IMU_INT_GPIO   GPIO_NUM_17
 #define BOARD_IMU_INT_PIN    2
+
+#define BOARD_CPU_MAX_MHZ    160
+
+/* No vibration motor; no deep sleep worth having (see NOTES.md). */
+#define BOARD_MOTOR_GPIO     (-1)
+#define BOARD_DEEP_SLEEP     0
 
 /* Pins that keep their configuration in light sleep: QSPI (0-5), PA (6),
  * I2C (7, 8), BOOT (9), touch and display reset (10, 11), touch INT (15),

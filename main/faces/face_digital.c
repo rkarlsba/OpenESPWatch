@@ -93,7 +93,8 @@ static void tappable(lv_obj_t *o)
 
 /* ---- lcd ---- */
 
-#define LCD_INK 0x1C2119
+#define LCD_INK s_ink
+static uint32_t s_ink = 0x1C2119;
 
 /* An indicator printed in the panel, lit (dark) or faint like an unlit segment. */
 static lv_obj_t *indicator(lv_obj_t *lcd, const char *t, lv_align_t al, int x, int y)
@@ -121,11 +122,15 @@ static void lcd_create(lv_obj_t *root)
     lv_obj_set_style_bg_grad_dir(frame, LV_GRAD_DIR_VER, 0);
     box(root, 22, 144, 366, 234, 14, 0x16171A, 0, 0);
     /* The panel's backlight takes the dial colour. */
+    /* The dial colour lights the panel; the hand colour is the segments'
+     * (kept dark enough to read on the panel). */
     uint32_t tint, top = 0xB7C2A6, bottom = 0x8F9A80;
+    s_ink = 0x1C2119;
     if (face_tint_color(&tint)) {
         top = face_mix(top, tint, 100);
         bottom = face_mix(bottom, tint, 100);
     }
+    if (face_hand_color(&tint)) s_ink = face_mix(tint, 0x000000, 90);
     lv_obj_t *lcd = box(root, 30, 152, 350, 218, 8, top, 0, 0);
     lv_obj_set_style_bg_grad_color(lcd, lv_color_hex(bottom), 0);
     lv_obj_set_style_bg_grad_dir(lcd, LV_GRAD_DIR_VER, 0);
@@ -164,12 +169,17 @@ static void led_create(lv_obj_t *root)
     caption(root, &watch_font_24, LED_GOLD, "OpenESPWatch", LV_ALIGN_TOP_MID, 0, 72);
 
     /* Red LEDs, or the dial colour. */
-    uint32_t led = LED_RED, dim = 0xB0200E, tint;
-    if (face_tint_color(&tint)) {
-        led = face_mix(tint, 0xFFFFFF, 50);
+    /* The hand colour lights the LEDs; the dial colour, the window. */
+    uint32_t led = LED_RED, dim = 0xB0200E, tint, win_bg = 0x140303, win_rim = 0x2E0A0A;
+    if (face_hand_color(&tint)) {
+        led = tint;
         dim = face_mix(tint, 0x000000, 70);
     }
-    lv_obj_t *win = box(root, 40, 146, 330, 210, 32, face_mix(0x140303, dim, 20), 2, face_mix(0x2E0A0A, dim, 40));
+    if (face_tint_color(&tint)) {
+        win_bg = face_mix(0x080808, tint, 60);
+        win_rim = face_mix(0x202020, tint, 120);
+    }
+    lv_obj_t *win = box(root, 40, 146, 330, 210, 32, win_bg, 2, win_rim);
     const lv_opa_t ghost = 26;
     s_time = segments(win, &watch_seg7_80, led, ghost, "88:88", LV_ALIGN_TOP_MID, 0, 30);
     s_date = segments(win, &watch_seg7_40, dim, ghost, "88", LV_ALIGN_BOTTOM_LEFT, 34, -22);

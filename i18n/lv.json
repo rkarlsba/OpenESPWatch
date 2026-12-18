@@ -151,7 +151,13 @@
   "S_LOG_BOTH": "Seriālais + syslog",
   "S_LOG_SERVER": "Syslog serveris (resursdators:ports)",
   "S_BRIGHTNESS": "Spilgtums",
-  "S_PAL_CUSTOM": "Sava krāsa…"
+  "S_PAL_CUSTOM": "Sava krāsa…",
+  "S_STEPS_FMT": "%lu soļi",
+  "S_VIBRATION": "Vibrācija",
+  "S_NIGHT_SLEEP": "Dziļais miegs naktī",
+  "S_COLOR_DIAL": "Ciparnīca",
+  "S_COLOR_HANDS": "Rādītāji",
+  "S_COLOR_STANDARD": "Noklusējums"
  },
  "android": {
   "auto_sync_hint": "Laiks tiek sinhronizēts automātiski, kad pulkstenis ir sasniedzamības zonā.",

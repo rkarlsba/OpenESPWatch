@@ -151,7 +151,13 @@
   "S_LOG_BOTH": "Nuoseklusis + syslog",
   "S_LOG_SERVER": "Syslog serveris (host:prievadas)",
   "S_BRIGHTNESS": "Ryškumas",
-  "S_PAL_CUSTOM": "Sava spalva…"
+  "S_PAL_CUSTOM": "Sava spalva…",
+  "S_STEPS_FMT": "%lu žingsn.",
+  "S_VIBRATION": "Vibracija",
+  "S_NIGHT_SLEEP": "Gilus miegas naktį",
+  "S_COLOR_DIAL": "Ciferblatas",
+  "S_COLOR_HANDS": "Rodyklės",
+  "S_COLOR_STANDARD": "Numatytoji"
  },
  "android": {
   "auto_sync_hint": "Laikas sinchronizuojamas automatiškai, kai laikrodis yra ryšio zonoje.",

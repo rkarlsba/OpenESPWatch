@@ -13,6 +13,7 @@
 #include "esp_wifi.h"
 
 #include "build_info.h"
+#include "steps.h"
 #include "clock.h"
 
 void diag_collect(diag_t *d)
@@ -96,6 +97,7 @@ size_t diag_format(const diag_t *d, char *buf, size_t len)
     if (d->imu_ok) {
         kv(&o, "accel", "%.2f,%.2f,%.2f", d->imu.x, d->imu.y, d->imu.z);
         kv(&o, "raises", "%lu", (unsigned long)d->imu.raises);
+        kv(&o, "steps", "%lu", (unsigned long)steps_today());
         kv(&o, "facing", "%d", d->imu.facing);
         kv(&o, "armed", "%d", d->imu.armed);
     }

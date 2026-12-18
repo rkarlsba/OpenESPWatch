@@ -22,3 +22,11 @@ CONFIG_BT_CTRL_DFT_TX_POWER_LEVEL_N0=y
 # they are right when it is switched on.
 CONFIG_SPIRAM_MODE_OCT=y
 CONFIG_SPIRAM_SPEED_80M=y
+
+# Smoother drawing: up to 240 MHz (automatic frequency scaling still drops
+# to 40 MHz when idle), LVGL drawing on both cores, and a frame every 20 ms
+# while something moves (nothing is drawn while nothing changes).
+CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_240=y
+CONFIG_LV_OS_FREERTOS=y
+CONFIG_LV_DRAW_SW_DRAW_UNIT_CNT=2
+CONFIG_LV_DEF_REFR_PERIOD=20

@@ -151,7 +151,13 @@
   "S_LOG_BOTH": "Cyfresol + syslog",
   "S_LOG_SERVER": "Gweinydd syslog (gwesteiwr:porth)",
   "S_BRIGHTNESS": "Disgleirdeb",
-  "S_PAL_CUSTOM": "Lliw eich hun…"
+  "S_PAL_CUSTOM": "Lliw eich hun…",
+  "S_STEPS_FMT": "%lu cam",
+  "S_VIBRATION": "Dirgrynu",
+  "S_NIGHT_SLEEP": "Cwsg dwfn yn y nos",
+  "S_COLOR_DIAL": "Wyneb",
+  "S_COLOR_HANDS": "Bysedd",
+  "S_COLOR_STANDARD": "Safonol"
  },
  "android": {
   "auto_sync_hint": "Mae'r amser yn cael ei gysoni'n awtomatig pan fydd yr oriawr o fewn cyrraedd.",

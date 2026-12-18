@@ -151,7 +151,13 @@
   "S_LOG_BOTH": "Seriea + syslog",
   "S_LOG_SERVER": "Syslog zerbitzaria (ostalaria:ataka)",
   "S_BRIGHTNESS": "Distira",
-  "S_PAL_CUSTOM": "Kolore propioa…"
+  "S_PAL_CUSTOM": "Kolore propioa…",
+  "S_STEPS_FMT": "%lu urrats",
+  "S_VIBRATION": "Bibrazioa",
+  "S_NIGHT_SLEEP": "Lo sakona gauez",
+  "S_COLOR_DIAL": "Esfera",
+  "S_COLOR_HANDS": "Orratzak",
+  "S_COLOR_STANDARD": "Lehenetsia"
  },
  "android": {
   "auto_sync_hint": "Ordua automatikoki sinkronizatzen da erlojua irismenean dagoenean.",

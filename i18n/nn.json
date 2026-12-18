@@ -151,7 +151,13 @@
   "S_LOG_BOTH": "Seriell + syslog",
   "S_LOG_SERVER": "Syslog-tenar (vert:port)",
   "S_BRIGHTNESS": "Lysstyrke",
-  "S_PAL_CUSTOM": "Eigen farge…"
+  "S_PAL_CUSTOM": "Eigen farge…",
+  "S_STEPS_FMT": "%lu steg",
+  "S_VIBRATION": "Vibrasjon",
+  "S_NIGHT_SLEEP": "Djup søvn om natta",
+  "S_COLOR_DIAL": "Skive",
+  "S_COLOR_HANDS": "Visarar",
+  "S_COLOR_STANDARD": "Standard"
  },
  "android": {
   "auto_sync_hint": "Tida blir synkronisert automatisk når klokka kjem innan rekkjevidd.",

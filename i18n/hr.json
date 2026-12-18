@@ -151,7 +151,13 @@
   "S_LOG_BOTH": "Serijski + syslog",
   "S_LOG_SERVER": "Syslog poslužitelj (host:port)",
   "S_BRIGHTNESS": "Svjetlina",
-  "S_PAL_CUSTOM": "Vlastita boja…"
+  "S_PAL_CUSTOM": "Vlastita boja…",
+  "S_STEPS_FMT": "%lu koraka",
+  "S_VIBRATION": "Vibracija",
+  "S_NIGHT_SLEEP": "Duboki san noću",
+  "S_COLOR_DIAL": "Brojčanik",
+  "S_COLOR_HANDS": "Kazaljke",
+  "S_COLOR_STANDARD": "Zadano"
  },
  "android": {
   "auto_sync_hint": "Vrijeme se automatski usklađuje kad je sat u dometu.",

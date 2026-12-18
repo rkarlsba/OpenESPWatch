@@ -57,8 +57,9 @@ static SemaphoreHandle_t s_lock;
 static uint32_t s_last_screen_s;
 static int s_unsaved;
 
-static void save(void)
+void battstats_save(void)
 {
+    if (!s_lock) return;
     xSemaphoreTake(s_lock, portMAX_DELAY);
     settings_set_blob(KEY, &s_st, sizeof(s_st));
     xSemaphoreGive(s_lock);
@@ -95,7 +96,7 @@ static void sample(void *arg)
              r.flags & F_VBUS ? " usb" : "", r.flags & F_FLIGHT ? " flight" : "",
              r.flags & F_BLE_ON ? " ble" : "", r.flags & F_BLE_CONN ? "+link" : "",
              r.flags & F_WIFI ? " wifi" : "", (unsigned)r.screen_s);
-    if (++s_unsaved >= SAVE_EVERY) save();
+    if (++s_unsaved >= SAVE_EVERY) battstats_save();
 }
 
 void battstats_start(void)

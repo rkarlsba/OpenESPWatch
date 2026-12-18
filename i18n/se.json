@@ -151,7 +151,13 @@
   "S_LOG_BOTH": "Seriála + syslog",
   "S_LOG_SERVER": "Syslog-bálvá (host:port)",
   "S_BRIGHTNESS": "Čuvgodat",
-  "S_PAL_CUSTOM": "Iežat ivdni…"
+  "S_PAL_CUSTOM": "Iežat ivdni…",
+  "S_STEPS_FMT": "%lu lávkki",
+  "S_VIBRATION": "Doarggisteapmi",
+  "S_NIGHT_SLEEP": "Čiekŋalis nahkár ihkku",
+  "S_COLOR_DIAL": "Diibmoláhpi",
+  "S_COLOR_HANDS": "Čujuhusat",
+  "S_COLOR_STANDARD": "Standárda"
  },
  "android": {
   "auto_sync_hint": "Áigi ovttastuvvo automáhtalaččat go diibmu lea olámuttus.",

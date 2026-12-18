@@ -151,7 +151,13 @@
   "S_LOG_BOTH": "Seriale + syslog",
   "S_LOG_SERVER": "Server syslog (host:porta)",
   "S_BRIGHTNESS": "Luminosità",
-  "S_PAL_CUSTOM": "Colore personale…"
+  "S_PAL_CUSTOM": "Colore personale…",
+  "S_STEPS_FMT": "%lu passi",
+  "S_VIBRATION": "Vibrazione",
+  "S_NIGHT_SLEEP": "Sonno profondo di notte",
+  "S_COLOR_DIAL": "Quadrante",
+  "S_COLOR_HANDS": "Lancette",
+  "S_COLOR_STANDARD": "Predefinito"
  },
  "android": {
   "auto_sync_hint": "L'ora viene sincronizzata automaticamente quando l'orologio è nel raggio d'azione.",

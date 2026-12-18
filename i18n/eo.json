@@ -151,7 +151,13 @@
   "S_LOG_BOTH": "Seria + syslog",
   "S_LOG_SERVER": "Syslog-servilo (gastiganto:pordo)",
   "S_BRIGHTNESS": "Heleco",
-  "S_PAL_CUSTOM": "Propra koloro…"
+  "S_PAL_CUSTOM": "Propra koloro…",
+  "S_STEPS_FMT": "%lu paŝoj",
+  "S_VIBRATION": "Vibrado",
+  "S_NIGHT_SLEEP": "Profunda dormo nokte",
+  "S_COLOR_DIAL": "Ciferplato",
+  "S_COLOR_HANDS": "Montriloj",
+  "S_COLOR_STANDARD": "Defaŭlta"
  },
  "android": {
   "auto_sync_hint": "La horo sinkroniĝas aŭtomate kiam la horloĝo estas atingebla.",

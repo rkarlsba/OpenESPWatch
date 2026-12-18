@@ -151,7 +151,13 @@
   "S_LOG_BOTH": "Seriell + syslog",
   "S_LOG_SERVER": "Syslog-server (värd:port)",
   "S_BRIGHTNESS": "Ljusstyrka",
-  "S_PAL_CUSTOM": "Egen färg…"
+  "S_PAL_CUSTOM": "Egen färg…",
+  "S_STEPS_FMT": "%lu steg",
+  "S_VIBRATION": "Vibration",
+  "S_NIGHT_SLEEP": "Djupsömn på natten",
+  "S_COLOR_DIAL": "Urtavla",
+  "S_COLOR_HANDS": "Visare",
+  "S_COLOR_STANDARD": "Standard"
  },
  "android": {
   "auto_sync_hint": "Tiden synkas automatiskt när klockan kommer inom räckvidd.",

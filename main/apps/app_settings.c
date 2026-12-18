@@ -12,6 +12,8 @@
 
 #include "ble_time.h"
 #include "flight_mode.h"
+#include "vibrate.h"
+#include "night_sleep.h"
 #include "faces/face.h"
 #include "i18n.h"
 #include "logsink.h"
@@ -28,7 +30,7 @@
 #include "wifi_setup_ui.h"
 
 static lv_obj_t *s_root = NULL;
-static lv_obj_t *s_title, *s_lbl_ble, *s_lbl_flight, *s_lbl_wifi, *s_lbl_wifi_hint;
+static lv_obj_t *s_title, *s_lbl_ble, *s_lbl_flight, *s_lbl_vibrate, *s_lbl_night, *s_lbl_wifi, *s_lbl_wifi_hint;
 static lv_obj_t *s_lbl_face, *s_lbl_palette, *s_lbl_lang, *s_lbl_scr, *s_lbl_units, *s_lbl_scr_to;
 static lv_obj_t *s_lbl_log, *s_kb_box, *s_kb_ta;
 static const i18n_str_t s_log_modes[LOG_TO_COUNT] = { S_LOG_OFF, S_LOG_SERIAL, S_LOG_SYSLOG, S_LOG_BOTH };
@@ -75,10 +77,13 @@ static void refresh(void)
     snprintf(mode, sizeof(mode), tr(S_WIFI_MODE_FMT), tr(s_wifi_modes[wifi_mgr_mode()]));
     set_text(s_lbl_wifi_hint, "%s\n%s", mode, tr(S_HOLD_FOR_NETWORKS));
     set_text(s_lbl_flight, "%s: %s", tr(S_FLIGHT_MODE), tr(flight_mode_on() ? S_YES : S_NO));
+    if (s_lbl_vibrate) set_text(s_lbl_vibrate, "%s: %s", tr(S_VIBRATION), tr(vibrate_enabled() ? S_YES : S_NO));
+    if (s_lbl_night) set_text(s_lbl_night, "%s: %s", tr(S_NIGHT_SLEEP), tr(night_sleep_enabled() ? S_YES : S_NO));
     set_text(s_lbl_ble, "%s", tr(!ble_time_enabled() ? S_BLE_OFF
                                  : ble_time_connected() ? S_BLE_CONNECTED : S_BLE_WAITING));
     set_text(s_lbl_face, tr(S_FACE_FMT), watch_face_name(watch_face_find(settings_face())));
-    set_text(s_lbl_palette, tr(S_DIAL_COLOR_FMT), face_palette_current_name());
+    set_text(s_lbl_palette, "%s: %s · %s: %s", tr(S_COLOR_DIAL), face_color_name(settings_palette()),
+             tr(S_COLOR_HANDS), face_color_name(settings_hand_color()));
     set_text(s_lbl_scr, tr(S_SCREEN_OFF_FMT), tr(s_scr_modes[screen_power_mode()]));
     set_text(s_lbl_units, tr(S_UNITS_FMT), units_summary());
     set_text(s_lbl_scr_to, "%s: %d s", tr(S_SCREEN_TIMEOUT), screen_power_timeout());
@@ -301,6 +306,20 @@ static void ble_click_cb(lv_event_t *e)
     refresh();
 }
 
+static void night_click_cb(lv_event_t *e)
+{
+    (void)e;
+    night_sleep_set_enabled(!night_sleep_enabled());
+    refresh();
+}
+
+static void vibrate_click_cb(lv_event_t *e)
+{
+    (void)e;
+    vibrate_set_enabled(!vibrate_enabled());
+    refresh();
+}
+
 /* On restarts the watch without its radios; off brings them back. */
 static void flight_click_cb(lv_event_t *e)
 {
@@ -342,6 +361,8 @@ static void settings_open(lv_obj_t *root)
     lv_obj_set_style_text_font(s_title, &watch_font_32, 0);
     s_lbl_ble = make_button(s_root, ble_click_cb);
     s_lbl_flight = make_button(s_root, flight_click_cb);
+    s_lbl_vibrate = vibrate_available() ? make_button(s_root, vibrate_click_cb) : NULL;
+    s_lbl_night = night_sleep_available() ? make_button(s_root, night_click_cb) : NULL;
 
     s_lbl_wifi = make_button(s_root, wifi_event_cb);
     lv_obj_add_event_cb(lv_obj_get_parent(s_lbl_wifi), wifi_event_cb, LV_EVENT_LONG_PRESSED, NULL);
@@ -376,6 +397,8 @@ static void settings_close(void)
         s_kb_box = NULL;
     }
     s_root = NULL;   /* deleted with the app container */
+    s_lbl_vibrate = NULL;
+    s_lbl_night = NULL;
     wifi_setup_ui_close();
 }
 

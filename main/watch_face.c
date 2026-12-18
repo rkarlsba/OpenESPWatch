@@ -40,6 +40,7 @@ static const face_def_t *const s_faces[] = {
 static lv_obj_t *s_root = NULL;
 static const face_def_t *s_cur = NULL;
 static char s_cur_palette[16];
+static char s_cur_hands[16];
 static int s_last_second = -1;
 static uint32_t s_gen = 0;
 
@@ -74,10 +75,12 @@ static void show(const char *id)
         f = &face_classic;
     }
     /* Rebuild on a palette change too; it swaps the bitmaps. */
-    if (f == s_cur && strcmp(s_cur_palette, settings_palette()) == 0) {
+    if (f == s_cur && strcmp(s_cur_palette, settings_palette()) == 0 &&
+        strcmp(s_cur_hands, settings_hand_color()) == 0) {
         return;
     }
     strlcpy(s_cur_palette, settings_palette(), sizeof(s_cur_palette));
+    strlcpy(s_cur_hands, settings_hand_color(), sizeof(s_cur_hands));
     if (s_cur) {
         s_cur->destroy();
     }

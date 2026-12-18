@@ -151,7 +151,13 @@
   "S_LOG_BOTH": "Последовательный + syslog",
   "S_LOG_SERVER": "Сервер syslog (хост:порт)",
   "S_BRIGHTNESS": "Яркость",
-  "S_PAL_CUSTOM": "Свой цвет…"
+  "S_PAL_CUSTOM": "Свой цвет…",
+  "S_STEPS_FMT": "%lu шагов",
+  "S_VIBRATION": "Вибрация",
+  "S_NIGHT_SLEEP": "Глубокий сон ночью",
+  "S_COLOR_DIAL": "Циферблат",
+  "S_COLOR_HANDS": "Стрелки",
+  "S_COLOR_STANDARD": "По умолчанию"
  },
  "android": {
   "auto_sync_hint": "Время синхронизируется автоматически, когда часы в зоне действия.",

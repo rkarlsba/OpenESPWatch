@@ -154,6 +154,12 @@ typedef enum {
     S_LOG_SERVER,
     S_BRIGHTNESS,
     S_PAL_CUSTOM,
+    S_STEPS_FMT,
+    S_VIBRATION,
+    S_NIGHT_SLEEP,
+    S_COLOR_DIAL,
+    S_COLOR_HANDS,
+    S_COLOR_STANDARD,
     S_COUNT
 } i18n_str_t;
 

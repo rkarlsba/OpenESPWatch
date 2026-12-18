@@ -151,7 +151,13 @@
   "S_LOG_BOTH": "Sreathach + syslog",
   "S_LOG_SERVER": "Frithealaiche syslog (òstair:port)",
   "S_BRIGHTNESS": "Soilleireachd",
-  "S_PAL_CUSTOM": "An dath agad fhèin…"
+  "S_PAL_CUSTOM": "An dath agad fhèin…",
+  "S_STEPS_FMT": "%lu ceuman",
+  "S_VIBRATION": "Crith",
+  "S_NIGHT_SLEEP": "Cadal domhainn san oidhche",
+  "S_COLOR_DIAL": "Aghaidh",
+  "S_COLOR_HANDS": "Làmhan",
+  "S_COLOR_STANDARD": "Bunaiteach"
  },
  "android": {
   "auto_sync_hint": "Thèid an t-àm a cho-thìmeachadh gu fèin-obrachail nuair a bhios an t-uaireadair faisg.",

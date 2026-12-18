@@ -151,7 +151,13 @@
   "S_LOG_BOTH": "Сериен + syslog",
   "S_LOG_SERVER": "Сървър syslog (хост:порт)",
   "S_BRIGHTNESS": "Яркост",
-  "S_PAL_CUSTOM": "Собствен цвят…"
+  "S_PAL_CUSTOM": "Собствен цвят…",
+  "S_STEPS_FMT": "%lu крачки",
+  "S_VIBRATION": "Вибрация",
+  "S_NIGHT_SLEEP": "Дълбок сън през нощта",
+  "S_COLOR_DIAL": "Циферблат",
+  "S_COLOR_HANDS": "Стрелки",
+  "S_COLOR_STANDARD": "Стандартно"
  },
  "android": {
   "auto_sync_hint": "Часът се синхронизира автоматично, когато часовникът е в обхват.",

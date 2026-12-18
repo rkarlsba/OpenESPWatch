@@ -151,7 +151,13 @@
   "S_LOG_BOTH": "Soros + syslog",
   "S_LOG_SERVER": "Syslog-szerver (gép:port)",
   "S_BRIGHTNESS": "Fényerő",
-  "S_PAL_CUSTOM": "Egyéni szín…"
+  "S_PAL_CUSTOM": "Egyéni szín…",
+  "S_STEPS_FMT": "%lu lépés",
+  "S_VIBRATION": "Rezgés",
+  "S_NIGHT_SLEEP": "Mély alvás éjjel",
+  "S_COLOR_DIAL": "Számlap",
+  "S_COLOR_HANDS": "Mutatók",
+  "S_COLOR_STANDARD": "Alapértelmezett"
  },
  "android": {
   "auto_sync_hint": "Az idő automatikusan szinkronizálódik, amikor az óra hatótávon belül van.",

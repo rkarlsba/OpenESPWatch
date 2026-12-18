@@ -151,7 +151,13 @@
   "S_LOG_BOTH": "Serie + syslog",
   "S_LOG_SERVER": "Servidor syslog (host:puerto)",
   "S_BRIGHTNESS": "Brillo",
-  "S_PAL_CUSTOM": "Color propio…"
+  "S_PAL_CUSTOM": "Color propio…",
+  "S_STEPS_FMT": "%lu pasos",
+  "S_VIBRATION": "Vibración",
+  "S_NIGHT_SLEEP": "Sueño profundo de noche",
+  "S_COLOR_DIAL": "Esfera",
+  "S_COLOR_HANDS": "Agujas",
+  "S_COLOR_STANDARD": "Predeterminado"
  },
  "android": {
   "auto_sync_hint": "La hora se sincroniza automáticamente cuando el reloj está al alcance.",

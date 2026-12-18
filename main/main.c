@@ -36,6 +36,8 @@
 #include "notify.h"
 #include "flight_mode.h"
 #include "battstats.h"
+#include "steps.h"
+#include "night_sleep.h"
 
 static const char *TAG = "app_main";
 
@@ -66,7 +68,7 @@ static void power_save_init(void)
         gpio_sleep_sel_dis(pins[i]);
     }
 #if CONFIG_PM_ENABLE
-    esp_pm_config_t pm = { .max_freq_mhz = 160, .min_freq_mhz = 40, .light_sleep_enable = true };
+    esp_pm_config_t pm = { .max_freq_mhz = BOARD_CPU_MAX_MHZ, .min_freq_mhz = 40, .light_sleep_enable = true };
     esp_err_t err = esp_pm_configure(&pm);
     ESP_LOGI(TAG, "power management: %s", esp_err_to_name(err));
 #endif
@@ -75,6 +77,7 @@ static void power_save_init(void)
 void app_main(void)
 {
     ESP_LOGI(TAG, WATCH_NAME " " WATCH_VERSION_FULL);
+    night_sleep_boot();
     esp_err_t err = nvs_flash_init();
     if (err == ESP_ERR_NVS_NO_FREE_PAGES || err == ESP_ERR_NVS_NEW_VERSION_FOUND) {
         ESP_ERROR_CHECK(nvs_flash_erase());
@@ -84,6 +87,7 @@ void app_main(void)
     assets_init();
     settings_init();
     flight_mode_init();
+    steps_init();
     logsink_init();
     weather_init();
     units_init();
@@ -117,6 +121,7 @@ void app_main(void)
         screen_power_init();
         notify_ui_init();
         chrono_init();
+        night_sleep_start();
         bsp_display_unlock();
     } else {
         ESP_LOGE(TAG, "could not take display lock");

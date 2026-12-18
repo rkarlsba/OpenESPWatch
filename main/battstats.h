@@ -39,6 +39,9 @@ typedef struct {
  * number of bytes written to buf. */
 size_t battstats_export(unsigned start, unsigned max, uint8_t *buf, size_t len);
 
+/* Save to NVS now (before deep sleep). */
+void battstats_save(void);
+
 /* Use per radio state, from the recorded samples on battery. */
 void battstats_summary(battstats_use_t out[BATTSTATS_COUNT]);
 

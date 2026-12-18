@@ -214,7 +214,9 @@ static void diver_create(lv_obj_t *root)
                         DIVER_HOUR_PX, DIVER_HOUR_PY);
     s_min = image_hand(root, &s_min_dsc, asset("diver_%s_min", p), DIVER_MIN_W, DIVER_MIN_H,
                        DIVER_MIN_PX, DIVER_MIN_PY);
-    s_sec = line(root, 3, c->sec, true);
+    face_tint_marks(s_hour);
+    face_tint_marks(s_min);
+    s_sec = line(root, 3, face_marks_color(c->sec), true);
     s_sec_len = 160;
     s_sec_tail = 30;
     s_dot_r = 8;
@@ -237,7 +239,9 @@ static void pilot_create(lv_obj_t *root)
                         PILOT_HOUR_PX, PILOT_HOUR_PY);
     s_min = image_hand(root, &s_min_dsc, assets_get("pilot_min", NULL), PILOT_MIN_W, PILOT_MIN_H,
                        PILOT_MIN_PX, PILOT_MIN_PY);
-    s_sec = line(root, 2, 0xE8E8E0, true);
+    face_tint_marks(s_hour);
+    face_tint_marks(s_min);
+    s_sec = line(root, 2, face_marks_color(0xE8E8E0), true);
     s_sec_len = 186;
     s_sec_tail = 34;
     dot(root, CX, CY, 12, 0x2C468C, 0);
@@ -254,8 +258,10 @@ static void bauhaus_create(lv_obj_t *root)
 {
     reset();
     face_tint(dial(root, assets_get("bauhaus_dial", NULL)), LV_OPA_40);
-    s_line_hour = line(root, 7, 0x26262A, false);
-    s_line_min = line(root, 5, 0x26262A, false);
+    /* Dark hands on the cream dial, or the hand colour. */
+    uint32_t hand = face_marks_color(0x26262A);
+    s_line_hour = line(root, 7, hand, false);
+    s_line_min = line(root, 5, hand, false);
     s_sec = line(root, 2, 0xC4262E, false);
     s_sec_len = 176;
     s_sec_tail = 36;

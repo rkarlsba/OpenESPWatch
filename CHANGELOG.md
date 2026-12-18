@@ -8,12 +8,30 @@ number is bumped automatically by every firmware build (see `README.md`).
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-18
+
 ### Added
 
-- The dial colour applies to every watch face: Pilot, Bauhaus and the
-  Nixie tubes are tinted, the LCD backlight and the LED digits take the
-  colour. Besides the six palettes there is *Custom colour…*, a grid of
-  42 colours (twelve hues in three shades, and greys).
+- Two colours, each one of six palettes or any of 42 (*Custom colour…*):
+  the dial, and the hands (with the numbers and segments; *Standard*
+  keeps the face's own). Every face takes them: Pilot, Bauhaus and the
+  Nixie backdrop are tinted by the dial colour, the LCD backlight and the
+  LED window too; the hand colour goes on the hands, the Nixie tubes, the
+  LCD segments and the LEDs. Hold a face in the face chooser, or use
+  Settings.
+- Step counter (both watches): steps today on the *Modern* face, in the
+  Debug app (with yesterday's) and in the diagnostics; counted from the
+  wrist sensor, only after six steps in a row; reset at midnight.
+- Vibration (S3, if a motor is fitted to the board's P1/P2 pads): alarms
+  and the timer vibrate as well as ring, a message gives a short buzz.
+  Settings → Vibration.
+- Deep sleep at night (S3): between 22:00 and 07:00, off USB, after half
+  an hour lying still with the screen dark and nothing ringing or
+  counting down. Moving the watch, BOOT or the next alarm wakes it.
+  Settings → Deep sleep at night.
+- Smoother drawing on the S3: up to 240 MHz while drawing, LVGL on both
+  cores, a frame every 20 ms while something moves; with PSRAM on, two
+  quarter-screen buffers there.
 
 ## [0.4.0] - 2026-12-18
 

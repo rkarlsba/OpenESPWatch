@@ -151,7 +151,13 @@
   "S_LOG_BOTH": "Szeregowy + syslog",
   "S_LOG_SERVER": "Serwer syslog (host:port)",
   "S_BRIGHTNESS": "Jasność",
-  "S_PAL_CUSTOM": "Własny kolor…"
+  "S_PAL_CUSTOM": "Własny kolor…",
+  "S_STEPS_FMT": "%lu kroków",
+  "S_VIBRATION": "Wibracje",
+  "S_NIGHT_SLEEP": "Głęboki sen w nocy",
+  "S_COLOR_DIAL": "Tarcza",
+  "S_COLOR_HANDS": "Wskazówki",
+  "S_COLOR_STANDARD": "Domyślne"
  },
  "android": {
   "auto_sync_hint": "Czas synchronizuje się automatycznie, gdy zegarek jest w zasięgu.",

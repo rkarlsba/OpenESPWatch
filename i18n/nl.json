@@ -151,7 +151,13 @@
   "S_LOG_BOTH": "Serieel + syslog",
   "S_LOG_SERVER": "Syslog-server (host:poort)",
   "S_BRIGHTNESS": "Helderheid",
-  "S_PAL_CUSTOM": "Eigen kleur…"
+  "S_PAL_CUSTOM": "Eigen kleur…",
+  "S_STEPS_FMT": "%lu stappen",
+  "S_VIBRATION": "Trillen",
+  "S_NIGHT_SLEEP": "Diepe slaap ’s nachts",
+  "S_COLOR_DIAL": "Wijzerplaat",
+  "S_COLOR_HANDS": "Wijzers",
+  "S_COLOR_STANDARD": "Standaard"
  },
  "android": {
   "auto_sync_hint": "De tijd wordt automatisch gesynchroniseerd zodra het horloge binnen bereik is.",

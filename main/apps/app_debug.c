@@ -16,6 +16,7 @@
 
 #include "battstats.h"
 #include "diag.h"
+#include "steps.h"
 #include "settings.h"
 #include "ui_apps.h"
 #include "ui_icons.h"
@@ -138,6 +139,8 @@ static void refresh(lv_timer_t *tm)
     if (d.imu_ok) {
         add(&t, "x %+.2f  y %+.2f  z %+.2f g\n", d.imu.x, d.imu.y, d.imu.z);
         add(&t, "%s: %lu\n", tr(S_DBG_WRIST), (unsigned long)d.imu.raises);
+        add(&t, tr(S_STEPS_FMT), (unsigned long)steps_today());
+        add(&t, " (%lu)\n", (unsigned long)steps_yesterday());
         if (d.imu.facing || d.imu.armed) {
             add(&t, "%s%s%s\n", d.imu.facing ? tr(S_DBG_FACING) : "",
                 d.imu.facing && d.imu.armed ? " · " : "", d.imu.armed ? tr(S_DBG_ARMED) : "");

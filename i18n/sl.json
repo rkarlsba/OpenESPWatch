@@ -151,7 +151,13 @@
   "S_LOG_BOTH": "Serijsko + syslog",
   "S_LOG_SERVER": "Strežnik syslog (gostitelj:vrata)",
   "S_BRIGHTNESS": "Svetlost",
-  "S_PAL_CUSTOM": "Lastna barva…"
+  "S_PAL_CUSTOM": "Lastna barva…",
+  "S_STEPS_FMT": "%lu korakov",
+  "S_VIBRATION": "Vibriranje",
+  "S_NIGHT_SLEEP": "Globoko spanje ponoči",
+  "S_COLOR_DIAL": "Številčnica",
+  "S_COLOR_HANDS": "Kazalci",
+  "S_COLOR_STANDARD": "Privzeto"
  },
  "android": {
   "auto_sync_hint": "Čas se samodejno uskladi, ko je ura v dosegu.",

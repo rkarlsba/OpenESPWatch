@@ -151,7 +151,13 @@
   "S_LOG_BOTH": "Serialo + syslog",
   "S_LOG_SERVER": "Serveri syslog (host:port)",
   "S_BRIGHTNESS": "Strafinimos",
-  "S_PAL_CUSTOM": "Tiri kuloara…"
+  "S_PAL_CUSTOM": "Tiri kuloara…",
+  "S_STEPS_FMT": "%lu pasura",
+  "S_VIBRATION": "Vibracija",
+  "S_NIGHT_SLEEP": "Xor sovipe rateske",
+  "S_COLOR_DIAL": "Fáca",
+  "S_COLOR_HANDS": "Kazálje",
+  "S_COLOR_STANDARD": "Standardo"
  },
  "android": {
   "auto_sync_hint": "O ćiro lačhardol automatikane kana e ora si pašal.",

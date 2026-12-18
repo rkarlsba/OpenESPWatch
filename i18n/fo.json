@@ -151,7 +151,13 @@
   "S_LOG_BOTH": "Rað + syslog",
   "S_LOG_SERVER": "Syslog-ambætari (vertur:portur)",
   "S_BRIGHTNESS": "Ljósstyrki",
-  "S_PAL_CUSTOM": "Egin litur…"
+  "S_PAL_CUSTOM": "Egin litur…",
+  "S_STEPS_FMT": "%lu fet",
+  "S_VIBRATION": "Skálving",
+  "S_NIGHT_SLEEP": "Djúpsvøvn um náttina",
+  "S_COLOR_DIAL": "Skíva",
+  "S_COLOR_HANDS": "Vísarar",
+  "S_COLOR_STANDARD": "Vanligt"
  },
  "android": {
   "auto_sync_hint": "Tíðin verður samstillað sjálvvirkandi, tá ið klokkan er innan rækkivídd.",

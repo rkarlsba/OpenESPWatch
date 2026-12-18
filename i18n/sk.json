@@ -151,7 +151,13 @@
   "S_LOG_BOTH": "Sériový + syslog",
   "S_LOG_SERVER": "Server syslog (hostiteľ:port)",
   "S_BRIGHTNESS": "Jas",
-  "S_PAL_CUSTOM": "Vlastná farba…"
+  "S_PAL_CUSTOM": "Vlastná farba…",
+  "S_STEPS_FMT": "%lu krokov",
+  "S_VIBRATION": "Vibrácie",
+  "S_NIGHT_SLEEP": "Hlboký spánok v noci",
+  "S_COLOR_DIAL": "Ciferník",
+  "S_COLOR_HANDS": "Ručičky",
+  "S_COLOR_STANDARD": "Predvolené"
  },
  "android": {
   "auto_sync_hint": "Čas sa synchronizuje automaticky, keď sú hodinky v dosahu.",

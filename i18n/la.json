@@ -151,7 +151,13 @@
   "S_LOG_BOTH": "Serialis + syslog",
   "S_LOG_SERVER": "Minister syslog (hospes:porta)",
   "S_BRIGHTNESS": "Claritas",
-  "S_PAL_CUSTOM": "Color proprius…"
+  "S_PAL_CUSTOM": "Color proprius…",
+  "S_STEPS_FMT": "%lu passus",
+  "S_VIBRATION": "Vibratio",
+  "S_NIGHT_SLEEP": "Somnus altus noctu",
+  "S_COLOR_DIAL": "Facies",
+  "S_COLOR_HANDS": "Indices",
+  "S_COLOR_STANDARD": "Solitum"
  },
  "android": {
   "auto_sync_hint": "Hora sponte congruit cum horologium prope adest.",

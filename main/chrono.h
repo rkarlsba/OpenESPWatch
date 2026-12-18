@@ -3,6 +3,7 @@
 
 #include <stdbool.h>
 #include <stdint.h>
+#include <time.h>
 
 /*
  * Alarms, the countdown timer and the hourly chime: the parts that must
@@ -34,6 +35,12 @@ bool chrono_chime(void);
 void chrono_set_chime(bool on);
 
 /* Countdown: start with a length, pause/resume, reset. */
+/* Something is going on that a deep sleep would miss: ringing, a timer,
+ * a snooze. */
+bool chrono_busy(void);
+/* Next alarm after now, or 0 for none in the coming week. */
+time_t chrono_next_alarm(time_t now);
+
 void chrono_timer_start(uint32_t seconds);
 void chrono_timer_pause(void);
 void chrono_timer_resume(void);

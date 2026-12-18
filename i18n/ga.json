@@ -151,7 +151,13 @@
   "S_LOG_BOTH": "Sraitheach + syslog",
   "S_LOG_SERVER": "Freastalaí syslog (óstach:port)",
   "S_BRIGHTNESS": "Gile",
-  "S_PAL_CUSTOM": "Dath féin…"
+  "S_PAL_CUSTOM": "Dath féin…",
+  "S_STEPS_FMT": "%lu céim",
+  "S_VIBRATION": "Creathadh",
+  "S_NIGHT_SLEEP": "Codladh domhain san oíche",
+  "S_COLOR_DIAL": "Aghaidh",
+  "S_COLOR_HANDS": "Lámha",
+  "S_COLOR_STANDARD": "Réamhshocrú"
  },
  "android": {
   "auto_sync_hint": "Sioncronaítear an t-am go huathoibríoch nuair a bhíonn an clog i raon.",

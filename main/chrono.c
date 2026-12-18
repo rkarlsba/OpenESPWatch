@@ -12,6 +12,7 @@
 #include "lvgl.h"
 
 #include "beeper.h"
+#include "vibrate.h"
 #include "i18n.h"
 #include "screen_power.h"
 #include "settings.h"
@@ -98,6 +99,7 @@ void chrono_set_chime(bool on)
 static void stop_ring(void)
 {
     beeper_stop();
+    vibrate_stop();
     screen_power_hold(false);
     if (s_card) {
         lv_obj_delete(s_card);
@@ -142,6 +144,7 @@ static void ring(const char *title, bool snoozable, bool music)
     screen_power_hold(true);
     if (music) beeper_wake();   /* an alarm (or its test): the music */
     else beeper_alarm();        /* the timer: notes at once */
+    vibrate_ring_start();
 
     s_card = lv_obj_create(lv_layer_top());
     lv_obj_remove_style_all(s_card);
@@ -282,4 +285,36 @@ void chrono_init(void)
         s_cfg = c;
     }
     lv_timer_create(tick, 250, NULL);
+}
+
+bool chrono_busy(void)
+{
+    return s_card || s_snooze_at || chrono_timer_active();
+}
+
+time_t chrono_next_alarm(time_t now)
+{
+    time_t best = 0;
+    struct tm tm;
+    localtime_r(&now, &tm);
+    for (int i = 0; i < s_cfg.n; i++) {
+        const alarm_t *a = &s_cfg.alarms[i];
+        if (!a->on) continue;
+        for (int d = 0; d <= 7; d++) {
+            struct tm t = tm;
+            t.tm_mday += d;
+            t.tm_hour = a->hour;
+            t.tm_min = t.tm_sec = 0;
+            t.tm_min = a->min;
+            t.tm_isdst = -1;
+            time_t at = mktime(&t);
+            if (at <= now) continue;
+            struct tm chk;
+            localtime_r(&at, &chk);
+            if (a->days && !(a->days & (1 << chk.tm_wday))) continue;
+            if (!best || at < best) best = at;
+            break;
+        }
+    }
+    return best;
 }

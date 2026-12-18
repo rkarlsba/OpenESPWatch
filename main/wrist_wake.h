@@ -19,6 +19,10 @@ typedef struct {
     bool facing;          /* screen currently faces up */
 } wrist_sample_t;
 
+/* The IMU waits in wake-on-motion mode and its line is low: motion will
+ * raise it (deep sleep wakes on that). */
+bool wrist_wake_in_wom(void);
+
 /* The screen came on: leave wake-on-motion waiting and sample again. */
 void wrist_wake_screen_on(void);
 

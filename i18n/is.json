@@ -151,7 +151,13 @@
   "S_LOG_BOTH": "Raðtengi + syslog",
   "S_LOG_SERVER": "Syslog-þjónn (vél:gátt)",
   "S_BRIGHTNESS": "Birta",
-  "S_PAL_CUSTOM": "Eigin litur…"
+  "S_PAL_CUSTOM": "Eigin litur…",
+  "S_STEPS_FMT": "%lu skref",
+  "S_VIBRATION": "Titringur",
+  "S_NIGHT_SLEEP": "Djúpsvefn á nóttunni",
+  "S_COLOR_DIAL": "Skífa",
+  "S_COLOR_HANDS": "Vísar",
+  "S_COLOR_STANDARD": "Sjálfgefið"
  },
  "android": {
   "auto_sync_hint": "Tíminn er samstilltur sjálfkrafa þegar úrið kemur innan seilingar.",

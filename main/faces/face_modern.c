@@ -22,6 +22,7 @@
 #include "power.h"
 #include "settings.h"
 #include "ui_icons.h"
+#include "steps.h"
 #include "units.h"
 #include "weather.h"
 
@@ -32,7 +33,8 @@ static const struct { const char *palette; uint32_t accent; } ACCENTS[] = {
     { "blue", 0x4C8DFF }, { "green", 0x3DDC84 }, { "anthracite", 0xFF8A3D },
 };
 
-static lv_obj_t *s_arc, *s_hours, *s_mins, *s_date, *s_wx_icon, *s_wx_temp, *s_batt;
+static lv_obj_t *s_arc, *s_hours, *s_mins, *s_date, *s_steps, *s_wx_icon, *s_wx_temp, *s_batt;
+static uint32_t s_last_steps;
 static int s_last_min = -1, s_last_mday = -1, s_last_batt_min = -1;
 static uint32_t s_wx_gen;
 
@@ -86,7 +88,7 @@ static void nth(const char *list, int n, char *out, size_t len)
 
 static void modern_create(lv_obj_t *root)
 {
-    uint32_t acc = accent();
+    uint32_t acc = face_marks_color(accent());
     lv_obj_set_style_bg_color(root, lv_color_black(), 0);
 
     s_arc = lv_arc_create(root);
@@ -102,7 +104,8 @@ static void modern_create(lv_obj_t *root)
     lv_obj_set_style_arc_width(s_arc, 5, LV_PART_INDICATOR);
     lv_obj_set_style_arc_color(s_arc, lv_color_hex(acc), LV_PART_INDICATOR);
 
-    s_hours = label(root, &watch_big_bold_130, 0xFFFFFF);
+    /* The hand colour, if chosen, for both rows of digits and the ring. */
+    s_hours = label(root, &watch_big_bold_130, face_marks_color(0xFFFFFF));
     lv_obj_align(s_hours, LV_ALIGN_CENTER, 0, -64);
     s_mins = label(root, &watch_big_light_130, acc);
     lv_obj_align(s_mins, LV_ALIGN_CENTER, 0, 66);
@@ -112,6 +115,9 @@ static void modern_create(lv_obj_t *root)
     lv_obj_add_flag(s_date, LV_OBJ_FLAG_CLICKABLE);
     lv_obj_set_ext_click_area(s_date, 16);
     lv_obj_add_event_cb(s_date, date_click_cb, LV_EVENT_CLICKED, NULL);
+    s_steps = label(root, &watch_font_20, 0x8A8A96);
+    lv_obj_align(s_steps, LV_ALIGN_TOP_MID, 0, 46);
+    s_last_steps = UINT32_MAX;
 
     s_wx_icon = lv_image_create(root);
     lv_obj_align(s_wx_icon, LV_ALIGN_BOTTOM_LEFT, 34, -8);
@@ -141,6 +147,11 @@ static void modern_update(const struct tm *t)
         nth(tr(S_MONTHS), t->tm_mon, mon, sizeof(mon));
         lv_label_set_text_fmt(s_date, "%s %d. %s", wd, t->tm_mday, mon);
     }
+    uint32_t steps = steps_today();
+    if (steps != s_last_steps) {
+        s_last_steps = steps;
+        lv_label_set_text_fmt(s_steps, tr(S_STEPS_FMT), (unsigned long)steps);
+    }
     if (weather_generation() != s_wx_gen) {
         s_wx_gen = weather_generation();
         weather_t wx;
@@ -168,7 +179,7 @@ static void modern_update(const struct tm *t)
 
 static void modern_destroy(void)
 {
-    s_arc = s_hours = s_mins = s_date = s_wx_icon = s_wx_temp = s_batt = NULL;
+    s_arc = s_hours = s_mins = s_date = s_steps = s_wx_icon = s_wx_temp = s_batt = NULL;
 }
 
 const face_def_t face_modern = {
@@ -219,11 +230,12 @@ static void nixie_create(lv_obj_t *root)
     lv_obj_t *bg = lv_image_create(root);
     lv_image_set_src(bg, &s_nixie_bg_dsc);
     lv_obj_remove_flag(bg, LV_OBJ_FLAG_CLICKABLE);
+    face_tint(bg, LV_OPA_40);   /* colour on the dial */
     for (int i = 0; i < 4; i++) {
         s_tube[i] = lv_image_create(root);
         lv_obj_set_pos(s_tube[i], TUBE_POS[i][0], TUBE_POS[i][1]);
         lv_obj_remove_flag(s_tube[i], LV_OBJ_FLAG_CLICKABLE);
-        face_tint(s_tube[i], LV_OPA_50);
+        face_tint_marks(s_tube[i]);   /* colour on the digits */
         s_shown[i] = -1;
     }
     /* Neon dots between the rows, with a soft glow. */
@@ -235,7 +247,7 @@ static void nixie_create(lv_obj_t *root)
         lv_obj_set_style_radius(d, LV_RADIUS_CIRCLE, 0);
         lv_obj_set_style_bg_opa(d, LV_OPA_COVER, 0);
         uint32_t tint, glow = 0xFFB060, halo = 0xFF6A10;
-        if (face_tint_color(&tint)) {
+        if (face_hand_color(&tint)) {
             glow = face_mix(glow, tint, 128);
             halo = face_mix(halo, tint, 160);
         }

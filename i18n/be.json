@@ -151,7 +151,13 @@
   "S_LOG_BOTH": "Паслядоўны + syslog",
   "S_LOG_SERVER": "Сервер syslog (хост:порт)",
   "S_BRIGHTNESS": "Яркасць",
-  "S_PAL_CUSTOM": "Свой колер…"
+  "S_PAL_CUSTOM": "Свой колер…",
+  "S_STEPS_FMT": "%lu крокаў",
+  "S_VIBRATION": "Вібрацыя",
+  "S_NIGHT_SLEEP": "Глыбокі сон уначы",
+  "S_COLOR_DIAL": "Цыферблат",
+  "S_COLOR_HANDS": "Стрэлкі",
+  "S_COLOR_STANDARD": "Па змаўчанні"
  },
  "android": {
   "auto_sync_hint": "Час сінхранізуецца аўтаматычна, калі гадзіннік у зоне дзеяння.",

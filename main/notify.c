@@ -19,6 +19,7 @@
 #include "lvgl.h"
 
 #include "messages.h"
+#include "vibrate.h"
 #include "ui_apps.h"
 #include "watch_fonts.h"
 
@@ -36,6 +37,7 @@ bool notify_post(const char *data, size_t len)
     }
     ESP_LOGI(TAG, "notification from %.*s", (int)(t1 - data), data);
     atomic_fetch_add(&s_new, 1);
+    vibrate_short();
     return true;
 }
 

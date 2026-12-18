@@ -33,6 +33,7 @@
 
 #include "board.h"
 #include "screen_power.h"
+#include "steps.h"
 
 static const char *TAG = "wrist";
 
@@ -94,6 +95,7 @@ static const char *TAG = "wrist";
 static i2c_master_dev_handle_t s_imu = NULL;
 static TaskHandle_t s_task = NULL;
 static bool s_wom_ok;            /* WoM works; false: poll slowly instead */
+static volatile bool s_in_wom;   /* waiting in WoM: INT drives the line */
 
 /* Latest sample and counters, for the debug app. */
 static portMUX_TYPE s_mux = portMUX_INITIALIZER_UNLOCKED;
@@ -232,9 +234,11 @@ static bool wom_wait(bool *moved)
         return false;
     }
     uint32_t why = 0;
+    s_in_wom = true;
     while (!why && !screen_power_is_on()) {
         xTaskNotifyWait(0, UINT32_MAX, &why, portMAX_DELAY);
     }
+    s_in_wom = false;
     wom_exit();
     *moved = (why & NOTIFY_MOTION) != 0;
     static bool s_logged;
@@ -325,6 +329,7 @@ static void wrist_task(void *arg)
             taskEXIT_CRITICAL(&s_mux);
         }
         px = x; py = y; pz = z;
+        steps_sample(x, y, z, now_ms);
         idle = !screen_power_is_on() && now_ms - moved_ms > IDLE_AFTER_MS;
         taskENTER_CRITICAL(&s_mux);
         s_ax = x; s_ay = y; s_az = z;
@@ -405,6 +410,11 @@ void wrist_wake_start(void)
     s_running = true;
     xTaskCreate(wrist_task, "wrist", 3072, NULL, 3, &s_task);
 #endif
+}
+
+bool wrist_wake_in_wom(void)
+{
+    return s_in_wom && gpio_get_level(IMU_INT_GPIO) == 0;
 }
 
 void wrist_wake_screen_on(void)

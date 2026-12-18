@@ -99,6 +99,48 @@ bool face_tint_color(uint32_t *rgb)
     return true;
 }
 
+/* Hands in a palette colour: a hand-like shade of it (silver: silver). */
+static const uint32_t s_hand_tints[FACE_PALETTE_COUNT] = { 0xD4D6DE, 0xE8A890, 0xE2C48A, 0x5B8DEF, 0x4CC27E, 0x5A5E66 };
+
+bool face_hand_color(uint32_t *rgb)
+{
+    const char *id = settings_hand_color();
+    if (!id[0]) return false;
+    if (parse_rgb(id, rgb)) return true;
+    int i = face_palette_find(id);
+    if (i < 0) return false;
+    *rgb = s_hand_tints[i];
+    return true;
+}
+
+bool face_marks(void)
+{
+    uint32_t c;
+    return face_hand_color(&c);
+}
+
+uint32_t face_marks_color(uint32_t normal)
+{
+    uint32_t c;
+    return face_hand_color(&c) ? c : normal;
+}
+
+void face_tint_marks(lv_obj_t *img)
+{
+    uint32_t c;
+    if (!face_hand_color(&c)) return;
+    lv_obj_set_style_image_recolor(img, lv_color_hex(c), 0);
+    lv_obj_set_style_image_recolor_opa(img, LV_OPA_80, 0);
+}
+
+const char *face_color_name(const char *id)
+{
+    if (!id[0]) return tr(S_COLOR_STANDARD);
+    if (parse_rgb(id, NULL)) return id;
+    int i = face_palette_find(id);
+    return face_palette_name(i < 0 ? 0 : i);
+}
+
 void face_tint(lv_obj_t *img, lv_opa_t opa)
 {
     uint32_t c;
@@ -130,12 +172,16 @@ void face_palette_classic(uint32_t *bg, uint32_t *tick, uint32_t *hand)
         *bg = face_mix(0x0A0A0C, c, 60);
         *tick = face_mix(c, 0xFFFFFF, 150);
         *hand = face_mix(c, 0xFFFFFF, 220);
-        return;
+    } else {
+        const palette_t *p = cur_palette();
+        *bg = p->cl_bg;
+        *tick = p->cl_tick;
+        *hand = p->cl_hand;
     }
-    const palette_t *p = cur_palette();
-    *bg = p->cl_bg;
-    *tick = p->cl_tick;
-    *hand = p->cl_hand;
+    if (face_hand_color(&c)) {
+        *tick = c;
+        *hand = c;
+    }
 }
 
 static const uint8_t *asset(const char *fmt, const char *a, const char *b)
@@ -235,13 +281,15 @@ static void create(lv_obj_t *root, const char *texture)
     /* Small seconds hand with a short counterweight tail. */
     s_sec = lv_line_create(root);
     lv_obj_set_style_line_width(s_sec, 2, 0);
-    lv_obj_set_style_line_color(s_sec, lv_color_hex(st->sec), 0);
+    lv_obj_set_style_line_color(s_sec, lv_color_hex(face_marks_color(st->sec)), 0);
     lv_obj_set_style_line_rounded(s_sec, true, 0);
     lv_obj_remove_flag(s_sec, LV_OBJ_FLAG_CLICKABLE);
-    make_dot(root, FACE_SUB_CX, FACE_SUB_CY, 7, st->sec, 0);
+    make_dot(root, FACE_SUB_CX, FACE_SUB_CY, 7, face_marks_color(st->sec), 0);
 
     s_hour = make_hand(root, &s_hour_dsc, FACE_HOUR_PIVOT_X, FACE_HOUR_PIVOT_Y);
     s_min  = make_hand(root, &s_min_dsc,  FACE_MIN_PIVOT_X,  FACE_MIN_PIVOT_Y);
+    face_tint_marks(s_hour);
+    face_tint_marks(s_min);
 
     make_dot(root, CX, CY, 16, st->cap, st->cap_border);
     make_dot(root, CX, CY, 5, st->pin, 0);

@@ -151,7 +151,13 @@
   "S_LOG_BOTH": "Serial + syslog",
   "S_LOG_SERVER": "Syslog server (host:port)",
   "S_BRIGHTNESS": "Brichtness",
-  "S_PAL_CUSTOM": "Yer ain colour…"
+  "S_PAL_CUSTOM": "Yer ain colour…",
+  "S_STEPS_FMT": "%lu steps",
+  "S_VIBRATION": "Shoogle",
+  "S_NIGHT_SLEEP": "Deep sleep at nicht",
+  "S_COLOR_DIAL": "Dial",
+  "S_COLOR_HANDS": "Hauns",
+  "S_COLOR_STANDARD": "Staundart"
  },
  "android": {
   "auto_sync_hint": "The time is synced on its ain whan the watch comes in range.",

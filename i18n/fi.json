@@ -151,7 +151,13 @@
   "S_LOG_BOTH": "Sarja + syslog",
   "S_LOG_SERVER": "Syslog-palvelin (isäntä:portti)",
   "S_BRIGHTNESS": "Kirkkaus",
-  "S_PAL_CUSTOM": "Oma väri…"
+  "S_PAL_CUSTOM": "Oma väri…",
+  "S_STEPS_FMT": "%lu askelta",
+  "S_VIBRATION": "Värinä",
+  "S_NIGHT_SLEEP": "Syväuni yöllä",
+  "S_COLOR_DIAL": "Kellotaulu",
+  "S_COLOR_HANDS": "Osoittimet",
+  "S_COLOR_STANDARD": "Oletus"
  },
  "android": {
   "auto_sync_hint": "Aika synkronoidaan automaattisesti, kun kello tulee kantaman sisälle.",

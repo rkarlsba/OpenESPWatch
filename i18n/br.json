@@ -151,7 +151,13 @@
   "S_LOG_BOTH": "Steudad + syslog",
   "S_LOG_SERVER": "Servijer syslog (ostiz:porzh)",
   "S_BRIGHTNESS": "Lintr",
-  "S_PAL_CUSTOM": "Liv personel…"
+  "S_PAL_CUSTOM": "Liv personel…",
+  "S_STEPS_FMT": "%lu paz",
+  "S_VIBRATION": "Fiñvadur",
+  "S_NIGHT_SLEEP": "Kousk don en noz",
+  "S_COLOR_DIAL": "Talbenn",
+  "S_COLOR_HANDS": "Nadozioù",
+  "S_COLOR_STANDARD": "Dre ziouer"
  },
  "android": {
   "auto_sync_hint": "Kempredet e vez an eur ent emgefreek pa vez an horolaj e-tal.",

@@ -32,6 +32,11 @@ void settings_set_blob(const char *key, const void *buf, size_t len);
 /* Increments on every change; the LVGL task polls it to refresh. */
 uint32_t settings_generation(void);
 
+/* Colour of the hands, numbers and segments: "" for the face's own, else a
+ * palette id or "#RRGGBB" (like the dial colour). */
+const char *settings_hand_color(void);
+bool settings_set_hand_color(const char *id);
+
 #ifdef __cplusplus
 }
 #endif

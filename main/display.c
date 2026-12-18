@@ -52,7 +52,14 @@ lv_display_t *display_start(void)
     const lvgl_port_display_cfg_t disp_cfg = {
         .io_handle = io,
         .panel_handle = panel,
+#if CONFIG_SPIRAM
+        /* With PSRAM: two quarter-screen buffers there, so LVGL draws the
+         * next part while the last one goes to the panel. */
+        .buffer_size = BSP_LCD_H_RES * (BSP_LCD_V_RES / 4),
+        .double_buffer = true,
+#else
         .buffer_size = BSP_LCD_H_RES * CONFIG_BSP_DISPLAY_LVGL_BUF_HEIGHT,
+#endif
         .hres = BSP_LCD_H_RES,
         .vres = BSP_LCD_V_RES,
         .color_format = LV_COLOR_FORMAT_RGB565,
@@ -60,6 +67,10 @@ lv_display_t *display_start(void)
          * second draw buffer (~33 KB) for rotating into. */
         .flags = {
             .swap_bytes = true,
+#if CONFIG_SPIRAM
+            .buff_dma = true,
+            .buff_spiram = true,
+#endif
         },
     };
     /* The port sets the (unrotated) orientation through the panel, whose

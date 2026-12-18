@@ -40,6 +40,9 @@ void power_read(power_status_t *out);
  * battery doesn't matter anyway. */
 void power_usb_watch_start(void);
 
+/* The PMU's ALDO3 output at 3.3 V (the S3 board's vibration motor supply). */
+void power_aldo3(bool on);
+
 /* PWR key: true after a short press (released within the PMU's long-press
  * time); *held tells whether it is down right now. Clears what it read. */
 bool power_key_poll(bool *held);

@@ -157,3 +157,26 @@ void settings_set_blob(const char *key, const void *buf, size_t len)
         nvs_close(h);
     }
 }
+
+static char s_hands[16];
+static bool s_hands_loaded;
+
+const char *settings_hand_color(void)
+{
+    if (!s_hands_loaded) {
+        s_hands_loaded = true;
+        load("hands", s_hands, sizeof(s_hands));
+        if (s_hands[0] && !face_palette_valid(s_hands)) s_hands[0] = '\0';
+    }
+    return s_hands;
+}
+
+bool settings_set_hand_color(const char *id)
+{
+    if (id[0] && !face_palette_valid(id)) return false;
+    strlcpy(s_hands, id, sizeof(s_hands));
+    s_hands_loaded = true;
+    store("hands", s_hands);
+    atomic_fetch_add(&s_gen, 1);
+    return true;
+}

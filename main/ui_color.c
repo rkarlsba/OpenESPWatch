@@ -8,6 +8,7 @@
 
 #include <stdint.h>
 #include <stdio.h>
+#include <stdlib.h>
 
 #include "lvgl.h"
 
@@ -22,12 +23,24 @@
 #define GAP      8
 
 static lv_obj_t *s_grid_popup;
+static bool s_hands;     /* choosing the hand colour, not the dial's */
+
+static void set_color(const char *id)
+{
+    if (s_hands) settings_set_hand_color(id);
+    else settings_set_palette(id);
+}
+
+/* Hands: "Standard" first. Then the palettes, then "Custom colour…". */
+static int first(void) { return s_hands ? 1 : 0; }
 
 static const char *palette_label(int i)
 {
-    return i < face_palette_count() ? face_palette_name(i) : tr(S_PAL_CUSTOM);
+    if (s_hands && i == 0) return tr(S_COLOR_STANDARD);
+    i -= first();
+    if (i < face_palette_count()) return face_palette_name(i);
+    return tr(S_PAL_CUSTOM);
 }
-
 static void close_grid(void)
 {
     if (s_grid_popup) {
@@ -41,7 +54,7 @@ static void swatch_cb(lv_event_t *e)
     uint32_t rgb = (uint32_t)(uintptr_t)lv_event_get_user_data(e);
     char id[8];
     snprintf(id, sizeof(id), "#%06lX", (unsigned long)rgb);
-    settings_set_palette(id);
+    set_color(id);
     close_grid();
 }
 
@@ -69,7 +82,12 @@ static void swatch(lv_obj_t *grid, uint32_t rgb, uint32_t current)
 static void show_grid(void)
 {
     uint32_t current = 0xFFFFFFFF;
-    face_palette_custom(&current);
+    if (s_hands) {
+        const char *h = settings_hand_color();
+        if (h[0] == '#') current = (uint32_t)strtoul(h + 1, NULL, 16);
+    } else {
+        face_palette_custom(&current);
+    }
 
     s_grid_popup = lv_obj_create(lv_screen_active());
     lv_obj_remove_style_all(s_grid_popup);
@@ -111,15 +129,42 @@ static void show_grid(void)
 
 static void pick(int i)
 {
-    if (i < face_palette_count()) {
-        settings_set_palette(face_palette_id(i));
-    } else {
-        show_grid();
+    if (s_hands && i == 0) {
+        set_color("");
+        return;
     }
+    i -= first();
+    if (i < face_palette_count()) set_color(face_palette_id(i));
+    else show_grid();
+}
+
+static void show(bool hands)
+{
+    s_hands = hands;
+    const char *id = hands ? settings_hand_color() : settings_palette();
+    int cur;
+    if (hands && !id[0]) cur = 0;
+    else if (id[0] == '#') cur = first() + face_palette_count();
+    else cur = first() + face_palette_find(id);
+    ui_chooser_show(tr(hands ? S_COLOR_HANDS : S_COLOR_DIAL), first() + face_palette_count() + 1,
+                    palette_label, NULL, cur, pick);
+}
+
+static char s_what[2][64];
+
+static const char *what_label(int i)
+{
+    return s_what[i];
+}
+
+static void what_pick(int i)
+{
+    show(i == 1);
 }
 
 void ui_color_choose(void)
 {
-    int cur = face_palette_custom(NULL) ? face_palette_count() : face_palette_find(settings_palette());
-    ui_chooser_show(tr(S_DIAL_COLOR), face_palette_count() + 1, palette_label, NULL, cur, pick);
+    snprintf(s_what[0], sizeof(s_what[0]), "%s: %s", tr(S_COLOR_DIAL), face_color_name(settings_palette()));
+    snprintf(s_what[1], sizeof(s_what[1]), "%s: %s", tr(S_COLOR_HANDS), face_color_name(settings_hand_color()));
+    ui_chooser_show(tr(S_DIAL_COLOR), 2, what_label, NULL, -1, what_pick);
 }

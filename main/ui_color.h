@@ -5,8 +5,9 @@
 extern "C" {
 #endif
 
-/* Dial colour: the palettes, then "Custom colour…", which opens a grid of
- * colours to pick any of. Saved as the palette setting. Display lock held. */
+/* Colours: first the dial or the hands, then one of the palettes or
+ * "Custom colour…", a grid of colours to pick any of (hands also
+ * "Standard": the face's own). Display lock held. */
 void ui_color_choose(void);
 
 #ifdef __cplusplus

@@ -160,3 +160,22 @@ void power_usb_watch_start(void)
     }
 #endif
 }
+
+#define REG_LDO_ONOFF0  0x90    /* bit 2: ALDO3 */
+#define REG_ALDO3_VOLT  0x94    /* 0.5 V + 100 mV per step */
+
+void power_aldo3(bool on)
+{
+    if (!s_pmu) return;
+    uint8_t v = 0;
+    if (!rd(REG_LDO_ONOFF0, &v, 1)) return;
+    if (on) {
+        uint8_t volt[2] = { REG_ALDO3_VOLT, 28 };    /* 3.3 V */
+        i2c_master_transmit(s_pmu, volt, 2, 50);
+        v |= 1 << 2;
+    } else {
+        v &= ~(1 << 2);
+    }
+    uint8_t buf[2] = { REG_LDO_ONOFF0, v };
+    i2c_master_transmit(s_pmu, buf, 2, 50);
+}

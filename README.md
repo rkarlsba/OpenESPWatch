@@ -113,7 +113,11 @@ Deep sleep: the S3 can wake from deep sleep on any RTC GPIO (0–21), which
 includes BOOT (GPIO0) and the IMU's INT1 (GPIO21). The C6 can only wake
 from deep sleep on LP GPIO 0–7, which on its board drive the display, the
 amplifier and I²C; the IMU (GPIO16/17), touch (15) and BOOT (9) can't wake
-it, a limit of the chip, not of ESP-IDF. Deep sleep isn't used yet. On
+it, a limit of the chip, not of ESP-IDF. The S3 sleeps that way at night
+(22:00–07:00) once it has lain still for half an hour with the screen
+dark, off USB, with nothing ringing or counting down; moving it, BOOT or
+the next alarm (a minute and a half early) wakes it, and the phone
+reconnects on its own. On
 neither board is the PMU's IRQ line connected to the ESP32, so PWR can't
 wake it.
 
@@ -138,9 +142,10 @@ switched on in menuconfig (see *Configuration*).
 - **BOOT** returns to the watch face from anywhere; **PWR** turns the
   screen off/on (a long press is still the PMU's power switch).
 - Tap the watch face for the alarms; press and hold it to choose another
-  face, and press and hold a face in that list to pick its dial colour:
-  one of six palettes or, under *Custom colour…*, any of 42 colours. Every
-  face takes it.
+  face, and press and hold a face in that list for its colours: the
+  dial and the hands (with numbers and segments), each one of six
+  palettes or, under *Custom colour…*, any of 42 colours. Every face
+  takes them.
 - Tap the date on the watch face for a month calendar (swipe to change
   month).
 - A touch that moves more than a few pixels is a swipe, never a tap.
@@ -151,6 +156,8 @@ switched on in menuconfig (see *Configuration*).
 - *Flight mode*: no radio at all, for the longest battery life. Turning it
   on restarts the watch without Bluetooth; turning it off brings Bluetooth
   back at once and Wi-Fi as it was set (off stays off).
+- *Vibration* (S3 with a motor fitted): alarms, timer and messages.
+- *Deep sleep at night* (S3): see *Power* above.
 - *Wi-Fi*: tap to choose the mode (off / always on / sync every few hours);
   press and hold to choose a network and type the password on the watch.
 - *Watch face*, *Dial colour*, *Language*, *Screen off* (always / on battery only / never), *Brightness* (10–100 %, 40 % to begin with; also a swipe down on the face), *Screen timeout* (5–30 s on the watch face; apps and menus wait at least 10 s; a game in play keeps the screen on unless the watch is put away), *Logging* (off / serial / syslog / both; hold to set the syslog server `host[:port]`, UDP 514 by default, also in the Android app; sent through the phone app when it is connected, else over Wi-Fi)
@@ -254,7 +261,7 @@ in between (0.4.0, 0.4.0a, 0.4.0b, …). Builds never change it; they record
 the build time and git revision (`tools/build_info.cmake`), shown in the
 boot log, the Debug app and the phone app. The Android `versionCode` is
 `(major·10000 + minor·100 + patch)·100 + letter` (a = 1), so it grows with
-every version.
+every version. Every version is tagged in git (`v0.4.1`).
 
 ### Tools
 

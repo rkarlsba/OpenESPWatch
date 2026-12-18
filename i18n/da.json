@@ -151,7 +151,13 @@
   "S_LOG_BOTH": "Seriel + syslog",
   "S_LOG_SERVER": "Syslog-server (vært:port)",
   "S_BRIGHTNESS": "Lysstyrke",
-  "S_PAL_CUSTOM": "Egen farve…"
+  "S_PAL_CUSTOM": "Egen farve…",
+  "S_STEPS_FMT": "%lu skridt",
+  "S_VIBRATION": "Vibration",
+  "S_NIGHT_SLEEP": "Dyb søvn om natten",
+  "S_COLOR_DIAL": "Urskive",
+  "S_COLOR_HANDS": "Visere",
+  "S_COLOR_STANDARD": "Standard"
  },
  "android": {
   "auto_sync_hint": "Tiden synkroniseres automatisk, når uret kommer inden for rækkevidde.",

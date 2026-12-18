@@ -151,7 +151,13 @@
   "S_LOG_BOTH": "Serial + syslog",
   "S_LOG_SERVER": "Serveri syslog (host:port)",
   "S_BRIGHTNESS": "Ndriçimi",
-  "S_PAL_CUSTOM": "Ngjyrë e vetja…"
+  "S_PAL_CUSTOM": "Ngjyrë e vetja…",
+  "S_STEPS_FMT": "%lu hapa",
+  "S_VIBRATION": "Dridhje",
+  "S_NIGHT_SLEEP": "Gjumë i thellë natën",
+  "S_COLOR_DIAL": "Fusha",
+  "S_COLOR_HANDS": "Akrepat",
+  "S_COLOR_STANDARD": "Parazgjedhur"
  },
  "android": {
   "auto_sync_hint": "Ora sinkronizohet automatikisht kur ora e dorës është në rreze.",
