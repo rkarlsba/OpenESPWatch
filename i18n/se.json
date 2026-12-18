@@ -302,7 +302,12 @@
   "log_syslog": "Syslog",
   "log_both": "Seriála + syslog",
   "log_server": "Syslog-bálvá (host:port)",
-  "watch_brightness": "Čuvgodat"
+  "watch_brightness": "Čuvgodat",
+  "add_watch": "Lasit vel ovtta diimmu",
+  "section_battery": "Bátterii",
+  "battery_none": "Ii vel bátteriijdieđut. Diimmut registrerejit bátterii juohke 10. minuhta; dat čájehuvvo dás synkroniserema maŋŋá.",
+  "battery_rate": "%1$s: %2$s %%/d · birrasiid %3$d d",
+  "flight_mode": "Girdimodus"
  },
  "android_plurals": {
   "status_found_networks": {

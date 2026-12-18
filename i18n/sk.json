@@ -302,7 +302,12 @@
   "log_syslog": "Syslog",
   "log_both": "Sériový + syslog",
   "log_server": "Server syslog (hostiteľ:port)",
-  "watch_brightness": "Jas"
+  "watch_brightness": "Jas",
+  "add_watch": "Pridať ďalšie hodinky",
+  "section_battery": "Batéria",
+  "battery_none": "Zatiaľ žiadne údaje o batérii. Hodinky zaznamenávajú batériu každých 10 minút; po synchronizácii sa zobrazia tu.",
+  "battery_rate": "%1$s: %2$s %%/h · asi %3$d h",
+  "flight_mode": "Režim v lietadle"
  },
  "android_plurals": {
   "status_found_networks": {

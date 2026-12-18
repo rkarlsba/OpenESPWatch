@@ -302,7 +302,12 @@
   "log_syslog": "Syslog",
   "log_both": "Sraitheach + syslog",
   "log_server": "Freastalaí syslog (óstach:port)",
-  "watch_brightness": "Gile"
+  "watch_brightness": "Gile",
+  "add_watch": "Cuir uaireadóir eile leis",
+  "section_battery": "Ceallra",
+  "battery_none": "Níl aon sonraí ceallra fós. Taifeadann na huaireadóirí an ceallra gach 10 nóiméad; taispeánfar anseo iad tar éis sioncronaithe.",
+  "battery_rate": "%1$s: %2$s %%/u · thart ar %3$d u",
+  "flight_mode": "Mód eitleáin"
  },
  "android_plurals": {
   "status_found_networks": {

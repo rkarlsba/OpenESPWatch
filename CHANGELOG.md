@@ -29,6 +29,12 @@ number is bumped automatically by every firmware build (see `README.md`).
   level, charging, radio state and screen time (three days, kept across
   restarts). The Debug app shows the use per radio state in %/h; the phone
   app reads the samples over BLE.
+- Android: several watches at once (e.g. an ESP32-S3 and an ESP32-C6
+  watch). Add more with *Add another watch*, pick the one to set up at the
+  top; time, weather and notifications go to all of them, each over its
+  own link. A *Battery* section draws every watch's battery over the last
+  week with its radio state underneath, and the use per radio state with
+  the battery time it gives.
 - A status line over the app list and the apps: time, Bluetooth, Wi-Fi
   and battery, kept in the middle, clear of the rounded corners. Not on
   the watch face, nor in Snake.

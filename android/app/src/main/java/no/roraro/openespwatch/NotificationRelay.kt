@@ -47,7 +47,6 @@ class NotificationRelay : NotificationListenerService() {
 
     companion object {
         private const val TAG = "NotificationRelay"
-        private const val IDLE_MS = 30_000L
         private const val PREFS = "notify"
         const val SIGNAL = "org.thoughtcrime.securesms"
         const val MESSENGER = "com.facebook.orca"
@@ -82,9 +81,8 @@ class NotificationRelay : NotificationListenerService() {
             keepLinked.value = v
         }
 
-        /** The open link, if any; other code may write over it. */
-        @Volatile var link: WatchGatt? = null
-            private set
+        /** Open links per watch address; other code may write over them. */
+        val links = java.util.concurrent.ConcurrentHashMap<String, WatchGatt>()
 
         private const val ANSWER_MAX = 500
         private const val DEFAULT_REPLIES = "Ok 👍|Kommer snart|Kan ikke nå|Ring deg senere|Ja|Nei"
@@ -94,7 +92,9 @@ class NotificationRelay : NotificationListenerService() {
 
         fun setReplies(ctx: Context, v: String) {
             ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString("replies", v).apply()
-            link?.let { g -> kotlinx.coroutines.GlobalScope.launch { runCatching { g.writeSetting("replies", v.take(180)) } } }
+            for (g in links.values) {
+                kotlinx.coroutines.GlobalScope.launch { runCatching { g.writeSetting("replies", v.take(180)) } }
+            }
         }
         private const val REFRESH_MS = 30 * 60 * 1000L
     }
@@ -102,16 +102,27 @@ class NotificationRelay : NotificationListenerService() {
     override fun onListenerConnected() {
         Log.i(TAG, "listener connected")
         scope.launch { sender() }
-        scope.launch { holdLink() }
+        scope.launch { superviseLinks() }
     }
 
-    /** Keeps the watch connected while allowed; reconnects when it comes back. */
-    private suspend fun holdLink() {
+    /** One held link per associated watch; follows watches added or removed. */
+    private suspend fun superviseLinks() {
+        val jobs = mutableMapOf<String, kotlinx.coroutines.Job>()
+        while (true) {
+            val all = WatchStore.addresses(this)
+            for (a in all) if (jobs[a]?.isActive != true) jobs[a] = scope.launch { holdLink(a) }
+            for (a in jobs.keys - all.toSet()) jobs.remove(a)?.cancel()
+            delay(30_000)
+        }
+    }
+
+    /** Keeps a watch connected while allowed; reconnects when it comes back. */
+    private suspend fun holdLink(address: String) {
         while (true) {
             keepLinked(this)
             keepLinked.first { it == true }
-            val device = WatchStore.device(this)
-            if (device == null || !WatchStore.hasBtPermission(this)) {
+            val device = WatchStore.device(this, address)
+            if (!WatchStore.hasBtPermission(this)) {
                 delay(60_000)
                 continue
             }
@@ -123,7 +134,7 @@ class NotificationRelay : NotificationListenerService() {
             }
             var g: WatchGatt? = null
             try {
-                Log.i(TAG, "waiting for the watch")
+                Log.i(TAG, "waiting for $address")
                 // A background connect started while Bluetooth goes off never
                 // completes: give it up then, and start over once it's back.
                 val gatt = coroutineScope {
@@ -141,8 +152,8 @@ class NotificationRelay : NotificationListenerService() {
                 }
                 if (gatt != null) {
                     g = gatt
-                    Log.i(TAG, "linked")
-                    link = gatt
+                    Log.i(TAG, "linked to $address")
+                    links[address] = gatt
                     val requests = Channel<String>(capacity = 8)
                     gatt.onNotify = { uuid, v -> if (uuid == WatchProtocol.PHONE_REQUEST) requests.trySend(String(v, Charsets.UTF_8)) }
                     coroutineScope {
@@ -154,10 +165,12 @@ class NotificationRelay : NotificationListenerService() {
                         runCatching { gatt.pushWeather(this@NotificationRelay) }
                         runCatching { gatt.writeSetting("replies", replies(this@NotificationRelay).take(180)) }
                         runCatching { syncConversations(gatt) }
+                        runCatching { BattStats.update(this@NotificationRelay, gatt) }
                         val refresh = launch {
                             while (true) {
                                 delay(REFRESH_MS)
                                 runCatching { gatt.pushWeather(this@NotificationRelay) }
+                                runCatching { BattStats.update(this@NotificationRelay, gatt) }
                             }
                         }
                         for (r in requests) runCatching { answer(gatt, r) }.onFailure { Log.w(TAG, "request $r failed", it) }
@@ -172,10 +185,10 @@ class NotificationRelay : NotificationListenerService() {
             } finally {
                 // Also when cancelled, or the old client keeps the link busy.
                 if (g != null) {
+                    links.remove(address, g)
                     g.close()
-                    Log.i(TAG, "link closed")
+                    Log.i(TAG, "link to $address closed")
                 }
-                link = null
             }
             delay(5_000)
         }
@@ -347,26 +360,23 @@ class NotificationRelay : NotificationListenerService() {
         return if (group && !who.isNullOrEmpty()) "$who: $text" else text
     }
 
+    /** Forwards to every watch: over its held link, else a short connection. */
     private suspend fun sender() {
         while (true) {
-            val first = queue.receive()
-            // Over the open link; on failure fall through to a connection of our own.
-            val open = link
-            if (open != null && runCatching { open.write(WatchProtocol.WIFI_SERVICE, first.first, first.second) }.isSuccess) continue
-            val device = WatchStore.device(this) ?: continue
+            val (chr, value) = queue.receive()
             if (!WatchStore.hasBtPermission(this)) continue
-            try {
-                WatchGatt.connect(this, device).use { g ->
-                    g.write(WatchProtocol.WIFI_SERVICE, first.first, first.second)
-                    while (true) {
-                        val next = withTimeoutOrNull(IDLE_MS) { queue.receive() } ?: break
-                        g.write(WatchProtocol.WIFI_SERVICE, next.first, next.second)
+            for (address in WatchStore.addresses(this)) {
+                val open = links[address]
+                if (open != null && runCatching { open.write(WatchProtocol.WIFI_SERVICE, chr, value) }.isSuccess) continue
+                try {
+                    WatchGatt.connect(this@NotificationRelay, WatchStore.device(this@NotificationRelay, address)).use { g ->
+                        g.write(WatchProtocol.WIFI_SERVICE, chr, value)
                     }
+                } catch (e: kotlinx.coroutines.CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    Log.w(TAG, "forwarding to $address failed", e)
                 }
-            } catch (e: kotlinx.coroutines.CancellationException) {
-                throw e
-            } catch (e: Exception) {
-                Log.w(TAG, "forwarding failed", e)
             }
         }
     }

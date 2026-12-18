@@ -302,7 +302,12 @@
   "log_syslog": "Syslog",
   "log_both": "Serial + syslog",
   "log_server": "Serveri syslog (host:port)",
-  "watch_brightness": "Ndriçimi"
+  "watch_brightness": "Ndriçimi",
+  "add_watch": "Shto një orë tjetër",
+  "section_battery": "Bateria",
+  "battery_none": "Ende nuk ka të dhëna për baterinë. Orët e regjistrojnë baterinë çdo 10 minuta; pas një sinkronizimi do të shfaqen këtu.",
+  "battery_rate": "%1$s: %2$s %%/orë · rreth %3$d orë",
+  "flight_mode": "Modaliteti i aeroplanit"
  },
  "android_plurals": {
   "status_found_networks": {

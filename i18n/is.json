@@ -302,7 +302,12 @@
   "log_syslog": "Syslog",
   "log_both": "Raðtengi + syslog",
   "log_server": "Syslog-þjónn (vél:gátt)",
-  "watch_brightness": "Birta"
+  "watch_brightness": "Birta",
+  "add_watch": "Bæta við öðru úri",
+  "section_battery": "Rafhlaða",
+  "battery_none": "Engin rafhlöðugögn enn. Úrin skrá rafhlöðuna á 10 mínútna fresti; gögnin birtast hér eftir samstillingu.",
+  "battery_rate": "%1$s: %2$s %%/klst · um %3$d klst",
+  "flight_mode": "Flugstilling"
  },
  "android_plurals": {
   "status_found_networks": {

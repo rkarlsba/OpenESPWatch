@@ -302,7 +302,12 @@
   "log_syslog": "Syslog",
   "log_both": "Seriell + syslog",
   "log_server": "Syslog-server (vert:port)",
-  "watch_brightness": "Lysstyrke"
+  "watch_brightness": "Lysstyrke",
+  "add_watch": "Legg til en klokke til",
+  "section_battery": "Batteri",
+  "battery_none": "Ingen batteridata ennå. Klokkene registrerer batteriet hvert 10. minutt; det vises her etter en synkronisering.",
+  "battery_rate": "%1$s: %2$s %%/t · omtrent %3$d t",
+  "flight_mode": "Flymodus"
  },
  "android_plurals": {
   "status_found_networks": {

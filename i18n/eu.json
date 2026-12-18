@@ -302,7 +302,12 @@
   "log_syslog": "Syslog",
   "log_both": "Seriea + syslog",
   "log_server": "Syslog zerbitzaria (ostalaria:ataka)",
-  "watch_brightness": "Distira"
+  "watch_brightness": "Distira",
+  "add_watch": "Gehitu beste erloju bat",
+  "section_battery": "Bateria",
+  "battery_none": "Oraindik ez dago bateriaren daturik. Erlojuek bateria 10 minuturo erregistratzen dute; sinkronizatu ondoren agertuko da hemen.",
+  "battery_rate": "%1$s: %2$s %%/h · %3$d h inguru",
+  "flight_mode": "Hegazkin modua"
  },
  "android_plurals": {
   "status_found_networks": {

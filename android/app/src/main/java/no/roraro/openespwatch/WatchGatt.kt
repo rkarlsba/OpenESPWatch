@@ -33,6 +33,8 @@ import kotlin.math.abs
 class WatchGatt private constructor() : BluetoothGattCallback(), Closeable {
 
     private lateinit var gatt: BluetoothGatt
+    /** The watch's MAC address, upper case. */
+    val address: String get() = gatt.device.address.uppercase()
     private val ready = CompletableDeferred<Unit>()
     /** Completes when the link drops. */
     val disconnected = CompletableDeferred<Unit>()

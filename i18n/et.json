@@ -302,7 +302,12 @@
   "log_syslog": "Syslog",
   "log_both": "Jadaport + syslog",
   "log_server": "Syslogi server (host:port)",
-  "watch_brightness": "Heledus"
+  "watch_brightness": "Heledus",
+  "add_watch": "Lisa veel üks kell",
+  "section_battery": "Aku",
+  "battery_none": "Akuandmeid veel pole. Kellad salvestavad aku oleku iga 10 minuti järel; pärast sünkroonimist kuvatakse need siin.",
+  "battery_rate": "%1$s: %2$s %%/h · umbes %3$d h",
+  "flight_mode": "Lennukirežiim"
  },
  "android_plurals": {
   "status_found_networks": {

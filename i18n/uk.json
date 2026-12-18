@@ -302,7 +302,12 @@
   "log_syslog": "Syslog",
   "log_both": "Послідовний + syslog",
   "log_server": "Сервер syslog (хост:порт)",
-  "watch_brightness": "Яскравість"
+  "watch_brightness": "Яскравість",
+  "add_watch": "Додати ще один годинник",
+  "section_battery": "Батарея",
+  "battery_none": "Даних про батарею ще немає. Годинники записують заряд кожні 10 хвилин; після синхронізації дані з’являться тут.",
+  "battery_rate": "%1$s: %2$s %%/год · близько %3$d год",
+  "flight_mode": "Режим польоту"
  },
  "android_plurals": {
   "status_found_networks": {

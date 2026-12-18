@@ -302,7 +302,12 @@
   "log_syslog": "Syslog",
   "log_both": "Série + syslog",
   "log_server": "Servidor syslog (host:porta)",
-  "watch_brightness": "Brilho"
+  "watch_brightness": "Brilho",
+  "add_watch": "Adicionar outro relógio",
+  "section_battery": "Bateria",
+  "battery_none": "Ainda não há dados da bateria. Os relógios registam a bateria a cada 10 minutos; aparecem aqui depois de uma sincronização.",
+  "battery_rate": "%1$s: %2$s %%/h · cerca de %3$d h",
+  "flight_mode": "Modo de voo"
  },
  "android_plurals": {
   "status_found_networks": {

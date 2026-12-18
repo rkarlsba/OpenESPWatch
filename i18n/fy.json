@@ -302,7 +302,12 @@
   "log_syslog": "Syslog",
   "log_both": "Serieel + syslog",
   "log_server": "Syslog-tsjinner (host:poarte)",
-  "watch_brightness": "Helderheid"
+  "watch_brightness": "Helderheid",
+  "add_watch": "Noch in horloazje tafoegje",
+  "section_battery": "Batterij",
+  "battery_none": "Noch gjin batterijgegevens. De horloazjes registrearje de batterij elke 10 minuten; nei in syngronisaasje ferskynt it hjir.",
+  "battery_rate": "%1$s: %2$s %%/o · sawat %3$d o",
+  "flight_mode": "Fleantúchmodus"
  },
  "android_plurals": {
   "status_found_networks": {

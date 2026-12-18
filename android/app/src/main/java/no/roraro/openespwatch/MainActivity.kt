@@ -97,6 +97,8 @@ private fun WatchScreen(activity: ComponentActivity) {
     val locale = LocalConfiguration.current.locales[0]
 
     var address by remember { mutableStateOf(WatchStore.address(activity)) }
+    var watches by remember { mutableStateOf(WatchStore.addresses(activity)) }
+    var battRefresh by remember { mutableStateOf(0) }
     var hasPerm by remember { mutableStateOf(WatchStore.hasBtPermission(activity)) }
     var busy by remember { mutableStateOf(false) }
     var status by remember { mutableStateOf("") }
@@ -153,6 +155,7 @@ private fun WatchScreen(activity: ComponentActivity) {
             loadSettings(g)
             // Push the (cached or fresh) forecast along with the time. Right
             // after pairing the first attempt can fail; try once more.
+            runCatching { BattStats.update(activity, g) }.onSuccess { battRefresh++ }
             runCatching { g.pushWeather(activity) }
                 .recoverCatching { e ->
                     Log.w("MainActivity", "weather push failed, retrying", e)
@@ -168,7 +171,14 @@ private fun WatchScreen(activity: ComponentActivity) {
     val assocLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.StartIntentSenderForResult(),
     ) {
+        val before = watches
+        watches = WatchStore.addresses(activity)
+        // A newly added watch becomes the one the screen works on.
+        (watches - before.toSet()).firstOrNull()?.let { WatchStore.select(activity, it) }
         address = WatchStore.address(activity)
+        settings = null
+        wifi = null
+        nets = null
         address?.let {
             // Wake WatchPresenceService whenever the watch comes into range.
             cdm.startObservingDevicePresence(it)
@@ -203,19 +213,33 @@ private fun WatchScreen(activity: ComponentActivity) {
         }, null)
     }
 
+    /** Forgets the watch the screen works on; other watches stay. */
     fun forgetWatch() {
         val addr = address ?: return
         runCatching { cdm.stopObservingDevicePresence(addr) }
         if (Build.VERSION.SDK_INT >= 33) {
-            cdm.myAssociations.forEach { cdm.disassociate(it.id) }
+            cdm.myAssociations.filter { it.deviceMacAddress?.toString()?.uppercase() == addr }
+                .forEach { cdm.disassociate(it.id) }
         } else {
             cdm.disassociate(addr)
         }
-        address = null
+        watches = WatchStore.addresses(activity)
+        address = WatchStore.address(activity)
         wifi = null
         nets = null
         settings = null
+        battRefresh++
         status = activity.getString(R.string.status_watch_forgotten)
+    }
+
+    fun choose(addr: String) {
+        if (addr == address) return
+        WatchStore.select(activity, addr)
+        address = addr
+        wifi = null
+        nets = null
+        settings = null
+        status = ""
     }
 
     // Load watch settings and Wi-Fi status once when the screen opens.
@@ -250,8 +274,20 @@ private fun WatchScreen(activity: ComponentActivity) {
             return@Column
         }
 
+        // --- Watches ---
+        if (watches.size > 1) {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                for (w in watches) {
+                    val name = WatchStore.name(activity, w).removePrefix(WatchProtocol.NAME_PREFIX + "-")
+                    if (w == address) Button({}, enabled = !busy) { Text(name) }
+                    else OutlinedButton({ choose(w) }, enabled = !busy) { Text(name) }
+                }
+            }
+        }
+        OutlinedButton(::associate, Modifier.fillMaxWidth(), enabled = !busy) { Text(stringResource(R.string.add_watch)) }
+
         // --- Time ---
-        Text(stringResource(R.string.watch_address, address!!))
+        Text(stringResource(R.string.watch_address, WatchStore.name(activity, address!!)))
         val last = activity.lastSyncText
         Text(if (last.isEmpty()) stringResource(R.string.not_synced_yet) else stringResource(R.string.last_synced, last),
             style = MaterialTheme.typography.bodySmall)
@@ -400,6 +436,11 @@ private fun WatchScreen(activity: ComponentActivity) {
         // --- Notifications ---
         HorizontalDivider(Modifier.padding(vertical = 8.dp))
         NotificationsSection(activity)
+
+        // --- Battery ---
+        HorizontalDivider(Modifier.padding(vertical = 8.dp))
+        Text(stringResource(R.string.section_battery), style = MaterialTheme.typography.titleLarge)
+        BatterySection(activity, battRefresh)
 
         // --- Diagnostics ---
         HorizontalDivider(Modifier.padding(vertical = 8.dp))

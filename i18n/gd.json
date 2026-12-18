@@ -302,7 +302,12 @@
   "log_syslog": "Syslog",
   "log_both": "Sreathach + syslog",
   "log_server": "Frithealaiche syslog (òstair:port)",
-  "watch_brightness": "Soilleireachd"
+  "watch_brightness": "Soilleireachd",
+  "add_watch": "Cuir uaireadair eile ris",
+  "section_battery": "Bataraidh",
+  "battery_none": "Chan eil dàta bataraidh ann fhathast. Clàraichidh na h-uaireadairean am bataraidh gach 10 mionaidean; nochdaidh e an-seo an dèidh sioncronachaidh.",
+  "battery_rate": "%1$s: %2$s %%/u · mu %3$d u",
+  "flight_mode": "Modh itealain"
  },
  "android_plurals": {
   "status_found_networks": {

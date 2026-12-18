@@ -302,7 +302,12 @@
   "log_syslog": "Syslog",
   "log_both": "Seriell + Syslog",
   "log_server": "Syslog-Server (Host:Port)",
-  "watch_brightness": "Helligkeit"
+  "watch_brightness": "Helligkeit",
+  "add_watch": "Weitere Uhr hinzufügen",
+  "section_battery": "Akku",
+  "battery_none": "Noch keine Akkudaten. Die Uhren erfassen den Akku alle 10 Minuten; nach einer Synchronisierung erscheinen sie hier.",
+  "battery_rate": "%1$s: %2$s %%/h · etwa %3$d h",
+  "flight_mode": "Flugmodus"
  },
  "android_plurals": {
   "status_found_networks": {

@@ -302,7 +302,12 @@
   "log_syslog": "Syslog",
   "log_both": "Serijsko + syslog",
   "log_server": "Strežnik syslog (gostitelj:vrata)",
-  "watch_brightness": "Svetlost"
+  "watch_brightness": "Svetlost",
+  "add_watch": "Dodaj še eno uro",
+  "section_battery": "Baterija",
+  "battery_none": "Podatkov o bateriji še ni. Ure beležijo baterijo vsakih 10 minut; po sinhronizaciji se prikažejo tukaj.",
+  "battery_rate": "%1$s: %2$s %%/h · približno %3$d h",
+  "flight_mode": "Način za letalo"
  },
  "android_plurals": {
   "status_found_networks": {

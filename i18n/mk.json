@@ -302,7 +302,12 @@
   "log_syslog": "Syslog",
   "log_both": "Сериски + syslog",
   "log_server": "Syslog сервер (host:port)",
-  "watch_brightness": "Осветленост"
+  "watch_brightness": "Осветленост",
+  "add_watch": "Додај уште еден часовник",
+  "section_battery": "Батерија",
+  "battery_none": "Сè уште нема податоци за батеријата. Часовниците ја бележат батеријата на секои 10 минути; по синхронизација ќе се прикажат тука.",
+  "battery_rate": "%1$s: %2$s %%/ч · околу %3$d ч",
+  "flight_mode": "Авионски режим"
  },
  "android_plurals": {
   "status_found_networks": {

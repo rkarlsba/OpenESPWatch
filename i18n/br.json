@@ -302,7 +302,12 @@
   "log_syslog": "Syslog",
   "log_both": "Steudad + syslog",
   "log_server": "Servijer syslog (ostiz:porzh)",
-  "watch_brightness": "Lintr"
+  "watch_brightness": "Lintr",
+  "add_watch": "Ouzhpennañ un eurier all",
+  "section_battery": "Pil",
+  "battery_none": "N'eus roadennoù pil ebet c'hoazh. An eurierioù a enrollo ar pil bep 10 munutenn; diskouezet e vint amañ goude ur goubredañ.",
+  "battery_rate": "%1$s: %2$s %%/e · war-dro %3$d e",
+  "flight_mode": "Mod nijerez"
  },
  "android_plurals": {
   "status_found_networks": {

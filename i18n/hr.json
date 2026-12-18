@@ -302,7 +302,12 @@
   "log_syslog": "Syslog",
   "log_both": "Serijski + syslog",
   "log_server": "Syslog poslužitelj (host:port)",
-  "watch_brightness": "Svjetlina"
+  "watch_brightness": "Svjetlina",
+  "add_watch": "Dodaj još jedan sat",
+  "section_battery": "Baterija",
+  "battery_none": "Još nema podataka o bateriji. Satovi bilježe bateriju svakih 10 minuta; nakon sinkronizacije prikazat će se ovdje.",
+  "battery_rate": "%1$s: %2$s %%/h · oko %3$d h",
+  "flight_mode": "Zrakoplovni način"
  },
  "android_plurals": {
   "status_found_networks": {

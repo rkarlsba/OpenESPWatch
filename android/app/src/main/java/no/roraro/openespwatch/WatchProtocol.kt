@@ -33,6 +33,8 @@ object WatchProtocol {
     val PHONE_REQUEST: UUID = watchUuid(10)
     /** The app's answers to those requests. */
     val PHONE_ANSWER: UUID = watchUuid(11)
+    /** Battery statistics: write the first sample (u16), read a page (BattStats). */
+    val BATTSTATS: UUID = watchUuid(12)
 
     private fun watchUuid(n: Int): UUID =
         UUID.fromString("7a3f%04x-5c1e-4b6e-9d2a-726f7261726f".format(n))

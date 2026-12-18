@@ -8,15 +8,14 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
-import no.roraro.openespwatch.WatchStore.lastSyncMillis
-import no.roraro.openespwatch.WatchStore.lastSyncText
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 
 /**
- * The system binds this service when the associated watch comes into
+ * The system binds this service when an associated watch comes into
  * Bluetooth range (CompanionDeviceManager presence observation), even when
- * the app is not running. We then check the watch clock and fix it.
+ * the app is not running. We then check that watch's clock and fix it,
+ * send it the forecast and read its battery statistics.
  */
 class WatchPresenceService : CompanionDeviceService() {
 
@@ -33,8 +32,9 @@ class WatchPresenceService : CompanionDeviceService() {
     override fun onDeviceAppeared(address: String) {
         Log.i(TAG, "watch appeared: $address")
         if (!WatchStore.hasBtPermission(this)) return
-        if (System.currentTimeMillis() - lastSyncMillis < MIN_INTERVAL_MS) return
-        val device = WatchStore.device(this) ?: return
+        val addr = address.uppercase()
+        if (System.currentTimeMillis() - WatchStore.lastSyncMillis(this, addr) < MIN_INTERVAL_MS) return
+        val device = WatchStore.device(this, addr)
 
         scope.launch {
             try {
@@ -44,11 +44,14 @@ class WatchPresenceService : CompanionDeviceService() {
                     // last known position when running in the background).
                     val wx = runCatching { g.pushWeather(this@WatchPresenceService) }
                         .onFailure { Log.w(TAG, "weather push failed", it) }
+                    runCatching { BattStats.update(this@WatchPresenceService, g) }
+                        .onFailure { Log.w(TAG, "battery statistics failed", it) }
                     // Without the forecast, try again the next time it appears.
-                    if (wx.isSuccess) lastSyncMillis = System.currentTimeMillis()
+                    if (wx.isSuccess) WatchStore.setLastSyncMillis(this@WatchPresenceService, addr, System.currentTimeMillis())
                     val time = LocalDateTime.now().format(DateTimeFormatter.ofPattern("dd.MM HH:mm"))
-                    lastSyncText = offset?.let { getString(R.string.presence_synced_offset, time, it.seconds) }
-                        ?: getString(R.string.presence_synced_no_time, time)
+                    WatchStore.setLastSyncText(this@WatchPresenceService, addr,
+                        offset?.let { getString(R.string.presence_synced_offset, time, it.seconds) }
+                            ?: getString(R.string.presence_synced_no_time, time))
                     Log.i(TAG, "synced, offset was $offset")
                 }
             } catch (e: Exception) {

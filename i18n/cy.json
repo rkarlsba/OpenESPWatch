@@ -302,7 +302,12 @@
   "log_syslog": "Syslog",
   "log_both": "Cyfresol + syslog",
   "log_server": "Gweinydd syslog (gwesteiwr:porth)",
-  "watch_brightness": "Disgleirdeb"
+  "watch_brightness": "Disgleirdeb",
+  "add_watch": "Ychwanegu oriawr arall",
+  "section_battery": "Batri",
+  "battery_none": "Dim data batri eto. Mae'r oriorau'n cofnodi'r batri bob 10 munud; bydd yn ymddangos yma ar ôl cysoni.",
+  "battery_rate": "%1$s: %2$s %%/awr · tua %3$d awr",
+  "flight_mode": "Modd awyren"
  },
  "android_plurals": {
   "status_found_networks": {

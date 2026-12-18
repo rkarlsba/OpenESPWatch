@@ -302,7 +302,12 @@
   "log_syslog": "Syslog",
   "log_both": "Sarja + syslog",
   "log_server": "Syslog-palvelin (isäntä:portti)",
-  "watch_brightness": "Kirkkaus"
+  "watch_brightness": "Kirkkaus",
+  "add_watch": "Lisää toinen kello",
+  "section_battery": "Akku",
+  "battery_none": "Ei vielä akkutietoja. Kellot tallentavat akun tilan 10 minuutin välein; tiedot näkyvät täällä synkronoinnin jälkeen.",
+  "battery_rate": "%1$s: %2$s %%/h · noin %3$d h",
+  "flight_mode": "Lentokonetila"
  },
  "android_plurals": {
   "status_found_networks": {

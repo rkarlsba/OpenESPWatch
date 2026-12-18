@@ -302,7 +302,12 @@
   "log_syslog": "Syslog",
   "log_both": "Serieel + syslog",
   "log_server": "Syslog-server (host:poort)",
-  "watch_brightness": "Helderheid"
+  "watch_brightness": "Helderheid",
+  "add_watch": "Nog een horloge toevoegen",
+  "section_battery": "Batterij",
+  "battery_none": "Nog geen batterijgegevens. De horloges registreren de batterij elke 10 minuten; na een synchronisatie verschijnt het hier.",
+  "battery_rate": "%1$s: %2$s %%/u · ongeveer %3$d u",
+  "flight_mode": "Vliegtuigmodus"
  },
  "android_plurals": {
   "status_found_networks": {

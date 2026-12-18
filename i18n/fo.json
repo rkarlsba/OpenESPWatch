@@ -302,7 +302,12 @@
   "log_syslog": "Syslog",
   "log_both": "Rað + syslog",
   "log_server": "Syslog-ambætari (vertur:portur)",
-  "watch_brightness": "Ljósstyrki"
+  "watch_brightness": "Ljósstyrki",
+  "add_watch": "Legg afturat eitt ur",
+  "section_battery": "Battarí",
+  "battery_none": "Ongar battarídátur enn. Urini skráseta battaríið hvørjar 10 minuttir; tey verða víst her aftaná eina samstilling.",
+  "battery_rate": "%1$s: %2$s %%/t · umleið %3$d t",
+  "flight_mode": "Flogfarsstøða"
  },
  "android_plurals": {
   "status_found_networks": {

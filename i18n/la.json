@@ -302,7 +302,12 @@
   "log_syslog": "Syslog",
   "log_both": "Serialis + syslog",
   "log_server": "Minister syslog (hospes:porta)",
-  "watch_brightness": "Claritas"
+  "watch_brightness": "Claritas",
+  "add_watch": "Aliud horologium adde",
+  "section_battery": "Pila",
+  "battery_none": "Nondum data pilae. Horologia pilam singulis decem minutis notant; post synchronizationem hic apparent.",
+  "battery_rate": "%1$s: %2$s %%/h · circiter %3$d h",
+  "flight_mode": "Modus aëroplani"
  },
  "android_plurals": {
   "status_found_networks": {

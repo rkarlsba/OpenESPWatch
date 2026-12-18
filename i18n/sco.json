@@ -302,7 +302,12 @@
   "log_syslog": "Syslog",
   "log_both": "Serial + syslog",
   "log_server": "Syslog server (host:port)",
-  "watch_brightness": "Brichtness"
+  "watch_brightness": "Brichtness",
+  "add_watch": "Add anither watch",
+  "section_battery": "Battery",
+  "battery_none": "Nae battery data yet. The watches note their battery ilka 10 minutes; it shows up here efter a sync.",
+  "battery_rate": "%1$s: %2$s %%/h · aboot %3$d h",
+  "flight_mode": "Aeroplane mode"
  },
  "android_plurals": {
   "status_found_networks": {

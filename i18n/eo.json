@@ -302,7 +302,12 @@
   "log_syslog": "Syslog",
   "log_both": "Seria + syslog",
   "log_server": "Syslog-servilo (gastiganto:pordo)",
-  "watch_brightness": "Heleco"
+  "watch_brightness": "Heleco",
+  "add_watch": "Aldoni plian horloĝon",
+  "section_battery": "Baterio",
+  "battery_none": "Ankoraŭ neniuj baterio-datumoj. La horloĝoj registras la baterion ĉiujn 10 minutojn; post sinkronigo ili aperos ĉi tie.",
+  "battery_rate": "%1$s: %2$s %%/h · ĉirkaŭ %3$d h",
+  "flight_mode": "Aviadila reĝimo"
  },
  "android_plurals": {
   "status_found_networks": {
