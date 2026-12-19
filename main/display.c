@@ -58,7 +58,11 @@ lv_display_t *display_start(void)
         .buffer_size = BSP_LCD_H_RES * (BSP_LCD_V_RES / 4),
         .double_buffer = true,
 #else
-        .buffer_size = BSP_LCD_H_RES * CONFIG_BSP_DISPLAY_LVGL_BUF_HEIGHT,
+        /* The same RAM as one buffer of BUF_HEIGHT lines, split in two:
+         * LVGL draws into one half while the other goes to the panel,
+         * instead of waiting for every transfer. */
+        .buffer_size = BSP_LCD_H_RES * (CONFIG_BSP_DISPLAY_LVGL_BUF_HEIGHT / 2),
+        .double_buffer = true,
 #endif
         .hres = BSP_LCD_H_RES,
         .vres = BSP_LCD_V_RES,

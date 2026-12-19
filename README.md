@@ -55,7 +55,8 @@ board (see *Building the firmware*).
   choice is shared with the phone.
 - Apps: Weather, Steps (today in big digits and a bar for each of the
   last seven days; tap a bar for that day), Snake, Debug (live sensor and
-  system readings) and Settings.
+  system readings), Settings and About the watch (version, chip,
+  Bluetooth address).
 - Wrist-raise wake (QMI8658): a glance lights the screen for 4 s unless
   touched; turned away for 2 s (arm down, in a pocket) it goes off, also
   in apps, and lying still and untouched it goes off after 5 s. Screen
@@ -369,7 +370,7 @@ link.
 
 ```
 main/            firmware (ESP-IDF component "main"); board.h: pins per watch
-  apps/          launcher apps: weather, steps, snake, debug, settings
+  apps/          launcher apps: weather, steps, snake, debug, settings, about
   faces/         watch faces and their bitmaps
   fonts/         generated LVGL fonts
   ui_icons/      generated icons and flags

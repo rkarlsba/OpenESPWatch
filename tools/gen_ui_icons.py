@@ -7,7 +7,7 @@ Renders small UI bitmaps into main/ui_icons/ as ARGB8888 (B,G,R,A bytes):
                     (the watch has no colour emoji font, so the Unicode
                     flags used by the app and web page are drawn here)
   app_<name>.bin    64x64 launcher icons (debug, weather, snake, settings,
-                    messages, reader, stopwatch, alarm, steps)
+                    messages, reader, stopwatch, alarm, steps, about)
   wx_<cat>_{96,40}.bin  weather icons, order = wx_icon_t in main/weather.h
 
 plus ui_icons_assets.h with sizes. Output is committed; rerun after
@@ -563,6 +563,17 @@ def app_steps():
     return img.resize((64, 64), Image.LANCZOS)
 
 
+def app_about():
+    """A white "¿" (Montserrat Bold) on a blue tile."""
+    from PIL import ImageFont
+    img = tile((90, 160, 255), (30, 90, 200))
+    d = ImageDraw.Draw(img)
+    font = ImageFont.truetype(os.path.join(ROOT, "tools", "fonts", "Montserrat-Bold.ttf"), 46 * SS)
+    l, t, r, b = d.textbbox((0, 0), "¿", font=font)      # centre the glyph itself
+    d.text((32 * SS - (l + r) / 2, 32 * SS - (t + b) / 2), "¿", font=font, fill=(255, 255, 255, 255))
+    return img.resize((64, 64), Image.LANCZOS)
+
+
 def save(img, name):
     a = np.asarray(img.convert("RGBA"), dtype=np.uint8)
     with open(os.path.join(OUT, name + ".bin"), "wb") as f:
@@ -582,6 +593,7 @@ def main():
     save(app_stopwatch(), "app_stopwatch")
     save(app_alarm(), "app_alarm")
     save(app_steps(), "app_steps")
+    save(app_about(), "app_about")
     for cat in WX_CATS:
         for size in (96, 40):
             save(weather_icon(cat, size), f"wx_{cat}_{size}")

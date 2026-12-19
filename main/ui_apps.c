@@ -26,6 +26,7 @@ extern const watch_app_t app_reader;
 extern const watch_app_t app_stopwatch;
 extern const watch_app_t app_alarm;
 extern const watch_app_t app_steps;
+extern const watch_app_t app_about;
 
 static const watch_app_t *const s_apps[] = {
     &app_messages,
@@ -37,6 +38,7 @@ static const watch_app_t *const s_apps[] = {
     &app_snake,
     &app_debug,
     &app_settings,
+    &app_about,
 };
 #define NAPPS (int)(sizeof(s_apps) / sizeof(s_apps[0]))
 

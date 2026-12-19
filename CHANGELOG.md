@@ -8,6 +8,20 @@ is set by hand in `version.json`; small changes get a letter (0.4.1a).
 
 ## [Unreleased]
 
+## [0.4.5] - 2026-12-19
+
+### Added
+
+- *About the watch*, last in the app list: name, firmware version, build
+  time, git, ESP-IDF, chip, Bluetooth address, uptime and battery,
+  without scrolling through Debug.
+
+### Changed
+
+- Drawing is double-buffered: the same RAM as before, split into two
+  halves, so the watch draws one while the other goes to the panel
+  instead of waiting for every transfer.
+
 ## [0.4.4] - 2026-12-19
 
 ### Added

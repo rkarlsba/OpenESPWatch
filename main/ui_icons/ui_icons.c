@@ -103,6 +103,11 @@ const lv_image_dsc_t *ui_icon_app_steps(void)
     return argb("app_steps", UI_APP_ICON_SIZE, UI_APP_ICON_SIZE);
 }
 
+const lv_image_dsc_t *ui_icon_app_about(void)
+{
+    return argb("app_about", UI_APP_ICON_SIZE, UI_APP_ICON_SIZE);
+}
+
 const lv_image_dsc_t *ui_icon_weather(wx_icon_t icon, bool big)
 {
     static const char *const cats[WX_ICON_COUNT] = {
