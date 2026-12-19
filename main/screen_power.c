@@ -16,8 +16,11 @@
 #include "screen_power.h"
 
 #include <stdatomic.h>
+#include <string.h>
+#include <time.h>
 
 #include "esp_lcd_panel_io.h"
+#include "esp_attr.h"
 #include "esp_log.h"
 #include "esp_timer.h"
 #include "bsp/esp-bsp.h"
@@ -56,6 +59,46 @@ static uint32_t s_wake_tick = 0;
 static screen_off_mode_t s_mode = SCREEN_OFF_ALWAYS;
 static bool s_on_usb = false;
 static uint32_t s_usb_tick = 0;
+static _Atomic screen_why_t s_wake_why, s_glance_why;
+
+/* The last wakes, in RTC memory so they outlive deep sleep (the reset
+ * reasons that clear it clear the log too). */
+#define WAKE_LOG 8
+#define WAKE_LOG_MAGIC 0x57414B45u
+static RTC_NOINIT_ATTR struct {
+    uint32_t magic;
+    uint32_t next;
+    screen_wake_t e[WAKE_LOG];
+} s_log;
+static portMUX_TYPE s_log_mux = portMUX_INITIALIZER_UNLOCKED;
+
+static void log_wake(screen_why_t why)
+{
+    taskENTER_CRITICAL(&s_log_mux);
+    if (s_log.magic != WAKE_LOG_MAGIC || s_log.next >= WAKE_LOG) {
+        memset(&s_log, 0, sizeof(s_log));
+        s_log.magic = WAKE_LOG_MAGIC;
+    }
+    s_log.e[s_log.next].when = time(NULL);
+    s_log.e[s_log.next].why = why;
+    s_log.next = (s_log.next + 1) % WAKE_LOG;
+    taskEXIT_CRITICAL(&s_log_mux);
+}
+
+int screen_power_wakes(screen_wake_t *out, int max)
+{
+    int n = 0;
+    taskENTER_CRITICAL(&s_log_mux);
+    if (s_log.magic == WAKE_LOG_MAGIC && s_log.next < WAKE_LOG) {
+        for (int i = 1; i <= WAKE_LOG && n < max; i++) {
+            const screen_wake_t *w = &s_log.e[(s_log.next + WAKE_LOG - i) % WAKE_LOG];
+            if (w->when == 0 || w->why >= SCREEN_WHY_COUNT) continue;
+            out[n++] = *w;
+        }
+    }
+    taskEXIT_CRITICAL(&s_log_mux);
+    return n;
+}
 
 /* The panel IO handle, from esp_lvgl_port's display context (the BSP
  * keeps its own copy private). Mirrors the head of lvgl_port_display_ctx_t
@@ -138,7 +181,10 @@ static void power_timer_cb(lv_timer_t *t)
     }
 
     if (atomic_exchange(&s_wake_req, false)) {
-        if (!on) ESP_LOGI(TAG, "woken by request");
+        if (!on) {
+            ESP_LOGI(TAG, "woken by request");
+            log_wake(atomic_load(&s_wake_why));
+        }
         lv_display_trigger_activity(NULL);
         s_wake_tick = lv_tick_get();
         s_glance = false;
@@ -150,7 +196,8 @@ static void power_timer_cb(lv_timer_t *t)
 
     if (atomic_exchange(&s_glance_req, false)) {
         if (!on) {
-            ESP_LOGI(TAG, "woken by wrist raise");
+            ESP_LOGI(TAG, "woken by glance");
+            log_wake(atomic_load(&s_glance_why));
             lv_display_trigger_activity(NULL);
             s_wake_tick = lv_tick_get();
             s_glance = true;
@@ -226,6 +273,7 @@ static void indev_cb(lv_event_t *e)
         s_wake_tick = lv_tick_get();
         s_glance = false;
         ESP_LOGI(TAG, "woken by touch");
+        log_wake(SCREEN_WHY_TOUCH);
         set_on(true);
     }
 }
@@ -238,6 +286,7 @@ void screen_power_init(void)
     }
     inited = true;
     s_wake_tick = lv_tick_get();
+    log_wake(SCREEN_WHY_START);
     lv_timer_create(power_timer_cb, 100, NULL);
 
     lv_indev_t *indev = display_get_input_dev();
@@ -262,8 +311,9 @@ screen_off_mode_t screen_power_mode(void)
     return s_mode;
 }
 
-void screen_power_wake(void)
+void screen_power_wake(screen_why_t why)
 {
+    atomic_store(&s_wake_why, why);
     atomic_store(&s_wake_req, true);
 }
 
@@ -295,8 +345,9 @@ void screen_power_hold(bool hold)
     atomic_store(&s_hold, hold);
 }
 
-void screen_power_glance(void)
+void screen_power_glance(screen_why_t why)
 {
+    atomic_store(&s_glance_why, why);
     atomic_store(&s_glance_req, true);
 }
 

@@ -243,12 +243,13 @@ private fun WatchScreen(activity: ComponentActivity) {
         status = ""
     }
 
-    // Load watch settings and Wi-Fi status once when the screen opens.
+    // Load watch settings, Wi-Fi status and battery statistics once when the screen opens.
     LaunchedEffect(address, hasPerm) {
         if (address != null && hasPerm && settings == null) {
             withWatch(activity.getString(R.string.status_reading)) { g ->
                 loadSettings(g)
                 wifi = runCatching { g.wifiStatus() }.getOrNull()
+                runCatching { BattStats.update(activity, g) }.onSuccess { battRefresh++ }
                 activity.getString(R.string.status_ready)
             }
         }

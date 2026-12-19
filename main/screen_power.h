@@ -25,11 +25,32 @@ screen_off_mode_t screen_power_mode(void);
 /* Turn the screen off now (e.g. PWR key). Safe from any task. */
 void screen_power_sleep(void);
 
-/* Request the screen on and restart the timeout. Safe from any task. */
-void screen_power_wake(void);
+/* Why the screen was lit, kept for the Debug app. */
+typedef enum {
+    SCREEN_WHY_START = 0,   /* power-on, reset or deep-sleep wake */
+    SCREEN_WHY_TOUCH,
+    SCREEN_WHY_WRIST,
+    SCREEN_WHY_BOOT_KEY,
+    SCREEN_WHY_PWR_KEY,
+    SCREEN_WHY_ALARM,
+    SCREEN_WHY_PHONE,       /* a setting written from the app */
+    SCREEN_WHY_PAIRING,
+    SCREEN_WHY_COUNT
+} screen_why_t;
 
-/* Wrist raise: screen on with the short glance timeout until touched. */
-void screen_power_glance(void);
+/* Request the screen on and restart the timeout. Safe from any task. */
+void screen_power_wake(screen_why_t why);
+
+/* Screen on with the short glance timeout until touched (wrist raise, a
+ * change from the phone). Safe from any task. */
+void screen_power_glance(screen_why_t why);
+
+/* The last times the screen was lit, newest first; returns how many. */
+typedef struct {
+    int64_t when;           /* time_t */
+    screen_why_t why;
+} screen_wake_t;
+int screen_power_wakes(screen_wake_t *out, int max);
 
 /* Wrist turned away: screen off unless it was just touched or the mode
  * keeps it on. Safe from any task. */

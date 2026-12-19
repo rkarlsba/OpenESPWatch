@@ -140,7 +140,7 @@ static void ring(const char *title, bool snoozable, bool music)
     stop_ring();
     s_ring_snoozable = snoozable;
     s_ring_tick = lv_tick_get();
-    screen_power_wake();
+    screen_power_wake(SCREEN_WHY_ALARM);
     screen_power_hold(true);
     if (music) beeper_wake();   /* an alarm (or its test): the music */
     else beeper_alarm();        /* the timer: notes at once */

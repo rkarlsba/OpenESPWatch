@@ -110,14 +110,14 @@ static void buttons_timer_cb(lv_timer_t *t)
         ESP_LOGI(TAG, "BOOT pressed");
         pair_dialog_cancel();
         go_home();
-        screen_power_wake();
+        screen_power_wake(SCREEN_WHY_BOOT_KEY);
     }
     if (buttons_take_power()) {
         ESP_LOGI(TAG, "PWR pressed");
         if (screen_power_is_on()) {
             screen_power_sleep();
         } else {
-            screen_power_wake();
+            screen_power_wake(SCREEN_WHY_PWR_KEY);
         }
     }
 }

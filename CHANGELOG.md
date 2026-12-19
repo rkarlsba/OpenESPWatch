@@ -8,6 +8,32 @@ is set by hand in `version.json`; small changes get a letter (0.4.1a).
 
 ## [Unreleased]
 
+## [0.4.4] - 2026-12-19
+
+### Added
+
+- *Steps* app: today's steps in big digits and a bar for each of the last
+  seven days (tap one for that day). The watch now keeps a week of daily
+  counts instead of only yesterday's.
+- Debug → Power lists the last times the screen came on and why (start,
+  touch, wrist, BOOT/PWR key, alarm, phone, pairing), kept through deep
+  sleep, to track down wakes nobody asked for.
+- Debug → Motion shows how often the wrist sensor has gone into
+  wake-on-motion and the share of time spent there, to see whether a
+  watch lying still actually gets to sleep.
+
+### Changed
+
+- Deep sleep (S3): after ten minutes lying still instead of half an hour;
+  *Settings → Deep sleep* chooses off, at night or night and day, and the
+  hours of the night (22–07 by default).
+
+### Fixed
+
+- Battery statistics: the watch keeps every sample at once (it saved
+  hourly, so a restart lost up to an hour), and the app fetches them each
+  time it is opened, not only on *Sync now* or every half hour.
+
 ## [0.4.3] - 2026-12-18
 
 ### Changed

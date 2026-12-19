@@ -15,6 +15,8 @@ typedef struct {
     float x, y, z;        /* acceleration in g, Z towards the viewer */
     uint32_t samples;     /* readings since boot */
     uint32_t raises;      /* wrist raises detected since boot */
+    uint32_t wom_count;   /* times into wake-on-motion since boot */
+    uint8_t wom_pct;      /* share of the time since boot spent in it */
     bool armed;           /* watch was turned away; next face-up counts */
     bool facing;          /* screen currently faces up */
 } wrist_sample_t;

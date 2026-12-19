@@ -53,8 +53,9 @@ board (see *Building the firmware*).
   for recent places, the phone's position, or a search that updates as
   you type (through the phone when it is connected, else over Wi-Fi); the
   choice is shared with the phone.
-- Apps: Weather, Snake, Debug (live sensor and system readings) and
-  Settings.
+- Apps: Weather, Steps (today in big digits and a bar for each of the
+  last seven days; tap a bar for that day), Snake, Debug (live sensor and
+  system readings) and Settings.
 - Wrist-raise wake (QMI8658): a glance lights the screen for 4 s unless
   touched; turned away for 2 s (arm down, in a pocket) it goes off, also
   in apps, and lying still and untouched it goes off after 5 s. Screen
@@ -116,10 +117,11 @@ includes BOOT (GPIO0) and the IMU's INT1 (GPIO21). The C6 can only wake
 from deep sleep on LP GPIO 0–7, which on its board drive the display, the
 amplifier and I²C; the IMU (GPIO16/17), touch (15) and BOOT (9) can't wake
 it, a limit of the chip, not of ESP-IDF. The S3 sleeps that way at night
-(22:00–07:00) once it has lain still for half an hour with the screen
-dark, off USB, with nothing ringing or counting down; moving it, BOOT or
-the next alarm (a minute and a half early) wakes it, and the phone
-reconnects on its own. On
+(22:00–07:00 by default, adjustable) or, if chosen, at any time, once it
+has lain still for ten minutes with the screen dark, off USB, with
+nothing ringing or counting down; moving it, BOOT or the next alarm (a
+minute and a half early) wakes it in about 1.2 s, and the phone
+reconnects on its own. Messages sent while it sleeps are missed. On
 neither board is the PMU's IRQ line connected to the ESP32, so PWR can't
 wake it.
 
@@ -159,7 +161,8 @@ switched on in menuconfig (see *Configuration*).
   on restarts the watch without Bluetooth; turning it off brings Bluetooth
   back at once and Wi-Fi as it was set (off stays off).
 - *Vibration* (S3 with a motor fitted): alarms, timer and messages.
-- *Deep sleep at night* (S3): see *Power* above.
+- *Deep sleep* (S3): off, at night or night and day, and the night's
+  hours; see *Power* above.
 - *Wi-Fi*: tap to choose the mode (off / always on / sync every few hours);
   press and hold to choose a network and type the password on the watch.
 - *Watch face*, *Dial colour*, *Language*, *Screen off* (always / on battery only / never), *Brightness* (10–100 %, 40 % to begin with; also a swipe down on the face), *Screen timeout* (5–30 s on the watch face; apps and menus wait at least 10 s; a game in play keeps the screen on unless the watch is put away), *Logging* (off / serial / syslog / both; hold to set the syslog server `host[:port]`, UDP 514 by default, also in the Android app; sent through the phone app when it is connected, else over Wi-Fi)
@@ -366,7 +369,7 @@ link.
 
 ```
 main/            firmware (ESP-IDF component "main"); board.h: pins per watch
-  apps/          launcher apps: weather, snake, debug, settings
+  apps/          launcher apps: weather, steps, snake, debug, settings
   faces/         watch faces and their bitmaps
   fonts/         generated LVGL fonts
   ui_icons/      generated icons and flags

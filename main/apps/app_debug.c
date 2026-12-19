@@ -16,6 +16,7 @@
 
 #include "battstats.h"
 #include "diag.h"
+#include "screen_power.h"
 #include "steps.h"
 #include "settings.h"
 #include "ui_apps.h"
@@ -36,7 +37,7 @@ static lv_timer_t *s_timer = NULL;
 static bool s_keep_on = true;
 
 typedef struct {
-    char buf[320];
+    char buf[640];
     size_t n;
 } text_t;
 
@@ -91,7 +92,7 @@ static void refresh(lv_timer_t *tm)
     (void)tm;
     static diag_t d;
     diag_collect(&d);
-    text_t t;
+    static text_t t;   /* static: too big for the LVGL task stack */
 
     /* Clock */
     t.n = 0;
@@ -132,6 +133,21 @@ static void refresh(lv_timer_t *tm)
         if (use[c].hours < 1.0f) continue;
         add(&t, "\n%s: %.1f %%/h (%.0f h)", names[c], use[c].percent_per_hour, use[c].hours);
     }
+    /* Why the screen came on lately, to find wakes nobody asked for. */
+    static const i18n_str_t why[SCREEN_WHY_COUNT] = {
+        S_DBG_WHY_START, S_DBG_WHY_TOUCH, S_DBG_WHY_WRIST, S_DBG_WHY_BOOT,
+        S_DBG_WHY_PWR, S_DBG_WHY_ALARM, S_DBG_WHY_PHONE, S_DBG_WHY_PAIRING,
+    };
+    screen_wake_t w[8];
+    int nw = screen_power_wakes(w, 8);
+    if (nw) add(&t, "\n%s:", tr(S_DBG_WAKES));
+    for (int i = 0; i < nw; i++) {
+        time_t when = (time_t)w[i].when;
+        struct tm wt;
+        localtime_r(&when, &wt);
+        if (wt.tm_year + 1900 < 2024) add(&t, "\n  --:--:--  %s", tr(why[w[i].why]));
+        else add(&t, "\n  %02d:%02d:%02d  %s", wt.tm_hour, wt.tm_min, wt.tm_sec, tr(why[w[i].why]));
+    }
     set(SEC_POWER, &t);
 
     /* Motion */
@@ -145,7 +161,8 @@ static void refresh(lv_timer_t *tm)
             add(&t, "%s%s%s\n", d.imu.facing ? tr(S_DBG_FACING) : "",
                 d.imu.facing && d.imu.armed ? " · " : "", d.imu.armed ? tr(S_DBG_ARMED) : "");
         }
-        add(&t, "%lu %s", (unsigned long)d.imu.samples, tr(S_DBG_SAMPLES));
+        add(&t, "%lu %s\nWoM: %lu× · %u %%", (unsigned long)d.imu.samples, tr(S_DBG_SAMPLES),
+            (unsigned long)d.imu.wom_count, (unsigned)d.imu.wom_pct);
     } else {
         add(&t, "%s: –", tr(S_DBG_ACCEL));
     }

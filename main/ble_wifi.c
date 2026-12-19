@@ -260,7 +260,7 @@ static int settings_access(struct ble_gatt_access_ctxt *ctxt)
     /* Something you can see changed: light the screen briefly to show it. */
     if (ok && (strcmp(buf, "face") == 0 || strcmp(buf, "palette") == 0 || strcmp(buf, "lang") == 0 ||
                strcmp(buf, "units") == 0 || strcmp(buf, "brightness") == 0)) {
-        screen_power_glance();
+        screen_power_glance(SCREEN_WHY_PHONE);
     }
     return ok ? 0 : BLE_ATT_ERR_VALUE_NOT_ALLOWED;
 }

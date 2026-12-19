@@ -14,6 +14,7 @@
 #include <time.h>
 
 #include "esp_log.h"
+#include "freertos/FreeRTOS.h"
 
 #include "settings.h"
 
@@ -27,11 +28,18 @@ static const char *TAG = "steps";
 
 typedef struct {
     int32_t day;       /* days since 1970, local */
-    uint32_t today, yesterday;
+    uint32_t today;
+    uint32_t past[STEPS_DAYS];   /* [0] yesterday, [1] the day before, ... */
 } saved_t;
 
+typedef struct {       /* before 0.4.4 */
+    int32_t day;
+    uint32_t today, yesterday;
+} saved_v1_t;
+
 static saved_t s_st;
-static atomic_uint s_today, s_yesterday;
+static portMUX_TYPE s_mux = portMUX_INITIALIZER_UNLOCKED;
+static atomic_uint s_today;
 static float s_avg = 1.0f;
 static bool s_below = true;
 static int64_t s_last_ms;
@@ -53,21 +61,34 @@ static int32_t local_day(void)
 
 void steps_save(void)
 {
+    saved_t copy;
+    taskENTER_CRITICAL(&s_mux);
     s_st.today = atomic_load(&s_today);
-    s_st.yesterday = atomic_load(&s_yesterday);
-    settings_set_blob("steps", &s_st, sizeof(s_st));
+    copy = s_st;
+    taskEXIT_CRITICAL(&s_mux);
+    settings_set_blob("steps", &copy, sizeof(copy));
     s_unsaved = 0;
 }
 
-/* A new day: today's steps become yesterday's. */
+/* A new day: today's steps move into the past, days without any (the
+ * watch was off) as zero. */
 static void roll(void)
 {
     int32_t d = local_day();
     if (d < 0 || d == s_st.day) return;
-    uint32_t t = atomic_load(&s_today);
-    atomic_store(&s_yesterday, d == s_st.day + 1 ? t : 0);
-    atomic_store(&s_today, 0);
-    s_st.day = d;
+    taskENTER_CRITICAL(&s_mux);
+    if (d != s_st.day) {
+        int32_t gap = d - s_st.day;
+        if (s_st.day < 0 || gap <= 0 || gap > STEPS_DAYS + 1) gap = STEPS_DAYS + 1;   /* start over */
+        uint32_t t = atomic_load(&s_today);
+        for (int i = STEPS_DAYS - 1; i >= 0; i--) {
+            int from = i - gap;
+            s_st.past[i] = from >= 0 ? s_st.past[from] : from == -1 ? t : 0;
+        }
+        atomic_store(&s_today, 0);
+        s_st.day = d;
+    }
+    taskEXIT_CRITICAL(&s_mux);
     steps_save();
 }
 
@@ -75,10 +96,16 @@ void steps_init(void)
 {
     size_t len = sizeof(s_st);
     if (!settings_get_blob("steps", &s_st, &len) || len != sizeof(s_st)) {
+        saved_v1_t v1;
+        len = sizeof(v1);
         s_st = (saved_t){ .day = -1 };
+        if (settings_get_blob("steps", &v1, &len) && len == sizeof(v1)) {
+            s_st.day = v1.day;
+            s_st.today = v1.today;
+            s_st.past[0] = v1.yesterday;
+        }
     }
     atomic_store(&s_today, s_st.today);
-    atomic_store(&s_yesterday, s_st.yesterday);
     roll();
     ESP_LOGI(TAG, "%lu steps today", (unsigned long)atomic_load(&s_today));
 }
@@ -117,5 +144,16 @@ uint32_t steps_today(void)
 
 uint32_t steps_yesterday(void)
 {
-    return atomic_load(&s_yesterday);
+    return steps_day(1);
+}
+
+uint32_t steps_day(int ago)
+{
+    if (ago <= 0) return steps_today();
+    if (ago > STEPS_DAYS) return 0;
+    roll();
+    taskENTER_CRITICAL(&s_mux);
+    uint32_t v = s_st.past[ago - 1];
+    taskEXIT_CRITICAL(&s_mux);
+    return v;
 }

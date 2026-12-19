@@ -26,7 +26,9 @@ static const char *TAG = "battstats";
 
 #define SAMPLE_S     600                     /* every 10 minutes */
 #define MAX_RECS     (3 * 24 * 3600 / SAMPLE_S)
-#define SAVE_EVERY   6                       /* NVS once an hour */
+/* Every sample goes to NVS, so a restart loses none: 4.3 KB every ten
+ * minutes spread over the NVS pages wears them out in about ten years. */
+#define SAVE_EVERY   1
 #define KEY          "bstats"
 #define VERSION      1
 

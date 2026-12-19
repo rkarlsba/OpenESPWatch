@@ -78,7 +78,16 @@ static void refresh(void)
     set_text(s_lbl_wifi_hint, "%s\n%s", mode, tr(S_HOLD_FOR_NETWORKS));
     set_text(s_lbl_flight, "%s: %s", tr(S_FLIGHT_MODE), tr(flight_mode_on() ? S_YES : S_NO));
     if (s_lbl_vibrate) set_text(s_lbl_vibrate, "%s: %s", tr(S_VIBRATION), tr(vibrate_enabled() ? S_YES : S_NO));
-    if (s_lbl_night) set_text(s_lbl_night, "%s: %s", tr(S_NIGHT_SLEEP), tr(night_sleep_enabled() ? S_YES : S_NO));
+    if (s_lbl_night) {
+        int from, to;
+        night_sleep_window(&from, &to);
+        deep_sleep_mode_t m = night_sleep_mode();
+        if (m == DEEP_SLEEP_NIGHT) {
+            set_text(s_lbl_night, "%s: %s %02d–%02d", tr(S_DEEP_SLEEP), tr(S_DS_NIGHT), from, to);
+        } else {
+            set_text(s_lbl_night, "%s: %s", tr(S_DEEP_SLEEP), tr(m == DEEP_SLEEP_ALWAYS ? S_DS_ALWAYS : S_LOG_OFF));
+        }
+    }
     set_text(s_lbl_ble, "%s", tr(!ble_time_enabled() ? S_BLE_OFF
                                  : ble_time_connected() ? S_BLE_CONNECTED : S_BLE_WAITING));
     set_text(s_lbl_face, tr(S_FACE_FMT), watch_face_name(watch_face_find(settings_face())));
@@ -306,11 +315,75 @@ static void ble_click_cb(lv_event_t *e)
     refresh();
 }
 
+/* Deep sleep: off, at night or always, then the night's hours. */
+#define DS_WINDOW DEEP_SLEEP_MODE_COUNT
+
+static const char *ds_label(int i)
+{
+    static char buf[48];
+    int from, to;
+    night_sleep_window(&from, &to);
+    switch (i) {
+    case DEEP_SLEEP_OFF:    return tr(S_LOG_OFF);
+    case DEEP_SLEEP_NIGHT:  return tr(S_DS_NIGHT);
+    case DEEP_SLEEP_ALWAYS: return tr(S_DS_ALWAYS);
+    default:
+        snprintf(buf, sizeof(buf), "%s: %02d–%02d", tr(S_DS_WINDOW), from, to);
+        return buf;
+    }
+}
+
+static const char *hour_label(int i)
+{
+    static char buf[8];
+    snprintf(buf, sizeof(buf), "%02d:00", i);
+    return buf;
+}
+
+static int s_ds_from;
+
+static void ds_to_pick(int i)
+{
+    night_sleep_set_window(s_ds_from, i);
+    refresh();
+}
+
+static void ds_to_open(void *arg)
+{
+    (void)arg;
+    int from, to;
+    night_sleep_window(&from, &to);
+    ui_chooser_show(tr(S_DS_TO), 24, hour_label, NULL, to, ds_to_pick);
+}
+
+static void ds_from_pick(int i)
+{
+    s_ds_from = i;
+    lv_async_call(ds_to_open, NULL);   /* after this chooser has closed */
+}
+
+static void ds_from_open(void *arg)
+{
+    (void)arg;
+    int from, to;
+    night_sleep_window(&from, &to);
+    ui_chooser_show(tr(S_DS_FROM), 24, hour_label, NULL, from, ds_from_pick);
+}
+
+static void ds_pick(int i)
+{
+    if (i == DS_WINDOW) {
+        lv_async_call(ds_from_open, NULL);
+        return;
+    }
+    night_sleep_set_mode((deep_sleep_mode_t)i);
+    refresh();
+}
+
 static void night_click_cb(lv_event_t *e)
 {
     (void)e;
-    night_sleep_set_enabled(!night_sleep_enabled());
-    refresh();
+    ui_chooser_show(tr(S_DEEP_SLEEP), DS_WINDOW + 1, ds_label, NULL, night_sleep_mode(), ds_pick);
 }
 
 static void vibrate_click_cb(lv_event_t *e)

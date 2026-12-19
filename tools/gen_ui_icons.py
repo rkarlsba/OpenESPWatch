@@ -6,7 +6,8 @@ Renders small UI bitmaps into main/ui_icons/ as ARGB8888 (B,G,R,A bytes):
   flag_<lang>.bin   36x24 language flags for the watch's language chooser
                     (the watch has no colour emoji font, so the Unicode
                     flags used by the app and web page are drawn here)
-  app_<name>.bin    64x64 launcher icons (debug, weather, snake, settings)
+  app_<name>.bin    64x64 launcher icons (debug, weather, snake, settings,
+                    messages, reader, stopwatch, alarm, steps)
   wx_<cat>_{96,40}.bin  weather icons, order = wx_icon_t in main/weather.h
 
 plus ui_icons_assets.h with sizes. Output is committed; rerun after
@@ -550,6 +551,18 @@ def app_alarm():
     return img.resize((64, 64), Image.LANCZOS)
 
 
+def app_steps():
+    """Two footprints on an orange tile."""
+    img = tile((255, 166, 40), (225, 95, 10))
+    d = ImageDraw.Draw(img)
+    k = SS
+    w = (255, 255, 255, 255)
+    for x, y in ((14, 24), (34, 10)):
+        d.ellipse([x * k, y * k, (x + 14) * k, (y + 22) * k], fill=w)            # sole
+        d.ellipse([(x + 2) * k, (y + 24) * k, (x + 12) * k, (y + 33) * k], fill=w)  # heel
+    return img.resize((64, 64), Image.LANCZOS)
+
+
 def save(img, name):
     a = np.asarray(img.convert("RGBA"), dtype=np.uint8)
     with open(os.path.join(OUT, name + ".bin"), "wb") as f:
@@ -568,6 +581,7 @@ def main():
     save(app_reader(), "app_reader")
     save(app_stopwatch(), "app_stopwatch")
     save(app_alarm(), "app_alarm")
+    save(app_steps(), "app_steps")
     for cat in WX_CATS:
         for size in (96, 40):
             save(weather_icon(cat, size), f"wx_{cat}_{size}")

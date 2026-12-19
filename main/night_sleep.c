@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: AGPL-3.0-or-later */
-/* Deep sleep at night (night_sleep.h). */
+/* Deep sleep when lying still, at night or always (night_sleep.h). */
 
 #include "night_sleep.h"
 
@@ -26,28 +26,43 @@ static const char *TAG = "night";
 #endif
 
 #define CHECK_MS        60000
-#define STILL_MS        (30 * 60 * 1000U)
-#define NIGHT_FROM      22
-#define NIGHT_TO        7
+#define STILL_MS        (10 * 60 * 1000U)
 #define ALARM_EARLY_S   90
 
-static bool s_enabled = true;
+static deep_sleep_mode_t s_mode = DEEP_SLEEP_NIGHT;
+static uint8_t s_from = 22, s_to = 7;
 
 bool night_sleep_available(void)
 {
     return BOARD_DEEP_SLEEP;
 }
 
-bool night_sleep_enabled(void)
+deep_sleep_mode_t night_sleep_mode(void)
 {
-    return night_sleep_available() && s_enabled;
+    return night_sleep_available() ? s_mode : DEEP_SLEEP_OFF;
 }
 
-void night_sleep_set_enabled(bool on)
+void night_sleep_set_mode(deep_sleep_mode_t mode)
 {
-    s_enabled = on;
-    uint8_t v = on;
-    settings_set_blob("nightsleep", &v, 1);
+    if (mode >= DEEP_SLEEP_MODE_COUNT) return;
+    s_mode = mode;
+    uint8_t v = mode;
+    settings_set_blob("nightsleep", &v, 1);   /* 0/1 as the old on/off */
+}
+
+void night_sleep_window(int *from, int *to)
+{
+    *from = s_from;
+    *to = s_to;
+}
+
+void night_sleep_set_window(int from, int to)
+{
+    if (from < 0 || from > 23 || to < 0 || to > 23) return;
+    s_from = from;
+    s_to = to;
+    uint8_t v[2] = { s_from, s_to };
+    settings_set_blob("nightwin", v, 2);
 }
 
 #if BOARD_DEEP_SLEEP
@@ -75,7 +90,9 @@ static bool night_now(time_t now)
     struct tm tm;
     localtime_r(&now, &tm);
     if (tm.tm_year + 1900 < 2024) return false;      /* no time */
-    return tm.tm_hour >= NIGHT_FROM || tm.tm_hour < NIGHT_TO;
+    if (s_from == s_to) return true;
+    if (s_from > s_to) return tm.tm_hour >= s_from || tm.tm_hour < s_to;
+    return tm.tm_hour >= s_from && tm.tm_hour < s_to;
 }
 
 static void sleep_now(time_t now)
@@ -107,10 +124,10 @@ static void sleep_now(time_t now)
 static void check_cb(lv_timer_t *t)
 {
     (void)t;
-    if (!s_enabled || screen_power_is_on() || chrono_busy()) return;
+    if (s_mode == DEEP_SLEEP_OFF || screen_power_is_on() || chrono_busy()) return;
     if (wrist_wake_still_ms() < STILL_MS || !wrist_wake_in_wom()) return;
     time_t now = time(NULL);
-    if (!night_now(now)) return;
+    if (s_mode == DEEP_SLEEP_NIGHT && !night_now(now)) return;
     time_t alarm = chrono_next_alarm(now);
     if (alarm && alarm - now < 2 * ALARM_EARLY_S) return;     /* nearly time */
     power_status_t p;
@@ -125,7 +142,15 @@ void night_sleep_start(void)
 #if BOARD_DEEP_SLEEP
     uint8_t v = 1;
     size_t len = 1;
-    if (settings_get_blob("nightsleep", &v, &len) && len == 1) s_enabled = v != 0;
+    if (settings_get_blob("nightsleep", &v, &len) && len == 1 && v < DEEP_SLEEP_MODE_COUNT) {
+        s_mode = (deep_sleep_mode_t)v;
+    }
+    uint8_t w[2];
+    len = 2;
+    if (settings_get_blob("nightwin", w, &len) && len == 2 && w[0] < 24 && w[1] < 24) {
+        s_from = w[0];
+        s_to = w[1];
+    }
     lv_timer_create(check_cb, CHECK_MS, NULL);
 #endif
 }

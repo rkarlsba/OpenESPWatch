@@ -25,6 +25,7 @@ extern const watch_app_t app_messages;
 extern const watch_app_t app_reader;
 extern const watch_app_t app_stopwatch;
 extern const watch_app_t app_alarm;
+extern const watch_app_t app_steps;
 
 static const watch_app_t *const s_apps[] = {
     &app_messages,
@@ -32,6 +33,7 @@ static const watch_app_t *const s_apps[] = {
     &app_reader,
     &app_alarm,
     &app_stopwatch,
+    &app_steps,
     &app_snake,
     &app_debug,
     &app_settings,

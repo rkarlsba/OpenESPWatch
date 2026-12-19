@@ -111,7 +111,7 @@ void pair_dialog_show(const char *peer_name,
                       void *arg)
 {
     /* Wake the screen so the user can answer. */
-    screen_power_wake();
+    screen_power_wake(SCREEN_WHY_PAIRING);
 
     if (!bsp_display_lock(0)) {
         ESP_LOGE(TAG, "no display lock; rejecting");

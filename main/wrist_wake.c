@@ -96,6 +96,8 @@ static i2c_master_dev_handle_t s_imu = NULL;
 static TaskHandle_t s_task = NULL;
 static bool s_wom_ok;            /* WoM works; false: poll slowly instead */
 static volatile bool s_in_wom;   /* waiting in WoM: INT drives the line */
+static uint32_t s_wom_count;      /* for the Debug app: is it sleeping? */
+static int64_t s_wom_us;
 
 /* Latest sample and counters, for the debug app. */
 static portMUX_TYPE s_mux = portMUX_INITIALIZER_UNLOCKED;
@@ -234,11 +236,16 @@ static bool wom_wait(bool *moved)
         return false;
     }
     uint32_t why = 0;
+    int64_t since = esp_timer_get_time();
     s_in_wom = true;
     while (!why && !screen_power_is_on()) {
         xTaskNotifyWait(0, UINT32_MAX, &why, portMAX_DELAY);
     }
     s_in_wom = false;
+    taskENTER_CRITICAL(&s_mux);
+    s_wom_count++;
+    s_wom_us += esp_timer_get_time() - since;
+    taskEXIT_CRITICAL(&s_mux);
     wom_exit();
     *moved = (why & NOTIFY_MOTION) != 0;
     static bool s_logged;
@@ -386,7 +393,7 @@ static void wrist_task(void *arg)
             taskEXIT_CRITICAL(&s_mux);
             if (!lit) {
                 ESP_LOGI(TAG, "wrist raise -> wake");
-                screen_power_glance();
+                screen_power_glance(SCREEN_WHY_WRIST);
             }
         }
     }
@@ -439,6 +446,9 @@ bool wrist_wake_get(wrist_sample_t *out)
     out->z = s_az;
     out->samples = s_samples;
     out->raises = s_raises;
+    out->wom_count = s_wom_count;
+    int64_t up = esp_timer_get_time();
+    out->wom_pct = up > 0 ? (uint8_t)(s_wom_us * 100 / up) : 0;
     out->armed = s_armed;
     out->facing = s_facing;
     taskEXIT_CRITICAL(&s_mux);
