@@ -4,8 +4,11 @@
 <resources>
     <string name="add_watch">Добави още един часовник</string>
     <string name="auto_sync_hint">Часът се синхронизира автоматично, когато часовникът е в обхват.</string>
-    <string name="battery_none">Все още няма данни за батерията. Часовниците записват батерията на всеки 10 минути; след синхронизация данните ще се появят тук.</string>
-    <string name="battery_rate">%1$s: %2$s %%/ч · около %3$d ч</string>
+    <string name="battery_charging">%1$d %% · USB</string>
+    <string name="battery_left">Остават: ≈ %1$d ч</string>
+    <string name="battery_none">Все още няма данни за батерията. Часовниците записват батерията на всеки 5 минути; след синхронизация данните ще се появят тук.</string>
+    <string name="battery_now">%1$d %% · %2$d ч на батерия</string>
+    <string name="battery_rate">%1$s: %2$s %%/ч ≈ %4$d mA · около %3$d ч</string>
     <string name="diag_accel">Акселерометър</string>
     <string name="diag_battery">Батерия</string>
     <string name="diag_ble">Bluetooth</string>

@@ -4,8 +4,11 @@
 <resources>
     <string name="add_watch">Pievienot vēl vienu pulksteni</string>
     <string name="auto_sync_hint">Laiks tiek sinhronizēts automātiski, kad pulkstenis ir sasniedzamības zonā.</string>
-    <string name="battery_none">Vēl nav akumulatora datu. Pulksteņi reģistrē akumulatoru ik pēc 10 minūtēm; pēc sinhronizācijas tie parādīsies šeit.</string>
-    <string name="battery_rate">%1$s: %2$s %%/h · ap %3$d h</string>
+    <string name="battery_charging">%1$d %% · USB</string>
+    <string name="battery_left">Atlicis: ≈ %1$d h</string>
+    <string name="battery_none">Vēl nav akumulatora datu. Pulksteņi reģistrē akumulatoru ik pēc 5 minūtēm; pēc sinhronizācijas tie parādīsies šeit.</string>
+    <string name="battery_now">%1$d %% · %2$d h no akumulatora</string>
+    <string name="battery_rate">%1$s: %2$s %%/h ≈ %4$d mA · ap %3$d h</string>
     <string name="diag_accel">Akselerometrs</string>
     <string name="diag_battery">Akumulators</string>
     <string name="diag_ble">Bluetooth</string>

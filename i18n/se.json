@@ -346,8 +346,11 @@
   "watch_brightness": "Čuvgodat",
   "add_watch": "Lasit vel ovtta diimmu",
   "section_battery": "Bátterii",
-  "battery_none": "Ii vel bátteriijdieđut. Diimmut registrerejit bátterii juohke 10. minuhta; dat čájehuvvo dás synkroniserema maŋŋá.",
-  "battery_rate": "%1$s: %2$s %%/d · birrasiid %3$d d",
+  "battery_none": "Ii vel bátteriijdieđut. Diimmut registrerejit bátterii juohke 5. minuhta; dat čájehuvvo dás synkroniserema maŋŋá.",
+  "battery_rate": "%1$s: %2$s %%/d ≈ %4$d mA · birrasiid %3$d d",
+  "battery_now": "%1$d %% · %2$d d bátteriijain",
+  "battery_charging": "%1$d %% · USB",
+  "battery_left": "Báhcán: ≈ %1$d d",
   "flight_mode": "Girdimodus"
  },
  "android_plurals": {

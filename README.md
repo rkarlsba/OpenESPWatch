@@ -256,8 +256,10 @@ advertises as `OpenESPWatch-S3-xxxx`.
 screen timeout and wrist-raise wake. "Invert IMU Z axis" is on by default
 on the S3, whose IMU is mounted the other way up from the C6's; if the
 watch wakes when the screen faces *down*, toggle it. "Use the 8 MB PSRAM"
-(S3 only) is off by default: the firmware fits in the internal SRAM,
-which is faster and draws less.
+(S3 only) is on by default: the PSRAM is in the chip package and powered
+anyway, and with Wi-Fi, Bluetooth and large allocations moved there the
+screen is drawn through two 40-line buffers in internal RAM instead of
+two 20-line ones (smoother); it only draws extra current while used.
 
 ### Versioning
 

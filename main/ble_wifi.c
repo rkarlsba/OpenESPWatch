@@ -341,7 +341,7 @@ static int access_cb(uint16_t conn_handle, uint16_t attr_handle,
         /* Long values are read in chunks (read blob); reuse the text for a
          * second so all chunks of one read come from the same snapshot. */
         static diag_t d;
-        static char out[480];
+        static char out[800];
         static size_t n = 0;
         static int64_t made_us = 0;
         int64_t now_us = esp_timer_get_time();

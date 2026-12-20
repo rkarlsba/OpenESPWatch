@@ -9,6 +9,7 @@
 
 #include "esp_app_desc.h"
 #include "esp_heap_caps.h"
+#include "esp_pm.h"
 #include "esp_timer.h"
 #include "esp_wifi.h"
 
@@ -115,5 +116,61 @@ size_t diag_format(const diag_t *d, char *buf, size_t len)
     kv(&o, "built", "%s", d->fw_built);
     kv(&o, "git", "%s", d->fw_git);
     kv(&o, "idf", "%s", d->idf_version);
+    if (o.n < o.len) o.n += diag_pm_summary(o.buf + o.n, o.len - o.n);
     return o.n;
+}
+
+size_t diag_pm_summary(char *buf, size_t len)
+{
+    if (len) buf[0] = '\0';
+#if CONFIG_PM_ENABLE && CONFIG_PM_PROFILING
+    static char dump[3072];
+    FILE *f = fmemopen(dump, sizeof(dump) - 1, "w");
+    if (!f) return 0;
+    esp_pm_dump_locks(f);
+    long end = ftell(f);
+    fclose(f);
+    dump[end < 0 ? 0 : end >= (long)sizeof(dump) ? (long)sizeof(dump) - 1 : end] = '\0';
+
+    out_t o = { buf, len, 0 };
+    long long up_us = 0;
+    long sleeps = 0, rejects = 0;
+    char modes[96] = "", locks[160] = "";
+    size_t mn = 0, ln = 0;
+    enum { NONE, LOCKS, MODES } sec = NONE;
+    for (char *line = strtok(dump, "\n"); line; line = strtok(NULL, "\n")) {
+        if (sscanf(line, "Time since boot up: %lld", &up_us) == 1) continue;
+        if (sscanf(line, "light_sleep_counts:%ld light_sleep_reject_counts:%ld", &sleeps, &rejects) == 2) continue;
+        if (!strncmp(line, "Lock stats", 10)) { sec = LOCKS; continue; }
+        if (!strncmp(line, "Mode stats", 10)) { sec = MODES; continue; }
+        if (!strncmp(line, "Sleep stats", 11)) { sec = NONE; continue; }
+        if (!strncmp(line, "Name", 4) || !strncmp(line, "Mode ", 5)) continue;
+        char name[20];
+        int pct = 0;
+        if (sec == LOCKS) {
+            char type[16];
+            int arg, active, count;
+            long long t;
+            if (sscanf(line, "%19s %15s %d %d %d %lld %d %%", name, type, &arg, &active, &count, &t, &pct) == 7 &&
+                pct >= 1 && ln < sizeof(locks)) {
+                ln += snprintf(locks + ln, sizeof(locks) - ln, "%s%s %d%%", ln ? ", " : "", name, pct);
+            }
+        } else if (sec == MODES) {
+            int mhz;
+            long long t;
+            if (sscanf(line, "%19s %d M %lld %d %%", name, &mhz, &t, &pct) == 4 && mn < sizeof(modes)) {
+                if (!strcmp(name, "SLEEP")) mn += snprintf(modes + mn, sizeof(modes) - mn, "%ssleep %d%%", mn ? " · " : "", pct);
+                else mn += snprintf(modes + mn, sizeof(modes) - mn, "%s%dM %d%%", mn ? " · " : "", mhz, pct);
+            }
+        }
+    }
+    double min = up_us / 60e6;
+    kv(&o, "pm", "%s", modes);
+    if (min > 0) kv(&o, "pm_sleeps", "%.0f/min, %.0f/min refused", sleeps / min, rejects / min);
+    kv(&o, "pm_locks", "%s", locks[0] ? locks : "-");
+    return o.n;
+#else
+    (void)buf;
+    return 0;
+#endif
 }

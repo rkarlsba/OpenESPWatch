@@ -346,8 +346,11 @@
   "watch_brightness": "Fényerő",
   "add_watch": "Újabb óra hozzáadása",
   "section_battery": "Akkumulátor",
-  "battery_none": "Még nincs akkumulátoradat. Az órák 10 percenként rögzítik az akkut; szinkronizálás után itt jelenik meg.",
-  "battery_rate": "%1$s: %2$s %%/ó · kb. %3$d ó",
+  "battery_none": "Még nincs akkumulátoradat. Az órák 5 percenként rögzítik az akkut; szinkronizálás után itt jelenik meg.",
+  "battery_rate": "%1$s: %2$s %%/ó ≈ %4$d mA · kb. %3$d ó",
+  "battery_now": "%1$d %% · %2$d ó akkumulátorról",
+  "battery_charging": "%1$d %% · USB",
+  "battery_left": "Hátralévő: ≈ %1$d ó",
   "flight_mode": "Repülőgép mód"
  },
  "android_plurals": {

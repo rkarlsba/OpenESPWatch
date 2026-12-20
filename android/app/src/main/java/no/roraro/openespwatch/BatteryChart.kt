@@ -14,6 +14,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -47,7 +49,9 @@ private const val GAP_S = 1800L   /* no line across a gap in the samples */
  */
 @Composable
 fun BatterySection(ctx: Context, refresh: Int) {
-    val watches = remember(refresh) {
+    // Reload whenever samples come in, also from the background link.
+    val fetched by BattStats.updates.collectAsState()
+    val watches = remember(refresh, fetched) {
         WatchStore.addresses(ctx).map { WatchStore.name(ctx, it) to BattStats.load(ctx, it) }
     }
     if (watches.all { it.second.isEmpty() }) {
@@ -110,16 +114,23 @@ fun BatterySection(ctx: Context, refresh: Int) {
             }
         }
     }
-    // Use per radio state, once there is an hour of it.
+    // Per watch: level and time on battery, the use per radio state once
+    // there is an hour of it (%/h, mA, a full charge), and the time left.
     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
         for ((name, samples) in watches) {
+            val st = BattStats.status(samples) ?: continue
             val use = BattStats.summary(samples).filter { it.value.hours >= 1.0 && it.value.percentPerHour > 0 }
-            if (use.isEmpty()) continue
             Text(name, style = MaterialTheme.typography.bodyMedium)
+            Text(if (st.onUsb) stringResource(R.string.battery_charging, st.pct)
+                 else stringResource(R.string.battery_now, st.pct, st.batteryHours.roundToInt()),
+                style = MaterialTheme.typography.bodySmall)
             for ((radio, u) in use) {
                 Text(stringResource(R.string.battery_rate, radioName(radio),
-                    "%.1f".format(u.percentPerHour), (100 / u.percentPerHour).roundToInt()),
+                    "%.1f".format(u.percentPerHour), (100 / u.percentPerHour).roundToInt(), u.milliamps.roundToInt()),
                     style = MaterialTheme.typography.bodySmall)
+            }
+            st.hoursLeft?.let {
+                Text(stringResource(R.string.battery_left, it.roundToInt()), style = MaterialTheme.typography.bodySmall)
             }
         }
     }

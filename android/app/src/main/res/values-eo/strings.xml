@@ -4,8 +4,11 @@
 <resources>
     <string name="add_watch">Aldoni plian horloĝon</string>
     <string name="auto_sync_hint">La horo sinkroniĝas aŭtomate kiam la horloĝo estas atingebla.</string>
-    <string name="battery_none">Ankoraŭ neniuj baterio-datumoj. La horloĝoj registras la baterion ĉiujn 10 minutojn; post sinkronigo ili aperos ĉi tie.</string>
-    <string name="battery_rate">%1$s: %2$s %%/h · ĉirkaŭ %3$d h</string>
+    <string name="battery_charging">%1$d %% · USB</string>
+    <string name="battery_left">Restas: ≈ %1$d h</string>
+    <string name="battery_none">Ankoraŭ neniuj baterio-datumoj. La horloĝoj registras la baterion ĉiujn 5 minutojn; post sinkronigo ili aperos ĉi tie.</string>
+    <string name="battery_now">%1$d %% · %2$d h per baterio</string>
+    <string name="battery_rate">%1$s: %2$s %%/h ≈ %4$d mA · ĉirkaŭ %3$d h</string>
     <string name="diag_accel">Akcelometro</string>
     <string name="diag_battery">Baterio</string>
     <string name="diag_ble">Bluetooth</string>

@@ -346,8 +346,11 @@
   "watch_brightness": "Ljusstyrka",
   "add_watch": "Lägg till en klocka till",
   "section_battery": "Batteri",
-  "battery_none": "Inga batteridata än. Klockorna registrerar batteriet var 10:e minut; det visas här efter en synkronisering.",
-  "battery_rate": "%1$s: %2$s %%/h · cirka %3$d h",
+  "battery_none": "Inga batteridata än. Klockorna registrerar batteriet var 5:e minut; det visas här efter en synkronisering.",
+  "battery_rate": "%1$s: %2$s %%/h ≈ %4$d mA · cirka %3$d h",
+  "battery_now": "%1$d %% · %2$d h på batteri",
+  "battery_charging": "%1$d %% · USB",
+  "battery_left": "Kvar: ≈ %1$d h",
   "flight_mode": "Flygplansläge"
  },
  "android_plurals": {

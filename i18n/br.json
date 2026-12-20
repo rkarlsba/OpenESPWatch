@@ -346,8 +346,11 @@
   "watch_brightness": "Lintr",
   "add_watch": "Ouzhpennañ un eurier all",
   "section_battery": "Pil",
-  "battery_none": "N'eus roadennoù pil ebet c'hoazh. An eurierioù a enrollo ar pil bep 10 munutenn; diskouezet e vint amañ goude ur goubredañ.",
-  "battery_rate": "%1$s: %2$s %%/e · war-dro %3$d e",
+  "battery_none": "N'eus roadennoù pil ebet c'hoazh. An eurierioù a enrollo ar pil bep 5 munutenn; diskouezet e vint amañ goude ur goubredañ.",
+  "battery_rate": "%1$s: %2$s %%/e ≈ %4$d mA · war-dro %3$d e",
+  "battery_now": "%1$d %% · %2$d e war ar pil",
+  "battery_charging": "%1$d %% · USB",
+  "battery_left": "A chom: ≈ %1$d e",
   "flight_mode": "Mod nijerez"
  },
  "android_plurals": {

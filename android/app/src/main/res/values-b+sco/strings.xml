@@ -4,8 +4,11 @@
 <resources>
     <string name="add_watch">Add anither watch</string>
     <string name="auto_sync_hint">The time is synced on its ain whan the watch comes in range.</string>
-    <string name="battery_none">Nae battery data yet. The watches note their battery ilka 10 minutes; it shows up here efter a sync.</string>
-    <string name="battery_rate">%1$s: %2$s %%/h · aboot %3$d h</string>
+    <string name="battery_charging">%1$d %% · USB</string>
+    <string name="battery_left">Left: ≈ %1$d h</string>
+    <string name="battery_none">Nae battery data yet. The watches note their battery ilka 5 minutes; it shows up here efter a sync.</string>
+    <string name="battery_now">%1$d %% · %2$d h on battery</string>
+    <string name="battery_rate">%1$s: %2$s %%/h ≈ %4$d mA · aboot %3$d h</string>
     <string name="diag_accel">Accelerometer</string>
     <string name="diag_battery">Battery</string>
     <string name="diag_ble">Bluetooth</string>

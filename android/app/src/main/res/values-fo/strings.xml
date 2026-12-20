@@ -4,8 +4,11 @@
 <resources>
     <string name="add_watch">Legg afturat eitt ur</string>
     <string name="auto_sync_hint">Tíðin verður samstillað sjálvvirkandi, tá ið klokkan er innan rækkivídd.</string>
-    <string name="battery_none">Ongar battarídátur enn. Urini skráseta battaríið hvørjar 10 minuttir; tey verða víst her aftaná eina samstilling.</string>
-    <string name="battery_rate">%1$s: %2$s %%/t · umleið %3$d t</string>
+    <string name="battery_charging">%1$d %% · USB</string>
+    <string name="battery_left">Eftir: ≈ %1$d t</string>
+    <string name="battery_none">Ongar battarídátur enn. Urini skráseta battaríið hvørjar 5 minuttir; tey verða víst her aftaná eina samstilling.</string>
+    <string name="battery_now">%1$d %% · %2$d t á battarí</string>
+    <string name="battery_rate">%1$s: %2$s %%/t ≈ %4$d mA · umleið %3$d t</string>
     <string name="diag_accel">Ferðmátari</string>
     <string name="diag_battery">Battarí</string>
     <string name="diag_ble">Bluetooth</string>

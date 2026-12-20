@@ -4,8 +4,11 @@
 <resources>
     <string name="add_watch">Pridėti dar vieną laikrodį</string>
     <string name="auto_sync_hint">Laikas sinchronizuojamas automatiškai, kai laikrodis yra ryšio zonoje.</string>
-    <string name="battery_none">Baterijos duomenų dar nėra. Laikrodžiai bateriją fiksuoja kas 10 minučių; po sinchronizavimo duomenys bus rodomi čia.</string>
-    <string name="battery_rate">%1$s: %2$s %%/h · apie %3$d h</string>
+    <string name="battery_charging">%1$d %% · USB</string>
+    <string name="battery_left">Liko: ≈ %1$d h</string>
+    <string name="battery_none">Baterijos duomenų dar nėra. Laikrodžiai bateriją fiksuoja kas 5 minučių; po sinchronizavimo duomenys bus rodomi čia.</string>
+    <string name="battery_now">%1$d %% · %2$d h su baterija</string>
+    <string name="battery_rate">%1$s: %2$s %%/h ≈ %4$d mA · apie %3$d h</string>
     <string name="diag_accel">Akselerometras</string>
     <string name="diag_battery">Baterija</string>
     <string name="diag_ble">Bluetooth</string>

@@ -346,8 +346,11 @@
   "watch_brightness": "Heleco",
   "add_watch": "Aldoni plian horloĝon",
   "section_battery": "Baterio",
-  "battery_none": "Ankoraŭ neniuj baterio-datumoj. La horloĝoj registras la baterion ĉiujn 10 minutojn; post sinkronigo ili aperos ĉi tie.",
-  "battery_rate": "%1$s: %2$s %%/h · ĉirkaŭ %3$d h",
+  "battery_none": "Ankoraŭ neniuj baterio-datumoj. La horloĝoj registras la baterion ĉiujn 5 minutojn; post sinkronigo ili aperos ĉi tie.",
+  "battery_rate": "%1$s: %2$s %%/h ≈ %4$d mA · ĉirkaŭ %3$d h",
+  "battery_now": "%1$d %% · %2$d h per baterio",
+  "battery_charging": "%1$d %% · USB",
+  "battery_left": "Restas: ≈ %1$d h",
   "flight_mode": "Aviadila reĝimo"
  },
  "android_plurals": {

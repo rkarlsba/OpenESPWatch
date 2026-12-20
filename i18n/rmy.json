@@ -346,8 +346,11 @@
   "watch_brightness": "Strafinimos",
   "add_watch": "Thov vaver ćaso",
   "section_battery": "Baterija",
-  "battery_none": "Inke naj dateja pala baterija. E ćasura ramon e baterija sako 10 minutura; sikadol pe akate pala sinkronizacija.",
-  "battery_rate": "%1$s: %2$s %%/h · paše %3$d h",
+  "battery_none": "Inke naj dateja pala baterija. E ćasura ramon e baterija sako 5 minutura; sikadol pe akate pala sinkronizacija.",
+  "battery_rate": "%1$s: %2$s %%/h ≈ %4$d mA · paše %3$d h",
+  "battery_now": "%1$d %% · %2$d h pe baterija",
+  "battery_charging": "%1$d %% · USB",
+  "battery_left": "Ačhilo: ≈ %1$d h",
   "flight_mode": "Modo avioneske"
  },
  "android_plurals": {

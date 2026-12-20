@@ -4,8 +4,11 @@
 <resources>
     <string name="add_watch">Bæta við öðru úri</string>
     <string name="auto_sync_hint">Tíminn er samstilltur sjálfkrafa þegar úrið kemur innan seilingar.</string>
-    <string name="battery_none">Engin rafhlöðugögn enn. Úrin skrá rafhlöðuna á 10 mínútna fresti; gögnin birtast hér eftir samstillingu.</string>
-    <string name="battery_rate">%1$s: %2$s %%/klst · um %3$d klst</string>
+    <string name="battery_charging">%1$d %% · USB</string>
+    <string name="battery_left">Eftir: ≈ %1$d klst</string>
+    <string name="battery_none">Engin rafhlöðugögn enn. Úrin skrá rafhlöðuna á 5 mínútna fresti; gögnin birtast hér eftir samstillingu.</string>
+    <string name="battery_now">%1$d %% · %2$d klst á rafhlöðu</string>
+    <string name="battery_rate">%1$s: %2$s %%/klst ≈ %4$d mA · um %3$d klst</string>
     <string name="diag_accel">Hröðunarmælir</string>
     <string name="diag_battery">Rafhlaða</string>
     <string name="diag_ble">Bluetooth</string>

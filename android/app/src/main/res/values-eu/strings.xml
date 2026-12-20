@@ -4,8 +4,11 @@
 <resources>
     <string name="add_watch">Gehitu beste erloju bat</string>
     <string name="auto_sync_hint">Ordua automatikoki sinkronizatzen da erlojua irismenean dagoenean.</string>
-    <string name="battery_none">Oraindik ez dago bateriaren daturik. Erlojuek bateria 10 minuturo erregistratzen dute; sinkronizatu ondoren agertuko da hemen.</string>
-    <string name="battery_rate">%1$s: %2$s %%/h · %3$d h inguru</string>
+    <string name="battery_charging">%1$d %% · USB</string>
+    <string name="battery_left">Geratzen da: ≈ %1$d h</string>
+    <string name="battery_none">Oraindik ez dago bateriaren daturik. Erlojuek bateria 5 minuturo erregistratzen dute; sinkronizatu ondoren agertuko da hemen.</string>
+    <string name="battery_now">%1$d %% · %2$d h baterian</string>
+    <string name="battery_rate">%1$s: %2$s %%/h ≈ %4$d mA · %3$d h inguru</string>
     <string name="diag_accel">Azelerometroa</string>
     <string name="diag_battery">Bateria</string>
     <string name="diag_ble">Bluetooth</string>

@@ -4,8 +4,11 @@
 <resources>
     <string name="add_watch">Dodaj še eno uro</string>
     <string name="auto_sync_hint">Čas se samodejno uskladi, ko je ura v dosegu.</string>
-    <string name="battery_none">Podatkov o bateriji še ni. Ure beležijo baterijo vsakih 10 minut; po sinhronizaciji se prikažejo tukaj.</string>
-    <string name="battery_rate">%1$s: %2$s %%/h · približno %3$d h</string>
+    <string name="battery_charging">%1$d %% · USB</string>
+    <string name="battery_left">Preostalo: ≈ %1$d h</string>
+    <string name="battery_none">Podatkov o bateriji še ni. Ure beležijo baterijo vsakih 5 minut; po sinhronizaciji se prikažejo tukaj.</string>
+    <string name="battery_now">%1$d %% · %2$d h na bateriji</string>
+    <string name="battery_rate">%1$s: %2$s %%/h ≈ %4$d mA · približno %3$d h</string>
     <string name="diag_accel">Merilnik pospeška</string>
     <string name="diag_battery">Baterija</string>
     <string name="diag_ble">Bluetooth</string>

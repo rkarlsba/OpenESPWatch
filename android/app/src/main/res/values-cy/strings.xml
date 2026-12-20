@@ -4,8 +4,11 @@
 <resources>
     <string name="add_watch">Ychwanegu oriawr arall</string>
     <string name="auto_sync_hint">Mae\'r amser yn cael ei gysoni\'n awtomatig pan fydd yr oriawr o fewn cyrraedd.</string>
-    <string name="battery_none">Dim data batri eto. Mae\'r oriorau\'n cofnodi\'r batri bob 10 munud; bydd yn ymddangos yma ar ôl cysoni.</string>
-    <string name="battery_rate">%1$s: %2$s %%/awr · tua %3$d awr</string>
+    <string name="battery_charging">%1$d %% · USB</string>
+    <string name="battery_left">Ar ôl: ≈ %1$d awr</string>
+    <string name="battery_none">Dim data batri eto. Mae\'r oriorau\'n cofnodi\'r batri bob 5 munud; bydd yn ymddangos yma ar ôl cysoni.</string>
+    <string name="battery_now">%1$d %% · %2$d awr ar fatri</string>
+    <string name="battery_rate">%1$s: %2$s %%/awr ≈ %4$d mA · tua %3$d awr</string>
     <string name="diag_accel">Cyflymromedr</string>
     <string name="diag_battery">Batri</string>
     <string name="diag_ble">Bluetooth</string>

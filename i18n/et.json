@@ -346,8 +346,11 @@
   "watch_brightness": "Heledus",
   "add_watch": "Lisa veel üks kell",
   "section_battery": "Aku",
-  "battery_none": "Akuandmeid veel pole. Kellad salvestavad aku oleku iga 10 minuti järel; pärast sünkroonimist kuvatakse need siin.",
-  "battery_rate": "%1$s: %2$s %%/h · umbes %3$d h",
+  "battery_none": "Akuandmeid veel pole. Kellad salvestavad aku oleku iga 5 minuti järel; pärast sünkroonimist kuvatakse need siin.",
+  "battery_rate": "%1$s: %2$s %%/h ≈ %4$d mA · umbes %3$d h",
+  "battery_now": "%1$d %% · %2$d h akutoitel",
+  "battery_charging": "%1$d %% · USB",
+  "battery_left": "Jäänud: ≈ %1$d h",
   "flight_mode": "Lennukirežiim"
  },
  "android_plurals": {

@@ -4,8 +4,11 @@
 <resources>
     <string name="add_watch">Lasit vel ovtta diimmu</string>
     <string name="auto_sync_hint">Áigi ovttastuvvo automáhtalaččat go diibmu lea olámuttus.</string>
-    <string name="battery_none">Ii vel bátteriijdieđut. Diimmut registrerejit bátterii juohke 10. minuhta; dat čájehuvvo dás synkroniserema maŋŋá.</string>
-    <string name="battery_rate">%1$s: %2$s %%/d · birrasiid %3$d d</string>
+    <string name="battery_charging">%1$d %% · USB</string>
+    <string name="battery_left">Báhcán: ≈ %1$d d</string>
+    <string name="battery_none">Ii vel bátteriijdieđut. Diimmut registrerejit bátterii juohke 5. minuhta; dat čájehuvvo dás synkroniserema maŋŋá.</string>
+    <string name="battery_now">%1$d %% · %2$d d bátteriijain</string>
+    <string name="battery_rate">%1$s: %2$s %%/d ≈ %4$d mA · birrasiid %3$d d</string>
     <string name="diag_accel">Leaktomihtár</string>
     <string name="diag_battery">Bátterii</string>
     <string name="diag_ble">Bluetooth</string>

@@ -4,8 +4,11 @@
 <resources>
     <string name="add_watch">Añadir otro reloj</string>
     <string name="auto_sync_hint">La hora se sincroniza automáticamente cuando el reloj está al alcance.</string>
-    <string name="battery_none">Aún no hay datos de batería. Los relojes registran la batería cada 10 minutos; aparecerán aquí tras una sincronización.</string>
-    <string name="battery_rate">%1$s: %2$s %%/h · unas %3$d h</string>
+    <string name="battery_charging">%1$d %% · USB</string>
+    <string name="battery_left">Restante: ≈ %1$d h</string>
+    <string name="battery_none">Aún no hay datos de batería. Los relojes registran la batería cada 5 minutos; aparecerán aquí tras una sincronización.</string>
+    <string name="battery_now">%1$d %% · %2$d h con batería</string>
+    <string name="battery_rate">%1$s: %2$s %%/h ≈ %4$d mA · unas %3$d h</string>
     <string name="diag_accel">Acelerómetro</string>
     <string name="diag_battery">Batería</string>
     <string name="diag_ble">Bluetooth</string>

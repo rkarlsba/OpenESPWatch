@@ -60,6 +60,7 @@ static screen_off_mode_t s_mode = SCREEN_OFF_ALWAYS;
 static bool s_on_usb = false;
 static uint32_t s_usb_tick = 0;
 static _Atomic screen_why_t s_wake_why, s_glance_why;
+static uint32_t s_refr_period = LV_DEF_REFR_PERIOD;   /* as last set here */
 
 /* The last wakes, in RTC memory so they outlive deep sleep (the reset
  * reasons that clear it clear the log too). */
@@ -245,7 +246,11 @@ static void power_timer_cb(lv_timer_t *t)
      * second instead of 30, back to full speed as soon as it's touched. */
     lv_display_t *disp = lv_display_get_default();
     lv_timer_t *refr = disp ? lv_display_get_refr_timer(disp) : NULL;
-    if (refr) lv_timer_set_period(refr, !menu && inactive > 1000 ? IDLE_REFR_MS : LV_DEF_REFR_PERIOD);
+    uint32_t period = !menu && inactive > 1000 ? IDLE_REFR_MS : LV_DEF_REFR_PERIOD;
+    if (refr && period != s_refr_period) {
+        lv_timer_set_period(refr, period);
+        s_refr_period = period;
+    }
     if (!menu && inactive > STILL_TIMEOUT_MS && lv_tick_elaps(s_wake_tick) > STILL_TIMEOUT_MS &&
         wrist_wake_still_ms() > STILL_TIMEOUT_MS) {
         ESP_LOGI(TAG, "lying still");
@@ -275,6 +280,17 @@ static void indev_cb(lv_event_t *e)
         ESP_LOGI(TAG, "woken by touch");
         log_wake(SCREEN_WHY_TOUCH);
         set_on(true);
+        return;
+    }
+    /* Lit and idle, the face redraws at IDLE_REFR_MS; a touch is the start
+     * of a swipe or a tap, so back to full rate now, not at this module's
+     * next check up to 100 ms later. */
+    lv_display_t *disp = lv_display_get_default();
+    lv_timer_t *refr = disp ? lv_display_get_refr_timer(disp) : NULL;
+    if (refr && s_refr_period != LV_DEF_REFR_PERIOD) {
+        lv_timer_set_period(refr, LV_DEF_REFR_PERIOD);
+        lv_timer_ready(refr);
+        s_refr_period = LV_DEF_REFR_PERIOD;
     }
 }
 

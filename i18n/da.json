@@ -346,8 +346,11 @@
   "watch_brightness": "Lysstyrke",
   "add_watch": "Tilføj endnu et ur",
   "section_battery": "Batteri",
-  "battery_none": "Ingen batteridata endnu. Urene registrerer batteriet hvert 10. minut; det vises her efter en synkronisering.",
-  "battery_rate": "%1$s: %2$s %%/t · ca. %3$d t",
+  "battery_none": "Ingen batteridata endnu. Urene registrerer batteriet hvert 5. minut; det vises her efter en synkronisering.",
+  "battery_rate": "%1$s: %2$s %%/t ≈ %4$d mA · ca. %3$d t",
+  "battery_now": "%1$d %% · %2$d t på batteri",
+  "battery_charging": "%1$d %% · USB",
+  "battery_left": "Tilbage: ≈ %1$d t",
   "flight_mode": "Flytilstand"
  },
  "android_plurals": {

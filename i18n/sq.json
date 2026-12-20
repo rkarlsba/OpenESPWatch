@@ -346,8 +346,11 @@
   "watch_brightness": "Ndriçimi",
   "add_watch": "Shto një orë tjetër",
   "section_battery": "Bateria",
-  "battery_none": "Ende nuk ka të dhëna për baterinë. Orët e regjistrojnë baterinë çdo 10 minuta; pas një sinkronizimi do të shfaqen këtu.",
-  "battery_rate": "%1$s: %2$s %%/orë · rreth %3$d orë",
+  "battery_none": "Ende nuk ka të dhëna për baterinë. Orët e regjistrojnë baterinë çdo 5 minuta; pas një sinkronizimi do të shfaqen këtu.",
+  "battery_rate": "%1$s: %2$s %%/orë ≈ %4$d mA · rreth %3$d orë",
+  "battery_now": "%1$d %% · %2$d orë me bateri",
+  "battery_charging": "%1$d %% · USB",
+  "battery_left": "Mbetur: ≈ %1$d orë",
   "flight_mode": "Modaliteti i aeroplanit"
  },
  "android_plurals": {

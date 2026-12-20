@@ -346,8 +346,11 @@
   "watch_brightness": "Brichtness",
   "add_watch": "Add anither watch",
   "section_battery": "Battery",
-  "battery_none": "Nae battery data yet. The watches note their battery ilka 10 minutes; it shows up here efter a sync.",
-  "battery_rate": "%1$s: %2$s %%/h · aboot %3$d h",
+  "battery_none": "Nae battery data yet. The watches note their battery ilka 5 minutes; it shows up here efter a sync.",
+  "battery_rate": "%1$s: %2$s %%/h ≈ %4$d mA · aboot %3$d h",
+  "battery_now": "%1$d %% · %2$d h on battery",
+  "battery_charging": "%1$d %% · USB",
+  "battery_left": "Left: ≈ %1$d h",
   "flight_mode": "Aeroplane mode"
  },
  "android_plurals": {

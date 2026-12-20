@@ -16,6 +16,7 @@
 #include "freertos/semphr.h"
 
 #include "ble_time.h"
+#include "diag.h"
 #include "flight_mode.h"
 #include "power.h"
 #include "screen_power.h"
@@ -24,11 +25,16 @@
 
 static const char *TAG = "battstats";
 
-#define SAMPLE_S     600                     /* every 10 minutes */
-#define MAX_RECS     (3 * 24 * 3600 / SAMPLE_S)
-/* Every sample goes to NVS, so a restart loses none: 4.3 KB every ten
- * minutes spread over the NVS pages wears them out in about ten years. */
-#define SAVE_EVERY   1
+#define SAMPLE_S     300                     /* every 5 minutes */
+#define MAX_RECS     432                     /* 36 h; the phone keeps more */
+/* Intervals counted in the summary; up to 10 minutes and a bit covers
+ * samples from before 0.4.7, taken every 10 minutes. */
+#define MIN_GAP_S    (SAMPLE_S / 2)
+#define MAX_GAP_S    1300
+/* Every other sample goes to NVS, so a restart loses at most one: 4.3 KB
+ * every ten minutes spread over the NVS pages wears them out in about ten
+ * years. */
+#define SAVE_EVERY   2
 #define KEY          "bstats"
 #define VERSION      1
 
@@ -99,6 +105,12 @@ static void sample(void *arg)
              r.flags & F_BLE_ON ? " ble" : "", r.flags & F_BLE_CONN ? "+link" : "",
              r.flags & F_WIFI ? " wifi" : "", (unsigned)r.screen_s);
     if (++s_unsaved >= SAVE_EVERY) battstats_save();
+    /* Where the time went since boot, next to the level it cost. */
+    static char pm[256];
+    if (diag_pm_summary(pm, sizeof(pm))) {
+        for (char *c = pm; *c; c++) if (*c == '\n') *c = ';';
+        ESP_LOGI(TAG, "%s", pm);
+    }
 }
 
 void battstats_start(void)
@@ -136,7 +148,7 @@ void battstats_summary(battstats_use_t out[BATTSTATS_COUNT])
         int32_t dt = (int32_t)(b->t - a->t);
         /* Only plain intervals on battery: no restart, clock change or
          * charging in between, and no gauge jump upwards. */
-        if (dt < SAMPLE_S / 2 || dt > 2 * SAMPLE_S) continue;
+        if (dt < MIN_GAP_S || dt > MAX_GAP_S) continue;
         if ((a->flags | b->flags) & (F_VBUS | F_CHARGING)) continue;
         if (b->pct > a->pct) continue;
         battstats_class_t c = class_of(b->flags);

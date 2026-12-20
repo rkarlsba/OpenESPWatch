@@ -4,8 +4,11 @@
 <resources>
     <string name="add_watch">Aliud horologium adde</string>
     <string name="auto_sync_hint">Hora sponte congruit cum horologium prope adest.</string>
-    <string name="battery_none">Nondum data pilae. Horologia pilam singulis decem minutis notant; post synchronizationem hic apparent.</string>
-    <string name="battery_rate">%1$s: %2$s %%/h · circiter %3$d h</string>
+    <string name="battery_charging">%1$d %% · USB</string>
+    <string name="battery_left">Reliquum: ≈ %1$d h</string>
+    <string name="battery_none">Nondum data pilae. Horologia pilam singulis quinque minutis notant; post synchronizationem hic apparent.</string>
+    <string name="battery_now">%1$d %% · %2$d h pila</string>
+    <string name="battery_rate">%1$s: %2$s %%/h ≈ %4$d mA · circiter %3$d h</string>
     <string name="diag_accel">Accelerometrum</string>
     <string name="diag_battery">Pila</string>
     <string name="diag_ble">Bluetooth</string>

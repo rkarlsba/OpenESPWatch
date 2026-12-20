@@ -4,8 +4,11 @@
 <resources>
     <string name="add_watch">Nog een horloge toevoegen</string>
     <string name="auto_sync_hint">De tijd wordt automatisch gesynchroniseerd zodra het horloge binnen bereik is.</string>
-    <string name="battery_none">Nog geen batterijgegevens. De horloges registreren de batterij elke 10 minuten; na een synchronisatie verschijnt het hier.</string>
-    <string name="battery_rate">%1$s: %2$s %%/u · ongeveer %3$d u</string>
+    <string name="battery_charging">%1$d %% · USB</string>
+    <string name="battery_left">Resterend: ≈ %1$d u</string>
+    <string name="battery_none">Nog geen batterijgegevens. De horloges registreren de batterij elke 5 minuten; na een synchronisatie verschijnt het hier.</string>
+    <string name="battery_now">%1$d %% · %2$d u op batterij</string>
+    <string name="battery_rate">%1$s: %2$s %%/u ≈ %4$d mA · ongeveer %3$d u</string>
     <string name="diag_accel">Versnellingsmeter</string>
     <string name="diag_battery">Batterij</string>
     <string name="diag_ble">Bluetooth</string>

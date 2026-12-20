@@ -4,8 +4,11 @@
 <resources>
     <string name="add_watch">Thov vaver ćaso</string>
     <string name="auto_sync_hint">O ćiro lačhardol automatikane kana e ora si pašal.</string>
-    <string name="battery_none">Inke naj dateja pala baterija. E ćasura ramon e baterija sako 10 minutura; sikadol pe akate pala sinkronizacija.</string>
-    <string name="battery_rate">%1$s: %2$s %%/h · paše %3$d h</string>
+    <string name="battery_charging">%1$d %% · USB</string>
+    <string name="battery_left">Ačhilo: ≈ %1$d h</string>
+    <string name="battery_none">Inke naj dateja pala baterija. E ćasura ramon e baterija sako 5 minutura; sikadol pe akate pala sinkronizacija.</string>
+    <string name="battery_now">%1$d %% · %2$d h pe baterija</string>
+    <string name="battery_rate">%1$s: %2$s %%/h ≈ %4$d mA · paše %3$d h</string>
     <string name="diag_accel">Akcelerometro</string>
     <string name="diag_battery">Baterija</string>
     <string name="diag_ble">Bluetooth</string>

@@ -4,8 +4,11 @@
 <resources>
     <string name="add_watch">Lägg till en klocka till</string>
     <string name="auto_sync_hint">Tiden synkas automatiskt när klockan kommer inom räckvidd.</string>
-    <string name="battery_none">Inga batteridata än. Klockorna registrerar batteriet var 10:e minut; det visas här efter en synkronisering.</string>
-    <string name="battery_rate">%1$s: %2$s %%/h · cirka %3$d h</string>
+    <string name="battery_charging">%1$d %% · USB</string>
+    <string name="battery_left">Kvar: ≈ %1$d h</string>
+    <string name="battery_none">Inga batteridata än. Klockorna registrerar batteriet var 5:e minut; det visas här efter en synkronisering.</string>
+    <string name="battery_now">%1$d %% · %2$d h på batteri</string>
+    <string name="battery_rate">%1$s: %2$s %%/h ≈ %4$d mA · cirka %3$d h</string>
     <string name="diag_accel">Accelerometer</string>
     <string name="diag_battery">Batteri</string>
     <string name="diag_ble">Bluetooth</string>

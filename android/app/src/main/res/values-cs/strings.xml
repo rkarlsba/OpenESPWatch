@@ -4,8 +4,11 @@
 <resources>
     <string name="add_watch">Přidat další hodinky</string>
     <string name="auto_sync_hint">Čas se synchronizuje automaticky, když jsou hodinky v dosahu.</string>
-    <string name="battery_none">Zatím žádná data o baterii. Hodinky zaznamenávají baterii každých 10 minut; po synchronizaci se zobrazí zde.</string>
-    <string name="battery_rate">%1$s: %2$s %%/h · asi %3$d h</string>
+    <string name="battery_charging">%1$d %% · USB</string>
+    <string name="battery_left">Zbývá: ≈ %1$d h</string>
+    <string name="battery_none">Zatím žádná data o baterii. Hodinky zaznamenávají baterii každých 5 minut; po synchronizaci se zobrazí zde.</string>
+    <string name="battery_now">%1$d %% · %2$d h na baterii</string>
+    <string name="battery_rate">%1$s: %2$s %%/h ≈ %4$d mA · asi %3$d h</string>
     <string name="diag_accel">Akcelerometr</string>
     <string name="diag_battery">Baterie</string>
     <string name="diag_ble">Bluetooth</string>

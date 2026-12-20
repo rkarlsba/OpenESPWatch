@@ -346,8 +346,11 @@
   "watch_brightness": "Claritas",
   "add_watch": "Aliud horologium adde",
   "section_battery": "Pila",
-  "battery_none": "Nondum data pilae. Horologia pilam singulis decem minutis notant; post synchronizationem hic apparent.",
-  "battery_rate": "%1$s: %2$s %%/h · circiter %3$d h",
+  "battery_none": "Nondum data pilae. Horologia pilam singulis quinque minutis notant; post synchronizationem hic apparent.",
+  "battery_rate": "%1$s: %2$s %%/h ≈ %4$d mA · circiter %3$d h",
+  "battery_now": "%1$d %% · %2$d h pila",
+  "battery_charging": "%1$d %% · USB",
+  "battery_left": "Reliquum: ≈ %1$d h",
   "flight_mode": "Modus aëroplani"
  },
  "android_plurals": {

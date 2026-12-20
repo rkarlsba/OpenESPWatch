@@ -347,8 +347,11 @@
   "watch_brightness": "Brightness",
   "add_watch": "Add another watch",
   "section_battery": "Battery",
-  "battery_none": "No battery data yet. The watches record their battery every 10 minutes; it shows up here after a sync.",
-  "battery_rate": "%1$s: %2$s %%/h · about %3$d h",
+  "battery_none": "No battery data yet. The watches record their battery every 5 minutes; it shows up here after a sync.",
+  "battery_rate": "%1$s: %2$s %%/h ≈ %4$d mA · about %3$d h",
+  "battery_now": "%1$d %% · %2$d h on battery",
+  "battery_charging": "%1$d %% · USB",
+  "battery_left": "Left: ≈ %1$d h",
   "flight_mode": "Flight mode"
  },
  "android_plurals": {

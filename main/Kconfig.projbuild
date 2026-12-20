@@ -57,12 +57,14 @@ menu "OpenESPWatch"
     config WATCH_PSRAM
         bool "Use the 8 MB PSRAM"
         depends on IDF_TARGET_ESP32S3
-        default n
+        default y
         select SPIRAM
         help
-            The ESP32-S3R8 has 8 MB of octal PSRAM. The firmware fits in the
-            512 KB internal SRAM, which is faster and draws less power, so
-            PSRAM is off by default. When on, large allocations (over 16 KB,
-            e.g. TLS buffers) may go to PSRAM.
+            The ESP32-S3R8 has 8 MB of octal PSRAM in the chip package,
+            powered whether it is used or not. Wi-Fi, lwIP, the NimBLE host
+            and large allocations (over 16 KB, e.g. TLS buffers) go to it,
+            which leaves internal RAM for two 40-line draw buffers instead
+            of two 20-line ones (fewer, larger transfers: smoother). It
+            only costs extra power while it is read or written.
 
 endmenu

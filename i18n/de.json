@@ -346,8 +346,11 @@
   "watch_brightness": "Helligkeit",
   "add_watch": "Weitere Uhr hinzufügen",
   "section_battery": "Akku",
-  "battery_none": "Noch keine Akkudaten. Die Uhren erfassen den Akku alle 10 Minuten; nach einer Synchronisierung erscheinen sie hier.",
-  "battery_rate": "%1$s: %2$s %%/h · etwa %3$d h",
+  "battery_none": "Noch keine Akkudaten. Die Uhren erfassen den Akku alle 5 Minuten; nach einer Synchronisierung erscheinen sie hier.",
+  "battery_rate": "%1$s: %2$s %%/h ≈ %4$d mA · etwa %3$d h",
+  "battery_now": "%1$d %% · %2$d h im Akkubetrieb",
+  "battery_charging": "%1$d %% · USB",
+  "battery_left": "Verbleibend: ≈ %1$d h",
   "flight_mode": "Flugmodus"
  },
  "android_plurals": {

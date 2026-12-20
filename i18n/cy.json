@@ -346,8 +346,11 @@
   "watch_brightness": "Disgleirdeb",
   "add_watch": "Ychwanegu oriawr arall",
   "section_battery": "Batri",
-  "battery_none": "Dim data batri eto. Mae'r oriorau'n cofnodi'r batri bob 10 munud; bydd yn ymddangos yma ar ôl cysoni.",
-  "battery_rate": "%1$s: %2$s %%/awr · tua %3$d awr",
+  "battery_none": "Dim data batri eto. Mae'r oriorau'n cofnodi'r batri bob 5 munud; bydd yn ymddangos yma ar ôl cysoni.",
+  "battery_rate": "%1$s: %2$s %%/awr ≈ %4$d mA · tua %3$d awr",
+  "battery_now": "%1$d %% · %2$d awr ar fatri",
+  "battery_charging": "%1$d %% · USB",
+  "battery_left": "Ar ôl: ≈ %1$d awr",
   "flight_mode": "Modd awyren"
  },
  "android_plurals": {

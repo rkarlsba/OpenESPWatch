@@ -37,7 +37,7 @@ static lv_timer_t *s_timer = NULL;
 static bool s_keep_on = true;
 
 typedef struct {
-    char buf[640];
+    char buf[1024];
     size_t n;
 } text_t;
 
@@ -138,6 +138,13 @@ static void refresh(lv_timer_t *tm)
         S_DBG_WHY_START, S_DBG_WHY_TOUCH, S_DBG_WHY_WRIST, S_DBG_WHY_BOOT,
         S_DBG_WHY_PWR, S_DBG_WHY_ALARM, S_DBG_WHY_PHONE, S_DBG_WHY_PAIRING,
     };
+    /* Where the time goes: light sleep vs. awake, and what keeps it up. */
+    static char pm[256];
+    if (diag_pm_summary(pm, sizeof(pm))) {
+        for (char *c = pm; *c; c++) if (*c == '=') *c = ':';
+        add(&t, "\n%s", pm);
+        if (t.n && t.buf[t.n - 1] == '\n') t.buf[--t.n] = '\0';
+    }
     screen_wake_t w[8];
     int nw = screen_power_wakes(w, 8);
     if (nw) add(&t, "\n%s:", tr(S_DBG_WAKES));

@@ -4,8 +4,11 @@
 <resources>
     <string name="add_watch">Cuir uaireadóir eile leis</string>
     <string name="auto_sync_hint">Sioncronaítear an t-am go huathoibríoch nuair a bhíonn an clog i raon.</string>
-    <string name="battery_none">Níl aon sonraí ceallra fós. Taifeadann na huaireadóirí an ceallra gach 10 nóiméad; taispeánfar anseo iad tar éis sioncronaithe.</string>
-    <string name="battery_rate">%1$s: %2$s %%/u · thart ar %3$d u</string>
+    <string name="battery_charging">%1$d %% · USB</string>
+    <string name="battery_left">Fágtha: ≈ %1$d u</string>
+    <string name="battery_none">Níl aon sonraí ceallra fós. Taifeadann na huaireadóirí an ceallra gach 5 nóiméad; taispeánfar anseo iad tar éis sioncronaithe.</string>
+    <string name="battery_now">%1$d %% · %2$d u ar cheallra</string>
+    <string name="battery_rate">%1$s: %2$s %%/u ≈ %4$d mA · thart ar %3$d u</string>
     <string name="diag_accel">Luasmhéadar</string>
     <string name="diag_battery">Ceallra</string>
     <string name="diag_ble">Bluetooth</string>

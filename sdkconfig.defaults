@@ -1,6 +1,14 @@
 # Settings for both watches; sdkconfig.defaults.esp32s3 and
 # sdkconfig.defaults.esp32c6 add the chip-specific ones.
 
+# Optimise for speed (-O2), not ESP-IDF's debugging default (-Og): LVGL's
+# software drawing is several times faster.
+CONFIG_COMPILER_OPTIMIZATION_PERF=y
+
+# Time per power mode and per lock since boot, shown in Debug -> Power and
+# the diagnostics: what keeps a watch from light sleep.
+CONFIG_PM_PROFILING=y
+
 # Bluetooth: NimBLE (lighter than Bluedroid, fits 512 KB SRAM)
 CONFIG_BT_ENABLED=y
 CONFIG_BT_NIMBLE_ENABLED=y

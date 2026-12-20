@@ -4,8 +4,11 @@
 <resources>
     <string name="add_watch">Lisa veel üks kell</string>
     <string name="auto_sync_hint">Aeg sünkroonitakse automaatselt, kui kell on levialas.</string>
-    <string name="battery_none">Akuandmeid veel pole. Kellad salvestavad aku oleku iga 10 minuti järel; pärast sünkroonimist kuvatakse need siin.</string>
-    <string name="battery_rate">%1$s: %2$s %%/h · umbes %3$d h</string>
+    <string name="battery_charging">%1$d %% · USB</string>
+    <string name="battery_left">Jäänud: ≈ %1$d h</string>
+    <string name="battery_none">Akuandmeid veel pole. Kellad salvestavad aku oleku iga 5 minuti järel; pärast sünkroonimist kuvatakse need siin.</string>
+    <string name="battery_now">%1$d %% · %2$d h akutoitel</string>
+    <string name="battery_rate">%1$s: %2$s %%/h ≈ %4$d mA · umbes %3$d h</string>
     <string name="diag_accel">Kiirendusmõõtur</string>
     <string name="diag_battery">Aku</string>
     <string name="diag_ble">Bluetooth</string>

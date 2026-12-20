@@ -4,8 +4,11 @@
 <resources>
     <string name="add_watch">Tilføj endnu et ur</string>
     <string name="auto_sync_hint">Tiden synkroniseres automatisk, når uret kommer inden for rækkevidde.</string>
-    <string name="battery_none">Ingen batteridata endnu. Urene registrerer batteriet hvert 10. minut; det vises her efter en synkronisering.</string>
-    <string name="battery_rate">%1$s: %2$s %%/t · ca. %3$d t</string>
+    <string name="battery_charging">%1$d %% · USB</string>
+    <string name="battery_left">Tilbage: ≈ %1$d t</string>
+    <string name="battery_none">Ingen batteridata endnu. Urene registrerer batteriet hvert 5. minut; det vises her efter en synkronisering.</string>
+    <string name="battery_now">%1$d %% · %2$d t på batteri</string>
+    <string name="battery_rate">%1$s: %2$s %%/t ≈ %4$d mA · ca. %3$d t</string>
     <string name="diag_accel">Accelerometer</string>
     <string name="diag_battery">Batteri</string>
     <string name="diag_ble">Bluetooth</string>

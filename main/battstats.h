@@ -9,11 +9,11 @@
 extern "C" {
 #endif
 
-/* Battery statistics: every 10 minutes the battery level, whether it is on
+/* Battery statistics: every 5 minutes the battery level, whether it is on
  * USB or charging, the radio state (flight mode, Bluetooth, Wi-Fi) and how
- * long the screen was lit are recorded. Three days are kept, in RAM and in
- * NVS (saved hourly), so the use with and without radio can be compared,
- * also between watches. */
+ * long the screen was lit are recorded. The last 36 hours are kept, in RAM
+ * and in NVS (saved every 10 minutes), and the phone app keeps a month, so
+ * the use with and without radio can be compared, also between watches. */
 
 /* Load what was saved and start sampling. After power_init() and the clock. */
 void battstats_start(void);

@@ -346,8 +346,11 @@
   "watch_brightness": "Jasność",
   "add_watch": "Dodaj kolejny zegarek",
   "section_battery": "Bateria",
-  "battery_none": "Brak danych o baterii. Zegarki zapisują stan baterii co 10 minut; pojawi się on tu po synchronizacji.",
-  "battery_rate": "%1$s: %2$s %%/h · ok. %3$d h",
+  "battery_none": "Brak danych o baterii. Zegarki zapisują stan baterii co 5 minut; pojawi się on tu po synchronizacji.",
+  "battery_rate": "%1$s: %2$s %%/h ≈ %4$d mA · ok. %3$d h",
+  "battery_now": "%1$d %% · %2$d h na baterii",
+  "battery_charging": "%1$d %% · USB",
+  "battery_left": "Pozostało: ≈ %1$d h",
   "flight_mode": "Tryb samolotowy"
  },
  "android_plurals": {

@@ -97,6 +97,7 @@ class NotificationRelay : NotificationListenerService() {
             }
         }
         private const val REFRESH_MS = 30 * 60 * 1000L
+        private const val BATT_REFRESH_MS = 5 * 60 * 1000L
     }
 
     override fun onListenerConnected() {
@@ -167,10 +168,15 @@ class NotificationRelay : NotificationListenerService() {
                         runCatching { syncConversations(gatt) }
                         WatchStore.rememberName(this@NotificationRelay, gatt)
                         runCatching { BattStats.update(this@NotificationRelay, gatt) }
+                        // Battery samples as often as the watch takes them,
+                        // the forecast every half hour.
                         val refresh = launch {
+                            var n = 0
                             while (true) {
-                                delay(REFRESH_MS)
-                                runCatching { gatt.pushWeather(this@NotificationRelay) }
+                                delay(BATT_REFRESH_MS)
+                                if (++n % (REFRESH_MS / BATT_REFRESH_MS).toInt() == 0) {
+                                    runCatching { gatt.pushWeather(this@NotificationRelay) }
+                                }
                                 runCatching { BattStats.update(this@NotificationRelay, gatt) }
                             }
                         }

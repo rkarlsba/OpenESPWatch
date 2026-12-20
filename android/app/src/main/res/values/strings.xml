@@ -6,8 +6,11 @@
     <string name="wifi_ip" translatable="false">IP: %1$s</string>
     <string name="add_watch">Add another watch</string>
     <string name="auto_sync_hint">The time is synced automatically when the watch comes into range.</string>
-    <string name="battery_none">No battery data yet. The watches record their battery every 10 minutes; it shows up here after a sync.</string>
-    <string name="battery_rate">%1$s: %2$s %%/h · about %3$d h</string>
+    <string name="battery_charging">%1$d %% · USB</string>
+    <string name="battery_left">Left: ≈ %1$d h</string>
+    <string name="battery_none">No battery data yet. The watches record their battery every 5 minutes; it shows up here after a sync.</string>
+    <string name="battery_now">%1$d %% · %2$d h on battery</string>
+    <string name="battery_rate">%1$s: %2$s %%/h ≈ %4$d mA · about %3$d h</string>
     <string name="diag_accel">Accelerometer</string>
     <string name="diag_battery">Battery</string>
     <string name="diag_ble">Bluetooth</string>

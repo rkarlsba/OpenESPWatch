@@ -4,8 +4,11 @@
 <resources>
     <string name="add_watch">Дадаць яшчэ адзін гадзіннік</string>
     <string name="auto_sync_hint">Час сінхранізуецца аўтаматычна, калі гадзіннік у зоне дзеяння.</string>
-    <string name="battery_none">Даных пра батарэю яшчэ няма. Гадзіннікі запісваюць зарад кожныя 10 хвілін; пасля сінхранізацыі даныя з’явяцца тут.</string>
-    <string name="battery_rate">%1$s: %2$s %%/г · каля %3$d г</string>
+    <string name="battery_charging">%1$d %% · USB</string>
+    <string name="battery_left">Засталося: ≈ %1$d г</string>
+    <string name="battery_none">Даных пра батарэю яшчэ няма. Гадзіннікі запісваюць зарад кожныя 5 хвілін; пасля сінхранізацыі даныя з’явяцца тут.</string>
+    <string name="battery_now">%1$d %% · %2$d г на батарэі</string>
+    <string name="battery_rate">%1$s: %2$s %%/г ≈ %4$d mA · каля %3$d г</string>
     <string name="diag_accel">Акселерометр</string>
     <string name="diag_battery">Батарэя</string>
     <string name="diag_ble">Bluetooth</string>

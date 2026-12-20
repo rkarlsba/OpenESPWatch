@@ -53,9 +53,12 @@ lv_display_t *display_start(void)
         .io_handle = io,
         .panel_handle = panel,
 #if CONFIG_SPIRAM
-        /* With PSRAM: two quarter-screen buffers there, so LVGL draws the
-         * next part while the last one goes to the panel. */
-        .buffer_size = BSP_LCD_H_RES * (BSP_LCD_V_RES / 4),
+        /* With PSRAM taking Wi-Fi, BLE and large allocations, internal RAM
+         * has room for two 40-line buffers (33 KB each; 64 lines left the
+         * BLE controller short of memory). They stay
+         * internal: the SPI panel IO can't DMA from PSRAM and would copy
+         * every transfer through an internal bounce buffer. */
+        .buffer_size = BSP_LCD_H_RES * 40,
         .double_buffer = true,
 #else
         /* The same RAM as one buffer of BUF_HEIGHT lines, split in two:
@@ -71,10 +74,7 @@ lv_display_t *display_start(void)
          * second draw buffer (~33 KB) for rotating into. */
         .flags = {
             .swap_bytes = true,
-#if CONFIG_SPIRAM
             .buff_dma = true,
-            .buff_spiram = true,
-#endif
         },
     };
     /* The port sets the (unrotated) orientation through the panel, whose

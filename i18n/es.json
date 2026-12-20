@@ -346,8 +346,11 @@
   "watch_brightness": "Brillo",
   "add_watch": "Añadir otro reloj",
   "section_battery": "Batería",
-  "battery_none": "Aún no hay datos de batería. Los relojes registran la batería cada 10 minutos; aparecerán aquí tras una sincronización.",
-  "battery_rate": "%1$s: %2$s %%/h · unas %3$d h",
+  "battery_none": "Aún no hay datos de batería. Los relojes registran la batería cada 5 minutos; aparecerán aquí tras una sincronización.",
+  "battery_rate": "%1$s: %2$s %%/h ≈ %4$d mA · unas %3$d h",
+  "battery_now": "%1$d %% · %2$d h con batería",
+  "battery_charging": "%1$d %% · USB",
+  "battery_left": "Restante: ≈ %1$d h",
   "flight_mode": "Modo avión"
  },
  "android_plurals": {

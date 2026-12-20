@@ -8,6 +8,41 @@ is set by hand in `version.json`; small changes get a letter (0.4.1a).
 
 ## [Unreleased]
 
+## [0.4.7] - 2026-12-20
+
+### Changed
+
+- Battery statistics every 5 minutes instead of 10. The watch keeps the
+  last 36 hours (the phone app a month) and saves every 10 minutes.
+- Swipes from the watch face start at once. Untouched, the face redraws
+  five times a second to save power, and a touch only brought it back to
+  full rate at the next power check, up to 100 ms later, so every swipe
+  began with up to 300 ms of nothing and a few slow frames.
+- Built optimised for speed (-O2) instead of ESP-IDF's debugging default
+  (-Og), which left LVGL's software drawing several times slower than it
+  can be. Both watches.
+- S3: the 8 MB PSRAM is used. Wi-Fi, lwIP, the NimBLE host and large
+  allocations go there, and the screen is drawn through two 40-line
+  buffers in internal RAM instead of two 20-line ones. No PSRAM memory
+  test at boot, so waking from deep sleep is no slower.
+
+### Added
+
+- App, battery: per watch the level and how long it has run on battery
+  since it was last on USB, the use per radio state also in mA (from the
+  kits' 400 mAh cell), and about how many hours are left at that rate.
+
+- Debug → Power and the diagnostics show the share of time in light
+  sleep and at each CPU frequency, light sleeps per minute and the power
+  locks held, to find what keeps a watch awake (ESP-IDF PM profiling).
+  The same line goes to the log with every battery sample.
+
+### Fixed
+
+- App: the battery chart follows along. The background link fetches the
+  samples every 5 minutes (it did every 30), and the chart redraws
+  whenever new ones are saved, not only when the app connects.
+
 ## [0.4.5] - 2026-12-19
 
 ### Added

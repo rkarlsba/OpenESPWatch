@@ -346,8 +346,11 @@
   "watch_brightness": "Soilleireachd",
   "add_watch": "Cuir uaireadair eile ris",
   "section_battery": "Bataraidh",
-  "battery_none": "Chan eil dàta bataraidh ann fhathast. Clàraichidh na h-uaireadairean am bataraidh gach 10 mionaidean; nochdaidh e an-seo an dèidh sioncronachaidh.",
-  "battery_rate": "%1$s: %2$s %%/u · mu %3$d u",
+  "battery_none": "Chan eil dàta bataraidh ann fhathast. Clàraichidh na h-uaireadairean am bataraidh gach 5 mionaidean; nochdaidh e an-seo an dèidh sioncronachaidh.",
+  "battery_rate": "%1$s: %2$s %%/u ≈ %4$d mA · mu %3$d u",
+  "battery_now": "%1$d %% · %2$d u air bataraidh",
+  "battery_charging": "%1$d %% · USB",
+  "battery_left": "Air fhàgail: ≈ %1$d u",
   "flight_mode": "Modh itealain"
  },
  "android_plurals": {

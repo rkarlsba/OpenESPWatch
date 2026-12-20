@@ -4,8 +4,11 @@
 <resources>
     <string name="add_watch">Lisää toinen kello</string>
     <string name="auto_sync_hint">Aika synkronoidaan automaattisesti, kun kello tulee kantaman sisälle.</string>
-    <string name="battery_none">Ei vielä akkutietoja. Kellot tallentavat akun tilan 10 minuutin välein; tiedot näkyvät täällä synkronoinnin jälkeen.</string>
-    <string name="battery_rate">%1$s: %2$s %%/h · noin %3$d h</string>
+    <string name="battery_charging">%1$d %% · USB</string>
+    <string name="battery_left">Jäljellä: ≈ %1$d h</string>
+    <string name="battery_none">Ei vielä akkutietoja. Kellot tallentavat akun tilan 5 minuutin välein; tiedot näkyvät täällä synkronoinnin jälkeen.</string>
+    <string name="battery_now">%1$d %% · %2$d h akulla</string>
+    <string name="battery_rate">%1$s: %2$s %%/h ≈ %4$d mA · noin %3$d h</string>
     <string name="diag_accel">Kiihtyvyysanturi</string>
     <string name="diag_battery">Akku</string>
     <string name="diag_ble">Bluetooth</string>

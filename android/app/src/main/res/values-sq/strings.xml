@@ -4,8 +4,11 @@
 <resources>
     <string name="add_watch">Shto një orë tjetër</string>
     <string name="auto_sync_hint">Ora sinkronizohet automatikisht kur ora e dorës është në rreze.</string>
-    <string name="battery_none">Ende nuk ka të dhëna për baterinë. Orët e regjistrojnë baterinë çdo 10 minuta; pas një sinkronizimi do të shfaqen këtu.</string>
-    <string name="battery_rate">%1$s: %2$s %%/orë · rreth %3$d orë</string>
+    <string name="battery_charging">%1$d %% · USB</string>
+    <string name="battery_left">Mbetur: ≈ %1$d orë</string>
+    <string name="battery_none">Ende nuk ka të dhëna për baterinë. Orët e regjistrojnë baterinë çdo 5 minuta; pas një sinkronizimi do të shfaqen këtu.</string>
+    <string name="battery_now">%1$d %% · %2$d orë me bateri</string>
+    <string name="battery_rate">%1$s: %2$s %%/orë ≈ %4$d mA · rreth %3$d orë</string>
     <string name="diag_accel">Akselerometri</string>
     <string name="diag_battery">Bateria</string>
     <string name="diag_ble">Bluetooth</string>

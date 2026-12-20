@@ -346,8 +346,11 @@
   "watch_brightness": "Helderheid",
   "add_watch": "Noch in horloazje tafoegje",
   "section_battery": "Batterij",
-  "battery_none": "Noch gjin batterijgegevens. De horloazjes registrearje de batterij elke 10 minuten; nei in syngronisaasje ferskynt it hjir.",
-  "battery_rate": "%1$s: %2$s %%/o · sawat %3$d o",
+  "battery_none": "Noch gjin batterijgegevens. De horloazjes registrearje de batterij elke 5 minuten; nei in syngronisaasje ferskynt it hjir.",
+  "battery_rate": "%1$s: %2$s %%/o ≈ %4$d mA · sawat %3$d o",
+  "battery_now": "%1$d %% · %2$d o op batterij",
+  "battery_charging": "%1$d %% · USB",
+  "battery_left": "Oer: ≈ %1$d o",
   "flight_mode": "Fleantúchmodus"
  },
  "android_plurals": {

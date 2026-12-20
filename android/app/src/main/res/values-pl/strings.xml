@@ -4,8 +4,11 @@
 <resources>
     <string name="add_watch">Dodaj kolejny zegarek</string>
     <string name="auto_sync_hint">Czas synchronizuje się automatycznie, gdy zegarek jest w zasięgu.</string>
-    <string name="battery_none">Brak danych o baterii. Zegarki zapisują stan baterii co 10 minut; pojawi się on tu po synchronizacji.</string>
-    <string name="battery_rate">%1$s: %2$s %%/h · ok. %3$d h</string>
+    <string name="battery_charging">%1$d %% · USB</string>
+    <string name="battery_left">Pozostało: ≈ %1$d h</string>
+    <string name="battery_none">Brak danych o baterii. Zegarki zapisują stan baterii co 5 minut; pojawi się on tu po synchronizacji.</string>
+    <string name="battery_now">%1$d %% · %2$d h na baterii</string>
+    <string name="battery_rate">%1$s: %2$s %%/h ≈ %4$d mA · ok. %3$d h</string>
     <string name="diag_accel">Akcelerometr</string>
     <string name="diag_battery">Bateria</string>
     <string name="diag_ble">Bluetooth</string>

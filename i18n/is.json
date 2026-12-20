@@ -346,8 +346,11 @@
   "watch_brightness": "Birta",
   "add_watch": "Bæta við öðru úri",
   "section_battery": "Rafhlaða",
-  "battery_none": "Engin rafhlöðugögn enn. Úrin skrá rafhlöðuna á 10 mínútna fresti; gögnin birtast hér eftir samstillingu.",
-  "battery_rate": "%1$s: %2$s %%/klst · um %3$d klst",
+  "battery_none": "Engin rafhlöðugögn enn. Úrin skrá rafhlöðuna á 5 mínútna fresti; gögnin birtast hér eftir samstillingu.",
+  "battery_rate": "%1$s: %2$s %%/klst ≈ %4$d mA · um %3$d klst",
+  "battery_now": "%1$d %% · %2$d klst á rafhlöðu",
+  "battery_charging": "%1$d %% · USB",
+  "battery_left": "Eftir: ≈ %1$d klst",
   "flight_mode": "Flugstilling"
  },
  "android_plurals": {

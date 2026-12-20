@@ -40,6 +40,13 @@ void diag_collect(diag_t *d);
  * app. Returns the length written. */
 size_t diag_format(const diag_t *d, char *buf, size_t len);
 
+/* Power management since boot (needs CONFIG_PM_PROFILING), one short
+ * untranslated line per item: the share of time in each mode (light
+ * sleep and the CPU frequencies), light sleeps per minute and how many
+ * were refused, and the locks held for at least 1 % of the time. Empty
+ * without profiling. */
+size_t diag_pm_summary(char *buf, size_t len);
+
 #ifdef __cplusplus
 }
 #endif

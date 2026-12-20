@@ -4,8 +4,11 @@
 <resources>
     <string name="add_watch">Újabb óra hozzáadása</string>
     <string name="auto_sync_hint">Az idő automatikusan szinkronizálódik, amikor az óra hatótávon belül van.</string>
-    <string name="battery_none">Még nincs akkumulátoradat. Az órák 10 percenként rögzítik az akkut; szinkronizálás után itt jelenik meg.</string>
-    <string name="battery_rate">%1$s: %2$s %%/ó · kb. %3$d ó</string>
+    <string name="battery_charging">%1$d %% · USB</string>
+    <string name="battery_left">Hátralévő: ≈ %1$d ó</string>
+    <string name="battery_none">Még nincs akkumulátoradat. Az órák 5 percenként rögzítik az akkut; szinkronizálás után itt jelenik meg.</string>
+    <string name="battery_now">%1$d %% · %2$d ó akkumulátorról</string>
+    <string name="battery_rate">%1$s: %2$s %%/ó ≈ %4$d mA · kb. %3$d ó</string>
     <string name="diag_accel">Gyorsulásmérő</string>
     <string name="diag_battery">Akkumulátor</string>
     <string name="diag_ble">Bluetooth</string>
