@@ -8,6 +8,14 @@ is set by hand in `version.json`; small changes get a letter (0.4.1a).
 
 ## [Unreleased]
 
+### Changed
+
+- *About the watch* has the information sign, ℹ, as its icon.
+- A build without changes compiles and links nothing: build_info.h is
+  only rewritten when the version, the git revision, a source in main/ or
+  the sdkconfig changed (13 s to under half a second per watch, which
+  tools/flash.sh paid once per target and once per watch).
+
 ## [0.4.7a] - 2026-12-21
 
 ### Fixed

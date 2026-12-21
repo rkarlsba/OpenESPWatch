@@ -564,13 +564,17 @@ def app_steps():
 
 
 def app_about():
-    """A white "¿" (Montserrat Bold) on a blue tile."""
-    from PIL import ImageFont
+    """The information source sign, ℹ (U+2139), white on a blue tile: a
+    serif "i" with a dot, a flag at the top left of the stem and a foot.
+    Drawn rather than taken from a font, as few fonts have the glyph."""
     img = tile((90, 160, 255), (30, 90, 200))
     d = ImageDraw.Draw(img)
-    font = ImageFont.truetype(os.path.join(ROOT, "tools", "fonts", "Montserrat-Bold.ttf"), 46 * SS)
-    l, t, r, b = d.textbbox((0, 0), "¿", font=font)      # centre the glyph itself
-    d.text((32 * SS - (l + r) / 2, 32 * SS - (t + b) / 2), "¿", font=font, fill=(255, 255, 255, 255))
+    k = SS
+    w = (255, 255, 255, 255)
+    d.ellipse([27 * k, 8 * k, 37 * k, 18 * k], fill=w)                         # dot
+    d.rectangle([28 * k, 24 * k, 36 * k, 50 * k], fill=w)                       # stem
+    d.rectangle([21 * k, 24 * k, 36 * k, 29 * k], fill=w)                       # flag
+    d.rounded_rectangle([20 * k, 49 * k, 44 * k, 55 * k], radius=1 * k, fill=w)  # foot
     return img.resize((64, 64), Image.LANCZOS)
 
 
