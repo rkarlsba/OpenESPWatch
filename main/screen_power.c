@@ -22,6 +22,8 @@
 #include "esp_lcd_panel_io.h"
 #include "esp_attr.h"
 #include "esp_log.h"
+#include "esp_sleep.h"
+#include "esp_system.h"
 #include "esp_timer.h"
 #include "bsp/esp-bsp.h"
 #include "display.h"
@@ -294,6 +296,28 @@ static void indev_cb(lv_event_t *e)
     }
 }
 
+/* Why this start: out of deep sleep (and what woke it), a crash, or a
+ * plain power-on or reset. */
+static screen_why_t start_why(void)
+{
+    switch (esp_sleep_get_wakeup_cause()) {
+    case ESP_SLEEP_WAKEUP_EXT1:  return SCREEN_WHY_DS_MOTION;
+    case ESP_SLEEP_WAKEUP_EXT0:  return SCREEN_WHY_DS_BOOT;
+    case ESP_SLEEP_WAKEUP_TIMER: return SCREEN_WHY_DS_ALARM;
+    default: break;
+    }
+    switch (esp_reset_reason()) {
+    case ESP_RST_PANIC:
+    case ESP_RST_INT_WDT:
+    case ESP_RST_TASK_WDT:
+    case ESP_RST_WDT:
+    case ESP_RST_BROWNOUT:
+        return SCREEN_WHY_CRASH;
+    default:
+        return SCREEN_WHY_START;
+    }
+}
+
 void screen_power_init(void)
 {
     static bool inited = false;
@@ -302,7 +326,10 @@ void screen_power_init(void)
     }
     inited = true;
     s_wake_tick = lv_tick_get();
-    log_wake(SCREEN_WHY_START);
+    screen_why_t why = start_why();
+    ESP_LOGI(TAG, "start: wakeup cause %d, reset reason %d", (int)esp_sleep_get_wakeup_cause(),
+             (int)esp_reset_reason());
+    log_wake(why);
     lv_timer_create(power_timer_cb, 100, NULL);
 
     lv_indev_t *indev = display_get_input_dev();

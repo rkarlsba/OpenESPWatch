@@ -86,6 +86,7 @@
   "S_DBG_WHY_ALARM": "äratus",
   "S_DBG_WHY_PHONE": "telefon",
   "S_DBG_WHY_PAIRING": "sidumine",
+  "S_DBG_WHY_CRASH": "krahh",
   "S_DBG_NONE": "puudub",
   "S_DBG_SCREEN_ON": "Ekraan jääb sisse, kuni see rakendus on avatud.",
   "S_HOLD_FOR_NETWORKS": "Võrgu valimiseks hoia all",

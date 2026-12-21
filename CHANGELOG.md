@@ -8,6 +8,23 @@ is set by hand in `version.json`; small changes get a letter (0.4.1a).
 
 ## [Unreleased]
 
+## [0.4.7a] - 2026-12-21
+
+### Fixed
+
+- S3: woken from deep sleep with nobody near it. Wake-on-motion stays as
+  sensitive as before while awake (50 mg), but goes to 200 mg for deep
+  sleep, where a wake is a full restart with the screen on: a pick-up
+  still wakes it, a door slamming or a lorry outside no longer should.
+
+### Changed
+
+- The screen wake log says why the watch started: out of deep sleep by
+  motion, BOOT or an alarm, a crash, or a plain power-on, instead of
+  "start" for all of them.
+- Version letters run out at z: the firmware and app builds then warn
+  that the next version needs a new patch number.
+
 ## [0.4.7] - 2026-12-20
 
 ### Changed

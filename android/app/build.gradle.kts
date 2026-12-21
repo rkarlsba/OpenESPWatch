@@ -18,6 +18,8 @@ val versionMatch = Regex("""(\d+)\.(\d+)\.(\d+)([a-z]?)""").matchEntire(appVersi
     ?: error("version.json: bad version $appVersion")
 val (vMajor, vMinor, vPatch) = versionMatch.groupValues.drop(1).take(3).map { it.toInt() }
 val vLetter = versionMatch.groupValues[4].let { if (it.isEmpty()) 0 else it[0] - 'a' + 1 }
+// The letters run out at z: the next small change needs a new patch number.
+if (vLetter == 26) logger.warn("WARNING: version.json is at $appVersion, the last letter: the next version must be a new MAJOR.MINOR.PATCH")
 val buildTime: String = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm"))
 
 // Upload key for Google Play, from android/keystore.properties (not in git).

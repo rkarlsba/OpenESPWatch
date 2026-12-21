@@ -86,6 +86,7 @@
   "S_DBG_WHY_ALARM": "vekjari",
   "S_DBG_WHY_PHONE": "sími",
   "S_DBG_WHY_PAIRING": "pörun",
+  "S_DBG_WHY_CRASH": "hrun",
   "S_DBG_NONE": "ekkert",
   "S_DBG_SCREEN_ON": "Skjárinn helst kveiktur á meðan þetta forrit er opið.",
   "S_HOLD_FOR_NETWORKS": "Haltu inni til að velja net",

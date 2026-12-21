@@ -86,6 +86,7 @@
   "S_DBG_WHY_ALARM": "budík",
   "S_DBG_WHY_PHONE": "telefón",
   "S_DBG_WHY_PAIRING": "párovanie",
+  "S_DBG_WHY_CRASH": "pád",
   "S_DBG_NONE": "žiadne",
   "S_DBG_SCREEN_ON": "Displej zostane zapnutý, kým je aplikácia otvorená.",
   "S_HOLD_FOR_NETWORKS": "Podržte pre výber siete",

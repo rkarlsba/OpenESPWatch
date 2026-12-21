@@ -35,6 +35,10 @@ typedef enum {
     SCREEN_WHY_ALARM,
     SCREEN_WHY_PHONE,       /* a setting written from the app */
     SCREEN_WHY_PAIRING,
+    SCREEN_WHY_DS_MOTION,   /* woken from deep sleep: the IMU saw motion */
+    SCREEN_WHY_DS_BOOT,     /* ... by the BOOT key */
+    SCREEN_WHY_DS_ALARM,    /* ... by the timer before an alarm */
+    SCREEN_WHY_CRASH,       /* restarted by a panic, watchdog or brownout */
     SCREEN_WHY_COUNT
 } screen_why_t;
 

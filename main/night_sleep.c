@@ -9,6 +9,8 @@
 #include "driver/rtc_io.h"
 #include "esp_log.h"
 #include "esp_sleep.h"
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
 #include "lvgl.h"
 #include "soc/soc_caps.h"
 
@@ -97,6 +99,15 @@ static bool night_now(time_t now)
 
 static void sleep_now(time_t now)
 {
+    /* Re-arming may disturb the line for a moment: give the wrist task a
+     * chance to react, and only sleep if the IMU is still waiting in WoM
+     * (otherwise nothing would wake the watch on motion). */
+    bool armed = wrist_wake_deep_sleep_wom();
+    vTaskDelay(pdMS_TO_TICKS(50));
+    if (!armed || !wrist_wake_in_wom()) {
+        ESP_LOGW(TAG, "IMU not ready for deep sleep; staying up");
+        return;
+    }
     time_t alarm = chrono_next_alarm(now);
     ESP_LOGI(TAG, "deep sleep until moved%s", alarm ? " or the next alarm" : "");
     steps_save();

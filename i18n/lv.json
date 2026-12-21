@@ -86,6 +86,7 @@
   "S_DBG_WHY_ALARM": "modinātājs",
   "S_DBG_WHY_PHONE": "tālrunis",
   "S_DBG_WHY_PAIRING": "savienošana",
+  "S_DBG_WHY_CRASH": "avārija",
   "S_DBG_NONE": "nav",
   "S_DBG_SCREEN_ON": "Ekrāns paliek ieslēgts, kamēr lietotne ir atvērta.",
   "S_HOLD_FOR_NETWORKS": "Turi, lai izvēlētos tīklu",

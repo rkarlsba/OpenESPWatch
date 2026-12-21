@@ -86,6 +86,7 @@
   "S_DBG_WHY_ALARM": "larm",
   "S_DBG_WHY_PHONE": "telefon",
   "S_DBG_WHY_PAIRING": "parkoppling",
+  "S_DBG_WHY_CRASH": "krasch",
   "S_DBG_NONE": "ingen",
   "S_DBG_SCREEN_ON": "Skärmen är på medan appen är öppen.",
   "S_HOLD_FOR_NETWORKS": "Håll in för att välja nätverk",

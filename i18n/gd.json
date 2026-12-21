@@ -86,6 +86,7 @@
   "S_DBG_WHY_ALARM": "caismeachd",
   "S_DBG_WHY_PHONE": "fòn",
   "S_DBG_WHY_PAIRING": "paidhreachadh",
+  "S_DBG_WHY_CRASH": "tuisleadh",
   "S_DBG_NONE": "chan eil gin",
   "S_DBG_SCREEN_ON": "Bidh an sgrìn air fhad 's a tha an aplacaid seo fosgailte.",
   "S_HOLD_FOR_NETWORKS": "Cùm sìos gus lìonra a thaghadh",

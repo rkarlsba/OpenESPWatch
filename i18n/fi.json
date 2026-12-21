@@ -86,6 +86,7 @@
   "S_DBG_WHY_ALARM": "herätys",
   "S_DBG_WHY_PHONE": "puhelin",
   "S_DBG_WHY_PAIRING": "pariliitos",
+  "S_DBG_WHY_CRASH": "kaatuminen",
   "S_DBG_NONE": "ei mitään",
   "S_DBG_SCREEN_ON": "Näyttö pysyy päällä, kun sovellus on auki.",
   "S_HOLD_FOR_NETWORKS": "Pidä painettuna valitaksesi verkon",

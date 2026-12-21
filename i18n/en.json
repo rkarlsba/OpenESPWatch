@@ -87,6 +87,7 @@
   "S_DBG_WHY_ALARM": "alarm",
   "S_DBG_WHY_PHONE": "phone",
   "S_DBG_WHY_PAIRING": "pairing",
+  "S_DBG_WHY_CRASH": "crash",
   "S_DBG_NONE": "none",
   "S_DBG_SCREEN_ON": "Screen stays on while this app is open.",
   "S_HOLD_FOR_NETWORKS": "Hold to choose a network",

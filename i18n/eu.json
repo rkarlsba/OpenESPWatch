@@ -86,6 +86,7 @@
   "S_DBG_WHY_ALARM": "alarma",
   "S_DBG_WHY_PHONE": "telefonoa",
   "S_DBG_WHY_PAIRING": "parekatzea",
+  "S_DBG_WHY_CRASH": "huts egitea",
   "S_DBG_NONE": "bat ere ez",
   "S_DBG_SCREEN_ON": "Pantaila piztuta dago aplikazio hau irekita dagoen bitartean.",
   "S_HOLD_FOR_NETWORKS": "Eutsi sakatuta sarea aukeratzeko",

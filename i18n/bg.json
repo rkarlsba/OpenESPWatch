@@ -86,6 +86,7 @@
   "S_DBG_WHY_ALARM": "аларма",
   "S_DBG_WHY_PHONE": "телефон",
   "S_DBG_WHY_PAIRING": "сдвояване",
+  "S_DBG_WHY_CRASH": "срив",
   "S_DBG_NONE": "няма",
   "S_DBG_SCREEN_ON": "Екранът остава включен, докато приложението е отворено.",
   "S_HOLD_FOR_NETWORKS": "Задръжте, за да изберете мрежа",

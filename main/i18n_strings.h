@@ -88,6 +88,7 @@ typedef enum {
     S_DBG_WHY_ALARM,
     S_DBG_WHY_PHONE,
     S_DBG_WHY_PAIRING,
+    S_DBG_WHY_CRASH,
     S_DBG_NONE,
     S_DBG_SCREEN_ON,
     S_HOLD_FOR_NETWORKS,

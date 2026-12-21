@@ -86,6 +86,7 @@
   "S_DBG_WHY_ALARM": "Wecker",
   "S_DBG_WHY_PHONE": "Telefon",
   "S_DBG_WHY_PAIRING": "Kopplung",
+  "S_DBG_WHY_CRASH": "Absturz",
   "S_DBG_NONE": "keine",
   "S_DBG_SCREEN_ON": "Der Bildschirm bleibt an, solange diese App offen ist.",
   "S_HOLD_FOR_NETWORKS": "Gedrückt halten für Netzwerkwahl",

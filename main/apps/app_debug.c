@@ -137,6 +137,7 @@ static void refresh(lv_timer_t *tm)
     static const i18n_str_t why[SCREEN_WHY_COUNT] = {
         S_DBG_WHY_START, S_DBG_WHY_TOUCH, S_DBG_WHY_WRIST, S_DBG_WHY_BOOT,
         S_DBG_WHY_PWR, S_DBG_WHY_ALARM, S_DBG_WHY_PHONE, S_DBG_WHY_PAIRING,
+        S_DBG_SEC_MOTION, S_DBG_WHY_BOOT, S_DBG_WHY_ALARM, S_DBG_WHY_CRASH,
     };
     /* Where the time goes: light sleep vs. awake, and what keeps it up. */
     static char pm[256];
@@ -152,8 +153,12 @@ static void refresh(lv_timer_t *tm)
         time_t when = (time_t)w[i].when;
         struct tm wt;
         localtime_r(&when, &wt);
-        if (wt.tm_year + 1900 < 2024) add(&t, "\n  --:--:--  %s", tr(why[w[i].why]));
-        else add(&t, "\n  %02d:%02d:%02d  %s", wt.tm_hour, wt.tm_min, wt.tm_sec, tr(why[w[i].why]));
+        /* Out of deep sleep: "Deep sleep: <what woke it>". */
+        bool ds = w[i].why >= SCREEN_WHY_DS_MOTION && w[i].why <= SCREEN_WHY_DS_ALARM;
+        char what[64];
+        snprintf(what, sizeof(what), "%s%s%s", ds ? tr(S_DEEP_SLEEP) : "", ds ? ": " : "", tr(why[w[i].why]));
+        if (wt.tm_year + 1900 < 2024) add(&t, "\n  --:--:--  %s", what);
+        else add(&t, "\n  %02d:%02d:%02d  %s", wt.tm_hour, wt.tm_min, wt.tm_sec, what);
     }
     set(SEC_POWER, &t);
 

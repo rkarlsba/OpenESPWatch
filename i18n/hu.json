@@ -86,6 +86,7 @@
   "S_DBG_WHY_ALARM": "ébresztő",
   "S_DBG_WHY_PHONE": "telefon",
   "S_DBG_WHY_PAIRING": "párosítás",
+  "S_DBG_WHY_CRASH": "összeomlás",
   "S_DBG_NONE": "nincs",
   "S_DBG_SCREEN_ON": "A kijelző bekapcsolva marad, amíg ez az app nyitva van.",
   "S_HOLD_FOR_NETWORKS": "Tartsd nyomva hálózatválasztáshoz",

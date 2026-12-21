@@ -66,6 +66,9 @@ static const char *TAG = "wrist";
 
 #define IMU_INT_GPIO        BOARD_IMU_INT_GPIO
 #define WOM_THRESHOLD_MG    50      /* per-axis change that counts as motion */
+/* In deep sleep a wake is a full restart with the screen on, so only a
+ * real pick-up should do it, not a door slamming or a lorry outside. */
+#define WOM_DEEP_THRESHOLD_MG 200
 #define WOM_BLANKING        4       /* samples ignored after entering WoM */
 
 #define NOTIFY_MOTION       (1u << 0)
@@ -210,6 +213,23 @@ static bool wom_enter(void)
     gpio_wakeup_enable(IMU_INT_GPIO, GPIO_INTR_HIGH_LEVEL);
     gpio_intr_enable(IMU_INT_GPIO);
     return true;
+}
+
+bool wrist_wake_deep_sleep_wom(void)
+{
+    /* Same set-up as wom_enter(), with the higher threshold; the wrist
+     * task stays blocked in wom_wait() until the chip is down. */
+    uint8_t st;
+    return s_in_wom &&
+           reg_write(QMI8658_CTRL7, 0x00) == ESP_OK &&
+           reg_write(QMI8658_CTRL2, ACC_CTRL2) == ESP_OK &&
+           reg_write(QMI8658_CAL1_L, WOM_DEEP_THRESHOLD_MG) == ESP_OK &&
+           reg_write(QMI8658_CAL1_H, CAL1_H_INT_SEL | WOM_BLANKING) == ESP_OK &&
+           ctrl9(CTRL9_WOM_SETTING) &&
+           reg_write(QMI8658_CTRL1, CTRL1_VALUE | CTRL1_INT_EN) == ESP_OK &&
+           reg_write(QMI8658_CTRL7, 0x01) == ESP_OK &&
+           reg_read(QMI8658_STATUS1, &st, 1) == ESP_OK &&
+           gpio_get_level(IMU_INT_GPIO) == 0;
 }
 
 /* Out of WoM (datasheet section 9.6), back to normal sampling. */

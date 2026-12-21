@@ -86,6 +86,7 @@
   "S_DBG_WHY_ALARM": "žadintuvas",
   "S_DBG_WHY_PHONE": "telefonas",
   "S_DBG_WHY_PAIRING": "susiejimas",
+  "S_DBG_WHY_CRASH": "strigtis",
   "S_DBG_NONE": "nėra",
   "S_DBG_SCREEN_ON": "Ekranas lieka įjungtas, kol atidaryta ši programa.",
   "S_HOLD_FOR_NETWORKS": "Laikykite, kad pasirinktumėte tinklą",

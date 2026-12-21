@@ -86,6 +86,7 @@
   "S_DBG_WHY_ALARM": "wekker",
   "S_DBG_WHY_PHONE": "telefoon",
   "S_DBG_WHY_PAIRING": "koppelen",
+  "S_DBG_WHY_CRASH": "crash",
   "S_DBG_NONE": "geen",
   "S_DBG_SCREEN_ON": "Het scherm blijft aan zolang deze app open is.",
   "S_HOLD_FOR_NETWORKS": "Ingedrukt houden om netwerk te kiezen",

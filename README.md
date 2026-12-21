@@ -274,7 +274,9 @@ in between (0.4.0, 0.4.0a, 0.4.0b, …). Builds never change it; they record
 the build time and git revision (`tools/build_info.cmake`), shown in the
 boot log, the Debug app and the phone app. The Android `versionCode` is
 `(major·10000 + minor·100 + patch)·100 + letter` (a = 1), so it grows with
-every version. Every version is tagged in git (`v0.4.1`).
+every version. Every version is tagged in git (`v0.4.1`). At `z` the
+letters run out: the firmware and app builds then warn that the next
+version must be a new patch number.
 
 ### Tools
 

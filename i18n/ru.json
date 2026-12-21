@@ -86,6 +86,7 @@
   "S_DBG_WHY_ALARM": "будильник",
   "S_DBG_WHY_PHONE": "телефон",
   "S_DBG_WHY_PAIRING": "сопряжение",
+  "S_DBG_WHY_CRASH": "сбой",
   "S_DBG_NONE": "нет",
   "S_DBG_SCREEN_ON": "Экран не гаснет, пока открыто это приложение.",
   "S_HOLD_FOR_NETWORKS": "Удерживайте для выбора сети",

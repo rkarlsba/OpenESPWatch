@@ -86,6 +86,7 @@
   "S_DBG_WHY_ALARM": "aláram",
   "S_DBG_WHY_PHONE": "fón",
   "S_DBG_WHY_PAIRING": "péireáil",
+  "S_DBG_WHY_CRASH": "tuairteáil",
   "S_DBG_NONE": "dada",
   "S_DBG_SCREEN_ON": "Fanann an scáileán ar siúl fad atá an aip seo oscailte.",
   "S_HOLD_FOR_NETWORKS": "Coinnigh síos chun líonra a roghnú",

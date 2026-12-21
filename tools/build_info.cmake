@@ -15,6 +15,10 @@ string(JSON version GET "${json}" version)
 if(NOT version MATCHES "^[0-9]+\\.[0-9]+\\.[0-9]+[a-z]?$")
     message(FATAL_ERROR "version.json: version must be MAJOR.MINOR.PATCH or MAJOR.MINOR.PATCHx, got '${version}'")
 endif()
+# The letters run out at z: the next small change needs a new patch number.
+if(version MATCHES "z$")
+    message(WARNING "version.json is at ${version}, the last letter: the next version must be a new MAJOR.MINOR.PATCH")
+endif()
 
 string(TIMESTAMP built "%Y-%m-%d %H:%M:%S")
 execute_process(

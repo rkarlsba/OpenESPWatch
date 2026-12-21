@@ -86,6 +86,7 @@
   "S_DBG_WHY_ALARM": "vekjari",
   "S_DBG_WHY_PHONE": "telefon",
   "S_DBG_WHY_PAIRING": "paring",
+  "S_DBG_WHY_CRASH": "brestur",
   "S_DBG_NONE": "einki",
   "S_DBG_SCREEN_ON": "Skermurin er tendraður, meðan appin er opin.",
   "S_HOLD_FOR_NETWORKS": "Halt fyri at velja net",

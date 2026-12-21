@@ -86,6 +86,7 @@
   "S_DBG_WHY_ALARM": "budilka",
   "S_DBG_WHY_PHONE": "telefon",
   "S_DBG_WHY_PAIRING": "seznanjanje",
+  "S_DBG_WHY_CRASH": "sesutje",
   "S_DBG_NONE": "nič",
   "S_DBG_SCREEN_ON": "Zaslon ostane vklopljen, dokler je aplikacija odprta.",
   "S_HOLD_FOR_NETWORKS": "Pridržite za izbiro omrežja",

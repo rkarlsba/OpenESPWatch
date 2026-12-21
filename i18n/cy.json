@@ -86,6 +86,7 @@
   "S_DBG_WHY_ALARM": "larwm",
   "S_DBG_WHY_PHONE": "ffôn",
   "S_DBG_WHY_PAIRING": "paru",
+  "S_DBG_WHY_CRASH": "chwalfa",
   "S_DBG_NONE": "dim",
   "S_DBG_SCREEN_ON": "Mae'r sgrin yn aros ymlaen tra bo'r ap ar agor.",
   "S_HOLD_FOR_NETWORKS": "Daliwch i ddewis rhwydwaith",

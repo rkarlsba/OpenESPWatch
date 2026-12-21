@@ -25,6 +25,11 @@ typedef struct {
  * raise it (deep sleep wakes on that). */
 bool wrist_wake_in_wom(void);
 
+/* Before deep sleep: wake-on-motion with a higher threshold, so only a
+ * real pick-up wakes the chip. False if the IMU isn't in WoM or the line
+ * isn't idling low. */
+bool wrist_wake_deep_sleep_wom(void);
+
 /* The screen came on: leave wake-on-motion waiting and sample again. */
 void wrist_wake_screen_on(void);
 
