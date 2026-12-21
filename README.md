@@ -220,10 +220,12 @@ board differences in the code (pins) are in `main/board.h`. With `-p`,
 builds for that chip, and with a `--target` for the other one it stops,
 so a watch never gets the other watch's firmware.
 
-`tools/flash_all.sh` builds both and flashes every watch on USB in turn,
-each with its own chip's firmware (ports without an ESP32 are skipped):
-a full flash keeping the settings by default, `--app` for the app only,
-`--erase` to wipe them first.
+`tools/flash.sh` builds both and flashes the watches in turn, each with
+its own chip's firmware: `--all` for every watch on USB (ports without an
+ESP32 are skipped), or the ports to flash (`tools/flash.sh
+/dev/cu.usbmodem1101 /dev/cu.usbmodem13201`). A full flash keeping the
+settings by default, `--app` for the app only, `--erase` to wipe them
+first.
 
 To try another ESP-IDF, ask for it explicitly; it builds in its own
 `build-<target>-idf<version>/` with its own sdkconfig, leaving the pinned

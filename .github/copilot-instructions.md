@@ -21,8 +21,8 @@ messages and documentation are in English.
 - Build with `tools/idf.sh [--target s3|c6] build` (ESP-IDF pinned in
   `.idf-version`). With `-p PORT` it reads the chip and refuses the wrong
   firmware.
-- `tools/flash_all.sh [--app | --erase]` builds both and flashes every
-  watch on USB. A full flash (the default) is needed when the assets
+- `tools/flash.sh [--app | --erase] (--all | PORT...)` builds both and
+  flashes every watch on USB (`--all`) or the given ports. A full flash (the default) is needed when the assets
   change (icons, fonts, face bitmaps); `--app` otherwise. Never erase a
   watch without asking: NVS holds settings, pairings and statistics.
 - Android: `cd android && JAVA_HOME=/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home ./gradlew -q installDebug`.
